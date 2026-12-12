@@ -18,13 +18,71 @@ import dataclasses
 import json
 import math
 import os
+import random
+import re
 import time
 from typing import Dict, List
 
 from .adapters import HFModelAdapter, ScaleLMAdapter
+from .filler import weave_clues_into_narrative
 from .scoring import evaluate_task_items
 from .tasks import TASK_REGISTRY, TIER_PRESETS, list_tasks
 from .types import DEFAULT_EXTREME_N, DEFAULT_LONG_N, DEFAULT_SHORT_N, LENGTH_TIERS, TaskItem
+
+
+def _weave_frozen_short_to_length(items: List[TaskItem], length_tier: str, seed: int) -> List[TaskItem]:
+    """Deterministically weave frozen non-templated short passages into domain-matched filler for 1K..4M."""
+    target_tok = LENGTH_TIERS[length_tier]
+    out: List[TaskItem] = []
+    for it in items:
+        rng = random.Random(seed + it.item_id * 131 + target_tok)
+        # Split on sentence boundaries while keeping the incomplete final sentence as `closing`
+        sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", it.prompt.strip()) if s.strip()]
+        if len(sents) >= 3:
+            opening, clues, closing = sents[0], sents[1:-1], sents[-1]
+        elif len(sents) == 2:
+            opening, clues, closing = sents[0], [], sents[1]
+        else:
+            opening, clues, closing = "", [], it.prompt
+        forbidden = [it.gold.strip(), *(d.strip() for d in it.distractors)]
+        woven = weave_clues_into_narrative(
+            opening=opening,
+            clues=clues,
+            closing=closing,
+            target_tokens=target_tok,
+            rng=rng,
+            forbidden=forbidden,
+            domain=it.metadata.get("domain"),
+        )
+        out.append(dataclasses.replace(it, length_tier=length_tier, prompt=woven))
+    return out
+
+
+def _compute_autoscore_summary(results: List[Dict]) -> Dict:
+    ok = [r for r in results if r["status"] == "ok" and r["family"] != "context_ppl"]
+    if not ok:
+        return {}
+    by_len: Dict[str, List[Dict]] = {}
+    by_fam: Dict[str, List[Dict]] = {}
+    for r in ok:
+        by_len.setdefault(r["length_tier"], []).append(r)
+        by_fam.setdefault(r["family"], []).append(r)
+
+    def _agg(rows: List[Dict]) -> Dict:
+        n = len(rows)
+        return {
+            "n_evals": n,
+            "prob_mass": round(sum(r["prob_mass"] for r in rows) / n, 4),
+            "acc_choice": round(sum(r["acc_choice"] for r in rows) / n, 4),
+            "acc_greedy": round(sum(r["acc_greedy"] for r in rows) / n, 4),
+            "bpb_gold": round(sum(r["bpb_gold"] for r in rows) / n, 4),
+        }
+
+    return {
+        "overall": _agg(ok),
+        "by_length": {k: _agg(v) for k, v in by_len.items()},
+        "by_family": {k: _agg(v) for k, v in by_fam.items()},
+    }
 
 
 def _default_n_for_length(length_tier: str, n_short: int, n_long: int, n_extreme: int) -> int:
@@ -42,6 +100,7 @@ def main() -> None:
     parser.add_argument("--adapter", type=str, default="hf", choices=["hf", "scalelm"])
     parser.add_argument("--scalelm-mode", type=str, default="ssmax")
     parser.add_argument("--device", type=str, default=None)
+    parser.add_argument("--trust-remote-code", action="store_true", help="Enable trust_remote_code for custom HF models (e.g. LFM2)")
     parser.add_argument("--lengths", type=str, default=None, help="Comma-separated: short,1k,2k,4k,8k,16k,32k,64k,128k,256k,512k,1m,2m,4m")
     parser.add_argument("--tasks", type=str, default="core", help="'core', 'all', family name, or comma-separated task names")
     parser.add_argument(
@@ -107,7 +166,7 @@ def main() -> None:
     t_start = time.perf_counter()
     print(f"[SMOL-TASKS] Loading model: {args.model} (adapter={args.adapter})")
     if args.adapter == "hf":
-        adapter = HFModelAdapter(args.model, device=args.device)
+        adapter = HFModelAdapter(args.model, device=args.device, trust_remote_code=args.trust_remote_code)
     else:
         adapter = ScaleLMAdapter(args.model, mode=args.scalelm_mode, device=args.device)
     print(f"[SMOL-TASKS] Loaded on {adapter.device}, max_pos={adapter.max_position_embeddings}")
@@ -127,13 +186,19 @@ def main() -> None:
                 continue
 
             n_items = _default_n_for_length(length_tier, args.n_short, args.n_long, args.n_extreme)
-            if args.corpus_dir:
+            if args.corpus_dir and not spec.is_ppl_task:
                 cpath = os.path.join(args.corpus_dir, length_tier, f"{tname}.jsonl")
-                if not os.path.exists(cpath):
+                short_path = os.path.join(args.corpus_dir, "short", f"{tname}.jsonl")
+                if os.path.exists(cpath):
+                    with open(cpath, "r", encoding="utf-8") as cf:
+                        items = [TaskItem(**json.loads(line)) for line in cf if line.strip()]
+                elif length_tier != "short" and os.path.exists(short_path):
+                    with open(short_path, "r", encoding="utf-8") as cf:
+                        base_items = [TaskItem(**json.loads(line)) for line in cf if line.strip()][:n_items]
+                    items = _weave_frozen_short_to_length(base_items, length_tier, args.seed)
+                else:
                     print(f"  [{tname:18s}] skipped (not found in {cpath})")
                     continue
-                with open(cpath, "r", encoding="utf-8") as cf:
-                    items = [TaskItem(**json.loads(line)) for line in cf if line.strip()]
             else:
                 items = spec.generator(n_items, length_tier, args.seed)
             res, per_item = evaluate_task_items(
@@ -168,14 +233,18 @@ def main() -> None:
                     if not math.isnan(res.prob_mass) and res.prob_mass <= res.chance_acc + 0.02:
                         dropped_tasks.add(tname)
 
+    summary = _compute_autoscore_summary(results)
     payload = {
         "model": args.model,
         "adapter": args.adapter,
+        "tier": args.tier,
+        "corpus_dir": args.corpus_dir,
         "device": str(adapter.device),
         "max_position_embeddings": adapter.max_position_embeddings,
         "seed": args.seed,
         "lengths": lengths,
         "elapsed_total_sec": round(time.perf_counter() - t_start, 2),
+        "summary": summary,
         "results": results,
     }
     if args.save_items:
@@ -184,6 +253,18 @@ def main() -> None:
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w") as f:
         json.dump(payload, f, indent=2)
+    if summary.get("overall"):
+        ov = summary["overall"]
+        print(
+            f"\n=== AUTOSCORE SUMMARY ({args.model}) ===\n"
+            f"  OVERALL : pmass={ov['prob_mass']*100:5.1f}%  choice={ov['acc_choice']*100:5.1f}%  "
+            f"greedy={ov['acc_greedy']*100:5.1f}%  bpb={ov['bpb_gold']:.3f} ({ov['n_evals']} evals)"
+        )
+        for lt, lv in summary["by_length"].items():
+            print(
+                f"  @{lt:6s} : pmass={lv['prob_mass']*100:5.1f}%  choice={lv['acc_choice']*100:5.1f}%  "
+                f"greedy={lv['acc_greedy']*100:5.1f}%  bpb={lv['bpb_gold']:.3f}"
+            )
     print(f"\n[SMOL-TASKS] Saved results to {args.out} ({payload['elapsed_total_sec']:.1f}s)")
 
 
