@@ -1,0 +1,614 @@
+{
+  "length_tier": "short",
+  "metric": "prob_mass",
+  "models": [
+    "EleutherAI/pythia-70m-deduped",
+    "openai-community/gpt2",
+    "EleutherAI/pythia-160m-deduped",
+    "HuggingFaceTB/SmolLM2-135M",
+    "EleutherAI/pythia-410m-deduped",
+    "HuggingFaceTB/SmolLM2-360M",
+    "Qwen/Qwen3-0.6B-Base"
+  ],
+  "tasks": [
+    {
+      "task": "set_membership",
+      "family": "state",
+      "chance": 0.25,
+      "min": 0.1098,
+      "max": 0.8293,
+      "gap": 0.7195,
+      "choice_min": 0.0703,
+      "choice_max": 0.9297,
+      "choice_gap": 0.8594,
+      "greedy_max": 0.9297,
+      "mean_se": 0.0171,
+      "snr": 21.07,
+      "flags": [],
+      "verdict": "KEEP",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.1098,
+        "openai-community/gpt2": 0.1616,
+        "EleutherAI/pythia-160m-deduped": 0.2375,
+        "HuggingFaceTB/SmolLM2-135M": 0.2224,
+        "EleutherAI/pythia-410m-deduped": 0.3401,
+        "HuggingFaceTB/SmolLM2-360M": 0.5141,
+        "Qwen/Qwen3-0.6B-Base": 0.8293
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.0703,
+        "openai-community/gpt2": 0.1094,
+        "EleutherAI/pythia-160m-deduped": 0.2344,
+        "HuggingFaceTB/SmolLM2-135M": 0.1797,
+        "EleutherAI/pythia-410m-deduped": 0.3984,
+        "HuggingFaceTB/SmolLM2-360M": 0.6328,
+        "Qwen/Qwen3-0.6B-Base": 0.9297
+      }
+    },
+    {
+      "task": "container_state",
+      "family": "state",
+      "chance": 0.25,
+      "min": 0.2082,
+      "max": 0.6576,
+      "gap": 0.4494,
+      "choice_min": 0.2266,
+      "choice_max": 0.8516,
+      "choice_gap": 0.625,
+      "greedy_max": 0.875,
+      "mean_se": 0.0223,
+      "snr": 10.06,
+      "flags": [],
+      "verdict": "KEEP",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.2082,
+        "openai-community/gpt2": 0.409,
+        "EleutherAI/pythia-160m-deduped": 0.3352,
+        "HuggingFaceTB/SmolLM2-135M": 0.4336,
+        "EleutherAI/pythia-410m-deduped": 0.3218,
+        "HuggingFaceTB/SmolLM2-360M": 0.4451,
+        "Qwen/Qwen3-0.6B-Base": 0.6576
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.2266,
+        "openai-community/gpt2": 0.4453,
+        "EleutherAI/pythia-160m-deduped": 0.3672,
+        "HuggingFaceTB/SmolLM2-135M": 0.4453,
+        "EleutherAI/pythia-410m-deduped": 0.3516,
+        "HuggingFaceTB/SmolLM2-360M": 0.5469,
+        "Qwen/Qwen3-0.6B-Base": 0.8516
+      }
+    },
+    {
+      "task": "split_elimination",
+      "family": "logic",
+      "chance": 0.292,
+      "min": 0.1377,
+      "max": 0.5764,
+      "gap": 0.4387,
+      "choice_min": 0.0625,
+      "choice_max": 0.6562,
+      "choice_gap": 0.5937,
+      "greedy_max": 0.5547,
+      "mean_se": 0.0218,
+      "snr": 10.08,
+      "flags": [],
+      "verdict": "KEEP",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.1462,
+        "openai-community/gpt2": 0.2244,
+        "EleutherAI/pythia-160m-deduped": 0.1377,
+        "HuggingFaceTB/SmolLM2-135M": 0.2234,
+        "EleutherAI/pythia-410m-deduped": 0.2852,
+        "HuggingFaceTB/SmolLM2-360M": 0.4519,
+        "Qwen/Qwen3-0.6B-Base": 0.5764
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.0859,
+        "openai-community/gpt2": 0.2422,
+        "EleutherAI/pythia-160m-deduped": 0.0625,
+        "HuggingFaceTB/SmolLM2-135M": 0.1719,
+        "EleutherAI/pythia-410m-deduped": 0.3281,
+        "HuggingFaceTB/SmolLM2-360M": 0.4844,
+        "Qwen/Qwen3-0.6B-Base": 0.6562
+      }
+    },
+    {
+      "task": "analogical_transfer",
+      "family": "world",
+      "chance": 0.25,
+      "min": 0.4832,
+      "max": 0.904,
+      "gap": 0.4208,
+      "choice_min": 0.5312,
+      "choice_max": 0.9531,
+      "choice_gap": 0.4219,
+      "greedy_max": 0.6094,
+      "mean_se": 0.0245,
+      "snr": 8.57,
+      "flags": [],
+      "verdict": "KEEP",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.4832,
+        "openai-community/gpt2": 0.6581,
+        "EleutherAI/pythia-160m-deduped": 0.6385,
+        "HuggingFaceTB/SmolLM2-135M": 0.904,
+        "EleutherAI/pythia-410m-deduped": 0.8141,
+        "HuggingFaceTB/SmolLM2-360M": 0.8981,
+        "Qwen/Qwen3-0.6B-Base": 0.8759
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.5312,
+        "openai-community/gpt2": 0.6641,
+        "EleutherAI/pythia-160m-deduped": 0.6953,
+        "HuggingFaceTB/SmolLM2-135M": 0.9531,
+        "EleutherAI/pythia-410m-deduped": 0.8594,
+        "HuggingFaceTB/SmolLM2-360M": 0.9062,
+        "Qwen/Qwen3-0.6B-Base": 0.8672
+      }
+    },
+    {
+      "task": "physical_affordance",
+      "family": "world",
+      "chance": 0.25,
+      "min": 0.4994,
+      "max": 0.8768,
+      "gap": 0.3774,
+      "choice_min": 0.5938,
+      "choice_max": 0.8984,
+      "choice_gap": 0.3046,
+      "greedy_max": 0.6172,
+      "mean_se": 0.0238,
+      "snr": 7.92,
+      "flags": [],
+      "verdict": "KEEP",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.4994,
+        "openai-community/gpt2": 0.5727,
+        "EleutherAI/pythia-160m-deduped": 0.5766,
+        "HuggingFaceTB/SmolLM2-135M": 0.7889,
+        "EleutherAI/pythia-410m-deduped": 0.7406,
+        "HuggingFaceTB/SmolLM2-360M": 0.8374,
+        "Qwen/Qwen3-0.6B-Base": 0.8768
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.5938,
+        "openai-community/gpt2": 0.6406,
+        "EleutherAI/pythia-160m-deduped": 0.6719,
+        "HuggingFaceTB/SmolLM2-135M": 0.8984,
+        "EleutherAI/pythia-410m-deduped": 0.8359,
+        "HuggingFaceTB/SmolLM2-360M": 0.8672,
+        "Qwen/Qwen3-0.6B-Base": 0.8984
+      }
+    },
+    {
+      "task": "number_pattern",
+      "family": "math",
+      "chance": 0.25,
+      "min": 0.2339,
+      "max": 0.5709,
+      "gap": 0.337,
+      "choice_min": 0.1562,
+      "choice_max": 0.7031,
+      "choice_gap": 0.5469,
+      "greedy_max": 0.5,
+      "mean_se": 0.0112,
+      "snr": 15.01,
+      "flags": [],
+      "verdict": "KEEP",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.2339,
+        "openai-community/gpt2": 0.2474,
+        "EleutherAI/pythia-160m-deduped": 0.2498,
+        "HuggingFaceTB/SmolLM2-135M": 0.2641,
+        "EleutherAI/pythia-410m-deduped": 0.2541,
+        "HuggingFaceTB/SmolLM2-360M": 0.3172,
+        "Qwen/Qwen3-0.6B-Base": 0.5709
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.2266,
+        "openai-community/gpt2": 0.2422,
+        "EleutherAI/pythia-160m-deduped": 0.25,
+        "HuggingFaceTB/SmolLM2-135M": 0.1562,
+        "EleutherAI/pythia-410m-deduped": 0.25,
+        "HuggingFaceTB/SmolLM2-360M": 0.3281,
+        "Qwen/Qwen3-0.6B-Base": 0.7031
+      }
+    },
+    {
+      "task": "alias_coref",
+      "family": "multihop",
+      "chance": 0.333,
+      "min": 0.3247,
+      "max": 0.6311,
+      "gap": 0.3064,
+      "choice_min": 0.3047,
+      "choice_max": 0.7344,
+      "choice_gap": 0.4297,
+      "greedy_max": 0.7266,
+      "mean_se": 0.0243,
+      "snr": 6.29,
+      "flags": [],
+      "verdict": "KEEP",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.3247,
+        "openai-community/gpt2": 0.339,
+        "EleutherAI/pythia-160m-deduped": 0.3677,
+        "HuggingFaceTB/SmolLM2-135M": 0.3838,
+        "EleutherAI/pythia-410m-deduped": 0.3654,
+        "HuggingFaceTB/SmolLM2-360M": 0.4731,
+        "Qwen/Qwen3-0.6B-Base": 0.6311
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.3125,
+        "openai-community/gpt2": 0.3047,
+        "EleutherAI/pythia-160m-deduped": 0.3828,
+        "HuggingFaceTB/SmolLM2-135M": 0.3906,
+        "EleutherAI/pythia-410m-deduped": 0.3672,
+        "HuggingFaceTB/SmolLM2-360M": 0.5234,
+        "Qwen/Qwen3-0.6B-Base": 0.7344
+      }
+    },
+    {
+      "task": "rule_induction",
+      "family": "icl",
+      "chance": 0.25,
+      "min": 0.2653,
+      "max": 0.5396,
+      "gap": 0.2743,
+      "choice_min": 0.2578,
+      "choice_max": 0.6016,
+      "choice_gap": 0.3438,
+      "greedy_max": 0.25,
+      "mean_se": 0.0245,
+      "snr": 5.59,
+      "flags": [],
+      "verdict": "KEEP",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.2919,
+        "openai-community/gpt2": 0.2716,
+        "EleutherAI/pythia-160m-deduped": 0.2723,
+        "HuggingFaceTB/SmolLM2-135M": 0.275,
+        "EleutherAI/pythia-410m-deduped": 0.2653,
+        "HuggingFaceTB/SmolLM2-360M": 0.3128,
+        "Qwen/Qwen3-0.6B-Base": 0.5396
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.2969,
+        "openai-community/gpt2": 0.2891,
+        "EleutherAI/pythia-160m-deduped": 0.2812,
+        "HuggingFaceTB/SmolLM2-135M": 0.2578,
+        "EleutherAI/pythia-410m-deduped": 0.2812,
+        "HuggingFaceTB/SmolLM2-360M": 0.3125,
+        "Qwen/Qwen3-0.6B-Base": 0.6016
+      }
+    },
+    {
+      "task": "multihop_bridge",
+      "family": "multihop",
+      "chance": 0.333,
+      "min": 0.3409,
+      "max": 0.614,
+      "gap": 0.2731,
+      "choice_min": 0.3125,
+      "choice_max": 0.7031,
+      "choice_gap": 0.3906,
+      "greedy_max": 0.7109,
+      "mean_se": 0.0259,
+      "snr": 5.28,
+      "flags": [],
+      "verdict": "KEEP",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.3526,
+        "openai-community/gpt2": 0.3517,
+        "EleutherAI/pythia-160m-deduped": 0.3447,
+        "HuggingFaceTB/SmolLM2-135M": 0.3409,
+        "EleutherAI/pythia-410m-deduped": 0.3748,
+        "HuggingFaceTB/SmolLM2-360M": 0.3781,
+        "Qwen/Qwen3-0.6B-Base": 0.614
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.3594,
+        "openai-community/gpt2": 0.3672,
+        "EleutherAI/pythia-160m-deduped": 0.3125,
+        "HuggingFaceTB/SmolLM2-135M": 0.3516,
+        "EleutherAI/pythia-410m-deduped": 0.3984,
+        "HuggingFaceTB/SmolLM2-360M": 0.4062,
+        "Qwen/Qwen3-0.6B-Base": 0.7031
+      }
+    },
+    {
+      "task": "conditional_modus",
+      "family": "logic",
+      "chance": 0.25,
+      "min": 0.574,
+      "max": 0.8404,
+      "gap": 0.2664,
+      "choice_min": 0.4922,
+      "choice_max": 0.8281,
+      "choice_gap": 0.3359,
+      "greedy_max": 0.6641,
+      "mean_se": 0.0245,
+      "snr": 5.43,
+      "flags": [],
+      "verdict": "KEEP",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.6554,
+        "openai-community/gpt2": 0.574,
+        "EleutherAI/pythia-160m-deduped": 0.5902,
+        "HuggingFaceTB/SmolLM2-135M": 0.6201,
+        "EleutherAI/pythia-410m-deduped": 0.715,
+        "HuggingFaceTB/SmolLM2-360M": 0.811,
+        "Qwen/Qwen3-0.6B-Base": 0.8404
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.7656,
+        "openai-community/gpt2": 0.5312,
+        "EleutherAI/pythia-160m-deduped": 0.4922,
+        "HuggingFaceTB/SmolLM2-135M": 0.6562,
+        "EleutherAI/pythia-410m-deduped": 0.8281,
+        "HuggingFaceTB/SmolLM2-360M": 0.8281,
+        "Qwen/Qwen3-0.6B-Base": 0.8281
+      }
+    },
+    {
+      "task": "transitive_order",
+      "family": "logic",
+      "chance": 0.333,
+      "min": 0.2413,
+      "max": 0.4903,
+      "gap": 0.249,
+      "choice_min": 0.2266,
+      "choice_max": 0.6484,
+      "choice_gap": 0.4218,
+      "greedy_max": 0.5547,
+      "mean_se": 0.0192,
+      "snr": 6.48,
+      "flags": [],
+      "verdict": "KEEP",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.2413,
+        "openai-community/gpt2": 0.3282,
+        "EleutherAI/pythia-160m-deduped": 0.2802,
+        "HuggingFaceTB/SmolLM2-135M": 0.3775,
+        "EleutherAI/pythia-410m-deduped": 0.3033,
+        "HuggingFaceTB/SmolLM2-360M": 0.3906,
+        "Qwen/Qwen3-0.6B-Base": 0.4903
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.2266,
+        "openai-community/gpt2": 0.3438,
+        "EleutherAI/pythia-160m-deduped": 0.2656,
+        "HuggingFaceTB/SmolLM2-135M": 0.4375,
+        "EleutherAI/pythia-410m-deduped": 0.3047,
+        "HuggingFaceTB/SmolLM2-360M": 0.4062,
+        "Qwen/Qwen3-0.6B-Base": 0.6484
+      }
+    },
+    {
+      "task": "kinship_graph",
+      "family": "multihop",
+      "chance": 0.25,
+      "min": 0.0792,
+      "max": 0.2343,
+      "gap": 0.1551,
+      "choice_min": 0.0,
+      "choice_max": 0.1719,
+      "choice_gap": 0.1719,
+      "greedy_max": 0.0078,
+      "mean_se": 0.0067,
+      "snr": 11.55,
+      "flags": [
+        "FLOOR_TOO_HARD"
+      ],
+      "verdict": "REVIEW/PRUNE",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.0792,
+        "openai-community/gpt2": 0.1516,
+        "EleutherAI/pythia-160m-deduped": 0.1242,
+        "HuggingFaceTB/SmolLM2-135M": 0.139,
+        "EleutherAI/pythia-410m-deduped": 0.1755,
+        "HuggingFaceTB/SmolLM2-360M": 0.1718,
+        "Qwen/Qwen3-0.6B-Base": 0.2343
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.0,
+        "openai-community/gpt2": 0.0,
+        "EleutherAI/pythia-160m-deduped": 0.0,
+        "HuggingFaceTB/SmolLM2-135M": 0.0312,
+        "EleutherAI/pythia-410m-deduped": 0.125,
+        "HuggingFaceTB/SmolLM2-360M": 0.0547,
+        "Qwen/Qwen3-0.6B-Base": 0.1719
+      }
+    },
+    {
+      "task": "spatial_frame",
+      "family": "logic",
+      "chance": 0.25,
+      "min": 0.2579,
+      "max": 0.3954,
+      "gap": 0.1375,
+      "choice_min": 0.2969,
+      "choice_max": 0.5234,
+      "choice_gap": 0.2265,
+      "greedy_max": 0.5078,
+      "mean_se": 0.0081,
+      "snr": 8.47,
+      "flags": [],
+      "verdict": "KEEP",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.2579,
+        "openai-community/gpt2": 0.2655,
+        "EleutherAI/pythia-160m-deduped": 0.2823,
+        "HuggingFaceTB/SmolLM2-135M": 0.3267,
+        "EleutherAI/pythia-410m-deduped": 0.3119,
+        "HuggingFaceTB/SmolLM2-360M": 0.3221,
+        "Qwen/Qwen3-0.6B-Base": 0.3954
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.2969,
+        "openai-community/gpt2": 0.3281,
+        "EleutherAI/pythia-160m-deduped": 0.3281,
+        "HuggingFaceTB/SmolLM2-135M": 0.4219,
+        "EleutherAI/pythia-410m-deduped": 0.5156,
+        "HuggingFaceTB/SmolLM2-360M": 0.5,
+        "Qwen/Qwen3-0.6B-Base": 0.5234
+      }
+    },
+    {
+      "task": "frequency_agg",
+      "family": "state",
+      "chance": 0.25,
+      "min": 0.3442,
+      "max": 0.4583,
+      "gap": 0.1141,
+      "choice_min": 0.3672,
+      "choice_max": 0.6016,
+      "choice_gap": 0.2344,
+      "greedy_max": 0.3516,
+      "mean_se": 0.0223,
+      "snr": 2.55,
+      "flags": [
+        "LOW_SNR"
+      ],
+      "verdict": "REVIEW/PRUNE",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.4583,
+        "openai-community/gpt2": 0.3468,
+        "EleutherAI/pythia-160m-deduped": 0.3589,
+        "HuggingFaceTB/SmolLM2-135M": 0.3767,
+        "EleutherAI/pythia-410m-deduped": 0.3442,
+        "HuggingFaceTB/SmolLM2-360M": 0.4096,
+        "Qwen/Qwen3-0.6B-Base": 0.4338
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.5703,
+        "openai-community/gpt2": 0.4453,
+        "EleutherAI/pythia-160m-deduped": 0.3672,
+        "HuggingFaceTB/SmolLM2-135M": 0.4844,
+        "EleutherAI/pythia-410m-deduped": 0.3984,
+        "HuggingFaceTB/SmolLM2-360M": 0.6016,
+        "Qwen/Qwen3-0.6B-Base": 0.4688
+      }
+    },
+    {
+      "task": "causal_chain",
+      "family": "multihop",
+      "chance": 0.333,
+      "min": 0.3298,
+      "max": 0.3925,
+      "gap": 0.0627,
+      "choice_min": 0.3047,
+      "choice_max": 0.4062,
+      "choice_gap": 0.1015,
+      "greedy_max": 0.4219,
+      "mean_se": 0.0167,
+      "snr": 1.87,
+      "flags": [
+        "FLOOR_TOO_HARD",
+        "LOW_SNR"
+      ],
+      "verdict": "REVIEW/PRUNE",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.3346,
+        "openai-community/gpt2": 0.3431,
+        "EleutherAI/pythia-160m-deduped": 0.3298,
+        "HuggingFaceTB/SmolLM2-135M": 0.3423,
+        "EleutherAI/pythia-410m-deduped": 0.3447,
+        "HuggingFaceTB/SmolLM2-360M": 0.3321,
+        "Qwen/Qwen3-0.6B-Base": 0.3925
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.3828,
+        "openai-community/gpt2": 0.3906,
+        "EleutherAI/pythia-160m-deduped": 0.3047,
+        "HuggingFaceTB/SmolLM2-135M": 0.3516,
+        "EleutherAI/pythia-410m-deduped": 0.3594,
+        "HuggingFaceTB/SmolLM2-360M": 0.3047,
+        "Qwen/Qwen3-0.6B-Base": 0.4062
+      }
+    },
+    {
+      "task": "quant_compare",
+      "family": "math",
+      "chance": 0.5,
+      "min": 0.493,
+      "max": 0.5273,
+      "gap": 0.0343,
+      "choice_min": 0.4297,
+      "choice_max": 0.5781,
+      "choice_gap": 0.1484,
+      "greedy_max": 0.4453,
+      "mean_se": 0.0154,
+      "snr": 1.11,
+      "flags": [
+        "FLOOR_TOO_HARD",
+        "LOW_SNR"
+      ],
+      "verdict": "REVIEW/PRUNE",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.5053,
+        "openai-community/gpt2": 0.5273,
+        "EleutherAI/pythia-160m-deduped": 0.5037,
+        "HuggingFaceTB/SmolLM2-135M": 0.493,
+        "EleutherAI/pythia-410m-deduped": 0.512,
+        "HuggingFaceTB/SmolLM2-360M": 0.4968,
+        "Qwen/Qwen3-0.6B-Base": 0.515
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.5234,
+        "openai-community/gpt2": 0.5781,
+        "EleutherAI/pythia-160m-deduped": 0.5,
+        "HuggingFaceTB/SmolLM2-135M": 0.4766,
+        "EleutherAI/pythia-410m-deduped": 0.5234,
+        "HuggingFaceTB/SmolLM2-360M": 0.4297,
+        "Qwen/Qwen3-0.6B-Base": 0.5547
+      }
+    },
+    {
+      "task": "narrative_ledger",
+      "family": "math",
+      "chance": 0.25,
+      "min": 0.243,
+      "max": 0.2604,
+      "gap": 0.0174,
+      "choice_min": 0.1562,
+      "choice_max": 0.2578,
+      "choice_gap": 0.1016,
+      "greedy_max": 0.1016,
+      "mean_se": 0.0085,
+      "snr": 1.02,
+      "flags": [
+        "FLOOR_TOO_HARD",
+        "LOW_SNR"
+      ],
+      "verdict": "REVIEW/PRUNE",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.244,
+        "openai-community/gpt2": 0.2557,
+        "EleutherAI/pythia-160m-deduped": 0.2526,
+        "HuggingFaceTB/SmolLM2-135M": 0.243,
+        "EleutherAI/pythia-410m-deduped": 0.2604,
+        "HuggingFaceTB/SmolLM2-360M": 0.2566,
+        "Qwen/Qwen3-0.6B-Base": 0.2501
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.2266,
+        "openai-community/gpt2": 0.2344,
+        "EleutherAI/pythia-160m-deduped": 0.2422,
+        "HuggingFaceTB/SmolLM2-135M": 0.1562,
+        "EleutherAI/pythia-410m-deduped": 0.2578,
+        "HuggingFaceTB/SmolLM2-360M": 0.1953,
+        "Qwen/Qwen3-0.6B-Base": 0.1562
+      }
+    }
+  ],
+  "redundant_pairs": [
+    {
+      "task_a": "number_pattern",
+      "task_b": "rule_induction",
+      "pearson_r": 0.9872,
+      "mean_abs_diff": 0.0232
+    }
+  ]
+}

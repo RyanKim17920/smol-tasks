@@ -1,0 +1,492 @@
+{
+  "criterion_1_surprisal": {
+    "model": "HuggingFaceTB/SmolLM2-135M",
+    "filler_mean_nll": 2.887,
+    "smol_clue_mean_nll": 3.024,
+    "smol_clue_minus_filler": 0.138,
+    "synthetic_niah_mean_nll": 4.492,
+    "synthetic_minus_filler": 1.606
+  },
+  "criterion_3_difficulty_spectrum_qwen0.6b": [
+    [
+      "spatial_frame",
+      29.6
+    ],
+    [
+      "container_state",
+      33.8
+    ],
+    [
+      "transitive_order",
+      40.6
+    ],
+    [
+      "multihop_bridge",
+      42.4
+    ],
+    [
+      "number_pattern",
+      45.5
+    ],
+    [
+      "rule_induction",
+      46.9
+    ],
+    [
+      "alias_coref",
+      49.1
+    ],
+    [
+      "realistic_retrieval",
+      58.1
+    ],
+    [
+      "set_membership",
+      64.2
+    ],
+    [
+      "split_elimination",
+      80.8
+    ],
+    [
+      "conditional_modus",
+      84.5
+    ],
+    [
+      "physical_affordance",
+      85.9
+    ],
+    [
+      "analogical_transfer",
+      95.9
+    ]
+  ],
+  "criterion_4_scale_and_data_ladder": {
+    "pythia_160m": {
+      "short_pmass": 38.0,
+      "short_choice": 39.4,
+      "short_greedy": 16.9,
+      "1k_pmass": 34.1
+    },
+    "smollm2_135m": {
+      "short_pmass": 42.6,
+      "short_choice": 45.7,
+      "short_greedy": 27.5,
+      "1k_pmass": 39.3
+    },
+    "smollm2_360m": {
+      "short_pmass": 50.7,
+      "short_choice": 55.2,
+      "short_greedy": 37.0,
+      "1k_pmass": 44.2
+    },
+    "qwen3_0.6b": {
+      "short_pmass": 58.3,
+      "short_choice": 63.7,
+      "short_greedy": 42.1,
+      "1k_pmass": 47.0
+    }
+  },
+  "calibration_short": {
+    "length_tier": "short",
+    "metric": "prob_mass",
+    "models": [
+      "EleutherAI/pythia-160m-deduped",
+      "HuggingFaceTB/SmolLM2-135M",
+      "HuggingFaceTB/SmolLM2-360M",
+      "Qwen/Qwen3-0.6B-Base"
+    ],
+    "tasks": [
+      {
+        "task": "split_elimination",
+        "family": "logic",
+        "chance": 0.292,
+        "min": 0.1908,
+        "max": 0.8075,
+        "gap": 0.6167,
+        "choice_min": 0.1641,
+        "choice_max": 0.8984,
+        "choice_gap": 0.7343,
+        "greedy_max": 0.8906,
+        "mean_se": 0.0232,
+        "snr": 13.29,
+        "flags": [],
+        "verdict": "KEEP",
+        "per_model": {
+          "EleutherAI/pythia-160m-deduped": 0.1908,
+          "HuggingFaceTB/SmolLM2-135M": 0.4254,
+          "HuggingFaceTB/SmolLM2-360M": 0.7332,
+          "Qwen/Qwen3-0.6B-Base": 0.8075
+        },
+        "per_model_choice": {
+          "EleutherAI/pythia-160m-deduped": 0.1641,
+          "HuggingFaceTB/SmolLM2-135M": 0.5312,
+          "HuggingFaceTB/SmolLM2-360M": 0.7891,
+          "Qwen/Qwen3-0.6B-Base": 0.8984
+        }
+      },
+      {
+        "task": "set_membership",
+        "family": "state",
+        "chance": 0.25,
+        "min": 0.1718,
+        "max": 0.6424,
+        "gap": 0.4706,
+        "choice_min": 0.1484,
+        "choice_max": 0.7422,
+        "choice_gap": 0.5938,
+        "greedy_max": 0.7344,
+        "mean_se": 0.0193,
+        "snr": 12.16,
+        "flags": [],
+        "verdict": "KEEP",
+        "per_model": {
+          "EleutherAI/pythia-160m-deduped": 0.1718,
+          "HuggingFaceTB/SmolLM2-135M": 0.2001,
+          "HuggingFaceTB/SmolLM2-360M": 0.4352,
+          "Qwen/Qwen3-0.6B-Base": 0.6424
+        },
+        "per_model_choice": {
+          "EleutherAI/pythia-160m-deduped": 0.1484,
+          "HuggingFaceTB/SmolLM2-135M": 0.1719,
+          "HuggingFaceTB/SmolLM2-360M": 0.5078,
+          "Qwen/Qwen3-0.6B-Base": 0.7422
+        }
+      },
+      {
+        "task": "realistic_retrieval",
+        "family": "retrieval",
+        "chance": 0.25,
+        "min": 0.2498,
+        "max": 0.5814,
+        "gap": 0.3316,
+        "choice_min": 0.2578,
+        "choice_max": 0.6562,
+        "choice_gap": 0.3984,
+        "greedy_max": 0.4453,
+        "mean_se": 0.0235,
+        "snr": 7.06,
+        "flags": [],
+        "verdict": "KEEP",
+        "per_model": {
+          "EleutherAI/pythia-160m-deduped": 0.2498,
+          "HuggingFaceTB/SmolLM2-135M": 0.3062,
+          "HuggingFaceTB/SmolLM2-360M": 0.4513,
+          "Qwen/Qwen3-0.6B-Base": 0.5814
+        },
+        "per_model_choice": {
+          "EleutherAI/pythia-160m-deduped": 0.2578,
+          "HuggingFaceTB/SmolLM2-135M": 0.3203,
+          "HuggingFaceTB/SmolLM2-360M": 0.5625,
+          "Qwen/Qwen3-0.6B-Base": 0.6562
+        }
+      },
+      {
+        "task": "rule_induction",
+        "family": "icl",
+        "chance": 0.25,
+        "min": 0.2338,
+        "max": 0.4686,
+        "gap": 0.2348,
+        "choice_min": 0.1875,
+        "choice_max": 0.5,
+        "choice_gap": 0.3125,
+        "greedy_max": 0.0781,
+        "mean_se": 0.0238,
+        "snr": 4.93,
+        "flags": [],
+        "verdict": "KEEP",
+        "per_model": {
+          "EleutherAI/pythia-160m-deduped": 0.2338,
+          "HuggingFaceTB/SmolLM2-135M": 0.2401,
+          "HuggingFaceTB/SmolLM2-360M": 0.2706,
+          "Qwen/Qwen3-0.6B-Base": 0.4686
+        },
+        "per_model_choice": {
+          "EleutherAI/pythia-160m-deduped": 0.1875,
+          "HuggingFaceTB/SmolLM2-135M": 0.2578,
+          "HuggingFaceTB/SmolLM2-360M": 0.3047,
+          "Qwen/Qwen3-0.6B-Base": 0.5
+        }
+      },
+      {
+        "task": "analogical_transfer",
+        "family": "world",
+        "chance": 0.25,
+        "min": 0.7592,
+        "max": 0.9805,
+        "gap": 0.2213,
+        "choice_min": 0.8438,
+        "choice_max": 0.9922,
+        "choice_gap": 0.1484,
+        "greedy_max": 0.5547,
+        "mean_se": 0.0158,
+        "snr": 6.98,
+        "flags": [],
+        "verdict": "KEEP",
+        "per_model": {
+          "EleutherAI/pythia-160m-deduped": 0.7592,
+          "HuggingFaceTB/SmolLM2-135M": 0.9315,
+          "HuggingFaceTB/SmolLM2-360M": 0.9805,
+          "Qwen/Qwen3-0.6B-Base": 0.9588
+        },
+        "per_model_choice": {
+          "EleutherAI/pythia-160m-deduped": 0.8438,
+          "HuggingFaceTB/SmolLM2-135M": 0.9531,
+          "HuggingFaceTB/SmolLM2-360M": 0.9922,
+          "Qwen/Qwen3-0.6B-Base": 0.9688
+        }
+      },
+      {
+        "task": "number_pattern",
+        "family": "math",
+        "chance": 0.25,
+        "min": 0.2633,
+        "max": 0.4547,
+        "gap": 0.1914,
+        "choice_min": 0.1641,
+        "choice_max": 0.5469,
+        "choice_gap": 0.3828,
+        "greedy_max": 0.3125,
+        "mean_se": 0.0148,
+        "snr": 6.49,
+        "flags": [],
+        "verdict": "KEEP",
+        "per_model": {
+          "EleutherAI/pythia-160m-deduped": 0.2633,
+          "HuggingFaceTB/SmolLM2-135M": 0.2651,
+          "HuggingFaceTB/SmolLM2-360M": 0.3072,
+          "Qwen/Qwen3-0.6B-Base": 0.4547
+        },
+        "per_model_choice": {
+          "EleutherAI/pythia-160m-deduped": 0.2578,
+          "HuggingFaceTB/SmolLM2-135M": 0.1641,
+          "HuggingFaceTB/SmolLM2-360M": 0.25,
+          "Qwen/Qwen3-0.6B-Base": 0.5469
+        }
+      },
+      {
+        "task": "alias_coref",
+        "family": "multihop",
+        "chance": 0.333,
+        "min": 0.3149,
+        "max": 0.4906,
+        "gap": 0.1757,
+        "choice_min": 0.2969,
+        "choice_max": 0.5469,
+        "choice_gap": 0.25,
+        "greedy_max": 0.1016,
+        "mean_se": 0.0232,
+        "snr": 3.79,
+        "flags": [
+          "LOW_SNR"
+        ],
+        "verdict": "REVIEW/PRUNE",
+        "per_model": {
+          "EleutherAI/pythia-160m-deduped": 0.3149,
+          "HuggingFaceTB/SmolLM2-135M": 0.3444,
+          "HuggingFaceTB/SmolLM2-360M": 0.4192,
+          "Qwen/Qwen3-0.6B-Base": 0.4906
+        },
+        "per_model_choice": {
+          "EleutherAI/pythia-160m-deduped": 0.2969,
+          "HuggingFaceTB/SmolLM2-135M": 0.3438,
+          "HuggingFaceTB/SmolLM2-360M": 0.5,
+          "Qwen/Qwen3-0.6B-Base": 0.5469
+        }
+      },
+      {
+        "task": "physical_affordance",
+        "family": "world",
+        "chance": 0.25,
+        "min": 0.7088,
+        "max": 0.8699,
+        "gap": 0.1611,
+        "choice_min": 0.7891,
+        "choice_max": 0.9219,
+        "choice_gap": 0.1328,
+        "greedy_max": 0.5312,
+        "mean_se": 0.0227,
+        "snr": 3.55,
+        "flags": [
+          "LOW_SNR"
+        ],
+        "verdict": "REVIEW/PRUNE",
+        "per_model": {
+          "EleutherAI/pythia-160m-deduped": 0.7088,
+          "HuggingFaceTB/SmolLM2-135M": 0.8208,
+          "HuggingFaceTB/SmolLM2-360M": 0.8699,
+          "Qwen/Qwen3-0.6B-Base": 0.8591
+        },
+        "per_model_choice": {
+          "EleutherAI/pythia-160m-deduped": 0.7891,
+          "HuggingFaceTB/SmolLM2-135M": 0.8828,
+          "HuggingFaceTB/SmolLM2-360M": 0.9219,
+          "Qwen/Qwen3-0.6B-Base": 0.8906
+        }
+      },
+      {
+        "task": "transitive_order",
+        "family": "logic",
+        "chance": 0.333,
+        "min": 0.2529,
+        "max": 0.4063,
+        "gap": 0.1534,
+        "choice_min": 0.2344,
+        "choice_max": 0.4531,
+        "choice_gap": 0.2187,
+        "greedy_max": 0.4141,
+        "mean_se": 0.0196,
+        "snr": 3.91,
+        "flags": [
+          "LOW_SNR"
+        ],
+        "verdict": "REVIEW/PRUNE",
+        "per_model": {
+          "EleutherAI/pythia-160m-deduped": 0.2529,
+          "HuggingFaceTB/SmolLM2-135M": 0.289,
+          "HuggingFaceTB/SmolLM2-360M": 0.3341,
+          "Qwen/Qwen3-0.6B-Base": 0.4063
+        },
+        "per_model_choice": {
+          "EleutherAI/pythia-160m-deduped": 0.2344,
+          "HuggingFaceTB/SmolLM2-135M": 0.2422,
+          "HuggingFaceTB/SmolLM2-360M": 0.3203,
+          "Qwen/Qwen3-0.6B-Base": 0.4531
+        }
+      },
+      {
+        "task": "conditional_modus",
+        "family": "logic",
+        "chance": 0.25,
+        "min": 0.6943,
+        "max": 0.8447,
+        "gap": 0.1504,
+        "choice_min": 0.7578,
+        "choice_max": 0.9062,
+        "choice_gap": 0.1484,
+        "greedy_max": 0.6875,
+        "mean_se": 0.0237,
+        "snr": 3.18,
+        "flags": [
+          "LOW_SNR"
+        ],
+        "verdict": "REVIEW/PRUNE",
+        "per_model": {
+          "EleutherAI/pythia-160m-deduped": 0.7395,
+          "HuggingFaceTB/SmolLM2-135M": 0.6943,
+          "HuggingFaceTB/SmolLM2-360M": 0.8072,
+          "Qwen/Qwen3-0.6B-Base": 0.8447
+        },
+        "per_model_choice": {
+          "EleutherAI/pythia-160m-deduped": 0.8125,
+          "HuggingFaceTB/SmolLM2-135M": 0.7578,
+          "HuggingFaceTB/SmolLM2-360M": 0.875,
+          "Qwen/Qwen3-0.6B-Base": 0.9062
+        }
+      },
+      {
+        "task": "container_state",
+        "family": "state",
+        "chance": 0.25,
+        "min": 0.3301,
+        "max": 0.4583,
+        "gap": 0.1282,
+        "choice_min": 0.3984,
+        "choice_max": 0.5469,
+        "choice_gap": 0.1485,
+        "greedy_max": 0.4844,
+        "mean_se": 0.0203,
+        "snr": 3.16,
+        "flags": [
+          "LOW_SNR"
+        ],
+        "verdict": "REVIEW/PRUNE",
+        "per_model": {
+          "EleutherAI/pythia-160m-deduped": 0.4583,
+          "HuggingFaceTB/SmolLM2-135M": 0.3301,
+          "HuggingFaceTB/SmolLM2-360M": 0.3565,
+          "Qwen/Qwen3-0.6B-Base": 0.3382
+        },
+        "per_model_choice": {
+          "EleutherAI/pythia-160m-deduped": 0.5469,
+          "HuggingFaceTB/SmolLM2-135M": 0.4062,
+          "HuggingFaceTB/SmolLM2-360M": 0.4141,
+          "Qwen/Qwen3-0.6B-Base": 0.3984
+        }
+      },
+      {
+        "task": "multihop_bridge",
+        "family": "multihop",
+        "chance": 0.333,
+        "min": 0.3172,
+        "max": 0.424,
+        "gap": 0.1068,
+        "choice_min": 0.3047,
+        "choice_max": 0.4453,
+        "choice_gap": 0.1406,
+        "greedy_max": 0.4219,
+        "mean_se": 0.0228,
+        "snr": 2.34,
+        "flags": [
+          "LOW_SNR"
+        ],
+        "verdict": "REVIEW/PRUNE",
+        "per_model": {
+          "EleutherAI/pythia-160m-deduped": 0.3278,
+          "HuggingFaceTB/SmolLM2-135M": 0.3346,
+          "HuggingFaceTB/SmolLM2-360M": 0.3172,
+          "Qwen/Qwen3-0.6B-Base": 0.424
+        },
+        "per_model_choice": {
+          "EleutherAI/pythia-160m-deduped": 0.3203,
+          "HuggingFaceTB/SmolLM2-135M": 0.3281,
+          "HuggingFaceTB/SmolLM2-360M": 0.3047,
+          "Qwen/Qwen3-0.6B-Base": 0.4453
+        }
+      },
+      {
+        "task": "spatial_frame",
+        "family": "logic",
+        "chance": 0.25,
+        "min": 0.265,
+        "max": 0.3526,
+        "gap": 0.0876,
+        "choice_min": 0.2578,
+        "choice_max": 0.5859,
+        "choice_gap": 0.3281,
+        "greedy_max": 0.2656,
+        "mean_se": 0.0083,
+        "snr": 5.31,
+        "flags": [],
+        "verdict": "KEEP",
+        "per_model": {
+          "EleutherAI/pythia-160m-deduped": 0.265,
+          "HuggingFaceTB/SmolLM2-135M": 0.3526,
+          "HuggingFaceTB/SmolLM2-360M": 0.3151,
+          "Qwen/Qwen3-0.6B-Base": 0.2963
+        },
+        "per_model_choice": {
+          "EleutherAI/pythia-160m-deduped": 0.2578,
+          "HuggingFaceTB/SmolLM2-135M": 0.5859,
+          "HuggingFaceTB/SmolLM2-360M": 0.4375,
+          "Qwen/Qwen3-0.6B-Base": 0.3281
+        }
+      }
+    ],
+    "redundant_pairs": [
+      {
+        "task_a": "alias_coref",
+        "task_b": "realistic_retrieval",
+        "pearson_r": 0.9999,
+        "mean_abs_diff": 0.0565
+      },
+      {
+        "task_a": "number_pattern",
+        "task_b": "rule_induction",
+        "pearson_r": 0.9964,
+        "mean_abs_diff": 0.0262
+      }
+    ]
+  }
+}

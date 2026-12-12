@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smol-tasks"
+version = "0.1.0"
+description = "SMOL-TASKS & SMOL-NoLiMa: Reasoning-Heavy, Zero-Format-Learning, Length-Stratified Benchmark Suite for Small Base LMs (25M-600M)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "torch>=2.1",
+]
+
+[project.optional-dependencies]
+hf = [
+    "transformers>=4.45",
+    "accelerate>=0.34",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["smol_tasks*"]

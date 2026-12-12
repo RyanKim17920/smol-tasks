@@ -1,0 +1,594 @@
+{
+  "length_tier": "1k",
+  "metric": "prob_mass",
+  "models": [
+    "EleutherAI/pythia-70m-deduped",
+    "EleutherAI/pythia-160m-deduped",
+    "HuggingFaceTB/SmolLM2-135M",
+    "EleutherAI/pythia-410m-deduped",
+    "HuggingFaceTB/SmolLM2-360M",
+    "Qwen/Qwen3-0.6B-Base"
+  ],
+  "tasks": [
+    {
+      "task": "analogical_transfer",
+      "family": "world",
+      "chance": 0.25,
+      "min": 0.3792,
+      "max": 0.9062,
+      "gap": 0.527,
+      "choice_min": 0.375,
+      "choice_max": 0.9375,
+      "choice_gap": 0.5625,
+      "greedy_max": 0.625,
+      "mean_se": 0.0477,
+      "snr": 5.52,
+      "flags": [],
+      "verdict": "KEEP",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.3792,
+        "EleutherAI/pythia-160m-deduped": 0.5968,
+        "HuggingFaceTB/SmolLM2-135M": 0.8785,
+        "EleutherAI/pythia-410m-deduped": 0.829,
+        "HuggingFaceTB/SmolLM2-360M": 0.864,
+        "Qwen/Qwen3-0.6B-Base": 0.9062
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.375,
+        "EleutherAI/pythia-160m-deduped": 0.6562,
+        "HuggingFaceTB/SmolLM2-135M": 0.9375,
+        "EleutherAI/pythia-410m-deduped": 0.9375,
+        "HuggingFaceTB/SmolLM2-360M": 0.875,
+        "Qwen/Qwen3-0.6B-Base": 0.9375
+      }
+    },
+    {
+      "task": "container_state",
+      "family": "state",
+      "chance": 0.25,
+      "min": 0.19,
+      "max": 0.6903,
+      "gap": 0.5003,
+      "choice_min": 0.1562,
+      "choice_max": 0.8125,
+      "choice_gap": 0.6563,
+      "greedy_max": 0.8438,
+      "mean_se": 0.0406,
+      "snr": 6.16,
+      "flags": [],
+      "verdict": "KEEP",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.19,
+        "EleutherAI/pythia-160m-deduped": 0.2417,
+        "HuggingFaceTB/SmolLM2-135M": 0.4752,
+        "EleutherAI/pythia-410m-deduped": 0.3954,
+        "HuggingFaceTB/SmolLM2-360M": 0.6903,
+        "Qwen/Qwen3-0.6B-Base": 0.4699
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.1562,
+        "EleutherAI/pythia-160m-deduped": 0.1875,
+        "HuggingFaceTB/SmolLM2-135M": 0.625,
+        "EleutherAI/pythia-410m-deduped": 0.4375,
+        "HuggingFaceTB/SmolLM2-360M": 0.8125,
+        "Qwen/Qwen3-0.6B-Base": 0.5938
+      }
+    },
+    {
+      "task": "physical_affordance",
+      "family": "world",
+      "chance": 0.25,
+      "min": 0.4398,
+      "max": 0.8172,
+      "gap": 0.3774,
+      "choice_min": 0.5,
+      "choice_max": 0.875,
+      "choice_gap": 0.375,
+      "greedy_max": 0.5,
+      "mean_se": 0.0516,
+      "snr": 3.66,
+      "flags": [
+        "LOW_SNR"
+      ],
+      "verdict": "REVIEW/PRUNE",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.4398,
+        "EleutherAI/pythia-160m-deduped": 0.5736,
+        "HuggingFaceTB/SmolLM2-135M": 0.7307,
+        "EleutherAI/pythia-410m-deduped": 0.7416,
+        "HuggingFaceTB/SmolLM2-360M": 0.8172,
+        "Qwen/Qwen3-0.6B-Base": 0.7931
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.5,
+        "EleutherAI/pythia-160m-deduped": 0.625,
+        "HuggingFaceTB/SmolLM2-135M": 0.7812,
+        "EleutherAI/pythia-410m-deduped": 0.8125,
+        "HuggingFaceTB/SmolLM2-360M": 0.875,
+        "Qwen/Qwen3-0.6B-Base": 0.8438
+      }
+    },
+    {
+      "task": "number_pattern",
+      "family": "math",
+      "chance": 0.25,
+      "min": 0.2531,
+      "max": 0.5166,
+      "gap": 0.2635,
+      "choice_min": 0.1875,
+      "choice_max": 0.6562,
+      "choice_gap": 0.4687,
+      "greedy_max": 0.4375,
+      "mean_se": 0.0248,
+      "snr": 5.32,
+      "flags": [],
+      "verdict": "KEEP",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.2568,
+        "EleutherAI/pythia-160m-deduped": 0.255,
+        "HuggingFaceTB/SmolLM2-135M": 0.2782,
+        "EleutherAI/pythia-410m-deduped": 0.2531,
+        "HuggingFaceTB/SmolLM2-360M": 0.2724,
+        "Qwen/Qwen3-0.6B-Base": 0.5166
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.3125,
+        "EleutherAI/pythia-160m-deduped": 0.25,
+        "HuggingFaceTB/SmolLM2-135M": 0.1875,
+        "EleutherAI/pythia-410m-deduped": 0.375,
+        "HuggingFaceTB/SmolLM2-360M": 0.2812,
+        "Qwen/Qwen3-0.6B-Base": 0.6562
+      }
+    },
+    {
+      "task": "conditional_modus",
+      "family": "logic",
+      "chance": 0.25,
+      "min": 0.6062,
+      "max": 0.8579,
+      "gap": 0.2517,
+      "choice_min": 0.6562,
+      "choice_max": 0.875,
+      "choice_gap": 0.2188,
+      "greedy_max": 0.6875,
+      "mean_se": 0.0446,
+      "snr": 2.82,
+      "flags": [
+        "LOW_SNR"
+      ],
+      "verdict": "REVIEW/PRUNE",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.6143,
+        "EleutherAI/pythia-160m-deduped": 0.6062,
+        "HuggingFaceTB/SmolLM2-135M": 0.7491,
+        "EleutherAI/pythia-410m-deduped": 0.7611,
+        "HuggingFaceTB/SmolLM2-360M": 0.8579,
+        "Qwen/Qwen3-0.6B-Base": 0.8239
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.75,
+        "EleutherAI/pythia-160m-deduped": 0.6875,
+        "HuggingFaceTB/SmolLM2-135M": 0.6562,
+        "EleutherAI/pythia-410m-deduped": 0.8125,
+        "HuggingFaceTB/SmolLM2-360M": 0.875,
+        "Qwen/Qwen3-0.6B-Base": 0.8125
+      }
+    },
+    {
+      "task": "alias_coref",
+      "family": "multihop",
+      "chance": 0.333,
+      "min": 0.2793,
+      "max": 0.5047,
+      "gap": 0.2254,
+      "choice_min": 0.25,
+      "choice_max": 0.5625,
+      "choice_gap": 0.3125,
+      "greedy_max": 0.3125,
+      "mean_se": 0.0483,
+      "snr": 2.33,
+      "flags": [
+        "LOW_SNR"
+      ],
+      "verdict": "REVIEW/PRUNE",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.2793,
+        "EleutherAI/pythia-160m-deduped": 0.3875,
+        "HuggingFaceTB/SmolLM2-135M": 0.4517,
+        "EleutherAI/pythia-410m-deduped": 0.3938,
+        "HuggingFaceTB/SmolLM2-360M": 0.4837,
+        "Qwen/Qwen3-0.6B-Base": 0.5047
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.25,
+        "EleutherAI/pythia-160m-deduped": 0.375,
+        "HuggingFaceTB/SmolLM2-135M": 0.5312,
+        "EleutherAI/pythia-410m-deduped": 0.4375,
+        "HuggingFaceTB/SmolLM2-360M": 0.5312,
+        "Qwen/Qwen3-0.6B-Base": 0.5625
+      }
+    },
+    {
+      "task": "transitive_order",
+      "family": "logic",
+      "chance": 0.333,
+      "min": 0.1596,
+      "max": 0.3563,
+      "gap": 0.1967,
+      "choice_min": 0.0938,
+      "choice_max": 0.375,
+      "choice_gap": 0.2812,
+      "greedy_max": 0.3125,
+      "mean_se": 0.0394,
+      "snr": 2.49,
+      "flags": [
+        "FLOOR_TOO_HARD",
+        "LOW_SNR"
+      ],
+      "verdict": "REVIEW/PRUNE",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.292,
+        "EleutherAI/pythia-160m-deduped": 0.1596,
+        "HuggingFaceTB/SmolLM2-135M": 0.2169,
+        "EleutherAI/pythia-410m-deduped": 0.2105,
+        "HuggingFaceTB/SmolLM2-360M": 0.3041,
+        "Qwen/Qwen3-0.6B-Base": 0.3563
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.25,
+        "EleutherAI/pythia-160m-deduped": 0.0938,
+        "HuggingFaceTB/SmolLM2-135M": 0.0938,
+        "EleutherAI/pythia-410m-deduped": 0.1562,
+        "HuggingFaceTB/SmolLM2-360M": 0.3125,
+        "Qwen/Qwen3-0.6B-Base": 0.375
+      }
+    },
+    {
+      "task": "set_membership",
+      "family": "state",
+      "chance": 0.25,
+      "min": 0.0623,
+      "max": 0.2562,
+      "gap": 0.1939,
+      "choice_min": 0.0,
+      "choice_max": 0.2188,
+      "choice_gap": 0.2188,
+      "greedy_max": 0.25,
+      "mean_se": 0.0241,
+      "snr": 4.03,
+      "flags": [
+        "FLOOR_TOO_HARD"
+      ],
+      "verdict": "REVIEW/PRUNE",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.0623,
+        "EleutherAI/pythia-160m-deduped": 0.074,
+        "HuggingFaceTB/SmolLM2-135M": 0.1883,
+        "EleutherAI/pythia-410m-deduped": 0.123,
+        "HuggingFaceTB/SmolLM2-360M": 0.1725,
+        "Qwen/Qwen3-0.6B-Base": 0.2562
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.0,
+        "EleutherAI/pythia-160m-deduped": 0.0312,
+        "HuggingFaceTB/SmolLM2-135M": 0.1562,
+        "EleutherAI/pythia-410m-deduped": 0.0938,
+        "HuggingFaceTB/SmolLM2-360M": 0.0312,
+        "Qwen/Qwen3-0.6B-Base": 0.2188
+      }
+    },
+    {
+      "task": "multihop_bridge",
+      "family": "multihop",
+      "chance": 0.333,
+      "min": 0.3103,
+      "max": 0.4997,
+      "gap": 0.1894,
+      "choice_min": 0.2812,
+      "choice_max": 0.5625,
+      "choice_gap": 0.2813,
+      "greedy_max": 0.625,
+      "mean_se": 0.0529,
+      "snr": 1.79,
+      "flags": [
+        "LOW_SNR"
+      ],
+      "verdict": "REVIEW/PRUNE",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.3103,
+        "EleutherAI/pythia-160m-deduped": 0.314,
+        "HuggingFaceTB/SmolLM2-135M": 0.3209,
+        "EleutherAI/pythia-410m-deduped": 0.3922,
+        "HuggingFaceTB/SmolLM2-360M": 0.3931,
+        "Qwen/Qwen3-0.6B-Base": 0.4997
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.3125,
+        "EleutherAI/pythia-160m-deduped": 0.3125,
+        "HuggingFaceTB/SmolLM2-135M": 0.2812,
+        "EleutherAI/pythia-410m-deduped": 0.4688,
+        "HuggingFaceTB/SmolLM2-360M": 0.3438,
+        "Qwen/Qwen3-0.6B-Base": 0.5625
+      }
+    },
+    {
+      "task": "frequency_agg",
+      "family": "state",
+      "chance": 0.25,
+      "min": 0.3036,
+      "max": 0.4706,
+      "gap": 0.167,
+      "choice_min": 0.3125,
+      "choice_max": 0.625,
+      "choice_gap": 0.3125,
+      "greedy_max": 0.3438,
+      "mean_se": 0.0425,
+      "snr": 1.96,
+      "flags": [
+        "LOW_SNR"
+      ],
+      "verdict": "REVIEW/PRUNE",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.3108,
+        "EleutherAI/pythia-160m-deduped": 0.3036,
+        "HuggingFaceTB/SmolLM2-135M": 0.3607,
+        "EleutherAI/pythia-410m-deduped": 0.3621,
+        "HuggingFaceTB/SmolLM2-360M": 0.4706,
+        "Qwen/Qwen3-0.6B-Base": 0.3841
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.3125,
+        "EleutherAI/pythia-160m-deduped": 0.375,
+        "HuggingFaceTB/SmolLM2-135M": 0.4062,
+        "EleutherAI/pythia-410m-deduped": 0.4375,
+        "HuggingFaceTB/SmolLM2-360M": 0.625,
+        "Qwen/Qwen3-0.6B-Base": 0.5
+      }
+    },
+    {
+      "task": "spatial_frame",
+      "family": "logic",
+      "chance": 0.25,
+      "min": 0.2331,
+      "max": 0.3317,
+      "gap": 0.0986,
+      "choice_min": 0.25,
+      "choice_max": 0.625,
+      "choice_gap": 0.375,
+      "greedy_max": 0.3125,
+      "mean_se": 0.0158,
+      "snr": 3.13,
+      "flags": [
+        "LOW_SNR"
+      ],
+      "verdict": "REVIEW/PRUNE",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.2331,
+        "EleutherAI/pythia-160m-deduped": 0.2725,
+        "HuggingFaceTB/SmolLM2-135M": 0.2829,
+        "EleutherAI/pythia-410m-deduped": 0.2933,
+        "HuggingFaceTB/SmolLM2-360M": 0.3311,
+        "Qwen/Qwen3-0.6B-Base": 0.3317
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.2812,
+        "EleutherAI/pythia-160m-deduped": 0.2812,
+        "HuggingFaceTB/SmolLM2-135M": 0.25,
+        "EleutherAI/pythia-410m-deduped": 0.375,
+        "HuggingFaceTB/SmolLM2-360M": 0.625,
+        "Qwen/Qwen3-0.6B-Base": 0.4688
+      }
+    },
+    {
+      "task": "split_elimination",
+      "family": "logic",
+      "chance": 0.292,
+      "min": 0.1789,
+      "max": 0.2743,
+      "gap": 0.0954,
+      "choice_min": 0.0625,
+      "choice_max": 0.3438,
+      "choice_gap": 0.2813,
+      "greedy_max": 0.1875,
+      "mean_se": 0.0364,
+      "snr": 1.31,
+      "flags": [
+        "FLOOR_TOO_HARD",
+        "LOW_SNR"
+      ],
+      "verdict": "REVIEW/PRUNE",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.2058,
+        "EleutherAI/pythia-160m-deduped": 0.2743,
+        "HuggingFaceTB/SmolLM2-135M": 0.2078,
+        "EleutherAI/pythia-410m-deduped": 0.1942,
+        "HuggingFaceTB/SmolLM2-360M": 0.1789,
+        "Qwen/Qwen3-0.6B-Base": 0.2334
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.1875,
+        "EleutherAI/pythia-160m-deduped": 0.3438,
+        "HuggingFaceTB/SmolLM2-135M": 0.1562,
+        "EleutherAI/pythia-410m-deduped": 0.1562,
+        "HuggingFaceTB/SmolLM2-360M": 0.0625,
+        "Qwen/Qwen3-0.6B-Base": 0.1875
+      }
+    },
+    {
+      "task": "kinship_graph",
+      "family": "multihop",
+      "chance": 0.25,
+      "min": 0.0655,
+      "max": 0.1434,
+      "gap": 0.0779,
+      "choice_min": 0.0,
+      "choice_max": 0.0625,
+      "choice_gap": 0.0625,
+      "greedy_max": 0.0,
+      "mean_se": 0.0107,
+      "snr": 3.63,
+      "flags": [
+        "FLOOR_TOO_HARD",
+        "SMALL_GAP",
+        "LOW_SNR"
+      ],
+      "verdict": "REVIEW/PRUNE",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.0655,
+        "EleutherAI/pythia-160m-deduped": 0.1365,
+        "HuggingFaceTB/SmolLM2-135M": 0.1054,
+        "EleutherAI/pythia-410m-deduped": 0.1208,
+        "HuggingFaceTB/SmolLM2-360M": 0.1258,
+        "Qwen/Qwen3-0.6B-Base": 0.1434
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.0,
+        "EleutherAI/pythia-160m-deduped": 0.0,
+        "HuggingFaceTB/SmolLM2-135M": 0.0,
+        "EleutherAI/pythia-410m-deduped": 0.0,
+        "HuggingFaceTB/SmolLM2-360M": 0.0312,
+        "Qwen/Qwen3-0.6B-Base": 0.0625
+      }
+    },
+    {
+      "task": "rule_induction",
+      "family": "icl",
+      "chance": 0.25,
+      "min": 0.284,
+      "max": 0.3557,
+      "gap": 0.0717,
+      "choice_min": 0.25,
+      "choice_max": 0.3438,
+      "choice_gap": 0.0938,
+      "greedy_max": 0.125,
+      "mean_se": 0.0472,
+      "snr": 0.76,
+      "flags": [
+        "LOW_SNR"
+      ],
+      "verdict": "REVIEW/PRUNE",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.284,
+        "EleutherAI/pythia-160m-deduped": 0.2911,
+        "HuggingFaceTB/SmolLM2-135M": 0.291,
+        "EleutherAI/pythia-410m-deduped": 0.3204,
+        "HuggingFaceTB/SmolLM2-360M": 0.3381,
+        "Qwen/Qwen3-0.6B-Base": 0.3557
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.3125,
+        "EleutherAI/pythia-160m-deduped": 0.2812,
+        "HuggingFaceTB/SmolLM2-135M": 0.25,
+        "EleutherAI/pythia-410m-deduped": 0.3438,
+        "HuggingFaceTB/SmolLM2-360M": 0.3438,
+        "Qwen/Qwen3-0.6B-Base": 0.3438
+      }
+    },
+    {
+      "task": "quant_compare",
+      "family": "math",
+      "chance": 0.5,
+      "min": 0.4751,
+      "max": 0.5236,
+      "gap": 0.0485,
+      "choice_min": 0.4062,
+      "choice_max": 0.5625,
+      "choice_gap": 0.1563,
+      "greedy_max": 0.4688,
+      "mean_se": 0.0265,
+      "snr": 0.91,
+      "flags": [
+        "FLOOR_TOO_HARD",
+        "LOW_SNR"
+      ],
+      "verdict": "REVIEW/PRUNE",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.4751,
+        "EleutherAI/pythia-160m-deduped": 0.5091,
+        "HuggingFaceTB/SmolLM2-135M": 0.5133,
+        "EleutherAI/pythia-410m-deduped": 0.5173,
+        "HuggingFaceTB/SmolLM2-360M": 0.5236,
+        "Qwen/Qwen3-0.6B-Base": 0.4899
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.4062,
+        "EleutherAI/pythia-160m-deduped": 0.4688,
+        "HuggingFaceTB/SmolLM2-135M": 0.5625,
+        "EleutherAI/pythia-410m-deduped": 0.5312,
+        "HuggingFaceTB/SmolLM2-360M": 0.4688,
+        "Qwen/Qwen3-0.6B-Base": 0.4375
+      }
+    },
+    {
+      "task": "causal_chain",
+      "family": "multihop",
+      "chance": 0.333,
+      "min": 0.2783,
+      "max": 0.3252,
+      "gap": 0.0469,
+      "choice_min": 0.0938,
+      "choice_max": 0.375,
+      "choice_gap": 0.2812,
+      "greedy_max": 0.1875,
+      "mean_se": 0.0351,
+      "snr": 0.67,
+      "flags": [
+        "FLOOR_TOO_HARD",
+        "LOW_SNR"
+      ],
+      "verdict": "REVIEW/PRUNE",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.2783,
+        "EleutherAI/pythia-160m-deduped": 0.3173,
+        "HuggingFaceTB/SmolLM2-135M": 0.2875,
+        "EleutherAI/pythia-410m-deduped": 0.3009,
+        "HuggingFaceTB/SmolLM2-360M": 0.3252,
+        "Qwen/Qwen3-0.6B-Base": 0.324
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.0938,
+        "EleutherAI/pythia-160m-deduped": 0.2812,
+        "HuggingFaceTB/SmolLM2-135M": 0.1562,
+        "EleutherAI/pythia-410m-deduped": 0.3125,
+        "HuggingFaceTB/SmolLM2-360M": 0.375,
+        "Qwen/Qwen3-0.6B-Base": 0.3125
+      }
+    },
+    {
+      "task": "narrative_ledger",
+      "family": "math",
+      "chance": 0.25,
+      "min": 0.2298,
+      "max": 0.2742,
+      "gap": 0.0444,
+      "choice_min": 0.125,
+      "choice_max": 0.3125,
+      "choice_gap": 0.1875,
+      "greedy_max": 0.0938,
+      "mean_se": 0.0217,
+      "snr": 1.02,
+      "flags": [
+        "FLOOR_TOO_HARD",
+        "LOW_SNR"
+      ],
+      "verdict": "REVIEW/PRUNE",
+      "per_model": {
+        "EleutherAI/pythia-70m-deduped": 0.2298,
+        "EleutherAI/pythia-160m-deduped": 0.2561,
+        "HuggingFaceTB/SmolLM2-135M": 0.2455,
+        "EleutherAI/pythia-410m-deduped": 0.2742,
+        "HuggingFaceTB/SmolLM2-360M": 0.2367,
+        "Qwen/Qwen3-0.6B-Base": 0.2532
+      },
+      "per_model_choice": {
+        "EleutherAI/pythia-70m-deduped": 0.2188,
+        "EleutherAI/pythia-160m-deduped": 0.2188,
+        "HuggingFaceTB/SmolLM2-135M": 0.1875,
+        "EleutherAI/pythia-410m-deduped": 0.3125,
+        "HuggingFaceTB/SmolLM2-360M": 0.125,
+        "Qwen/Qwen3-0.6B-Base": 0.1562
+      }
+    }
+  ],
+  "redundant_pairs": []
+}

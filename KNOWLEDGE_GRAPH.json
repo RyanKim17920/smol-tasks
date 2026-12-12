@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0.0",
+  "meta": {
+    "track_id": "smol-tasks",
+    "title": "SMOL-TASKS & SMOL-NoLiMa: Zero-Format, Length-Stratified Reasoning Benchmark for Small Base LMs",
+    "research_question": "Can pure-prose, zero-format, length-stratified reasoning tasks (short -> 1M) achieve >30% dynamic range, SNR > 5, and clean old-vs-modern data monotonicity on 25M-600M base LMs?",
+    "updated_at": "2026-12-13",
+    "primary_metric": "core12_pmass",
+    "metric_columns": [
+      {"key": "core12_pmass", "label": "Core-12 PMass"},
+      {"key": "core12_choice", "label": "Core-12 Choice"},
+      {"key": "core12_greedy", "label": "Core-12 Greedy"},
+      {"key": "split_elim_short", "label": "Split-Elim"},
+      {"key": "set_mem_short", "label": "Set-Mem"}
+    ]
+  },
+  "nodes": [
+    {
+      "id": "flaw_small_eval",
+      "type": "Flaw",
+      "label": "Small Base-Model Evaluation Is Confounded & Noisy",
+      "summary": "Existing benchmarks fail on 25M-600M base LMs due to (1) instruction/MC/box/LaTeX format confounders (RULER, GSM8K, MMLU), (2) encyclopedic trivia confounding (official NoLiMa), (3) synthetic surprisal-outlier spikes (NIAH), and (4) high seed variance in 4-way MC argmax (PIQA/ARC-E/HellaSwag)."
+    },
+    {
+      "id": "lit_datadecide",
+      "type": "LiteraturePrior",
+      "label": "DataDecide & FineTasks Continuous Likelihood Evaluation",
+      "citation": "Magnusson et al. (ICML 2025) DataDecide; HuggingFace FineTasks (2025)",
+      "summary": "Continuous likelihood-based metrics (BPB, normalized probability mass) and cloze continuation unlock smooth, high-SNR, monotonic signal on small base models where discrete 0/1 accuracy sits at noise floor."
+    },
+    {
+      "id": "lit_ewok_nolima_babilong",
+      "type": "LiteraturePrior",
+      "label": "EWoK, NoLiMa, BABILong, CLUTRR & Zoology",
+      "citation": "Ivanova et al. (2024) EWoK; Modarressi et al. (2025) NoLiMa; Kuratov et al. (2024) BABILong; Sinha et al. (2019) CLUTRR; Arora et al. (2024) Zoology",
+      "summary": "Paired minimal-contrastive physical/world reasoning (EWoK), zero-lexical-overlap long-context reasoning (NoLiMa), reasoning-in-a-haystack up to 1M+ (BABILong), and associative recall (Zoology) define the core diagnostic axes."
+    },
+    {
+      "id": "hyp_pure_prose_calibration",
+      "type": "Hypothesis",
+      "label": "Pure-Prose Continuation Yields >30% Spread & Old-vs-Modern Data Monotonicity",
+      "claim": "Zero-format natural-prose continuation tasks scored via continuous prob_mass + contrastive choice + strict greedy will achieve >30% dynamic range across 70M-600M base models, SNR > 5, and cleanly separate FineWeb-Edu models from older Pile/WebText models at matched parameter count.",
+      "status": "supported"
+    },
+    {
+      "id": "mech_smol_tasks_v1",
+      "type": "Mechanism",
+      "label": "SMOL-TASKS Core-13 Suite (short -> 1M procedural narrative)",
+      "summary": "12 empirically calibrated pure-prose reasoning tasks across 6 families (logic, multihop, math, state, icl, world) plus delta_ppl, with entity-disjoint coherent filler scaling to 1M tokens in 3ms and O(1) KV-cache cropping.",
+      "status": "confirmed_win"
+    },
+    {
+      "id": "mech_pruned_floor_tasks",
+      "type": "Mechanism",
+      "label": "5 Stretch Tasks Pruned from Core (<600M Floor / Low SNR)",
+      "summary": "narrative_ledger, quant_compare, causal_chain, kinship_graph (floor even on Qwen3-0.6B), and frequency_agg (low SNR=2.5 due to surface repetition bias on tiny models).",
+      "status": "falsified",
+      "root_cause": "Multi-step zero-shot mental arithmetic (narrative_ledger, quant_compare), 3-circuit 2-hop propagation (causal_chain), and unanchored 2-hop kinship (kinship_graph) exceed single-forward-pass capacity of 70M-600M base models; frequency_agg rewards unigram repetition on 70M models.",
+      "do_not_repeat_rule": "Keep these 5 tasks as core=False stretch tasks for >=1.5B models; do not include multi-op mental arithmetic without intermediate scratchpad in <600M core suites."
+    },
+    {
+      "id": "exp_cal_7models",
+      "type": "Experiment",
+      "label": "7-Model Scale & Data-Quality Calibration Ladder (short, 1k, 4k)",
+      "stage": "calibration_v1",
+      "scale": "70M-600M (Pythia-70/160/410M, GPT-2 124M, SmolLM2-135/360M, Qwen3-0.6B)",
+      "seed": 42,
+      "status": "completed",
+      "log_path": "smol-tasks/results/calibration_report_short.json",
+      "metrics": {
+        "core12_pmass": "31.7% -> 65.8% (+34.1%)",
+        "core12_choice": "33.3% -> 74.5% (+41.2%)",
+        "core12_greedy": "8.7% -> 59.2% (+50.5%)",
+        "split_elim_short": "13.8% -> 57.6% (SNR 10.1)",
+        "set_mem_short": "11.0% -> 82.9% (SNR 21.1)"
+      }
+    },
+    {
+      "id": "find_data_monotonicity",
+      "type": "Finding",
+      "label": "Strong Data-Quality & Scale Separation Confirmed on Core-12",
+      "verdict": "confirmed",
+      "summary": "SmolLM2-135M (FineWeb-Edu) beats Pythia-160M (The Pile, larger) by +7.1% prob_mass / +12.2% greedy and matches Pythia-410M (3x larger). SmolLM2-360M beats Pythia-410M by +8.9% prob_mass / +16.3% greedy. All 12 Core tasks achieve SNR 5.3-21.1 with zero format tricks."
+    },
+    {
+      "id": "ob_extreme_esa_drope",
+      "type": "OpenBranch",
+      "kind": "scale_up",
+      "label": "Evaluate Converged 152M/355M ESA + DroPE Checkpoints across 1K -> 1M",
+      "summary": "Run SMOL-TASKS Core-13 on our converged sparse-attn-diag 152M & 355M checkpoints (Dense SSMax, Qwen Gated, SP-KV, ESA, ESA+DroPE) from short up to 64K-1M on H100, and audit write-gate g_kv drop rates on clue vs filler sentences to prove zero outlier leakage.",
+      "differs_from_prior_failures": "Uses calibrated Core-13 zero-outlier narrative suite rather than synthetic NIAH or noisy MC tasks.",
+      "falsification_criterion": "Write-gate g_kv drop rate on SMOL-NoLiMa clue sentences differs from background prose by >3%, or ESA+DroPE fails to outperform Dense+YaRN at 64K-1M.",
+      "priority": "P0",
+      "status": "queued"
+    },
+    {
+      "id": "ob_seed_snr_vs_piqa",
+      "type": "OpenBranch",
+      "kind": "analysis",
+      "label": "Quantify Seed-to-Seed SNR vs PIQA / ARC-E / HellaSwag",
+      "summary": "Evaluate multi-seed FineWeb-Edu 65M & 152M checkpoints on SMOL-TASKS Core-12 vs standard lm-eval PIQA/ARC-E/HellaSwag to empirically prove >=5x higher seed-to-seed SNR.",
+      "differs_from_prior_failures": "Measures direct cross-seed variance on identical FineWeb-Edu checkpoints rather than single-seed bootstrap SE alone.",
+      "falsification_criterion": "SMOL-TASKS Core-12 SNR is <2x higher than PIQA/ARC-E/HellaSwag across matched seeds.",
+      "priority": "P1",
+      "status": "queued"
+    }
+  ],
+  "edges": [
+    {"source": "lit_datadecide", "target": "hyp_pure_prose_calibration", "type": "LITERATURE_PRIOR"},
+    {"source": "lit_ewok_nolima_babilong", "target": "mech_smol_tasks_v1", "type": "LITERATURE_PRIOR"},
+    {"source": "hyp_pure_prose_calibration", "target": "flaw_small_eval", "type": "TARGETS"},
+    {"source": "mech_smol_tasks_v1", "target": "flaw_small_eval", "type": "TARGETS"},
+    {"source": "hyp_pure_prose_calibration", "target": "exp_cal_7models", "type": "TESTED_BY"},
+    {"source": "mech_smol_tasks_v1", "target": "exp_cal_7models", "type": "TESTED_BY"},
+    {"source": "exp_cal_7models", "target": "find_data_monotonicity", "type": "SUPPORTS"},
+    {"source": "find_data_monotonicity", "target": "hyp_pure_prose_calibration", "type": "SUPPORTS"},
+    {"source": "exp_cal_7models", "target": "mech_pruned_floor_tasks", "type": "FALSIFIES"},
+    {"source": "find_data_monotonicity", "target": "ob_extreme_esa_drope", "type": "MOTIVATES"},
+    {"source": "find_data_monotonicity", "target": "ob_seed_snr_vs_piqa", "type": "MOTIVATES"}
+  ]
+}

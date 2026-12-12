@@ -1,0 +1,132 @@
+{
+  "version": "v1_authored",
+  "criteria": 6,
+  "files": [
+    {
+      "path": "short/analogical_transfer.jsonl",
+      "task": "analogical_transfer",
+      "n_items": 128,
+      "div4": 0.5586,
+      "sha256": "031872a47eb38ad07c7e81b40e52b3c3a9ee0cf9e03f5541b89809c4cebdeade"
+    },
+    {
+      "path": "short/conditional_modus.jsonl",
+      "task": "conditional_modus",
+      "n_items": 32,
+      "div4": 1.0,
+      "sha256": "00e89b81460951bf617e5e747eccb7d7674c29555605c5b7477ce087cea06841"
+    },
+    {
+      "path": "short/container_state.jsonl",
+      "task": "container_state",
+      "n_items": 32,
+      "div4": 0.9953,
+      "sha256": "486703efaeb08900f81926b0dc65657d7a4e595219286944ddce447ddcbf7a00"
+    },
+    {
+      "path": "short/multihop_3hop.jsonl",
+      "task": "multihop_3hop",
+      "n_items": 32,
+      "div4": 0.9952,
+      "sha256": "2f7fa315ef5cf005be96bef83381c818f65f6759daceb9090a82c66dea347e52"
+    },
+    {
+      "path": "short/multihop_4hop.jsonl",
+      "task": "multihop_4hop",
+      "n_items": 32,
+      "div4": 0.9938,
+      "sha256": "c269a31784aa9618b9c914285c626b4b18d4c8315753466dd437ffaafd1f8dcf"
+    },
+    {
+      "path": "short/multihop_6hop.jsonl",
+      "task": "multihop_6hop",
+      "n_items": 16,
+      "div4": 0.9879,
+      "sha256": "5b01250dbcf6b4be0440b2cbe2994bd7e066819118e9a59c5b9203f4caa8e504"
+    },
+    {
+      "path": "short/multihop_8hop.jsonl",
+      "task": "multihop_8hop",
+      "n_items": 16,
+      "div4": 0.9831,
+      "sha256": "85ce461764fa67d385406a495c1f4473935f3f3c6465c33f31857af166675f51"
+    },
+    {
+      "path": "short/multihop_bridge.jsonl",
+      "task": "multihop_bridge",
+      "n_items": 32,
+      "div4": 0.9847,
+      "sha256": "7d940b52eb5d0fa05aaca22fb9036f1c149ac40a410990a9495d8f0d48aaf24e"
+    },
+    {
+      "path": "short/negation_retraction.jsonl",
+      "task": "negation_retraction",
+      "n_items": 32,
+      "div4": 1.0,
+      "sha256": "9785201f583757648b23cfd9558ee0cba5bcd13cb3a0b8ee93ea9f31aefcb3d4"
+    },
+    {
+      "path": "short/number_pattern.jsonl",
+      "task": "number_pattern",
+      "n_items": 128,
+      "div4": 0.3562,
+      "sha256": "8bf4f167150b90c1ecd5429adb1f5ffd1d8f1fdb61b172e307b362b6eee7f18a"
+    },
+    {
+      "path": "short/physical_affordance.jsonl",
+      "task": "physical_affordance",
+      "n_items": 128,
+      "div4": 0.8331,
+      "sha256": "82689744961ad0a18f4df27ba5a756ed31f2486ce601e2f7b5abbf8f9af25ddd"
+    },
+    {
+      "path": "short/realistic_retrieval.jsonl",
+      "task": "realistic_retrieval",
+      "n_items": 32,
+      "div4": 1.0,
+      "sha256": "c2b1ff03d6ea7aa5bedcd3a373141b0e5fc976dd53930b6b2b1ab40c94782b92"
+    },
+    {
+      "path": "short/reversal_curse.jsonl",
+      "task": "reversal_curse",
+      "n_items": 32,
+      "div4": 0.9992,
+      "sha256": "0dd4232fbcbf91e20641894a9d9e65155edfd8d16dc257b1c54135fa15ab971e"
+    },
+    {
+      "path": "short/rule_induction.jsonl",
+      "task": "rule_induction",
+      "n_items": 32,
+      "div4": 0.9982,
+      "sha256": "523ce6c726de2c6eabc77fce7ab44bc4ce06d36d81db8d1e6337f3f635593af7"
+    },
+    {
+      "path": "short/set_membership.jsonl",
+      "task": "set_membership",
+      "n_items": 32,
+      "div4": 0.9976,
+      "sha256": "de773f89d7f576b0795c18deed71d643094e99e0af23bf2ab392713fcc6a7d4d"
+    },
+    {
+      "path": "short/spatial_frame.jsonl",
+      "task": "spatial_frame",
+      "n_items": 32,
+      "div4": 1.0,
+      "sha256": "98a05738635fcb43431bbfb33638f48d5401d594a8cb6bd64960473216faae99"
+    },
+    {
+      "path": "short/split_elimination.jsonl",
+      "task": "split_elimination",
+      "n_items": 32,
+      "div4": 1.0,
+      "sha256": "51a7c7c6902bbafd4072b3019230c4581ca2cbd21d5eb8c5d7544bdf2da3c8f4"
+    },
+    {
+      "path": "short/transitive_order.jsonl",
+      "task": "transitive_order",
+      "n_items": 32,
+      "div4": 0.9993,
+      "sha256": "7b2c9d4d25978ce8cabe8cd8f63bc1f981da36e70823cf901bc01c79e4635a5c"
+    }
+  ]
+}
