@@ -119,7 +119,7 @@
       "task": "split_elimination",
       "n_items": 32,
       "div4": 1.0,
-      "sha256": "51a7c7c6902bbafd4072b3019230c4581ca2cbd21d5eb8c5d7544bdf2da3c8f4"
+      "sha256": "f82b31c48f398a969d0096c71f0f4b44689a890de9cedd28681244cb028bb7c6"
     },
     {
       "path": "short/transitive_order.jsonl",
