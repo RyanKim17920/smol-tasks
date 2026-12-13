@@ -157,10 +157,17 @@ class HFModelAdapter(BaseLMAdapter):
             greedy = [int(last_logits.argmax(dim=-1).item())] if greedy_len == 1 else []
             return scores, greedy
 
-        # General path: prefill prompt ONCE, reuse KV cache via past.crop(n) for O(1) candidate scoring!
+        # General path: prefill prompt ONCE, reuse KV cache via past.crop(-k) ONLY when every cache
+        # layer is a pure attention DynamicLayer (SSM/Hybrid conv layers like Mamba & LFM2 cannot crop).
         last_logits, base_past = self._prefill_chunked(prompt_ids, chunk_size=chunk_size)
         first_log_probs = F.log_softmax(last_logits, dim=-1)
-        can_crop = hasattr(base_past, "crop")
+        layers = getattr(base_past, "layers", None)
+        can_crop = (
+            hasattr(base_past, "crop")
+            and layers is not None
+            and len(layers) > 0
+            and all(l.__class__.__name__ == "DynamicLayer" for l in layers)
+        )
 
         scores: List[float] = []
         for cand in candidate_token_lists:

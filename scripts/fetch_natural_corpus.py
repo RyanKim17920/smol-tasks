@@ -91,38 +91,40 @@ def fetch_arxiv_recent(query: str, domain: str, max_results: int = 300) -> List[
     return docs
 
 
-def fetch_wikipedia_recent_new(max_articles: int = 250) -> List[Dict]:
-    """Fetch newly created English Wikipedia articles (strictly recent/2026) with full plain text."""
-    # Step 1: get titles of recently created main-namespace articles
-    rc_url = (
-        "https://en.wikipedia.org/w/api.php?"
-        + urllib.parse.urlencode(
-            {
-                "action": "query",
-                "list": "recentchanges",
-                "rctype": "new",
-                "rcnamespace": "0",
-                "rcshow": "!bot|!redirect",
-                "rclimit": str(min(500, max_articles * 2)),
-                "format": "json",
-            }
-        )
-    )
+def fetch_wikipedia_recent_new(max_articles: int = 1500) -> List[Dict]:
+    """Fetch newly created English Wikipedia articles (strictly recent/2026) with pagination."""
     titles: List[str] = []
-    try:
-        data = json.loads(_http_get(rc_url, timeout=30))
-        seen = set()
+    seen = set()
+    rccontinue = None
+    while len(titles) < max_articles * 2:
+        qparams = {
+            "action": "query",
+            "list": "recentchanges",
+            "rctype": "new",
+            "rcnamespace": "0",
+            "rcshow": "!bot|!redirect",
+            "rclimit": "500",
+            "format": "json",
+        }
+        if rccontinue:
+            qparams["rccontinue"] = rccontinue
+        rc_url = "https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(qparams)
+        try:
+            data = json.loads(_http_get(rc_url, timeout=30))
+        except Exception as e:
+            print(f"[WARN] Wikipedia recentchanges failed: {e}")
+            break
         for rc in data.get("query", {}).get("recentchanges", []):
             t = rc.get("title", "")
             if t and t not in seen:
                 seen.add(t)
                 titles.append(t)
-    except Exception as e:
-        print(f"[WARN] Wikipedia recentchanges failed: {e}")
-        return []
+        rccontinue = data.get("continue", {}).get("rccontinue")
+        if not rccontinue:
+            break
+        time.sleep(0.15)
 
     docs: List[Dict] = []
-    # Step 2: fetch plain-text extracts in batches of 20
     for i in range(0, min(len(titles), max_articles), 20):
         chunk = titles[i : i + 20]
         ex_url = (
@@ -155,14 +157,15 @@ def fetch_wikipedia_recent_new(max_articles: int = 250) -> List[Dict]:
                         "text": cleaned,
                     }
                 )
-        time.sleep(0.2)
+        time.sleep(0.1)
     return docs
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Fetch strictly post-cutoff (late-2026) leak-free natural prose.")
-    parser.add_argument("--arxiv-per-domain", type=int, default=300)
-    parser.add_argument("--wiki-articles", type=int, default=300)
+    parser.add_argument("--arxiv-per-domain", type=int, default=600)
+    parser.add_argument("--wiki-articles", type=int, default=2000)
+    parser.add_argument("--target-mb", type=float, default=20.0)
     parser.add_argument(
         "--out",
         type=str,
@@ -173,13 +176,21 @@ def main() -> None:
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     all_docs: List[Dict] = []
 
-    print("[CORPUS] Fetching strictly recent post-cutoff arXiv prose (tech, science, business)...")
-    all_docs.extend(fetch_arxiv_recent("cat:cs.SE OR cat:cs.DC OR cat:cs.HC OR cat:cs.CY", "tech", args.arxiv_per_domain))
-    all_docs.extend(fetch_arxiv_recent("cat:q-bio.PE OR cat:physics.soc-ph OR cat:astro-ph.EP", "science", args.arxiv_per_domain))
-    all_docs.extend(fetch_arxiv_recent("cat:econ.GN OR cat:q-fin.EC", "business", args.arxiv_per_domain))
+    print("[CORPUS] Fetching strictly recent post-cutoff arXiv prose (tech, science, business)...", flush=True)
+    for q, dom in [
+        ("cat:cs.SE OR cat:cs.DC OR cat:cs.HC OR cat:cs.CY", "tech"),
+        ("cat:cs.AI OR cat:cs.LG OR cat:cs.CL OR cat:cs.RO", "tech"),
+        ("cat:q-bio.PE OR cat:physics.soc-ph OR cat:astro-ph.EP", "science"),
+        ("cat:physics.pop-ph OR cat:cond-mat.mtrl-sci OR cat:q-bio.NC", "science"),
+        ("cat:econ.GN OR cat:q-fin.EC OR cat:stat.AP", "business"),
+    ]:
+        all_docs.extend(fetch_arxiv_recent(q, dom, args.arxiv_per_domain))
 
-    print("[CORPUS] Fetching newly created 2026 Wikipedia articles (civic/general + long docs for delta_ppl)...")
+    print(f"[CORPUS] arXiv done ({len(all_docs)} docs). Fetching newly created 2026 Wikipedia articles...", flush=True)
     all_docs.extend(fetch_wikipedia_recent_new(args.wiki_articles))
+
+    if not all_docs:
+        raise RuntimeError("Fetched 0 documents (network offline?); refusing to overwrite existing corpus.")
 
     written_bytes = 0
     with open(args.out, "w", encoding="utf-8") as f:
@@ -191,7 +202,8 @@ def main() -> None:
 
     print(
         f"[CORPUS] Done! Saved {len(all_docs)} post-cutoff leak-free documents "
-        f"({written_bytes / (1024*1024):.2f} MB) -> {args.out}"
+        f"({written_bytes / (1024*1024):.2f} MB) -> {args.out}",
+        flush=True,
     )
 
 

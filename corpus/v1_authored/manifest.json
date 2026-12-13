@@ -1,5 +1,5 @@
 {
-  "version": "v1_authored_plain_english",
+  "version": "v1_authored_plain_english_n64",
   "criteria": 7,
   "files": [
     {
@@ -19,9 +19,9 @@
     {
       "path": "short/container_state.jsonl",
       "task": "container_state",
-      "n_items": 32,
-      "div4": 0.9948,
-      "sha256": "d039827de581995bdf62ef8c000d1cdafd5f3dc68c7920ac1add45b2d7464f6d"
+      "n_items": 64,
+      "div4": 0.9885,
+      "sha256": "ff95d14a2d05d10d1b31bb00b2a9f63272940af296858290d675456f0ba3d927"
     },
     {
       "path": "short/multihop_3hop.jsonl",
@@ -61,9 +61,9 @@
     {
       "path": "short/negation_retraction.jsonl",
       "task": "negation_retraction",
-      "n_items": 32,
+      "n_items": 64,
       "div4": 1.0,
-      "sha256": "17914a0336daac742a3945ef907137702667f0607f1b7628e66cd7e888502dfb"
+      "sha256": "1aac282e0b1535d4f2e4deab49c49c5bdb48c713b65d7985deae8884fdd18edb"
     },
     {
       "path": "short/number_pattern.jsonl",
@@ -82,16 +82,16 @@
     {
       "path": "short/realistic_retrieval.jsonl",
       "task": "realistic_retrieval",
-      "n_items": 32,
-      "div4": 1.0,
-      "sha256": "b7d23c6b01499ca63381bc8ace530fbe029e9799905a804f602f3c857def207e"
+      "n_items": 64,
+      "div4": 0.9996,
+      "sha256": "9b92b6edfbeaebbd3c1d008c745fd17008c1b62e5b9be29c72ffd7e3477c7cd5"
     },
     {
       "path": "short/reversal_curse.jsonl",
       "task": "reversal_curse",
-      "n_items": 32,
-      "div4": 0.9992,
-      "sha256": "eeef9763fd0ac29964f265ddabf0232b7d0ffc0f1eeaa6d060000a6445290ad4"
+      "n_items": 64,
+      "div4": 0.999,
+      "sha256": "204b923928ed51d1ee818030b843456082a3ff4220e9edc632c30f7adf948878"
     },
     {
       "path": "short/rule_induction.jsonl",
@@ -103,9 +103,9 @@
     {
       "path": "short/set_membership.jsonl",
       "task": "set_membership",
-      "n_items": 32,
-      "div4": 0.9972,
-      "sha256": "350ac5466a258d2dd0b0f219df723fff6571c9086905fb2b069ddf0a3687c3e6"
+      "n_items": 64,
+      "div4": 0.9915,
+      "sha256": "302033ce29338f8e75aafdcb1a4d9b60f78e77f4b4d5e54609e41c87364d6fde"
     },
     {
       "path": "short/spatial_frame.jsonl",
@@ -117,9 +117,9 @@
     {
       "path": "short/split_elimination.jsonl",
       "task": "split_elimination",
-      "n_items": 32,
-      "div4": 1.0,
-      "sha256": "ad7ce49c8df7016de859e3069ff151febf98a51f55599bc702c1345eb1c59bd6"
+      "n_items": 64,
+      "div4": 0.9998,
+      "sha256": "f4a4a1326a75cb09f02c6dbd16d1a5812a0db85d6fedb037280bf4bc597adff5"
     },
     {
       "path": "short/transitive_order.jsonl",
