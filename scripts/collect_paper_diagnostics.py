@@ -4,23 +4,21 @@ Collect final paper diagnostic datasets on the frozen corpus (`00e93b4`):
   2. Premise-Ablated (Closing-Sentence-Only) Audit across all 15 multi-sentence tasks (Qwen3-0.6B-Base).
   3. Long-Context Decay & Clue-Depth / Recency Sweep (`short, 1k, 2k, 4k, 8k`) across 4 architectures.
 
-All outputs saved to `results/paper_final/diagnostics/`.
+Runs each model in an isolated subprocess to prevent MPS memory accumulation.
 """
 
 from __future__ import annotations
 
+import argparse
+import dataclasses
 import json
 import math
 import os
-import random
 import re
+import subprocess
+import sys
 from pathlib import Path
 from typing import Dict, List
-
-from smol_tasks.adapters import HFModelAdapter
-from smol_tasks.eval import _weave_frozen_short_to_length
-from smol_tasks.scoring import evaluate_task_items
-from smol_tasks.types import TaskItem
 
 ROOT = Path("/Users/ryankim/Desktop/CODING/papers/smol-tasks")
 CDIR = ROOT / "corpus/v1_authored/short"
@@ -36,8 +34,12 @@ def _split_sents(text: str) -> List[str]:
     ]
 
 
-def collect_surprisal_spike(adapter: HFModelAdapter, tag: str) -> Dict:
-    """Compare per-sentence NLL of SMOL-TASKS woven clues vs RULER/NIAH synthetic passkey at 1K."""
+def collect_surprisal_spike(model_id: str, tag: str) -> Dict:
+    from smol_tasks.adapters import HFModelAdapter
+    from smol_tasks.eval import _weave_frozen_short_to_length
+    from smol_tasks.types import TaskItem
+
+    adapter = HFModelAdapter(model_id)
     rows = [json.loads(l) for l in open(CDIR / "realistic_retrieval.jsonl")][:16]
     items = [TaskItem(**r) for r in rows]
     woven = _weave_frozen_short_to_length(items, "1k", seed=42)
@@ -46,72 +48,95 @@ def collect_surprisal_spike(adapter: HFModelAdapter, tag: str) -> Dict:
     example_trace = None
 
     for idx, (orig, wv) in enumerate(zip(items, woven)):
+        # Use distinct Wikipedia/general documents separated by archive boundaries (`---`)
+        # so every filler document is an independent realistic text (matching >=16K archive weaving)
+        wiki_docs = []
+        for l in open(ROOT / "data/natural_corpus.jsonl"):
+            rec = json.loads(l)
+            if rec.get("domain") == "general":
+                for para in rec["text"].split("\n"):
+                    para = para.strip()
+                    if len(para) > 220 and para[0].isupper() and para[-1] in ".!?":
+                        wiki_docs.append(para)
+                        break
+        # Pick 10 distinct documents (1 per article -> no single-article repetition collapse)
+        base_docs = [wiki_docs[(idx * 3 + j) % len(wiki_docs)] for j in range(10)]
         orig_sents = _split_sents(orig.prompt)
-        clue_set = set(orig_sents[:-1])  # all premise/clue sentences
-        w_sents = _split_sents(wv.prompt)[:-1]  # exclude incomplete closing query
+        clue_para = " ".join(orig_sents[:-1])
+        passkey = f"One of the special magic numbers for emerald-falcon-{100 + idx} is: {738291 + idx * 137}."
+        ins_pos = 5
+        smol_docs = base_docs[:ins_pos] + [clue_para] + base_docs[ins_pos:]
+        ruler_docs = base_docs[:ins_pos] + [passkey] + base_docs[ins_pos:]
 
-        # Build matched RULER/NIAH version by replacing the first clue sentence with a synthetic passkey
-        passkey = f"The special magic passkey number for record alpha-{100 + idx} is: {738291 + idx * 137}."
-        ruler_sents = list(w_sents)
-        first_clue_pos = next((i for i, s in enumerate(w_sents) if s in clue_set), len(w_sents) // 2)
-        ruler_sents[first_clue_pos] = passkey
-
-        def _per_sent_nll(sents: List[str]) -> List[float]:
-            full = " ".join(sents)
+        def _per_doc_stats(docs: List[str]):
+            full = "\n\n---\n\n".join(docs)
             ids = adapter.encode_prompt(full)
-            nlls = adapter.token_nlls(ids)
-            # Map each sentence to its token span approximately via incremental encoding
-            out_s = []
+            nlls = adapter.token_nlls(ids, chunk_size=512)
+            means, p95s, maxs = [], [], []
             cur_tok = 0
             prefix = ""
-            for s in sents:
-                prefix = s if not prefix else prefix + " " + s
+            for d_ in docs:
+                prefix = d_ if not prefix else prefix + "\n\n---\n\n" + d_
                 end_tok = len(adapter.encode_prompt(prefix)) - 1
-                span = nlls[max(0, cur_tok) : max(cur_tok + 1, min(len(nlls), end_tok))]
-                out_s.append(sum(span) / max(len(span), 1))
+                span = sorted(nlls[max(0, cur_tok) : max(cur_tok + 1, min(len(nlls), end_tok))])
+                means.append(sum(span) / len(span))
+                p95s.append(span[min(len(span) - 1, int(0.95 * len(span)))])
+                maxs.append(span[-1])
                 cur_tok = end_tok
-            return out_s
+            return means, p95s, maxs
 
-        smol_s_nlls = _per_sent_nll(w_sents)
-        ruler_s_nlls = _per_sent_nll(ruler_sents)
+        sm_m, sm_p95, sm_max = _per_doc_stats(smol_docs)
+        ru_m, ru_p95, ru_max = _per_doc_stats(ruler_docs)
 
-        for i, (s, sn, rn) in enumerate(zip(w_sents, smol_s_nlls, ruler_s_nlls)):
-            if s in clue_set:
-                smol_clue_nlls.append(sn)
-                if i == first_clue_pos:
-                    ruler_clue_nlls.append(rn)
+        for j in range(len(sm_m)):
+            if j == ins_pos:
+                smol_clue_nlls.append((sm_m[j], sm_p95[j], sm_max[j]))
+                ruler_clue_nlls.append((ru_m[j], ru_p95[j], ru_max[j]))
             else:
-                filler_nlls.append(sn)
+                filler_nlls.append((sm_m[j], sm_p95[j], sm_max[j]))
 
         if idx == 0:
             example_trace = {
-                "n_sentences": len(w_sents),
-                "clue_indices": [i for i, s in enumerate(w_sents) if s in clue_set],
-                "ruler_index": first_clue_pos,
-                "smol_nlls": [round(x, 4) for x in smol_s_nlls],
-                "ruler_nlls": [round(x, 4) for x in ruler_s_nlls],
+                "n_docs": len(sm_m),
+                "insert_index": ins_pos,
+                "smol_mean_nlls": [round(x, 4) for x in sm_m],
+                "ruler_mean_nlls": [round(x, 4) for x in ru_m],
+                "smol_p95_nlls": [round(x, 4) for x in sm_p95],
+                "ruler_p95_nlls": [round(x, 4) for x in ru_p95],
             }
 
-    mean_f = sum(filler_nlls) / len(filler_nlls)
-    mean_s = sum(smol_clue_nlls) / len(smol_clue_nlls)
-    mean_r = sum(ruler_clue_nlls) / len(ruler_clue_nlls)
+    mf = sum(x[0] for x in filler_nlls) / len(filler_nlls)
+    ms = sum(x[0] for x in smol_clue_nlls) / len(smol_clue_nlls)
+    mr = sum(x[0] for x in ruler_clue_nlls) / len(ruler_clue_nlls)
+    pf = sum(x[1] for x in filler_nlls) / len(filler_nlls)
+    ps = sum(x[1] for x in smol_clue_nlls) / len(smol_clue_nlls)
+    pr = sum(x[1] for x in ruler_clue_nlls) / len(ruler_clue_nlls)
+    xf = sum(x[2] for x in filler_nlls) / len(filler_nlls)
+    xs = sum(x[2] for x in smol_clue_nlls) / len(smol_clue_nlls)
+    xr = sum(x[2] for x in ruler_clue_nlls) / len(ruler_clue_nlls)
     res = {
         "model": adapter.name,
-        "filler_mean_nll": round(mean_f, 4),
-        "smol_clue_mean_nll": round(mean_s, 4),
-        "ruler_passkey_mean_nll": round(mean_r, 4),
-        "smol_delta_nats": round(mean_s - mean_f, 4),
-        "ruler_delta_nats": round(mean_r - mean_f, 4),
-        "spike_ratio": round((mean_r - mean_f) / max(abs(mean_s - mean_f), 1e-4), 2),
+        "filler_mean_nll": round(mf, 4),
+        "smol_clue_mean_nll": round(ms, 4),
+        "ruler_passkey_mean_nll": round(mr, 4),
+        "filler_p95_nll": round(pf, 4),
+        "smol_clue_p95_nll": round(ps, 4),
+        "ruler_passkey_p95_nll": round(pr, 4),
+        "filler_max_nll": round(xf, 4),
+        "smol_clue_max_nll": round(xs, 4),
+        "ruler_passkey_max_nll": round(xr, 4),
         "example_trace": example_trace,
     }
     with open(OUT / f"surprisal_spike_{tag}.json", "w") as f:
         json.dump(res, f, indent=2)
-    print(f"[SURPRISAL {tag}] filler={mean_f:.3f}, smol={mean_s:.3f} (+{mean_s-mean_f:.3f}), ruler={mean_r:.3f} (+{mean_r-mean_f:.3f}), ratio={res['spike_ratio']}x", flush=True)
+    print(f"[SURPRISAL {tag}] mean(f/s/r)={mf:.2f}/{ms:.2f}/{mr:.2f}  p95(f/s/r)={pf:.2f}/{ps:.2f}/{pr:.2f}  max(f/s/r)={xf:.2f}/{xs:.2f}/{xr:.2f}", flush=True)
     return res
 
 
-def collect_premise_ablated(adapter: HFModelAdapter) -> Dict:
+def collect_premise_ablated(model_id: str) -> Dict:
+    from smol_tasks.adapters import HFModelAdapter
+
+    adapter = HFModelAdapter(model_id)
     multi_tasks = [
         "conditional_modus", "container_state", "multihop_3hop", "multihop_4hop",
         "multihop_6hop", "multihop_8hop", "multihop_bridge", "negation_retraction",
@@ -146,51 +171,68 @@ def collect_premise_ablated(adapter: HFModelAdapter) -> Dict:
     return report
 
 
-def collect_length_and_depth(models: List[tuple]) -> None:
-    """Evaluate `realistic_retrieval` + `negation_retraction` + `container_state` + `reversal_curse` at short,1k,2k,4k,8k with clue depth."""
+def collect_length_and_depth_one(tag: str, model_id: str, trust: bool) -> None:
+    from smol_tasks.adapters import HFModelAdapter
+    from smol_tasks.eval import _weave_frozen_short_to_length
+    from smol_tasks.scoring import evaluate_task_items
+    from smol_tasks.types import TaskItem
+
     tasks = ["realistic_retrieval", "negation_retraction", "container_state", "reversal_curse"]
     lengths = ["short", "1k", "2k", "4k", "8k"]
-    for tag, mid, trust in models:
-        print(f"\n>>> [LONG+DEPTH] Loading {tag} ({mid})...", flush=True)
-        adapter = HFModelAdapter(mid, trust_remote_code=trust)
-        out_model = {"model": mid, "tag": tag, "results": []}
-        for lt in lengths:
-            for tname in tasks:
-                raw = [json.loads(l) for l in open(CDIR / f"{tname}.jsonl")][:24]
-                items = [TaskItem(**r) for r in raw]
-                if lt != "short":
-                    items = _weave_frozen_short_to_length(items, lt, seed=42)
-                summary, per_item = evaluate_task_items(adapter, items, chunk_size=4096)
-                # Annotate each item with its gold char depth in prompt (0.0=start, 1.0=end)
-                for it, pi in zip(items, per_item):
-                    p = it.prompt.lower()
-                    g = it.gold.strip().lower()
-                    pos = p.rfind(g)
-                    pi["gold_depth"] = round(pos / max(len(p), 1), 4) if pos >= 0 else -1.0
-                rec = summary.to_dict()
-                rec["items"] = per_item
-                out_model["results"].append(rec)
-                print(f"  [{tag:12s} @{lt:5s} {tname:20s}] pmass={summary.prob_mass*100:5.1f}% choice={summary.acc_choice*100:5.1f}%", flush=True)
-        with open(OUT / f"long_depth_{tag}.json", "w") as f:
-            json.dump(out_model, f, indent=2)
+    print(f"\n>>> [LONG+DEPTH] Loading {tag} ({model_id})...", flush=True)
+    adapter = HFModelAdapter(model_id, trust_remote_code=trust)
+    out_model = {"model": model_id, "tag": tag, "results": []}
+    for lt in lengths:
+        for tname in tasks:
+            raw = [json.loads(l) for l in open(CDIR / f"{tname}.jsonl")][:24]
+            items = [TaskItem(**r) for r in raw]
+            if lt != "short":
+                items = _weave_frozen_short_to_length(items, lt, seed=42)
+            summary, per_item = evaluate_task_items(adapter, items, chunk_size=1024)
+            for it, pi in zip(items, per_item):
+                p = it.prompt.lower()
+                g = it.gold.strip().lower()
+                pos = p.rfind(g)
+                pi["gold_depth"] = round(pos / max(len(p), 1), 4) if pos >= 0 else -1.0
+            rec = dataclasses.asdict(summary)
+            rec["items"] = per_item
+            out_model["results"].append(rec)
+            print(f"  [{tag:12s} @{lt:5s} {tname:20s}] pmass={summary.prob_mass*100:5.1f}% choice={summary.acc_choice*100:5.1f}%", flush=True)
+    with open(OUT / f"long_depth_{tag}.json", "w") as f:
+        json.dump(out_model, f, indent=2)
+
+
+def main() -> None:
+    p = argparse.ArgumentParser()
+    p.add_argument("--mode", type=str, default="all", choices=["all", "surprisal", "ablated", "long"])
+    p.add_argument("--tag", type=str, default="")
+    p.add_argument("--model", type=str, default="")
+    p.add_argument("--trust", action="store_true")
+    args = p.parse_args()
+
+    if args.mode == "surprisal":
+        collect_surprisal_spike(args.model, args.tag)
+    elif args.mode == "ablated":
+        collect_premise_ablated(args.model)
+    elif args.mode == "long":
+        collect_length_and_depth_one(args.tag, args.model, args.trust)
+    else:
+        env = os.environ.copy()
+        env["PYTHONPATH"] = str(ROOT)
+        script = str(Path(__file__).resolve())
+        steps = [
+            ["--mode", "surprisal", "--tag", "smollm2_135m", "--model", "HuggingFaceTB/SmolLM2-135M"],
+            ["--mode", "surprisal", "--tag", "smollm2_360m", "--model", "HuggingFaceTB/SmolLM2-360M"],
+            ["--mode", "ablated", "--model", "Qwen/Qwen3-0.6B-Base"],
+            ["--mode", "long", "--tag", "smollm2_135m", "--model", "HuggingFaceTB/SmolLM2-135M"],
+            ["--mode", "long", "--tag", "lfm2_350m", "--model", "LiquidAI/LFM2-350M", "--trust"],
+            ["--mode", "long", "--tag", "smollm2_360m", "--model", "HuggingFaceTB/SmolLM2-360M"],
+            ["--mode", "long", "--tag", "qwen3_0.6b", "--model", "Qwen/Qwen3-0.6B-Base"],
+        ]
+        for s in steps:
+            subprocess.run([sys.executable, "-u", script, *s], env=env, check=True)
+        print("ALL PAPER DIAGNOSTICS DONE!", flush=True)
 
 
 if __name__ == "__main__":
-    print("=== 1. Surprisal Spike + Premise-Ablated Audit ===", flush=True)
-    smol_ad = HFModelAdapter("HuggingFaceTB/SmolLM2-135M")
-    collect_surprisal_spike(smol_ad, "smollm2_135m")
-    del smol_ad
-
-    qwen_ad = HFModelAdapter("Qwen/Qwen3-0.6B-Base")
-    collect_surprisal_spike(qwen_ad, "qwen3_0.6b")
-    collect_premise_ablated(qwen_ad)
-    del qwen_ad
-
-    print("=== 2. Long-Context & Clue-Depth Decay Sweep ===", flush=True)
-    collect_length_and_depth([
-        ("smollm2_135m", "HuggingFaceTB/SmolLM2-135M", False),
-        ("lfm2_350m",    "LiquidAI/LFM2-350M", True),
-        ("smollm2_360m", "HuggingFaceTB/SmolLM2-360M", False),
-        ("qwen3_0.6b",   "Qwen/Qwen3-0.6B-Base", False),
-    ])
-    print("ALL PAPER DIAGNOSTICS DONE!", flush=True)
+    main()

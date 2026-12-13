@@ -248,7 +248,7 @@ def generate_filler_paragraphs(
 
     forbidden_lower = {w.strip().lower() for w in forbidden if w and len(w.strip()) >= 2}
     target_chars = int(target_tokens * chars_per_token)
-    real_paras = get_domain_corpus(domain=domain, corpus_path=corpus_path)
+    real_paras = get_domain_corpus(domain=domain or "general", corpus_path=corpus_path)
 
     paragraphs: List[str] = []
     total_chars = 0

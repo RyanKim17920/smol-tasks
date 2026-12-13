@@ -91,12 +91,15 @@ def fetch_arxiv_recent(query: str, domain: str, max_results: int = 300) -> List[
     return docs
 
 
-def fetch_wikipedia_recent_new(max_articles: int = 1500) -> List[Dict]:
-    """Fetch newly created English Wikipedia articles (strictly recent/2026) with pagination."""
+def fetch_wikipedia_recent_new(max_articles: int = 3500, target_mb: float = 20.0) -> List[Dict]:
+    """Fetch newly created / 2026 English Wikipedia full-text articles (100% post-cutoff prose)."""
+    from concurrent.futures import ThreadPoolExecutor
+
     titles: List[str] = []
     seen = set()
+    # 1. Newly created mainspace articles (recentchanges rctype=new)
     rccontinue = None
-    while len(titles) < max_articles * 2:
+    while len(titles) < max_articles:
         qparams = {
             "action": "query",
             "list": "recentchanges",
@@ -122,42 +125,64 @@ def fetch_wikipedia_recent_new(max_articles: int = 1500) -> List[Dict]:
         rccontinue = data.get("continue", {}).get("rccontinue")
         if not rccontinue:
             break
-        time.sleep(0.15)
+        time.sleep(0.1)
 
-    docs: List[Dict] = []
-    for i in range(0, min(len(titles), max_articles), 20):
-        chunk = titles[i : i + 20]
-        ex_url = (
-            "https://en.wikipedia.org/w/api.php?"
-            + urllib.parse.urlencode(
-                {
-                    "action": "query",
-                    "prop": "extracts",
-                    "explaintext": "1",
-                    "exsectionformat": "plain",
-                    "titles": "|".join(chunk),
-                    "format": "json",
-                }
-            )
+    # 2. Also pull 2026 category articles (richer full-length 2026 articles)
+    for cat in [
+        "Category:2026_in_science",
+        "Category:2026_establishments",
+        "Category:2026_films",
+        "Category:2026_albums",
+        "Category:2026_in_politics",
+        "Category:2026_in_the_United_States",
+        "Category:2026_in_Europe",
+        "Category:2026_in_Asia",
+        "Category:2026_in_sports",
+        "Category:2026_disasters",
+    ]:
+        cm_url = "https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(
+            {"action": "query", "list": "categorymembers", "cmtitle": cat, "cmnamespace": "0", "cmlimit": "500", "format": "json"}
         )
         try:
-            ex_data = json.loads(_http_get(ex_url, timeout=30))
-        except Exception as e:
-            print(f"[WARN] Wikipedia extracts batch failed: {e}")
-            continue
-        for page in ex_data.get("query", {}).get("pages", {}).values():
-            raw = page.get("extract", "")
-            cleaned = _clean_prose(raw)
-            if len(cleaned) >= 1200:
-                docs.append(
-                    {
-                        "source": "wikipedia_new_2026",
-                        "domain": "general",
-                        "title": page.get("title", ""),
-                        "text": cleaned,
-                    }
-                )
-        time.sleep(0.1)
+            cdata = json.loads(_http_get(cm_url, timeout=30))
+            for cm in cdata.get("query", {}).get("categorymembers", []):
+                t = cm.get("title", "")
+                if t and t not in seen:
+                    seen.add(t)
+                    titles.append(t)
+        except Exception:
+            pass
+
+    print(f"[CORPUS] Collected {len(titles)} candidate 2026 Wikipedia titles; fetching full text...", flush=True)
+
+    # MediaWiki prop=extracts returns full text for 1 article per request when exintro is unset;
+    # fetch single titles politely with a small thread pool.
+    def _fetch_one(title: str):
+        ex_url = "https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(
+            {"action": "query", "prop": "extracts", "explaintext": "1", "exsectionformat": "plain", "titles": title, "format": "json"}
+        )
+        try:
+            ex_data = json.loads(_http_get(ex_url, timeout=20))
+            for page in ex_data.get("query", {}).get("pages", {}).values():
+                cleaned = _clean_prose(page.get("extract", ""))
+                if len(cleaned) >= 1200:
+                    return {"source": "wikipedia_new_2026", "domain": "general", "title": page.get("title", ""), "text": cleaned}
+        except Exception:
+            return None
+        return None
+
+    docs: List[Dict] = []
+    total_bytes = 0
+    target_bytes = int(target_mb * 1024 * 1024)
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for res in ex.map(_fetch_one, titles[:max_articles]):
+            if res is not None:
+                docs.append(res)
+                total_bytes += len(res["text"].encode("utf-8"))
+                if len(docs) % 200 == 0:
+                    print(f"  [wiki] {len(docs)} docs ({total_bytes / (1024*1024):.2f} MB)...", flush=True)
+                if total_bytes >= target_bytes:
+                    break
     return docs
 
 

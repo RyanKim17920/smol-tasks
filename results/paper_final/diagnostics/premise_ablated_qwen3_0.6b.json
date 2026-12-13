@@ -1,0 +1,92 @@
+{
+  "conditional_modus": {
+    "n": 32,
+    "chance": 0.25,
+    "close_prob_mass": 0.2903,
+    "close_acc_choice": 0.2812
+  },
+  "container_state": {
+    "n": 64,
+    "chance": 0.25,
+    "close_prob_mass": 0.2349,
+    "close_acc_choice": 0.1875
+  },
+  "multihop_3hop": {
+    "n": 32,
+    "chance": 0.5,
+    "close_prob_mass": 0.3181,
+    "close_acc_choice": 0.3125
+  },
+  "multihop_4hop": {
+    "n": 32,
+    "chance": 0.5,
+    "close_prob_mass": 0.3301,
+    "close_acc_choice": 0.3438
+  },
+  "multihop_6hop": {
+    "n": 16,
+    "chance": 0.5,
+    "close_prob_mass": 0.2835,
+    "close_acc_choice": 0.3125
+  },
+  "multihop_8hop": {
+    "n": 16,
+    "chance": 0.5,
+    "close_prob_mass": 0.3704,
+    "close_acc_choice": 0.3125
+  },
+  "multihop_bridge": {
+    "n": 32,
+    "chance": 0.3333,
+    "close_prob_mass": 0.2421,
+    "close_acc_choice": 0.2188
+  },
+  "negation_retraction": {
+    "n": 64,
+    "chance": 0.25,
+    "close_prob_mass": 0.2413,
+    "close_acc_choice": 0.2188
+  },
+  "realistic_retrieval": {
+    "n": 64,
+    "chance": 0.25,
+    "close_prob_mass": 0.1752,
+    "close_acc_choice": 0.0938
+  },
+  "reversal_curse": {
+    "n": 64,
+    "chance": 0.25,
+    "close_prob_mass": 0.1531,
+    "close_acc_choice": 0.1094
+  },
+  "rule_induction": {
+    "n": 32,
+    "chance": 0.25,
+    "close_prob_mass": 0.2736,
+    "close_acc_choice": 0.375
+  },
+  "set_membership": {
+    "n": 64,
+    "chance": 0.25,
+    "close_prob_mass": 0.2817,
+    "close_acc_choice": 0.2812
+  },
+  "spatial_frame": {
+    "n": 32,
+    "chance": 0.25,
+    "close_prob_mass": 0.2397,
+    "close_acc_choice": 0.1562
+  },
+  "split_elimination": {
+    "n": 64,
+    "chance": 0.3333,
+    "close_prob_mass": 0.2591,
+    "close_acc_choice": 0.25
+  },
+  "transitive_order": {
+    "n": 32,
+    "chance": 0.3333,
+    "close_prob_mass": 0.3374,
+    "close_acc_choice": 0.3125
+  }
+}
