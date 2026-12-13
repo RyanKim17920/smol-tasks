@@ -99,6 +99,26 @@ class KaratAdapter(BaseLMAdapter):
         from sampler import logprobs as _lp
         from sampler import policy as _pol
 
+        # Karat-24K uses KDA (--local_mixer kda), not GDN, but AttnKDAL.__init__ eagerly
+        # calls _nxgdn_ops() which imports optional `flash_qla`. Install a lazy stub if
+        # `flash_qla` is absent so `load_policy` still reads model_config.json env vars first.
+        try:
+            import flash_qla  # noqa: F401
+        except ImportError:
+            import types as _types
+
+            for _mod in (
+                "flash_qla",
+                "flash_qla.ops",
+                "flash_qla.ops.gated_delta_rule",
+                "flash_qla.ops.gated_delta_rule.chunk",
+            ):
+                if _mod not in sys.modules:
+                    m_ = _types.ModuleType(_mod)
+                    if _mod.endswith(".chunk"):
+                        m_.CHUNK_SIZE = 64
+                    sys.modules[_mod] = m_
+
         self._lp = _lp
         dev = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.policy = _pol.load_policy(
