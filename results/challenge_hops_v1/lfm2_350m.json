@@ -1,0 +1,142 @@
+{
+  "model": "LiquidAI/LFM2-350M",
+  "adapter": "hf",
+  "tier": null,
+  "corpus_dir": "/Users/ryankim/Desktop/CODING/papers/smol-tasks/corpus/v1_authored",
+  "device": "mps",
+  "max_position_embeddings": 128000,
+  "seed": 42,
+  "lengths": [
+    "short"
+  ],
+  "elapsed_total_sec": 13.72,
+  "summary": {
+    "overall": {
+      "n_evals": 5,
+      "prob_mass": 0.4591,
+      "acc_choice": 0.4687,
+      "acc_greedy": 0.2438,
+      "bpb_gold": 0.9785
+    },
+    "by_length": {
+      "short": {
+        "n_evals": 5,
+        "prob_mass": 0.4591,
+        "acc_choice": 0.4687,
+        "acc_greedy": 0.2438,
+        "bpb_gold": 0.9785
+      }
+    },
+    "by_family": {
+      "multihop": {
+        "n_evals": 5,
+        "prob_mass": 0.4591,
+        "acc_choice": 0.4687,
+        "acc_greedy": 0.2438,
+        "bpb_gold": 0.9785
+      }
+    }
+  },
+  "results": [
+    {
+      "task_name": "multihop_bridge",
+      "family": "multihop",
+      "length_tier": "short",
+      "n_items": 32,
+      "chance_acc": 0.3333,
+      "acc_choice": 0.25,
+      "acc_choice_se": 0.0749,
+      "prob_mass": 0.2959,
+      "prob_mass_se": 0.0509,
+      "margin_nats": -1.6726,
+      "margin_nats_se": 0.4455,
+      "bpb_gold": 0.9986,
+      "acc_greedy": 0.0938,
+      "acc_greedy_se": 0.0517,
+      "mean_prompt_tokens": 117.2,
+      "elapsed_sec": 3.5,
+      "status": "ok",
+      "extra": {}
+    },
+    {
+      "task_name": "multihop_3hop",
+      "family": "multihop",
+      "length_tier": "short",
+      "n_items": 32,
+      "chance_acc": 0.3333,
+      "acc_choice": 0.375,
+      "acc_choice_se": 0.082,
+      "prob_mass": 0.3969,
+      "prob_mass_se": 0.0604,
+      "margin_nats": -0.475,
+      "margin_nats_se": 0.5585,
+      "bpb_gold": 1.1105,
+      "acc_greedy": 0.1562,
+      "acc_greedy_se": 0.0641,
+      "mean_prompt_tokens": 147.4,
+      "elapsed_sec": 2.41,
+      "status": "ok",
+      "extra": {}
+    },
+    {
+      "task_name": "multihop_4hop",
+      "family": "multihop",
+      "length_tier": "short",
+      "n_items": 32,
+      "chance_acc": 0.3333,
+      "acc_choice": 0.6562,
+      "acc_choice_se": 0.0823,
+      "prob_mass": 0.5843,
+      "prob_mass_se": 0.0624,
+      "margin_nats": 0.6972,
+      "margin_nats_se": 0.4669,
+      "bpb_gold": 0.9751,
+      "acc_greedy": 0.3438,
+      "acc_greedy_se": 0.0848,
+      "mean_prompt_tokens": 137.0,
+      "elapsed_sec": 2.2,
+      "status": "ok",
+      "extra": {}
+    },
+    {
+      "task_name": "multihop_6hop",
+      "family": "multihop",
+      "length_tier": "short",
+      "n_items": 16,
+      "chance_acc": 0.3333,
+      "acc_choice": 0.4375,
+      "acc_choice_se": 0.1263,
+      "prob_mass": 0.4604,
+      "prob_mass_se": 0.0884,
+      "margin_nats": 0.0255,
+      "margin_nats_se": 0.6484,
+      "bpb_gold": 0.8887,
+      "acc_greedy": 0.3125,
+      "acc_greedy_se": 0.1143,
+      "mean_prompt_tokens": 205.4,
+      "elapsed_sec": 1.26,
+      "status": "ok",
+      "extra": {}
+    },
+    {
+      "task_name": "multihop_8hop",
+      "family": "multihop",
+      "length_tier": "short",
+      "n_items": 16,
+      "chance_acc": 0.3333,
+      "acc_choice": 0.625,
+      "acc_choice_se": 0.1208,
+      "prob_mass": 0.558,
+      "prob_mass_se": 0.0666,
+      "margin_nats": 0.567,
+      "margin_nats_se": 0.3437,
+      "bpb_gold": 0.9194,
+      "acc_greedy": 0.3125,
+      "acc_greedy_se": 0.1169,
+      "mean_prompt_tokens": 326.7,
+      "elapsed_sec": 1.96,
+      "status": "ok",
+      "extra": {}
+    }
+  ]
+}

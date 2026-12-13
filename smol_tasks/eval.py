@@ -97,8 +97,10 @@ def _default_n_for_length(length_tier: str, n_short: int, n_long: int, n_extreme
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate a base LM on SMOL-TASKS.")
     parser.add_argument("--model", type=str, required=True, help="HF model ID or local path")
-    parser.add_argument("--adapter", type=str, default="hf", choices=["hf", "scalelm"])
+    parser.add_argument("--adapter", type=str, default="hf", choices=["hf", "scalelm", "karat"])
     parser.add_argument("--scalelm-mode", type=str, default="ssmax")
+    parser.add_argument("--karat-code-dir", type=str, default=None, help="Path to Karat-24K release/code directory")
+    parser.add_argument("--karat-lx-k", type=int, default=None, help="Optional Karat-24K runtime loop count K")
     parser.add_argument("--device", type=str, default=None)
     parser.add_argument("--trust-remote-code", action="store_true", help="Enable trust_remote_code for custom HF models (e.g. LFM2)")
     parser.add_argument("--lengths", type=str, default=None, help="Comma-separated: short,1k,2k,4k,8k,16k,32k,64k,128k,256k,512k,1m,2m,4m")
@@ -167,6 +169,12 @@ def main() -> None:
     print(f"[SMOL-TASKS] Loading model: {args.model} (adapter={args.adapter})")
     if args.adapter == "hf":
         adapter = HFModelAdapter(args.model, device=args.device, trust_remote_code=args.trust_remote_code)
+    elif args.adapter == "karat":
+        from .karat_adapter import KaratAdapter
+
+        if not args.karat_code_dir:
+            raise ValueError("--karat-code-dir is required when --adapter karat")
+        adapter = KaratAdapter(args.model, code_dir=args.karat_code_dir, device=args.device, lx_k=args.karat_lx_k)
     else:
         adapter = ScaleLMAdapter(args.model, mode=args.scalelm_mode, device=args.device)
     print(f"[SMOL-TASKS] Loaded on {adapter.device}, max_pos={adapter.max_position_embeddings}")
