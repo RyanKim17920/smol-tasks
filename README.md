@@ -6,14 +6,15 @@ Designed to replace noisy 4-way multiple-choice suites (`PIQA`, `HellaSwag`, `AR
 
 ---
 
-## Six Design Standards (All Validated)
+## Seven Design Standards (All Validated)
 
 1. **Realistic / Zero-Outlier ("nothing sticks out"):** Pure natural-prose continuation across 12+ writing voices (fiction, journalism, Slack/email, diaries, postmortems, podcasts). Quantitative surprisal audit on `SmolLM2-135M @ 1K`: SMOL-TASKS clue NLL (`3.024` nats) sits within **`+0.138` nats** of FineWeb-Edu filler (`2.887` nats) — **`11.6×` smaller** than a synthetic NIAH passkey spike (`4.492` nats, `+1.606` nats).
-2. **Diverse:** `0.983–1.000` cross-item 4-gram diversity across all 15 non-templated authored tasks ([corpus/v1_authored/manifest.json](corpus/v1_authored/manifest.json)), domain-matched real FineWeb-Edu filler (`99.2%` 4-gram diversity at `4K`), and redundant pairs pruned (`alias_coref` dropped after `r = 0.9999` with `realistic_retrieval`).
+2. **Diverse:** `0.983–1.000` cross-item 4-gram diversity across all 15 non-templated authored tasks ([corpus/v1_authored/manifest.json](corpus/v1_authored/manifest.json)), domain-matched real filler (`99.2%` 4-gram diversity at `4K`), and redundant pairs pruned (`alias_coref` dropped after `r = 0.9999` with `realistic_retrieval`).
 3. **Varying in Difficulty:** Smooth difficulty ladder across tasks (`29.6% → 95.9%` on `Qwen3-0.6B-Base`), clean length decay (`short → 1K → 4K → ... → 4M`), and structured `online` / `easy` / `challenge` / `extreme` tiers.
 4. **Scales with Better Models & Better Data:** Strict monotonic improvement across both parameter scale and pretraining data quality (`Pythia-160M` [The Pile] < `SmolLM2-135M` [FineWeb-Edu] < `SmolLM2-360M` [FineWeb-Edu] < `Qwen3-0.6B-Base`).
 5. **Reasoning-Primarily:** Zero MC/box/LaTeX/Q&A formatting, zero keyword-matching shortcuts (true 2–8 hop chains with zero owner leaks, semantic paraphrases in closing sentences), paired minimal-contrastive physical reasoning, explicit negation/retraction, and bidirectional reversal (`A→B` vs `B→A`).
 6. **Zero Pattern:** No alternating even/odd labels, randomized clue depths (`uniform_random`, `middle_cluster`, `early_buried`, `wide_random` — no token-0 BOS shortcut), and SHA256-checksummed frozen JSONL corpus for bit-for-bit reproducibility.
+7. **Plain-English Clarity:** No obscure slang, archaic phrasing, or niche jargon in reasoning verbs, connectives, or answer words — ensuring small (`25M–600M`) base models are tested on pure reasoning rather than rare-vocabulary memorization.
 
 ---
 
