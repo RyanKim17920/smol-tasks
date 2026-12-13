@@ -1,5 +1,5 @@
 {
-  "version": "v2_strict_zero_leak_zero_shortcut",
+  "version": "v2_final_pass3_zero_leak_9_criteria",
   "tasks": {
     "analogical_transfer": {
       "n": 128,
@@ -18,13 +18,13 @@
     },
     "multihop_3hop": {
       "n": 32,
-      "sha256": "84c546ea0537a3714a5ffc9f86df3803db57785f25c315f1672c5c6184e4f93d",
-      "cross_item_4gram_div": 0.9933
+      "sha256": "5e30bdfb7df65777a5389fe3eedca162f921e99a5a18729f297995bef71721c2",
+      "cross_item_4gram_div": 0.9928
     },
     "multihop_4hop": {
       "n": 32,
-      "sha256": "79ecc4c7025e41a19b64b4aebbef4dd2508e3c65a8badd079f55b2f1ad13373e",
-      "cross_item_4gram_div": 0.9968
+      "sha256": "2d2b563eea04b8e18f32e2869e10ff0c8dc68ea93703a192d4190d3b6a002a39",
+      "cross_item_4gram_div": 0.9965
     },
     "multihop_6hop": {
       "n": 16,
@@ -33,13 +33,13 @@
     },
     "multihop_8hop": {
       "n": 16,
-      "sha256": "ea3a2343f70bddd589ad6ef0f3fd8f4983f877705dc9ba05531906676767cbd2",
-      "cross_item_4gram_div": 0.9956
+      "sha256": "d6600c9bcd89681354a7c8c9e3516a199077e0ece1d3a995fc36417601ba5b70",
+      "cross_item_4gram_div": 0.9964
     },
     "multihop_bridge": {
       "n": 32,
-      "sha256": "b4244dde475b53168ed429b0c181e35a374a6374399549f3e1089e5c430a6cde",
-      "cross_item_4gram_div": 0.9836
+      "sha256": "2cd1dfb9556252967f3f95795f7be609857b178b2264c945980917aedeee85d4",
+      "cross_item_4gram_div": 0.9868
     },
     "negation_retraction": {
       "n": 64,
@@ -63,12 +63,12 @@
     },
     "reversal_curse": {
       "n": 64,
-      "sha256": "204b923928ed51d1ee818030b843456082a3ff4220e9edc632c30f7adf948878",
+      "sha256": "68fff598c56695e964e234552d1e2c68b50be9bb4257170836492cd3c7cddb96",
       "cross_item_4gram_div": 0.9998
     },
     "rule_induction": {
       "n": 32,
-      "sha256": "db12087e1b8f0c5ba1f709b40bea8d738523e3c086d7724ee292cf022cf2065d",
+      "sha256": "4b2982f464505eaf22391f6665dcea04035fc9a2a0ecfc4fae6372b974d6d9e8",
       "cross_item_4gram_div": 1.0
     },
     "set_membership": {
@@ -83,7 +83,7 @@
     },
     "split_elimination": {
       "n": 64,
-      "sha256": "c830d9851333240afcd308f9ebddd02eeb665d3a7d1c9fbcbd8ae326ea1e5927",
+      "sha256": "1b6a327da356de3eaba58a50c59f6909d70f79e31dbc7e3187967d87046baadd",
       "cross_item_4gram_div": 0.9983
     },
     "transitive_order": {
