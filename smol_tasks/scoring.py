@@ -69,7 +69,7 @@ def evaluate_task_items(
     per_item: List[Dict] = []
 
     for it in items:
-        prompt_ids = adapter.encode(it.prompt)
+        prompt_ids = adapter.encode_prompt(it.prompt)
         gold_ids = adapter.encode(it.gold)
         dist_ids_list = [adapter.encode(d) for d in it.distractors]
 
@@ -218,7 +218,7 @@ def _evaluate_delta_ppl(
     per_item: List[Dict] = []
 
     for it in items:
-        ids = adapter.encode(it.prompt)
+        ids = adapter.encode_prompt(it.prompt)
         if len(ids) > max_ctx:
             return (
                 TaskEvalResult(

@@ -30,6 +30,10 @@ class BaseLMAdapter(ABC):
     def encode(self, text: str) -> List[int]:
         ...
 
+    def encode_prompt(self, text: str) -> List[int]:
+        """Encode a prompt (may prepend model-native BOS if tokenizer requires it)."""
+        return self.encode(text)
+
     @abstractmethod
     def decode(self, token_ids: List[int]) -> str:
         ...
@@ -111,6 +115,14 @@ class HFModelAdapter(BaseLMAdapter):
 
     def encode(self, text: str) -> List[int]:
         return self.tokenizer.encode(text, add_special_tokens=False)
+
+    def encode_prompt(self, text: str) -> List[int]:
+        ids = self.tokenizer.encode(text, add_special_tokens=True)
+        # Never leave a trailing EOS token at the end of a continuation prompt
+        eos = getattr(self.tokenizer, "eos_token_id", None)
+        if eos is not None and len(ids) > 1 and ids[-1] == eos:
+            ids = ids[:-1]
+        return ids
 
     def decode(self, token_ids: List[int]) -> str:
         return self.tokenizer.decode(token_ids, skip_special_tokens=True)
