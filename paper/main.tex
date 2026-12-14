@@ -86,8 +86,29 @@ Figure~\ref{fig:surprisal} compares token-level NLL when inserting a SMOL-TASKS 
   \label{fig:ablated}
 \end{figure*}
 
-\paragraph{Premise-Ablated ("Remove-Context") Audit.}
+\paragraph{Premise-Ablated ("Remove-Context") Audit and Legacy Comparison.}
 Figure~\ref{fig:ablated} compares Qwen3-0.6B-Base on the closing sentence alone (all premises deleted) against the full prompt across all 15 multi-sentence tasks. Without premises, every task sits at or below chance (15.3\%--33.7\% on 25\%--33\% chance tasks; 28.3\%--37.0\% on 50\% chance scrambled hops). Providing the premises produces large gains on indirect retrieval (17.5\% $\to$ 57.9\%), reversal curse (15.3\% $\to$ 53.4\%), negation retraction (24.1\% $\to$ 58.0\%), and transitive ordering (33.7\% $\to$ 48.1\%), confirming that models must compose the premises rather than exploit closing-sentence priors.
+
+Table~\ref{tab:legacy} compares this premise-ablated leakage and evaluation noise directly against three standard legacy benchmarks (HellaSwag, ARC-Easy, and WinoGrande, $N=128$ each) under the exact same model (Qwen3-0.6B-Base). With all context or questions deleted, ARC-Easy still scores $+11.7$ percentage points above chance on choice accuracy ($+6.6$ on probability mass), HellaSwag scores $+7.1$ points above chance on probability mass, and WinoGrande scores $+3.4$ points above chance; meanwhile, their binary accuracy standard errors ($\pm 4.4$--$4.5\%$) are over $4\times$ larger than SMOL-TASKS's aggregate probability-mass standard error ($\pm 1.03\%$).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Head-to-head context-ablated leakage and bootstrap SE comparison on Qwen3-0.6B-Base (legacy suites $N=128$ each; SMOL-TASKS mean across 15 multi-sentence tasks).}
+\label{tab:legacy}
+\begin{tabular}{lrrrrr}
+\toprule
+Benchmark & Chance & Full & Abl.\ Acc & Abl.\ PM & $\Delta$ PM \\
+\midrule
+HellaSwag & 25.0\% & 46.9$\pm$4.5 & 28.9\% & 32.1\% & +7.1\% \\
+ARC-Easy & 25.0\% & 59.4$\pm$4.4 & 36.7\% & 31.6\% & +6.6\% \\
+WinoGrande & 50.0\% & 58.6$\pm$4.4 & 50.0\% & 53.4\% & +3.4\% \\
+\midrule
+\textbf{SMOL-TASKS} & \textbf{33.3\%} & \textbf{41.3$\pm$1.0} & \textbf{25.6\%} & \textbf{26.9\%} & \textbf{$-$6.4\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{table*}[t]
 \centering

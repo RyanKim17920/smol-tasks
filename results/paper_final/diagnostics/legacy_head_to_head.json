@@ -1,0 +1,39 @@
+{
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "n_per_bench": 128,
+  "benchmarks": {
+    "HellaSwag": {
+      "chance": 0.25,
+      "full_acc": 0.4688,
+      "full_acc_se": 0.045,
+      "full_pm": 0.4154,
+      "full_pm_se": 0.0418,
+      "ablated_acc": 0.2891,
+      "ablated_pm": 0.321,
+      "leak_acc": 0.0391,
+      "leak_pm": 0.071
+    },
+    "ARC-Easy": {
+      "chance": 0.25,
+      "full_acc": 0.5938,
+      "full_acc_se": 0.0438,
+      "full_pm": 0.557,
+      "full_pm_se": 0.0325,
+      "ablated_acc": 0.3672,
+      "ablated_pm": 0.3163,
+      "leak_acc": 0.1172,
+      "leak_pm": 0.0663
+    },
+    "WinoGrande": {
+      "chance": 0.5,
+      "full_acc": 0.5859,
+      "full_acc_se": 0.0438,
+      "full_pm": 0.5985,
+      "full_pm_se": 0.0304,
+      "ablated_acc": 0.5,
+      "ablated_pm": 0.5337,
+      "leak_acc": 0.0,
+      "leak_pm": 0.0337
+    }
+  }
+}
