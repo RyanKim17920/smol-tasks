@@ -34,6 +34,50 @@
       "ablated_pm": 0.5337,
       "leak_acc": 0.0,
       "leak_pm": 0.0337
+    },
+    "ARC-Challenge": {
+      "chance": 0.25,
+      "full_acc": 0.3594,
+      "full_acc_se": 0.0429,
+      "full_pm": 0.3387,
+      "full_pm_se": 0.0329,
+      "ablated_acc": 0.2344,
+      "ablated_pm": 0.2176,
+      "leak_acc": -0.0156,
+      "leak_pm": -0.0324
+    },
+    "OpenBookQA": {
+      "chance": 0.25,
+      "full_acc": 0.3828,
+      "full_acc_se": 0.0423,
+      "full_pm": 0.2036,
+      "full_pm_se": 0.0267,
+      "ablated_acc": 0.3594,
+      "ablated_pm": 0.1108,
+      "leak_acc": 0.1094,
+      "leak_pm": -0.1392
+    },
+    "BoolQ": {
+      "chance": 0.5,
+      "full_acc": 0.7031,
+      "full_acc_se": 0.0385,
+      "full_pm": 0.6187,
+      "full_pm_se": 0.0193,
+      "ablated_acc": 0.6641,
+      "ablated_pm": 0.5945,
+      "leak_acc": 0.1641,
+      "leak_pm": 0.0945
+    },
+    "PIQA": {
+      "chance": 0.5,
+      "full_acc": 0.7109,
+      "full_acc_se": 0.039,
+      "full_pm": 0.6708,
+      "full_pm_se": 0.037,
+      "ablated_acc": 0.625,
+      "ablated_pm": 0.6187,
+      "leak_acc": 0.125,
+      "leak_pm": 0.1187
     }
   }
 }
