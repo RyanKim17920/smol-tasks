@@ -280,6 +280,7 @@ class RefLM(nn.Module):
         return logits, loss
 
 
+@torch.compile
 def _zeropower_ns(G: torch.Tensor, steps: int = 5) -> torch.Tensor:
     a, b, c = (3.4445, -4.7750, 2.0315)
     X = G.bfloat16()
@@ -425,16 +426,17 @@ def main() -> None:
         print(f"[REF] arch={args.arch} scale={args.scale} total={n_tot/1e6:.2f}M non_embed={n_non_emb/1e6:.2f}M device={device} world={world_size} flex={_HAS_FLEX}", flush=True)
 
     # Optimizer setup
+    use_fused = (device.type == "cuda")
     if args.arch == "modern2026":
         muon_p = [p for n, p in model.named_parameters() if p.ndim == 2 and "wte" not in n and "lm_head" not in n]
         adam_p = [p for n, p in model.named_parameters() if not (p.ndim == 2 and "wte" not in n and "lm_head" not in n)]
         opts = [
             Muon(muon_p, lr=args.lr_muon, momentum=0.95, wd=0.01),
-            torch.optim.AdamW(adam_p, lr=args.lr_adam, betas=(0.9, 0.95), weight_decay=0.01),
+            torch.optim.AdamW(adam_p, lr=args.lr_adam, betas=(0.9, 0.95), weight_decay=0.01, fused=use_fused),
         ]
         base_lrs = [args.lr_muon, args.lr_adam]
     else:
-        opts = [torch.optim.AdamW(model.parameters(), lr=args.lr_adam, betas=(0.9, 0.95), weight_decay=0.01)]
+        opts = [torch.optim.AdamW(model.parameters(), lr=args.lr_adam, betas=(0.9, 0.95), weight_decay=0.01, fused=use_fused)]
         base_lrs = [args.lr_adam]
 
     raw_model = model
