@@ -383,12 +383,13 @@ def wsd_mult(step: int, total_steps: int) -> float:
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--arch", choices=["vanilla2017", "modern2026"], required=True)
-    p.add_argument("--scale", choices=["65m", "150m"], default="65m")
-    p.add_argument("--tokens", type=int, default=1_300_000_000, help="Total training tokens (default 20 TPP for 65m)")
+    p.add_argument("--scale", choices=["65m", "150m", "350m"], default="65m")
+    p.add_argument("--tokens", type=int, default=1_300_000_000, help="Total training tokens (single-horizon mode)")
+    p.add_argument("--wsd-branches", type=str, default=None, help="Comma-separated TPP horizons for single-trunk WSD branching, e.g. '20,30,40'")
     p.add_argument("--batch-tokens", type=int, default=32768)
     p.add_argument("--micro-batch", type=int, default=8)
     p.add_argument("--seq-len", type=int, default=1024)
-    p.add_argument("--lr-muon", type=float, default=None, help="Defaults to 0.008 (65m) or 0.006 (150m)")
+    p.add_argument("--lr-muon", type=float, default=None, help="Defaults to 0.008 (65m), 0.006 (150m), 0.004 (350m)")
     p.add_argument("--lr-adam", type=float, default=1e-3)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--corpus-dir", type=str, required=True)
@@ -397,7 +398,7 @@ def main() -> None:
     args = p.parse_args()
 
     if args.lr_muon is None:
-        args.lr_muon = 0.008 if args.scale == "65m" else 0.006
+        args.lr_muon = {"65m": 0.008, "150m": 0.006, "350m": 0.004}[args.scale]
 
     world_size = int(os.environ.get("WORLD_SIZE", "1"))
     rank = int(os.environ.get("RANK", "0"))
@@ -416,8 +417,10 @@ def main() -> None:
     if args.scale == "65m":
         # Match total params closely (~64M) between vanilla2017 and modern2026
         cfg = ModelCfg(arch=args.arch, n_layer=12, n_head=8, n_kv_head=2, d_model=512, seq_len=args.seq_len, n_attnres_blocks=4)
-    else:
+    elif args.scale == "150m":
         cfg = ModelCfg(arch=args.arch, n_layer=16, n_head=12, n_kv_head=3, d_model=768, seq_len=args.seq_len, n_attnres_blocks=4)
+    else:
+        cfg = ModelCfg(arch=args.arch, n_layer=24, n_head=16, n_kv_head=4, d_model=1024, seq_len=args.seq_len, n_attnres_blocks=4)
 
     model = RefLM(cfg).to(device)
     n_tot = sum(p.numel() for p in model.parameters())
@@ -523,31 +526,11 @@ def main() -> None:
         f"batch_tokens={args.batch_tokens} must be divisible by micro_batch*seq_len*world_size={args.micro_batch * args.seq_len * world_size}"
     )
     grad_accum = args.batch_tokens // (args.micro_batch * args.seq_len * world_size)
-    total_steps = max(1, args.tokens // args.batch_tokens)
-    eval_steps = sorted(set([0] + [int(total_steps * f) for f in (0.15, 0.30, 0.50, 0.75, 1.0)]))
-    trajectory = []
-    t0 = time.perf_counter()
-
-    for step in range(total_steps + 1):
-        if step in eval_steps:
-            if is_master:
-                vnll = eval_val_nll()
-                on_scores = eval_smol(online_tasks)
-                tok_seen = step * args.batch_tokens
-                rec = {"step": step, "tokens": tok_seen, "val_nll": round(vnll, 4), "online_mean": on_scores["_mean"], "online": on_scores, "elapsed_s": round(time.perf_counter() - t0, 1)}
-                trajectory.append(rec)
-                print(f"[step {step:5d}/{total_steps} | {tok_seen/1e6:6.1f}M tok] val_nll={vnll:.4f}  online_pm={on_scores['_mean']*100:.2f}% ({rec['elapsed_s']}s)", flush=True)
-            if ddp:
-                dist.barrier()
-        if step == total_steps:
-            break
-
-        mult = wsd_mult(step, total_steps)
+    def _train_step(lr_mult: float) -> None:
         for opt, blr in zip(opts, base_lrs):
             for pg in opt.param_groups:
-                pg["lr"] = blr * mult
+                pg["lr"] = blr * lr_mult
             opt.zero_grad(set_to_none=True)
-
         for acc_i in range(grad_accum):
             toks = next_tokens(args.micro_batch * args.seq_len + 1)
             bx = torch.tensor(toks[:-1], dtype=torch.long, device=device).view(args.micro_batch, args.seq_len)
@@ -561,42 +544,136 @@ def main() -> None:
                 with torch.amp.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=(device.type == "cuda")):
                     _, loss = model(bx, by)
                 (loss / grad_accum).backward()
-
         torch.nn.utils.clip_grad_norm_(raw_model.parameters(), 1.0)
         for opt in opts:
             opt.step()
 
-        if is_master and step == 500:
-            tps = (500 * args.batch_tokens) / max(1e-6, time.perf_counter() - t0)
-            print(f"[SPEED] step 500: {tps/1e3:.1f}k tok/s (ETA ~{(total_steps - 500) * args.batch_tokens / tps / 60:.1f} min)", flush=True)
+    def _to_cpu_state(obj):
+        if isinstance(obj, torch.Tensor):
+            return obj.detach().cpu().clone()
+        if isinstance(obj, dict):
+            return {k: _to_cpu_state(v) for k, v in obj.items()}
+        if isinstance(obj, list):
+            return [_to_cpu_state(v) for v in obj]
+        return obj
 
-    if is_master:
+    def _save_and_upload(tag_tpp: int, tok_count: int, traj: List[Dict], out_path: str) -> None:
+        if not is_master:
+            return
+        vnll_f = eval_val_nll()
         full_scores = eval_smol(all_tasks)
-        print(f"[FINAL {args.arch}] All-18 SMOL-TASKS mean={full_scores['_mean']*100:.2f}%", flush=True)
-
+        print(f"[FINAL {args.arch} @{tag_tpp}TPP] val_nll={vnll_f:.4f} All-18 PM={full_scores['_mean']*100:.2f}% Acc={full_scores['_mean_acc']*100:.2f}% BPB={full_scores['_mean_bpb']:.3f}", flush=True)
         out_payload = {
             "arch": args.arch,
             "scale": args.scale,
+            "tpp": tag_tpp,
             "total_params": n_tot,
             "non_embed_params": n_non_emb,
-            "tokens": args.tokens,
-            "trajectory": trajectory,
+            "tokens": tok_count,
+            "final_val_nll": round(vnll_f, 4),
+            "trajectory": traj,
             "final_all18": full_scores,
         }
-        os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-        with open(args.out, "w") as f:
+        os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+        with open(out_path, "w") as f:
             json.dump(out_payload, f, indent=2)
-
         if args.hf_repo:
             from huggingface_hub import HfApi
-
             buf_io = io.BytesIO()
             torch.save({"model": raw_model.state_dict(), "cfg": cfg.__dict__, "summary": out_payload}, buf_io)
             buf_io.seek(0)
             api = HfApi()
             api.create_repo(args.hf_repo, exist_ok=True, repo_type="model")
-            api.upload_file(path_or_fileobj=buf_io, path_in_repo=f"{args.scale}/{args.arch}_20tpp.pt", repo_id=args.hf_repo, repo_type="model")
-            print(f"[HF] Uploaded {args.scale}/{args.arch}_20tpp.pt -> {args.hf_repo}", flush=True)
+            api.upload_file(path_or_fileobj=buf_io, path_in_repo=f"{args.scale}/{args.arch}_{tag_tpp}tpp.pt", repo_id=args.hf_repo, repo_type="model")
+            print(f"[HF] Uploaded {args.scale}/{args.arch}_{tag_tpp}tpp.pt -> {args.hf_repo}", flush=True)
+
+    t0 = time.perf_counter()
+
+    if args.wsd_branches:
+        scale_unit = {"65m": 65_000_000, "150m": 150_000_000, "350m": 350_000_000}[args.scale]
+        branch_tpps = sorted(int(x.strip()) for x in args.wsd_branches.split(",") if x.strip())
+        first_total = max(1, (branch_tpps[0] * scale_unit) // args.batch_tokens)
+        warm_steps = max(1, int(0.05 * first_total))
+        trunk_evals = set([0] + [int(first_total * f) for f in (0.15, 0.30, 0.50, 0.75)])
+        trunk_step = 0
+        trajectory: List[Dict] = []
+        base_stem = args.out[:-5] if args.out.endswith(".json") else args.out
+
+        for bi, b_tpp in enumerate(branch_tpps):
+            b_total = max(1, (b_tpp * scale_unit) // args.batch_tokens)
+            b_plateau = int(0.80 * b_total)
+            b_decay = max(1, b_total - b_plateau)
+
+            while trunk_step < b_plateau:
+                if trunk_step in trunk_evals:
+                    if is_master:
+                        vnll = eval_val_nll()
+                        on_scores = eval_smol(online_tasks)
+                        tok_seen = trunk_step * args.batch_tokens
+                        rec = {"step": trunk_step, "tokens": tok_seen, "val_nll": round(vnll, 4), "online_mean": on_scores["_mean"], "online": on_scores, "elapsed_s": round(time.perf_counter() - t0, 1)}
+                        trajectory.append(rec)
+                        print(f"[trunk step {trunk_step:5d} | {tok_seen/1e6:6.1f}M tok] val_nll={vnll:.4f}  online_pm={on_scores['_mean']*100:.2f}% ({rec['elapsed_s']}s)", flush=True)
+                    if ddp:
+                        dist.barrier()
+                lr_m = (trunk_step + 1) / warm_steps if trunk_step < warm_steps else 1.0
+                _train_step(lr_m)
+                trunk_step += 1
+                if is_master and trunk_step == 500:
+                    tps = (500 * args.batch_tokens) / max(1e-6, time.perf_counter() - t0)
+                    print(f"[SPEED] step 500: {tps/1e3:.1f}k tok/s", flush=True)
+
+            # Snapshot plateau state to CPU RAM if more branches follow
+            need_restore = (bi < len(branch_tpps) - 1)
+            snap_model = _to_cpu_state(raw_model.state_dict()) if need_restore else None
+            snap_opts = [_to_cpu_state(o.state_dict()) for o in opts] if need_restore else None
+
+            if is_master:
+                print(f"[WSD-BRANCH] Forking {b_tpp} TPP cooldown ({b_decay} steps from plateau step {trunk_step})", flush=True)
+            for ds_i in range(b_decay):
+                prog = ds_i / max(1, b_decay)
+                _train_step(max(0.1, 1.0 - 0.9 * prog))
+
+            if is_master:
+                vnll_b = eval_val_nll()
+                on_b = eval_smol(online_tasks)
+                tok_b = b_total * args.batch_tokens
+                b_traj = list(trajectory) + [{"step": b_total, "tokens": tok_b, "val_nll": round(vnll_b, 4), "online_mean": on_b["_mean"], "online": on_b, "elapsed_s": round(time.perf_counter() - t0, 1), "branch_tpp": b_tpp}]
+                _save_and_upload(b_tpp, tok_b, b_traj, f"{base_stem}_{b_tpp}tpp.json")
+            if ddp:
+                dist.barrier()
+
+            if need_restore:
+                raw_model.load_state_dict({k: v.to(device) for k, v in snap_model.items()})
+                for o, st in zip(opts, snap_opts):
+                    o.load_state_dict(st)
+                del snap_model, snap_opts
+                if ddp:
+                    dist.barrier()
+    else:
+        total_steps = max(1, args.tokens // args.batch_tokens)
+        eval_steps = sorted(set([0] + [int(total_steps * f) for f in (0.15, 0.30, 0.50, 0.75, 1.0)]))
+        trajectory = []
+
+        for step in range(total_steps + 1):
+            if step in eval_steps:
+                if is_master:
+                    vnll = eval_val_nll()
+                    on_scores = eval_smol(online_tasks)
+                    tok_seen = step * args.batch_tokens
+                    rec = {"step": step, "tokens": tok_seen, "val_nll": round(vnll, 4), "online_mean": on_scores["_mean"], "online": on_scores, "elapsed_s": round(time.perf_counter() - t0, 1)}
+                    trajectory.append(rec)
+                    print(f"[step {step:5d}/{total_steps} | {tok_seen/1e6:6.1f}M tok] val_nll={vnll:.4f}  online_pm={on_scores['_mean']*100:.2f}% ({rec['elapsed_s']}s)", flush=True)
+                if ddp:
+                    dist.barrier()
+            if step == total_steps:
+                break
+
+            _train_step(wsd_mult(step, total_steps))
+            if is_master and step == 500:
+                tps = (500 * args.batch_tokens) / max(1e-6, time.perf_counter() - t0)
+                print(f"[SPEED] step 500: {tps/1e3:.1f}k tok/s (ETA ~{(total_steps - 500) * args.batch_tokens / tps / 60:.1f} min)", flush=True)
+
+        _save_and_upload(20, args.tokens, trajectory, args.out)
 
     if ddp:
         dist.barrier()
