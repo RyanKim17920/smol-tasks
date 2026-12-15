@@ -27,8 +27,16 @@ from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple
 
 import torch
+import torch.distributed as dist
 import torch.nn as nn
 import torch.nn.functional as F
+from torch.nn.parallel import DistributedDataParallel as DDP
+
+try:
+    from torch.nn.attention.flex_attention import create_block_mask, flex_attention
+    _HAS_FLEX = True
+except Exception:
+    _HAS_FLEX = False
 
 from smol_tasks.adapters import BaseLMAdapter
 from smol_tasks.scoring import evaluate_task_items
@@ -62,7 +70,8 @@ class RMSNorm(nn.Module):
         self.eps = eps
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return F.rms_norm(x, (x.shape[-1],), self.weight, self.eps)
+        xf = x.float()
+        return (xf * torch.rsqrt(xf.pow(2).mean(-1, keepdim=True) + self.eps)).to(x.dtype) * self.weight
 
 
 def _apply_partial_rope(q: torch.Tensor, k: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor, rope_dim: int):
@@ -109,7 +118,7 @@ class Modern2026Block(nn.Module):
         self.w_up = nn.Linear(cfg.d_model, hid, bias=False)
         self.w_down = nn.Linear(hid, cfg.d_model, bias=False)
 
-    def attn(self, x: torch.Tensor, cos: Optional[torch.Tensor], sin: Optional[torch.Tensor], mask: Optional[torch.Tensor]) -> torch.Tensor:
+    def attn(self, x: torch.Tensor, cos: Optional[torch.Tensor], sin: Optional[torch.Tensor], mask: Optional[torch.Tensor], block_mask=None) -> torch.Tensor:
         B, T, C = x.shape
         h = self.ln1(x)
         q = self.q_norm(self.q_proj(h).view(B, T, self.n_head, self.d_head)).transpose(1, 2)
@@ -122,15 +131,17 @@ class Modern2026Block(nn.Module):
             pos = torch.arange(1, T + 1, device=x.device, dtype=q.dtype).view(1, 1, T, 1)
             q = q * (1.0 + self.ssmax_s.to(q.dtype) * torch.log(pos + 1.0))
 
-        if self.n_kv_head != self.n_head:
-            rep = self.n_head // self.n_kv_head
-            k = k.repeat_interleave(rep, dim=1)
-            v = v.repeat_interleave(rep, dim=1)
-
-        if self.is_global or mask is None:
-            y = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+        if (not self.is_global) and (block_mask is not None) and _HAS_FLEX:
+            y = flex_attention(q, k, v, block_mask=block_mask, enable_gqa=(self.n_kv_head != self.n_head))
         else:
-            y = F.scaled_dot_product_attention(q, k, v, attn_mask=mask)
+            if self.n_kv_head != self.n_head:
+                rep = self.n_head // self.n_kv_head
+                k = k.repeat_interleave(rep, dim=1)
+                v = v.repeat_interleave(rep, dim=1)
+            if self.is_global or mask is None:
+                y = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+            else:
+                y = F.scaled_dot_product_attention(q, k, v, attn_mask=mask)
 
         gate = torch.sigmoid(self.g_proj(h)).transpose(1, 2).unsqueeze(-1)
         y = (y * gate).transpose(1, 2).contiguous().view(B, T, C)
@@ -227,19 +238,29 @@ class RefLM(nn.Module):
                 freqs = torch.outer(t, self.inv_freq)
                 cos = freqs.cos()[None, None, :, :].to(x.dtype)
                 sin = freqs.sin()[None, None, :, :].to(x.dtype)
-            # Sliding-window causal boolean mask for local layers
+            # Sliding-window causal mask: use fast compiled flex_attention block_mask when available on CUDA
+            block_mask = None
+            win_mask = None
             if T > self.cfg.window_size:
-                q_pos = torch.arange(T, device=idx.device)[:, None]
-                k_pos = torch.arange(T, device=idx.device)[None, :]
-                win_mask = (k_pos <= q_pos) & ((q_pos - k_pos) < self.cfg.window_size)
-            else:
-                win_mask = None
+                if _HAS_FLEX and x.is_cuda and self.training and T == self.cfg.seq_len:
+                    if not hasattr(self, "_cached_block_mask") or self._cached_block_mask_T != T:
+                        W = self.cfg.window_size
+                        self._cached_block_mask = create_block_mask(
+                            lambda b, h, q_idx, kv_idx: (q_idx >= kv_idx) & ((q_idx - kv_idx) < W),
+                            B=None, H=None, Q_LEN=T, KV_LEN=T, device=idx.device,
+                        )
+                        self._cached_block_mask_T = T
+                    block_mask = self._cached_block_mask
+                else:
+                    q_pos = torch.arange(T, device=idx.device)[:, None]
+                    k_pos = torch.arange(T, device=idx.device)[None, :]
+                    win_mask = (k_pos <= q_pos) & ((q_pos - k_pos) < self.cfg.window_size)
 
             completed_blocks: List[torch.Tensor] = [x]
             partial = torch.zeros_like(x)
             for i, blk in enumerate(self.blocks):
                 h_in = self._block_attnres_mix(completed_blocks, partial, self.attnres_q_attn[i])
-                partial = partial + blk.attn(h_in, cos, sin, win_mask)
+                partial = partial + blk.attn(h_in, cos, sin, win_mask, block_mask)
                 h_in2 = self._block_attnres_mix(completed_blocks, partial, self.attnres_q_mlp[i])
                 partial = partial + blk.mlp(h_in2)
                 if (i + 1) % self.block_size == 0 and (i + 1) < self.cfg.n_layer:
@@ -366,7 +387,7 @@ def main() -> None:
     p.add_argument("--batch-tokens", type=int, default=32768)
     p.add_argument("--micro-batch", type=int, default=8)
     p.add_argument("--seq-len", type=int, default=1024)
-    p.add_argument("--lr-muon", type=float, default=0.008)
+    p.add_argument("--lr-muon", type=float, default=None, help="Defaults to 0.008 (65m) or 0.006 (150m)")
     p.add_argument("--lr-adam", type=float, default=1e-3)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--corpus-dir", type=str, required=True)
@@ -374,8 +395,22 @@ def main() -> None:
     p.add_argument("--hf-repo", type=str, default=None, help="Optional HF repo to upload final checkpoint via BytesIO")
     args = p.parse_args()
 
+    if args.lr_muon is None:
+        args.lr_muon = 0.008 if args.scale == "65m" else 0.006
+
+    world_size = int(os.environ.get("WORLD_SIZE", "1"))
+    rank = int(os.environ.get("RANK", "0"))
+    local_rank = int(os.environ.get("LOCAL_RANK", "0"))
+    ddp = world_size > 1
+    if ddp:
+        dist.init_process_group(backend="nccl")
+        torch.cuda.set_device(local_rank)
+        device = torch.device(f"cuda:{local_rank}")
+    else:
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    is_master = (rank == 0)
+
     torch.manual_seed(args.seed)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     if args.scale == "65m":
         # Match total params closely (~64M) between vanilla2017 and modern2026
@@ -386,7 +421,8 @@ def main() -> None:
     model = RefLM(cfg).to(device)
     n_tot = sum(p.numel() for p in model.parameters())
     n_non_emb = n_tot - model.wte.weight.numel()
-    print(f"[REF] arch={args.arch} scale={args.scale} total={n_tot/1e6:.2f}M non_embed={n_non_emb/1e6:.2f}M device={device}", flush=True)
+    if is_master:
+        print(f"[REF] arch={args.arch} scale={args.scale} total={n_tot/1e6:.2f}M non_embed={n_non_emb/1e6:.2f}M device={device} world={world_size} flex={_HAS_FLEX}", flush=True)
 
     # Optimizer setup
     if args.arch == "modern2026":
@@ -404,31 +440,41 @@ def main() -> None:
     raw_model = model
     if device.type == "cuda":
         model = torch.compile(model)
+    if ddp:
+        model = DDP(model, device_ids=[local_rank])
 
+    import itertools
     import tiktoken
     from datasets import load_dataset
 
     enc = tiktoken.get_encoding("gpt2")
     eot = enc.eot_token
 
-    # Stream FineWeb-Edu sample-10BT: first 1,048,576 tokens = deterministic val split, rest = train
+    # Stream FineWeb-Edu sample-10BT: first 1,048,576 tokens = deterministic val split, rest = disjoint train per rank
     ds = load_dataset("HuggingFaceFW/fineweb-edu", name="sample-10BT", split="train", streaming=True)
     it_ds = iter(ds)
+    val_buf: List[int] = []
+    while len(val_buf) < 1_048_576 + 1:
+        doc = next(it_ds)["text"]
+        val_buf.extend(enc.encode(doc, disallowed_special=()))
+        val_buf.append(eot)
+    val_tokens = val_buf[: 1_048_576 + 1]
+    val_seqs = torch.tensor(val_tokens[:-1], dtype=torch.long).view(-1, args.seq_len)
+    val_tgts = torch.tensor(val_tokens[1:], dtype=torch.long).view(-1, args.seq_len)
+
+    # Shard remaining train stream across DDP ranks (zero overlap with val or across ranks)
+    train_it = itertools.islice(it_ds, rank, None, world_size)
     buf: List[int] = []
 
     def next_tokens(n: int) -> List[int]:
         nonlocal buf
         while len(buf) < n:
-            doc = next(it_ds)["text"]
+            doc = next(train_it)["text"]
             buf.extend(enc.encode(doc, disallowed_special=()))
             buf.append(eot)
         out = buf[:n]
         buf = buf[n:]
         return out
-
-    val_tokens = next_tokens(1_048_576 + 1)
-    val_seqs = torch.tensor(val_tokens[:-1], dtype=torch.long).view(-1, args.seq_len)
-    val_tgts = torch.tensor(val_tokens[1:], dtype=torch.long).view(-1, args.seq_len)
 
     @torch.no_grad()
     def eval_val_nll() -> float:
@@ -471,7 +517,10 @@ def main() -> None:
             "bpb_gold": bpb_scores,
         }
 
-    grad_accum = max(1, args.batch_tokens // (args.micro_batch * args.seq_len))
+    assert args.batch_tokens % (args.micro_batch * args.seq_len * world_size) == 0, (
+        f"batch_tokens={args.batch_tokens} must be divisible by micro_batch*seq_len*world_size={args.micro_batch * args.seq_len * world_size}"
+    )
+    grad_accum = args.batch_tokens // (args.micro_batch * args.seq_len * world_size)
     total_steps = max(1, args.tokens // args.batch_tokens)
     eval_steps = sorted(set([0] + [int(total_steps * f) for f in (0.15, 0.30, 0.50, 0.75, 1.0)]))
     trajectory = []
@@ -479,12 +528,15 @@ def main() -> None:
 
     for step in range(total_steps + 1):
         if step in eval_steps:
-            vnll = eval_val_nll()
-            on_scores = eval_smol(online_tasks)
-            tok_seen = step * args.batch_tokens
-            rec = {"step": step, "tokens": tok_seen, "val_nll": round(vnll, 4), "online_mean": on_scores["_mean"], "online": on_scores, "elapsed_s": round(time.perf_counter() - t0, 1)}
-            trajectory.append(rec)
-            print(f"[step {step:5d}/{total_steps} | {tok_seen/1e6:6.1f}M tok] val_nll={vnll:.4f}  online_pm={on_scores['_mean']*100:.2f}% ({rec['elapsed_s']}s)", flush=True)
+            if is_master:
+                vnll = eval_val_nll()
+                on_scores = eval_smol(online_tasks)
+                tok_seen = step * args.batch_tokens
+                rec = {"step": step, "tokens": tok_seen, "val_nll": round(vnll, 4), "online_mean": on_scores["_mean"], "online": on_scores, "elapsed_s": round(time.perf_counter() - t0, 1)}
+                trajectory.append(rec)
+                print(f"[step {step:5d}/{total_steps} | {tok_seen/1e6:6.1f}M tok] val_nll={vnll:.4f}  online_pm={on_scores['_mean']*100:.2f}% ({rec['elapsed_s']}s)", flush=True)
+            if ddp:
+                dist.barrier()
         if step == total_steps:
             break
 
@@ -494,44 +546,59 @@ def main() -> None:
                 pg["lr"] = blr * mult
             opt.zero_grad(set_to_none=True)
 
-        for _ in range(grad_accum):
+        for acc_i in range(grad_accum):
             toks = next_tokens(args.micro_batch * args.seq_len + 1)
             bx = torch.tensor(toks[:-1], dtype=torch.long, device=device).view(args.micro_batch, args.seq_len)
             by = torch.tensor(toks[1:], dtype=torch.long, device=device).view(args.micro_batch, args.seq_len)
-            with torch.amp.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=(device.type == "cuda")):
-                _, loss = model(bx, by)
-            (loss / grad_accum).backward()
+            if ddp and acc_i < grad_accum - 1:
+                with model.no_sync():
+                    with torch.amp.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=(device.type == "cuda")):
+                        _, loss = model(bx, by)
+                    (loss / grad_accum).backward()
+            else:
+                with torch.amp.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=(device.type == "cuda")):
+                    _, loss = model(bx, by)
+                (loss / grad_accum).backward()
 
         torch.nn.utils.clip_grad_norm_(raw_model.parameters(), 1.0)
         for opt in opts:
             opt.step()
 
-    full_scores = eval_smol(all_tasks)
-    print(f"[FINAL {args.arch}] All-18 SMOL-TASKS mean={full_scores['_mean']*100:.2f}%", flush=True)
+        if is_master and step == 500:
+            tps = (500 * args.batch_tokens) / max(1e-6, time.perf_counter() - t0)
+            print(f"[SPEED] step 500: {tps/1e3:.1f}k tok/s (ETA ~{(total_steps - 500) * args.batch_tokens / tps / 60:.1f} min)", flush=True)
 
-    out_payload = {
-        "arch": args.arch,
-        "scale": args.scale,
-        "total_params": n_tot,
-        "non_embed_params": n_non_emb,
-        "tokens": args.tokens,
-        "trajectory": trajectory,
-        "final_all18": full_scores,
-    }
-    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-    with open(args.out, "w") as f:
-        json.dump(out_payload, f, indent=2)
+    if is_master:
+        full_scores = eval_smol(all_tasks)
+        print(f"[FINAL {args.arch}] All-18 SMOL-TASKS mean={full_scores['_mean']*100:.2f}%", flush=True)
 
-    if args.hf_repo:
-        from huggingface_hub import HfApi
+        out_payload = {
+            "arch": args.arch,
+            "scale": args.scale,
+            "total_params": n_tot,
+            "non_embed_params": n_non_emb,
+            "tokens": args.tokens,
+            "trajectory": trajectory,
+            "final_all18": full_scores,
+        }
+        os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+        with open(args.out, "w") as f:
+            json.dump(out_payload, f, indent=2)
 
-        buf_io = io.BytesIO()
-        torch.save({"model": raw_model.state_dict(), "cfg": cfg.__dict__, "summary": out_payload}, buf_io)
-        buf_io.seek(0)
-        api = HfApi()
-        api.create_repo(args.hf_repo, exist_ok=True, repo_type="model")
-        api.upload_file(path_or_fileobj=buf_io, path_in_repo=f"{args.scale}/{args.arch}_20tpp.pt", repo_id=args.hf_repo, repo_type="model")
-        print(f"[HF] Uploaded {args.scale}/{args.arch}_20tpp.pt -> {args.hf_repo}", flush=True)
+        if args.hf_repo:
+            from huggingface_hub import HfApi
+
+            buf_io = io.BytesIO()
+            torch.save({"model": raw_model.state_dict(), "cfg": cfg.__dict__, "summary": out_payload}, buf_io)
+            buf_io.seek(0)
+            api = HfApi()
+            api.create_repo(args.hf_repo, exist_ok=True, repo_type="model")
+            api.upload_file(path_or_fileobj=buf_io, path_in_repo=f"{args.scale}/{args.arch}_20tpp.pt", repo_id=args.hf_repo, repo_type="model")
+            print(f"[HF] Uploaded {args.scale}/{args.arch}_20tpp.pt -> {args.hf_repo}", flush=True)
+
+    if ddp:
+        dist.barrier()
+        dist.destroy_process_group()
 
 
 if __name__ == "__main__":
