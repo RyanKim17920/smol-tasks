@@ -52,8 +52,8 @@ SMOL-TASKS contains 1,024 frozen items across 18 tasks: 15 authored multi-senten
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.92\textwidth]{figures/fig1_surprisal_spike.pdf}
-  \caption{\textbf{Token-level surprisal-spike and blind anomaly-detector audit (SmolLM2-360M, 1K archive).} \textbf{A:} Token-by-token NLL on the median representative item when inserting a RULER synthetic passkey (red) versus a SMOL-TASKS natural prose clue (blue) at the same offset. \textbf{B:} Token-level zoom inside the RULER passkey window. \textbf{C:} Excess peak token NLL over the 2026 filler baseline across 24 items: RULER spikes $8.3\times$ higher than SMOL-TASKS, which stays within filler noise. \textbf{D:} A query-free surprisal detector localizes RULER needles at $\text{AUROC}=0.871$ versus $0.591$ on SMOL-TASKS.}
+  \includegraphics[width=\textwidth]{figures/fig1_surprisal_spike.pdf}
+  \caption{\textbf{Document-level surprisal-spike and blind anomaly-detector audit (SmolLM2-360M, 1K archive, 24 items).} \textbf{A:} Mean peak token NLL ($\pm$ SE) across all 11 documents in the archive, with the needle inserted at Doc~6. RULER's synthetic passkey (red) spikes sharply above surrounding prose, while SMOL-TASKS' natural clue (blue) stays inside the 2026 filler band. \textbf{B:} Excess peak surprisal over the filler baseline ($8.3\times$ higher for RULER). \textbf{C:} A query-free surprisal detector localizes RULER needles reliably ($\text{AUROC}=0.871$) while remaining near chance on SMOL-TASKS ($0.591$).}
   \label{fig:surprisal}
 \end{figure*}
 
@@ -93,7 +93,7 @@ For prompt $x$ and candidate continuations $c_0, c_1, \dots, c_{k-1}$ ($c_0$ gol
 Before comparing models, we verify that SMOL-TASKS blocks the two main shortcuts that distort prior suites: statistical needle spikes and premise-free guessing.
 
 \paragraph{Surprisal Spikes vs.\ RULER Passkeys.}
-Figure~\ref{fig:surprisal} inserts a SMOL-TASKS indirect-retrieval clue and a RULER synthetic passkey at the exact same slot inside a 1K archive of distinct 2026 documents across 24 items (SmolLM2-360M). In the token trace, every token of the SMOL-TASKS clue stays below the normal prose ceiling, whereas RULER's synthetic passkey punches well above it. Averaged across 24 items, SMOL-TASKS sits within filler noise while RULER produces an $8.3\times$ larger excess peak. A blind query-free detector that ranks segments solely by maximum token NLL therefore finds RULER needles reliably, while performing near random chance on SMOL-TASKS.
+Figure~\ref{fig:surprisal} inserts a SMOL-TASKS indirect-retrieval clue and a RULER synthetic passkey at the exact same slot (Doc~6) inside an 11-document archive of distinct 2026 prose across 24 items (SmolLM2-360M). Across the 11 positions, SMOL-TASKS sits flat inside the normal prose filler band, whereas RULER produces an unmistakable spike $8.3\times$ larger in excess peak surprisal. A blind query-free detector that ranks segments solely by maximum token NLL therefore finds RULER needles reliably, while performing near random chance on SMOL-TASKS.
 
 \paragraph{Premise-Ablated Audit vs.\ Legacy Benchmarks.}
 Figure~\ref{fig:ablated} compares Qwen3-0.6B-Base on the closing sentence alone against the full prompt across all 15 multi-sentence tasks. Without premises, every single task stays at or below chance, proving that models cannot guess answers from closing-sentence phrasing. Restoring the premises unlocks large gains on indirect retrieval, reversal, negation retraction, and transitive ordering.

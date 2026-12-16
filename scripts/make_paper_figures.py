@@ -65,80 +65,68 @@ def _save(fig: plt.Figure, stem: str) -> None:
 def make_fig1_surprisal() -> None:
     d = json.load(open(DDIR / "surprisal_detailed.json"))
     summ = d["summary"]
-    tr_s = d["trace"]["smol"]
-    tr_r = d["trace"]["ruler_pk"]
+    prof = d["doc_profile_24"]
 
-    fig = plt.figure(figsize=(11.8, 5.4))
-    gs = fig.add_gridspec(2, 2, width_ratios=[1.65, 1.0], height_ratios=[1.15, 1.0], hspace=0.42, wspace=0.28)
-    ax_top = fig.add_subplot(gs[0, 0])
-    ax_zoom = fig.add_subplot(gs[1, 0])
+    fig = plt.figure(figsize=(12.6, 3.7))
+    gs = fig.add_gridspec(1, 3, width_ratios=[2.05, 0.95, 0.95], wspace=0.28)
+    ax_prof = fig.add_subplot(gs[0, 0])
     ax_max = fig.add_subplot(gs[0, 1])
-    ax_auc = fig.add_subplot(gs[1, 1])
+    ax_auc = fig.add_subplot(gs[0, 2])
 
-    # Panel A: Full ~1,000-token NLL trace (RULER passkey vs SMOL-TASKS clue at exact same offset)
-    n_r = np.array(tr_r["nlls"])
-    n_s = np.array(tr_s["nlls"])
-    a_r, b_r = tr_r["ins_span"]
-    a_s, b_s = tr_s["ins_span"]
-    # Plot background filler in warm neutral, then overlay inserted spans
-    ax_top.plot(np.arange(len(n_r)), n_r, color="#cbc7be", lw=0.75, alpha=0.85, zorder=1)
-    ax_top.axvspan(a_r, b_r, color="#f0d8d5", alpha=0.65, zorder=0)
-    ax_top.plot(np.arange(a_r, b_r), n_r[a_r:b_r], color=RED, lw=1.6, zorder=3)
-    # Skip the leading `\n\n---\n\n` archive separator tokens (3 tokens) when plotting clue interior
-    s0 = a_s + 3
-    s_len = min(len(n_s) - s0, b_s - s0)
-    ax_top.plot(np.arange(a_r + 3, a_r + 3 + s_len), n_s[s0:s0 + s_len], color=BLUE, lw=1.2, alpha=0.9, zorder=2)
+    # Panel A: 11-Document Peak Surprisal Profile across all 24 items (Doc 6 = inserted needle)
+    docs = np.arange(1, 12)
+    smol_m = np.array(prof["smol_mean"])
+    smol_se = np.array(prof["smol_se"])
+    ruler_m = np.array(prof["ruler_mean"])
+    ruler_se = np.array(prof["ruler_se"])
+    filler_idx = [i for i in range(11) if i != 5]
+    filler_lo = float(np.min(smol_m[filler_idx]))
+    filler_hi = float(np.max(smol_m[filler_idx]))
+    f_ref = float(summ["filler"]["max_mean"])
 
-    peak_idx = a_r + int(np.argmax(n_r[a_r:b_r]))
-    peak_val = float(n_r[peak_idx])
-    smol_peak_rel = int(np.argmax(n_s[s0:s0 + s_len]))
-    smol_peak = float(n_s[s0 + smol_peak_rel])
-    ax_top.scatter([peak_idx], [peak_val], color=RED, s=36, zorder=4)
-    ax_top.annotate(
-        f"RULER passkey spike ({peak_val:.1f} nats)",
-        xy=(peak_idx, peak_val), xytext=(peak_idx + 145, 15.3),
-        color=RED, fontsize=8.8, fontweight="bold",
-        arrowprops=dict(arrowstyle="-", color=RED, lw=1.0),
+    # Shaded normal filler band + highlighted Doc 6 insertion slot
+    ax_prof.axhspan(filler_lo, filler_hi, color="#e8e4da", alpha=0.55, zorder=0)
+    ax_prof.axhline(f_ref, color=QUIET, ls="--", lw=1.0, alpha=0.8, zorder=1)
+    ax_prof.axvspan(5.55, 6.45, color="#f2dbd8", alpha=0.55, zorder=0)
+
+    # Plot RULER first, then SMOL-TASKS on top at filler slots so both are crisp
+    ax_prof.errorbar(
+        docs, ruler_m, yerr=ruler_se, color=RED, lw=2.0, marker="o", ms=5.5,
+        capsize=2.5, elinewidth=1.0, zorder=3, label="RULER passkey",
     )
-    ax_top.annotate(
-        f"SMOL-TASKS clue max ({smol_peak:.1f} nats)",
-        xy=(a_r + 3 + smol_peak_rel, smol_peak),
-        xytext=(540, 11.2),
-        color=BLUE, fontsize=8.6, fontweight="bold",
+    ax_prof.errorbar(
+        docs, smol_m, yerr=smol_se, color=BLUE, lw=2.0, marker="s", ms=5.2,
+        capsize=2.5, elinewidth=1.0, zorder=4, label="SMOL-TASKS clue",
+    )
+
+    # Direct annotations (no legend box needed, zero overlap with error bars)
+    ax_prof.annotate(
+        f"RULER passkey\n{ruler_m[5]:.2f} ± {ruler_se[5]:.2f} nats",
+        xy=(6.05, ruler_m[5]), xytext=(7.15, 14.65),
+        color=RED, fontsize=8.4, fontweight="bold", va="center",
+        arrowprops=dict(arrowstyle="-", color=RED, lw=1.1),
+    )
+    ax_prof.annotate(
+        f"SMOL-TASKS clue\n{smol_m[5]:.2f} ± {smol_se[5]:.2f} nats (inside filler)",
+        xy=(6.0, smol_m[5] - smol_se[5] - 0.05), xytext=(6.65, 10.72),
+        color=BLUE, fontsize=8.1, fontweight="bold", va="center",
         bbox=dict(facecolor=BG, edgecolor="none", pad=1.0),
-        arrowprops=dict(arrowstyle="-", color=BLUE, lw=1.0),
+        arrowprops=dict(arrowstyle="-", color=BLUE, lw=1.1, connectionstyle="arc3,rad=-0.18"),
     )
-    ax_top.axhline(13.0, color=QUIET, ls="--", lw=1.0, alpha=0.7, zorder=1)
-    ax_top.text(20, 13.3, "Normal prose ceiling (~13 nats)", fontsize=7.9, style="italic", color=QUIET)
-    ax_top.set_title("A. Token-by-Token NLL Trace Across 1K Real-Prose Archive (SmolLM2-360M)", loc="left", fontsize=9.8, fontweight="bold", pad=8)
-    ax_top.set_ylabel("Token NLL (nats)", fontsize=9.0)
-    ax_top.set_xlabel("Token offset in 1K archive (inserted needle window shaded)", fontsize=8.6, style="italic")
-    ax_top.set_ylim(0, 16.8)
-    ax_top.grid(axis="y", color=GRID, lw=0.7)
+    ax_prof.text(
+        11.25, filler_hi + 0.16, f"2026 prose filler band (mean {f_ref:.2f})",
+        fontsize=7.8, style="italic", color=QUIET, ha="right",
+    )
+    ax_prof.set_xticks(docs)
+    ax_prof.set_xticklabels([str(i) if i != 6 else "6\n(Needle)" for i in docs], fontsize=8.4)
+    ax_prof.set_ylabel("Document Peak NLL (nats)", fontsize=9.2)
+    ax_prof.set_xlabel("Archive document position (11 docs, 24-item mean ± SE)", fontsize=8.6, style="italic")
+    ax_prof.set_title("A. Peak Surprisal Across Archive Documents", loc="left", fontsize=9.8, fontweight="bold", pad=8)
+    ax_prof.set_xlim(0.55, 11.45)
+    ax_prof.set_ylim(10.15, 15.55)
+    ax_prof.grid(axis="y", color=GRID, lw=0.7)
 
-    # Panel B: Token-level zoom inside the RULER passkey window vs SMOL-TASKS top tokens
-    r_toks = tr_r["ins_tokens"]
-    r_vals = tr_r["ins_nlls"]
-    # Keep non-whitespace-only tokens for crisp labeling
-    clean_r = [(t.replace("\n", "\\n").strip() or "␣", v) for t, v in zip(r_toks, r_vals) if t.strip() and t.strip() != "---"][:20]
-    rx = np.arange(len(clean_r))
-    rv = [v for _, v in clean_r]
-    rl = [t for t, _ in clean_r]
-    bar_cols = [RED if v >= 12.0 else RED_FILL for v in rv]
-    ax_zoom.bar(rx, rv, color=bar_cols, width=0.72)
-    ax_zoom.axhline(summ["filler"]["max_mean"], color=QUIET, ls="--", lw=1.1)
-    ax_zoom.text(0.1, summ["filler"]["max_mean"] - 1.05, f"Filler max ({summ['filler']['max_mean']:.2f} nats)", fontsize=8.0, style="italic", color=QUIET)
-    ax_zoom.axhline(summ["smol"]["max_mean"], color=BLUE, ls=":", lw=1.3)
-    ax_zoom.text(len(clean_r) - 0.3, summ["smol"]["max_mean"] + 0.4, f"SMOL-TASKS max ({summ['smol']['max_mean']:.2f})", ha="right", fontsize=8.0, fontweight="bold", color=BLUE)
-    ax_zoom.set_xticks(rx)
-    ax_zoom.set_xticklabels(rl, rotation=42, ha="right", fontsize=7.6)
-    ax_zoom.set_ylabel("Token NLL (nats)", fontsize=9.0)
-    ax_zoom.set_title("B. Zoom: Token-Level NLL Inside Inserted RULER Passkey", loc="left", fontsize=9.8, fontweight="bold", pad=8)
-    ax_zoom.set_ylim(0, 16.5)
-    ax_zoom.grid(axis="y", color=GRID, lw=0.7)
-
-    # Panel C1 (Top-Right): Excess Peak Surprisal Above 2026 Filler Baseline (zero-based, 8.3x contrast)
-    f_ref = summ["filler"]["max_mean"]
+    # Panel B: Excess Peak Surprisal Above 2026 Filler Baseline (zero-based, 8.3x contrast)
     cats = ["SMOL-TASKS\n(natural clue)", "RULER\n(passkey)"]
     deltas = [summ["smol"]["max_mean"] - f_ref, summ["ruler_pk"]["max_mean"] - f_ref]
     ses = [summ["smol"]["max_se"], summ["ruler_pk"]["max_se"]]
@@ -146,26 +134,27 @@ def make_fig1_surprisal() -> None:
     cx = np.arange(len(cats))
     ax_max.axhline(0.0, color=QUIET, lw=1.0)
     bars = ax_max.bar(cx, deltas, yerr=ses, capsize=3.5, color=cols, width=0.52, error_kw=dict(ecolor=INK, lw=1.1))
-    labels = [f"+{deltas[0]:.2f} nats\n(within filler noise)", f"+{deltas[1]:.2f} nats\n(8.3x outlier)"]
-    for bar, v, se, lb, col in zip(bars, deltas, ses, labels, [BLUE, RED]):
-        ax_max.text(bar.get_x() + bar.get_width() / 2, v + se + 0.12, lb, ha="center", va="bottom", fontsize=8.3, fontweight="bold", color=col)
-    ax_max.set_xticks(cx); ax_max.set_xticklabels(cats, fontsize=8.5)
-    ax_max.set_ylabel("Excess peak NLL over filler (nats)", fontsize=8.8)
-    ax_max.set_title("C. Excess Peak Surprisal (24 Items)", loc="left", fontsize=9.8, fontweight="bold", pad=8)
-    ax_max.set_ylim(-0.2, 3.35)
+    labels = [f"+{deltas[0]:.2f} nats\n(filler noise)", f"+{deltas[1]:.2f} nats\n(8.3x higher)"]
+    for bar, v, se, lb, col in zip(bars, deltas, ses, labels, cols):
+        ax_max.text(bar.get_x() + bar.get_width() / 2, v + se + 0.10, lb, ha="center", va="bottom", fontsize=8.2, fontweight="bold", color=col)
+    ax_max.set_xticks(cx)
+    ax_max.set_xticklabels(cats, fontsize=8.4)
+    ax_max.set_ylabel("Excess Peak NLL (nats)", fontsize=9.0)
+    ax_max.set_title("B. Excess Over Filler", loc="left", fontsize=9.8, fontweight="bold", pad=8)
+    ax_max.set_ylim(-0.15, 3.25)
     ax_max.grid(axis="y", color=GRID, lw=0.7)
 
-    # Panel C2 (Bottom-Right): Blind Surprisal-Detector AUROC (No Query!)
-    acats = ["SMOL-TASKS\n(natural clue)", "RULER\n(passkey)"]
+    # Panel C: Blind Surprisal-Detector AUROC (No Query!)
     avals = [summ["smol"]["auroc_max"], summ["ruler_pk"]["auroc_max"]]
-    ax_auc.axhline(0.50, color=QUIET, ls="--", lw=1.2)
-    ax_auc.text(0.50, 0.515, "Random (0.50)", ha="center", fontsize=8.0, style="italic", color=QUIET, bbox=dict(facecolor=BG, edgecolor="none", pad=1.0))
-    abars = ax_auc.bar([0, 1], avals, color=[BLUE, RED], width=0.52)
-    for bar, v, col in zip(abars, avals, [BLUE, RED]):
-        ax_auc.text(bar.get_x() + bar.get_width() / 2, v + 0.025, f"{v:.3f}", ha="center", va="bottom", fontsize=9.5, fontweight="bold", color=col)
-    ax_auc.set_xticks([0, 1]); ax_auc.set_xticklabels(acats, fontsize=8.6)
+    ax_auc.axhline(0.50, color=QUIET, ls="--", lw=1.1)
+    ax_auc.text(0.50, 0.515, "Chance (0.50)", ha="center", fontsize=7.9, style="italic", color=QUIET, bbox=dict(facecolor=BG, edgecolor="none", pad=1.0))
+    abars = ax_auc.bar(cx, avals, color=cols, width=0.52)
+    for bar, v, col in zip(abars, avals, cols):
+        ax_auc.text(bar.get_x() + bar.get_width() / 2, v + 0.022, f"{v:.3f}", ha="center", va="bottom", fontsize=9.2, fontweight="bold", color=col)
+    ax_auc.set_xticks(cx)
+    ax_auc.set_xticklabels(cats, fontsize=8.4)
     ax_auc.set_ylabel("Blind Detector AUROC", fontsize=9.0)
-    ax_auc.set_title("D. Query-Free Needle Localization by Surprisal", loc="left", fontsize=9.8, fontweight="bold", pad=8)
+    ax_auc.set_title("C. Query-Free Localization", loc="left", fontsize=9.8, fontweight="bold", pad=8)
     ax_auc.set_ylim(0.35, 1.02)
     ax_auc.grid(axis="y", color=GRID, lw=0.7)
 
