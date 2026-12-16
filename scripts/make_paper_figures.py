@@ -415,8 +415,149 @@ def make_fig5_scaling_and_redundancy() -> None:
     _save(fig, "fig5_scaling_and_redundancy")
 
 
+def make_fig0_pipeline() -> None:
+    """Crisp 4-stage vector schematic of the SMOL-TASKS construction, audit, weaving, and scoring pipeline."""
+    from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Rectangle
+
+    fig, ax = plt.subplots(figsize=(12.6, 3.45))
+    ax.set_xlim(0, 12.6)
+    ax.set_ylim(0, 3.45)
+    ax.axis("off")
+
+    CARD_BG = "#ffffff"
+    CARD_Y = 0.55
+    CARD_H = 2.68
+    xs = [0.15, 3.28, 6.45, 9.58]
+    ws = [2.78, 2.82, 2.78, 2.87]
+    accents = [QUIET, BLUE, OCHRE, GREEN]
+    fills = ["#efede8", "#eaf0f6", "#f7f0e2", "#e8f2ea"]
+    titles = [
+        "1. Verified Scaffold",
+        "2. Prose & 9-Point Gate",
+        "3. 2026 Archive Weaving",
+        "4. Zero-Format Scoring",
+    ]
+    subtitles = [
+        "Seeded logical graph",
+        "Natural vignette (no templates)",
+        "Short to 4M (1K · 4K · 16K · 4M)",
+        "Pure continuation log-probs",
+    ]
+
+    for x, w, acc, fl, ttl, sub in zip(xs, ws, accents, fills, titles, subtitles):
+        # Main card
+        ax.add_patch(FancyBboxPatch(
+            (x, CARD_Y), w, CARD_H,
+            boxstyle="round,pad=0.04,rounding_size=0.10",
+            facecolor=CARD_BG, edgecolor=acc, linewidth=1.25, zorder=2,
+        ))
+        # Header tint band
+        ax.add_patch(FancyBboxPatch(
+            (x, CARD_Y + CARD_H - 0.58), w, 0.58,
+            boxstyle="round,pad=0.04,rounding_size=0.10",
+            facecolor=fl, edgecolor="none", zorder=2.5,
+        ))
+        # Crisp divider under header
+        ax.plot([x - 0.02, x + w + 0.02], [CARD_Y + CARD_H - 0.58, CARD_Y + CARD_H - 0.58], color=acc, lw=0.8, alpha=0.55, zorder=3)
+        ax.text(x + 0.14, CARD_Y + CARD_H - 0.21, ttl, fontsize=9.6, fontweight="bold", color=INK, va="center", zorder=4)
+        ax.text(x + 0.14, CARD_Y + CARD_H - 0.44, sub, fontsize=7.9, style="italic", color=QUIET, va="center", zorder=4)
+
+    # Connecting arrows between stages
+    for i in range(3):
+        x0 = xs[i] + ws[i] + 0.06
+        x1 = xs[i + 1] - 0.06
+        ym = CARD_Y + CARD_H * 0.52
+        ax.add_patch(FancyArrowPatch(
+            (x0, ym), (x1, ym),
+            arrowstyle="-|>,head_length=6,head_width=3.8",
+            color=QUIET, lw=1.4, zorder=5,
+        ))
+
+    # ── Stage 1 Content: Concrete Verified Graph Example ──
+    x1 = xs[0] + 0.14
+    ax.text(x1, 2.38, "Candidates:", fontsize=8.0, fontweight="bold", color=QUIET, zorder=4)
+    ax.text(x1 + 0.92, 2.38, "{Peru, Kenya, Brazil}", fontsize=8.0, color=INK, zorder=4)
+    # Mini constraint pills
+    rows_s1 = [
+        ("Kenya", "eliminated (2×)", RED),
+        ("Brazil", "eliminated (2×)", RED),
+        ("Peru", "neutral status (2×)", GREEN),
+    ]
+    for ri, (ent, desc, col) in enumerate(rows_s1):
+        ry = 2.02 - ri * 0.34
+        ax.add_patch(FancyBboxPatch((x1, ry - 0.11), 0.62, 0.23, boxstyle="round,pad=0.02,rounding_size=0.05", facecolor=BG, edgecolor=col, lw=0.9, zorder=3))
+        ax.text(x1 + 0.31, ry, ent, fontsize=7.7, fontweight="bold", color=col, ha="center", va="center", zorder=4)
+        ax.text(x1 + 0.72, ry, desc, fontsize=7.8, color=INK, va="center", zorder=4)
+    ax.text(x1, 0.84, "Independent simulator & graph\ntracer verify exact ground truth", fontsize=7.6, style="italic", color=QUIET, va="center", zorder=4)
+
+    # ── Stage 2 Content: Vignette + 9-Point Gate + Rewrite Loop ──
+    x2 = xs[1] + 0.14
+    ax.add_patch(FancyBboxPatch((x2 - 0.03, 1.72), ws[1] - 0.22, 0.80, boxstyle="round,pad=0.03,rounding_size=0.06", facecolor=BG, edgecolor=NEUTRAL, lw=0.8, zorder=3))
+    ax.text(x2 + 0.05, 2.13, "\"Three shipments left port...\nKenya was held; Brazil rerouted;\nPeru cleared early. The last\ncrate is bound for ____\"", fontsize=7.55, color=INK, va="center", linespacing=1.28, zorder=4)
+    checks = [
+        ("• 100% symmetry", "• 0% count leak"),
+        ("• 4-g div ≥ 0.985", "• Ablated ≤ chance"),
+    ]
+    for ci, (c_left, c_right) in enumerate(checks):
+        cy = 1.40 - ci * 0.30
+        ax.text(x2, cy, c_left, fontsize=7.6, fontweight="bold", color=BLUE, va="center", zorder=4)
+        ax.text(x2 + 1.32, cy, c_right, fontsize=7.6, fontweight="bold", color=BLUE, va="center", zorder=4)
+    ax.text(x2, 0.77, "Automated 9-point audit before freeze", fontsize=7.5, style="italic", color=QUIET, va="center", zorder=4)
+
+    # Subtle Fail -> Rewrite feedback arc underneath Stage 2
+    ax.add_patch(FancyArrowPatch(
+        (xs[1] + ws[1] * 0.72, CARD_Y - 0.05),
+        (xs[1] + ws[1] * 0.22, CARD_Y - 0.05),
+        connectionstyle="arc3,rad=-0.22",
+        arrowstyle="-|>,head_length=5,head_width=3.2",
+        color=RED, lw=1.15, ls="--", zorder=5,
+    ))
+    ax.text(xs[1] + ws[1] * 0.47, 0.15, "If any gate fails: reject and rewrite", fontsize=7.6, fontweight="bold", color=RED, ha="center", va="center", zorder=5)
+
+    # ── Stage 3 Content: Visual Document Archive Strip ──
+    x3 = xs[2] + 0.14
+    ax.text(x3, 2.38, "Post-cutoff 2026 Wikipedia & arXiv:", fontsize=7.8, fontweight="bold", color=INK, zorder=4)
+    # Mini document blocks
+    doc_specs = [("Doc 1", NEUTRAL, QUIET), ("Doc 2", NEUTRAL, QUIET), ("...", BG, QUIET), ("Clue", BLUE_FILL, BLUE), ("...", BG, QUIET), ("Doc N", NEUTRAL, QUIET)]
+    dx = x3
+    for d_lbl, d_bg, d_ec in doc_specs:
+        dw = 0.36 if d_lbl != "..." else 0.24
+        if d_lbl == "...":
+            ax.text(dx + dw / 2, 1.97, "···", fontsize=9.0, color=QUIET, ha="center", va="center", zorder=4)
+        else:
+            ax.add_patch(FancyBboxPatch((dx, 1.77), dw, 0.40, boxstyle="round,pad=0.01,rounding_size=0.04", facecolor=d_bg, edgecolor=d_ec, lw=0.95, zorder=3))
+            ax.text(dx + dw / 2, 1.97, d_lbl, fontsize=6.9, fontweight="bold" if d_lbl == "Clue" else "normal", color=d_ec if d_lbl == "Clue" else INK, ha="center", va="center", zorder=4)
+        dx += dw + 0.06
+    ax.text(x3, 1.44, "4 depth regimes:", fontsize=7.7, fontweight="bold", color=OCHRE, zorder=4)
+    ax.text(x3, 1.19, "uniform · middle · early · Dirichlet", fontsize=7.6, color=INK, zorder=4)
+    ax.text(x3, 0.84, "Random prefix (never at token 0)\nZero surprisal spike vs. filler", fontsize=7.5, style="italic", color=QUIET, va="center", zorder=4)
+
+    # ── Stage 4 Content: Mini Continuation Probability Bars + 4 Metrics ──
+    x4 = xs[3] + 0.14
+    ax.text(x4, 2.38, r"Exact $\ell_i = \log P_\theta(c_i \mid x)$:", fontsize=8.0, fontweight="bold", color=INK, zorder=4)
+    bar_specs = [
+        ("Peru (gold)", 0.72, GREEN),
+        ("Kenya", 0.17, NEUTRAL),
+        ("Brazil", 0.11, NEUTRAL),
+    ]
+    for bi, (blbl, bval, bcol) in enumerate(bar_specs):
+        by = 2.02 - bi * 0.32
+        ax.text(x4, by, blbl, fontsize=7.7, fontweight="bold" if bi == 0 else "normal", color=GREEN if bi == 0 else QUIET, va="center", zorder=4)
+        bx0 = x4 + 0.92
+        bmax = 1.55
+        ax.add_patch(Rectangle((bx0, by - 0.09), bmax, 0.18, facecolor=GRID, edgecolor="none", zorder=2.8))
+        ax.add_patch(Rectangle((bx0, by - 0.09), bmax * bval, 0.18, facecolor=bcol, edgecolor="none", zorder=3.2))
+        ax.text(bx0 + bmax * bval + 0.06, by, f"{int(bval*100)}%", fontsize=7.5, fontweight="bold" if bi == 0 else "normal", color=GREEN if bi == 0 else QUIET, va="center", zorder=4)
+
+    ax.text(x4, 1.04, "4 complementary metrics:", fontsize=7.7, fontweight="bold", color=GREEN, zorder=4)
+    ax.text(x4, 0.78, "Prob Mass · Choice · Greedy · BPB", fontsize=7.6, color=INK, zorder=4)
+
+    _save(fig, "fig0_pipeline")
+
+
 if __name__ == "__main__":
-    print("Generating all 5 paper figures...")
+    print("Generating all 6 paper figures...")
+    make_fig0_pipeline()
     make_fig1_surprisal()
     make_fig2_premise_ablated()
     make_fig3_correlations()

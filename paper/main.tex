@@ -54,13 +54,13 @@ Early needle-in-a-haystack tests checked whether models could copy a single out-
 SMOL-TASKS combines these threads for zero-format base models. It pairs indirect retrieval, multi-premise elimination, explicit negation~\citep{zhou2026negation}, and bidirectional reversal~\citep{berglund2024reversal} inside shortcut-audited natural prose, and weaves those same passages into post-cutoff 2026 documents without introducing surprisal spikes.
 
 \section{How SMOL-TASKS Is Built}
-SMOL-TASKS contains 1,024 frozen items across 18 tasks: 15 authored multi-sentence reasoning tasks (16--64 items each) and 3 single-sentence world-knowledge and pattern baselines (128 items each). Every item reads like an ordinary English passage that stops mid-sentence right before a target word or short phrase, paired with $k-1$ same-category distractors ($k \in \{2, 3, 4\}$).
+SMOL-TASKS contains 1,024 frozen items across 18 tasks: 15 authored multi-sentence reasoning tasks (16--64 items each) and 3 single-sentence world-knowledge and pattern baselines (128 items each). Every item reads like an ordinary English passage that stops mid-sentence right before a target word or short phrase, paired with $k-1$ same-category distractors ($k \in \{2, 3, 4\}$). Figure~\ref{fig:pipeline} illustrates the end-to-end construction, audit, weaving, and scoring pipeline.
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig1_surprisal_spike.pdf}
-  \caption{\textbf{Aligned surprisal seismograph and blind anomaly-detector audit (SmolLM2-360M, 1K archive, 24 items).} \textbf{A:} Raw token-level NLL (gray) overlaid with the 24-item 16-token sliding-max envelope ($\pm$ SE) aligned to the inserted needle at offset 0. RULER's synthetic passkey (red) erupts to $14.73$ nats, whereas SMOL-TASKS' natural clue (blue) blends smoothly into the surrounding prose envelope. \textbf{B:} Per-item excess peak surprisal over the 2026 filler baseline ($+0.29$ vs.\ $+2.42$ nats, $8.3\times$ higher). \textbf{C:} Empirical ROC curves for a query-free surprisal detector ($\text{AUROC}=0.871$ on RULER vs.\ $0.598$ on SMOL-TASKS).}
-  \label{fig:surprisal}
+  \includegraphics[width=\textwidth]{figures/fig0_pipeline.pdf}
+  \caption{\textbf{End-to-end SMOL-TASKS construction, shortcut-audit, archive-weaving, and scoring pipeline.} Every multi-sentence item begins as a seeded, simulator-verified logical scaffold (1), is authored into plain natural prose and screened by an automated 9-point gate with a reject-and-rewrite loop (2), is optionally woven into post-cutoff 2026 Wikipedia and arXiv documents up to 4M tokens without introducing surprisal spikes (3), and is scored directly via zero-format continuation log-probabilities across four complementary metrics (4).}
+  \label{fig:pipeline}
 \end{figure*}
 
 \paragraph{Task Families and Targeted Failure Modes.}
@@ -87,9 +87,9 @@ For prompt $x$ and candidate continuations $c_0, c_1, \dots, c_{k-1}$ ($c_0$ gol
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.86\textwidth]{figures/fig2_premise_ablated.pdf}
-  \caption{\textbf{Premise-ablated leak audit (Qwen3-0.6B-Base).} Removing all premises and scoring only the closing sentence (red) leaves every multi-sentence task at or below task chance (dashed ticks). Restoring the premises (blue) unlocks large gains on indirect retrieval, reversal, and negation retraction.}
-  \label{fig:ablated}
+  \includegraphics[width=\textwidth]{figures/fig1_surprisal_spike.pdf}
+  \caption{\textbf{Aligned surprisal seismograph and blind anomaly-detector audit (SmolLM2-360M, 1K archive, 24 items).} \textbf{A:} Raw token-level NLL (gray) overlaid with the 24-item 16-token sliding-max envelope ($\pm$ SE) aligned to the inserted needle at offset 0. RULER's synthetic passkey (red) erupts to $14.73$ nats, whereas SMOL-TASKS' natural clue (blue) blends smoothly into the surrounding prose envelope. \textbf{B:} Per-item excess peak surprisal over the 2026 filler baseline ($+0.29$ vs.\ $+2.42$ nats, $8.3\times$ higher). \textbf{C:} Empirical ROC curves for a query-free surprisal detector ($\text{AUROC}=0.871$ on RULER vs.\ $0.598$ on SMOL-TASKS).}
+  \label{fig:surprisal}
 \end{figure*}
 
 \section{Shortcut, Surprisal, and Leakage Audits}
@@ -97,6 +97,13 @@ Before comparing models, we verify that SMOL-TASKS blocks the two shortcuts that
 
 \paragraph{Surprisal Spikes vs.\ RULER Passkeys.}
 Figure~\ref{fig:surprisal} inserts a SMOL-TASKS indirect-retrieval clue and a RULER synthetic passkey at the exact same slot inside an 11-document archive of distinct 2026 prose across 24 items (SmolLM2-360M). In the aligned token seismograph around offset 0 (Figure~\ref{fig:surprisal}A), SMOL-TASKS blends smoothly into the surrounding prose envelope, whereas RULER's synthetic passkey erupts cleanly above the filler ceiling. Across all 24 items, SMOL-TASKS stays within filler noise while RULER produces an $8.3\times$ larger excess peak (Figure~\ref{fig:surprisal}B). Consequently, a blind query-free detector that ranks segments solely by peak token NLL localizes RULER needles reliably, yet performs near chance on SMOL-TASKS (Figure~\ref{fig:surprisal}C).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig2_premise_ablated.pdf}
+  \caption{\textbf{Premise-ablated leak audit (Qwen3-0.6B-Base).} Removing all premises and scoring only the closing sentence (red) leaves every multi-sentence task at or below task chance (dashed ticks). Restoring the premises (blue) unlocks large gains on indirect retrieval, reversal, and negation retraction.}
+  \label{fig:ablated}
+\end{figure*}
 
 \paragraph{Premise-Ablated Audit vs.\ Legacy Benchmarks.}
 Blocking statistical spikes in long context does not help if models can guess the answer from the closing sentence alone. Figure~\ref{fig:ablated} therefore compares Qwen3-0.6B-Base on the closing sentence by itself against the full prompt across all 15 multi-sentence tasks. Without premises, every task stays at or below chance, confirming that closing-sentence phrasing carries no hidden signal. Restoring the premises unlocks large gains on indirect retrieval, reversal, negation retraction, and transitive ordering.
