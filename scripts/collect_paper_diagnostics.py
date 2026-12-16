@@ -158,7 +158,7 @@ def collect_premise_ablated(model_id: str) -> Dict:
             exps = [math.exp(x - m) for x in lps]
             pms.append(exps[0] / sum(exps))
             chs.append(1.0 if lps[0] == max(lps) else 0.0)
-        chance = 1.0 / (1 + len(rows[0]["distractors"]))
+        chance = sum(1.0 / (1 + len(r["distractors"])) for r in rows) / len(rows)
         report[name] = {
             "n": len(rows),
             "chance": round(chance, 4),

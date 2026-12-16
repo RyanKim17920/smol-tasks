@@ -1,0 +1,110 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{bisk2020piqa}
+\citation{zellers2019hellaswag}
+\citation{clark2018arc}
+\citation{sakaguchi2020winogrande}
+\citation{gu2024olmes}
+\citation{gururangan2018annotation,poliak2018hypothesis}
+\citation{bisk2020piqa}
+\citation{zellers2019hellaswag}
+\citation{sakaguchi2020winogrande}
+\citation{clark2018arc}
+\citation{clark2019boolq}
+\citation{mihaylov2018openbookqa}
+\citation{liang2022helm}
+\citation{li2024dclm}
+\citation{gu2024olmes}
+\citation{wang2024mmlupro}
+\citation{wei2024simpleqa}
+\citation{white2024livebench}
+\citation{mirzadeh2024gsmsymbolic}
+\citation{gururangan2018annotation,poliak2018hypothesis,hernandez2026path}
+\citation{schaeffer2023emergent}
+\citation{zhang2024infinitebench}
+\citation{hsieh2024ruler}
+\citation{kuratov2024babilong}
+\citation{bai2024longbenchv2}
+\citation{tran2026graphniah}
+\citation{hamonangan2026srrm}
+\citation{modarressi2025nolima}
+\citation{zhou2026negation}
+\citation{berglund2024reversal}
+\citation{modarressi2025nolima}
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:pipeline}{{1}{3}{\textbf {End-to-end SMOL-TASKS construction, shortcut-audit, archive-weaving, and scoring pipeline.} Every multi-sentence item begins as a seeded, simulator-verified logical scaffold (1), is authored into plain natural prose and screened by an automated 9-point gate with a reject-and-rewrite loop (2), is optionally woven into post-cutoff 2026 Wikipedia and arXiv documents up to 4M tokens without extreme single-token surprisal spikes (3), and is scored directly via zero-format continuation log-probabilities across four metrics (4)}{figure.caption.1}{}}
+\citation{biderman2023pythia}
+\citation{radford2019gpt2}
+\citation{zhang2022opt}
+\citation{gu2023mamba}
+\citation{allal2025smollm2,penedo2024fineweb}
+\citation{amini2025lfm2}
+\citation{olmo2025two}
+\citation{gemma2025gemma3}
+\citation{yang2025qwen3}
+\newlabel{fig:surprisal}{{2}{4}{\textbf {Aligned surprisal seismograph and blind anomaly-detector audit (SmolLM2-360M, 1K archive, 24 items).} \textbf {A:} Raw token-level negative log-likelihood (NLL, gray) overlaid with the 24-item 16-token sliding-max envelope ($\pm $ standard error, SE) aligned to the inserted needle at offset 0. RULER's synthetic passkey (red) erupts to $14.73$ nats, whereas SMOL-TASKS' natural clue (blue) blends into the surrounding prose envelope. \textbf {B:} Per-item excess peak surprisal over the 2026 filler baseline ($+0.29$ vs.\ $+2.42$ nats, $8.3\times $ higher). \textbf {C:} Empirical ROC curves for a query-free peak-NLL detector ($\text {AUROC}=0.871$ on RULER vs.\ $0.598$ on SMOL-TASKS)}{figure.caption.2}{}}
+\newlabel{fig:ablated}{{3}{4}{\textbf {Premise-ablated leak audit (Qwen3-0.6B).} Removing all premises and scoring only the closing sentence (red) drops mean probability mass to 26.9\% against 33.6\% exact task chance (dashed ticks), with 11 of 15 tasks strictly below chance and the remaining 4 within $+0.4\%$ to $+4.0\%$ ($\sim 1$ SE). Restoring the premises (blue) unlocks large gains on indirect retrieval, reversal, and negation retraction}{figure.caption.3}{}}
+\citation{liu2024lost}
+\citation{hu2024minicpm}
+\citation{jordan2024muon}
+\newlabel{tab:legacy}{{1}{5}{Head-to-head context-ablated leakage on Qwen3-0.6B (legacy suites $N=128$ each; SMOL-TASKS unweighted mean across 15 multi-sentence tasks). \textbf {Full Acc} reports discrete accuracy ($\pm $ bootstrap SE); \textbf {Abl.\ Acc} and \textbf {Abl.\ PM} report context-deleted accuracy and probability mass; $\Delta \text {Acc} = \text {Abl.\ Acc} - \text {Chance}$. SMOL-TASKS full continuous PM is $41.3 \pm 1.0\%$}{table.caption.4}{}}
+\newlabel{tab:main}{{2}{6}{Main results across 18 public open-weight pretrained base models spanning 70M--4B parameters (all 18 frozen tasks at short length). \textbf {All-18}, \textbf {Online} (6 tasks), \textbf {Easy} (10 tasks), and \textbf {Chal.} (Challenge, 8 tasks) report mean normalized gold probability mass (\%; higher is better, $\uparrow $). \textbf {Choice} and \textbf {Greedy} report discrete choice accuracy and strict greedy match (\% $\uparrow $); \textbf {BPB} reports gold bits-per-byte ($\downarrow $). CC = Common Crawl}{table.caption.5}{}}
+\newlabel{fig:corr}{{4}{6}{\textbf {Online proxy fidelity and metric alignment across all 18 public models (70M--4B).} \textbf {A:} The 6-task Online tracker correlates tightly with the full 18-task suite ($r = 0.994$). \textbf {B:} Cross-metric correlation matrix showing strong alignment among probability mass, choice accuracy, greedy match, and negative gold BPB}{figure.caption.6}{}}
+\bibdata{references}
+\bibcite{amini2025lfm2}{{1}{2025}{{Amini et~al.}}{{}}}
+\bibcite{bai2024longbenchv2}{{2}{2024}{{Bai et~al.}}{{Bai, Tu, Zhang, Peng, Wang, Lv, Zheng, Xu, Chen, Qi, et~al.}}}
+\bibcite{allal2025smollm2}{{3}{2025}{{Ben~Allal et~al.}}{{Ben~Allal, Lozhkov, Bakouch, Bl{\'a}zquez, Penedo, Tunstall, Marafioti, Kydl{\'i}{\v {c}}ek, Lajar{\'i}n, Srivastav, Lochner, Fahlgren, Nguyen, Fourrier, Burtenshaw, Larcher, Zhao, Zakka, Morlon, Raffel, von Werra, and Wolf}}}
+\newlabel{fig:length}{{5}{7}{\textbf {Long-context retention and clue-depth recency profile.} \textbf {A:} Mean probability mass across four long-context reasoning tasks woven into Short through 8K tokens of real 2026 prose. \textbf {B:} Mean probability mass binned by normalized gold clue depth (0\% = start, 100\% = end) across 1K--8K prompts}{figure.caption.7}{}}
+\newlabel{fig:trajectory}{{6}{7}{\textbf {Controlled 150M WSD overtraining comparison and 70M--4B capability emergence.} \textbf {A--B:} Parameter-matched Classic Pre-LN (152.8M, tuned $\text {lr}=6\times 10^{-4}$) versus Modern 2026 Dense (152.0M) across single-trunk 20/30/40 TPP warmup--stable--decay (WSD) branches on fresh FineWeb-Edu (3.0B--6.0B tokens). Modern 2026 Dense maintains $>2\times $ token efficiency through 40 TPP and matches Pythia-160M (300B Pile tokens) at 6.0B tokens. \textbf {C:} Three-stage capability emergence across 70M--4B public base models}{figure.caption.8}{}}
+\bibcite{berglund2024reversal}{{4}{2024}{{Berglund et~al.}}{{Berglund, Tong, Kaufmann, Balesni, Stickland, Korbak, and Evans}}}
+\bibcite{biderman2023pythia}{{5}{2023}{{Biderman et~al.}}{{Biderman, Schoelkopf, Anthony, Bradley, O'Brien, Hallahan, Khan, Purohit, Prashanth, Raff, Skowron, Sutawika, and van~der Wal}}}
+\bibcite{bisk2020piqa}{{6}{2020}{{Bisk et~al.}}{{Bisk, Zellers, Le~Bras, Gao, and Choi}}}
+\bibcite{clark2019boolq}{{7}{2019}{{Clark et~al.}}{{Clark, Lee, Chang, Kwiatkowski, Collins, and Toutanova}}}
+\bibcite{clark2018arc}{{8}{2018}{{Clark et~al.}}{{Clark, Cowhey, Etzioni, Khot, Sabharwal, Schoenick, and Tafjord}}}
+\bibcite{gemma2025gemma3}{{9}{2025}{{{Gemma Team} et~al.}}{{{Gemma Team}, Kamath, Ferret, Pathak, Vieillard, Merhej, Perrin, Matejovicova, Ram{\'e}, Rivi{\`e}re, et~al.}}}
+\bibcite{gu2023mamba}{{10}{2023}{{Gu \& Dao}}{{Gu and Dao}}}
+\bibcite{gu2024olmes}{{11}{2024}{{Gu et~al.}}{{Gu, Tafjord, Kuehl, Haddad, Dodge, and Hajishirzi}}}
+\bibcite{gururangan2018annotation}{{12}{2018}{{Gururangan et~al.}}{{Gururangan, Swayamdipta, Levy, Schwartz, Bowman, and Smith}}}
+\bibcite{hamonangan2026srrm}{{13}{2026}{{Hamonangan et~al.}}{{}}}
+\bibcite{hernandez2026path}{{14}{2026}{{Hernandez et~al.}}{{}}}
+\bibcite{hsieh2024ruler}{{15}{2024}{{Hsieh et~al.}}{{Hsieh, Sun, Kriman, Acharya, Rekesh, Jia, Zhang, and Ginsburg}}}
+\bibcite{hu2024minicpm}{{16}{2024}{{Hu et~al.}}{{Hu, Tu, Han, He, Cui, Long, Zheng, Fang, Huang, Zhao, et~al.}}}
+\bibcite{jordan2024muon}{{17}{2024}{{Jordan et~al.}}{{Jordan, Jin, Boza, Jiacheng, Cecista, Newhouse, and Bernstein}}}
+\bibcite{kuratov2024babilong}{{18}{2024}{{Kuratov et~al.}}{{Kuratov, Bulatov, Anokhin, Rodkin, Sorokin, Sorokin, and Burtsev}}}
+\bibcite{li2024dclm}{{19}{2024}{{Li et~al.}}{{Li, Fang, Smyrnis, Ivgi, Jordan, Gadre, Bansal, Guha, Keh, Arora, et~al.}}}
+\bibcite{liang2022helm}{{20}{2023}{{Liang et~al.}}{{Liang, Bommasani, Lee, Tsipras, Soylu, Yasunaga, Zhang, Narayanan, Wu, Kumar, et~al.}}}
+\bibcite{liu2024lost}{{21}{2024}{{Liu et~al.}}{{Liu, Lin, Hewitt, Paranjape, Bevilacqua, Petroni, and Liang}}}
+\bibcite{mihaylov2018openbookqa}{{22}{2018}{{Mihaylov et~al.}}{{Mihaylov, Clark, Khot, and Sabharwal}}}
+\bibcite{mirzadeh2024gsmsymbolic}{{23}{2025}{{Mirzadeh et~al.}}{{Mirzadeh, Alizadeh, Shahrokhi, Tuzel, Bengio, and Farajtabar}}}
+\bibcite{modarressi2025nolima}{{24}{2025}{{Modarressi et~al.}}{{Modarressi, Deilamsalehy, Dernoncourt, Bui, Rossi, Yoon, and Sch{\"u}tze}}}
+\bibcite{penedo2024fineweb}{{25}{2024}{{Penedo et~al.}}{{Penedo, Kydl{\'i}{\v {c}}ek, Ben~Allal, Lozhkov, Mitchell, Raffel, von Werra, and Wolf}}}
+\bibcite{poliak2018hypothesis}{{26}{2018}{{Poliak et~al.}}{{Poliak, Naradowsky, Haldar, Rudinger, and Van~Durme}}}
+\bibcite{radford2019gpt2}{{27}{2019}{{Radford et~al.}}{{Radford, Wu, Child, Luan, Amodei, and Sutskever}}}
+\bibcite{sakaguchi2020winogrande}{{28}{2020}{{Sakaguchi et~al.}}{{Sakaguchi, Le~Bras, Bhagavatula, and Choi}}}
+\bibcite{schaeffer2023emergent}{{29}{2023}{{Schaeffer et~al.}}{{Schaeffer, Miranda, and Koyejo}}}
+\bibcite{olmo2025two}{{30}{2025}{{{Team OLMo} et~al.}}{{{Team OLMo}, Walsh, Soldaini, Groeneveld, Lo, Arora, Bhagia, Gu, Huang, Jordan, et~al.}}}
+\bibcite{tran2026graphniah}{{31}{2026}{{Tran et~al.}}{{}}}
+\bibcite{wang2024mmlupro}{{32}{2024}{{Wang et~al.}}{{Wang, Ma, Zhang, Ni, Chandra, Guo, Ren, Arulraj, He, Jiang, et~al.}}}
+\bibcite{wei2024simpleqa}{{33}{2024}{{Wei et~al.}}{{Wei, Nguyen, Chung, Jiao, Papay, Glaese, Schulman, and Fedus}}}
+\bibcite{white2024livebench}{{34}{2025}{{White et~al.}}{{White, Dooley, Roberts, Pal, Feuer, Jain, Shwartz-Ziv, Jain, Saifullah, Naidu, et~al.}}}
+\bibcite{yang2025qwen3}{{35}{2025}{{Yang et~al.}}{{Yang, Li, Yang, Zhang, Hui, Zheng, Yu, Gao, Huang, Lv, et~al.}}}
+\bibcite{zellers2019hellaswag}{{36}{2019}{{Zellers et~al.}}{{Zellers, Holtzman, Bisk, Farhadi, and Choi}}}
+\bibcite{zhang2022opt}{{37}{2022}{{Zhang et~al.}}{{Zhang, Roller, Goyal, Artetxe, Chen, Chen, Dewan, Diab, Li, Lin, Mihaylov, Ott, Shleifer, Shuster, Simig, Koura, Sridhar, Wang, and Zettlemoyer}}}
+\bibcite{zhang2024infinitebench}{{38}{2024}{{Zhang et~al.}}{{Zhang, Chen, Hu, Xu, Chen, Hao, Han, Thai, Wang, Liu, and Sun}}}
+\bibcite{zhou2026negation}{{39}{2026}{{Zhou et~al.}}{{}}}
+\bibstyle{icml2027}
+\newlabel{app:setup}{{A}{10}{}{appendix.A}{}}
+\newlabel{tab:tiers}{{3}{10}{Task-to-tier mapping across all 18 frozen SMOL-TASKS tasks. Note that Online (6 tasks) is a fast pretraining tracker drawn from Easy (10 tasks) and Challenge (8 tasks), while Easy and Challenge partition the full 18-task suite}{table.caption.10}{}}
+\newlabel{app:audits}{{B}{10}{}{appendix.B}{}}
+\newlabel{app:full_results}{{C}{10}{}{appendix.C}{}}
+\newlabel{tab:audit}{{4}{11}{Automated mechanical and premise-ablated audit across all 15 multi-sentence tasks. $g_{\text {in}}/d_{\text {in}}$: fraction of items with gold/all distractors present in prompt; Cnt Acc: accuracy of a mention-count-only heuristic; Pos ($g$/$d$): mean normalized position of gold vs.\ distractors; 4-g Div: cross-item 4-gram diversity; Exact Chance: $\frac {1}{N}\sum _i k_i^{-1}$; Close-Only PM: closing-sentence-only probability mass on Qwen3-0.6B}{table.caption.11}{}}
+\newlabel{fig:scaling}{{7}{11}{\textbf {Full 18-model scaling and task diversity (70M--4B).} \textbf {A:} All-18 mean probability mass across 18 public base models grouped by data era and architecture. \textbf {B:} $18 \times 18$ pairwise Pearson correlation matrix across all 18 public models (zero authored pairs $> 0.95$ within 70M--0.6B, and only 3 of 105 pairs $> 0.95$ across the full 70M--4B span)}{figure.caption.12}{}}
+\newlabel{tab:full_small}{{5}{12}{Per-task normalized gold probability mass (\%) across the 9 small base models (70M--370M) at short length. Bold denotes the top score in each row}{table.caption.13}{}}
+\newlabel{tab:full_mid}{{6}{12}{Per-task normalized gold probability mass (\%) across the 9 mid-sized base models (0.6B--4B) at short length. Bold denotes the top score in each row}{table.caption.14}{}}
+\newlabel{app:variance}{{D}{13}{}{appendix.D}{}}
+\newlabel{app:repro}{{E}{13}{}{appendix.E}{}}
+\newlabel{tab:protocol}{{7}{13}{Controlled pretraining protocol for Classic Pre-LN and Modern 2026 Dense reference runs (Section~6)}{table.caption.15}{}}
+\newlabel{app:examples}{{F}{13}{}{appendix.F}{}}
+\gdef \@abspage@last{16}

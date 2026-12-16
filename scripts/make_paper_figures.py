@@ -15,18 +15,18 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 
-ROOT = Path("/Users/ryankim/Desktop/CODING/papers/smol-tasks")
+ROOT = Path(__file__).resolve().parents[1]
 RDIR = ROOT / "results/paper_final"
 DDIR = RDIR / "diagnostics"
 FDIR = ROOT / "paper/figures"
 FDIR.mkdir(parents=True, exist_ok=True)
 
-# Editorial palette (x-post-skill / STYLE.md)
-BG = "#fbfaf7"
+# Clean publication palette (pure white native page background)
+BG = "#ffffff"
 INK = "#1a1a1a"
-QUIET = "#5f5f5f"
-NEUTRAL = "#d9d6ce"
-GRID = "#ececec"
+QUIET = "#555555"
+NEUTRAL = "#d4d2cc"
+GRID = "#ededed"
 
 BLUE = "#2d5d8c"
 BLUE_FILL = "#b9cde2"
@@ -115,9 +115,9 @@ def make_fig1_surprisal() -> None:
         arrowprops=dict(arrowstyle="-", color=BLUE, lw=1.1, connectionstyle="arc3,rad=-0.12"),
     )
     ax_sig.text(
-        -292, 1.0, "Raw token-level NLL (1K prose)",
-        fontsize=7.6, style="italic", color=QUIET,
-        bbox=dict(facecolor=BG, edgecolor="none", alpha=0.75, pad=0.8),
+        -290, 1.15, "Raw token-level NLL (1K prose)",
+        fontsize=7.8, style="italic", color=QUIET, zorder=8,
+        bbox=dict(facecolor=BG, edgecolor=NEUTRAL, lw=0.6, alpha=0.95, pad=2.0),
     )
     ax_sig.set_xlim(-300, 300)
     ax_sig.set_ylim(0, 16.8)
@@ -166,8 +166,9 @@ def make_fig1_surprisal() -> None:
     ax_roc.plot(sf, st, color=BLUE, lw=2.1, zorder=5)
 
     ax_roc.text(0.24, 0.89, f"RULER\nAUROC = {r_auc:.3f}", color=RED, fontsize=8.3, fontweight="bold", ha="left", va="center")
-    ax_roc.text(0.45, 0.34, f"SMOL-TASKS\nAUROC = {s_auc:.3f}", color=BLUE, fontsize=8.3, fontweight="bold", ha="left", va="center")
-    ax_roc.text(0.80, 0.72, "Chance\n(0.50)", color=QUIET, fontsize=7.5, style="italic", ha="center", va="center", rotation=42)
+    ax_roc.text(0.47, 0.28, f"SMOL-TASKS\nAUROC = {s_auc:.3f}", color=BLUE, fontsize=8.3, fontweight="bold", ha="left", va="center")
+    ax_roc.text(0.75, 0.63, "Chance (0.50)", color=QUIET, fontsize=7.6, style="italic", ha="center", va="center", rotation=42,
+                bbox=dict(facecolor=BG, edgecolor="none", alpha=0.85, pad=0.8))
     ax_roc.set_xlim(-0.02, 1.02)
     ax_roc.set_ylim(-0.02, 1.02)
     ax_roc.set_xlabel("False Positive Rate", fontsize=8.8, style="italic")
@@ -178,37 +179,63 @@ def make_fig1_surprisal() -> None:
     _save(fig, "fig1_surprisal_spike")
 
 
+TASK_PRETTY = {
+    "analogical_transfer": "Analogical Transfer",
+    "conditional_modus": "Conditional Modus",
+    "container_state": "Container State",
+    "multihop_3hop": "3-Hop Tracing",
+    "multihop_4hop": "4-Hop Tracing",
+    "multihop_6hop": "6-Hop Tracing",
+    "multihop_8hop": "8-Hop Tracing",
+    "multihop_bridge": "Multi-Hop Bridge",
+    "negation_retraction": "Negation Retraction",
+    "number_pattern": "Number Pattern",
+    "physical_affordance": "Physical Affordance",
+    "realistic_retrieval": "Realistic Retrieval",
+    "reversal_curse": "Reversal Curse",
+    "rule_induction": "Rule Induction",
+    "set_membership": "Set Membership",
+    "spatial_frame": "Spatial Frame",
+    "split_elimination": "Split Elimination",
+    "transitive_order": "Transitive Order",
+}
+
+
 def make_fig2_premise_ablated() -> None:
     abl = json.load(open(DDIR / "premise_ablated_qwen3_0.6b.json"))
     full_d = json.load(open(RDIR / "qwen3_0.6b.json"))
     full_map = {r["task_name"]: r["prob_mass"] for r in full_d["results"]}
 
-    # Sort by full_pm - close_pm (reasoning gain from premises)
     tasks = sorted(abl.keys(), key=lambda t: full_map[t] - abl[t]["close_prob_mass"])
     y = np.arange(len(tasks))
 
-    fig, ax = plt.subplots(figsize=(8.8, 5.8))
+    fig, ax = plt.subplots(figsize=(8.6, 4.75))
     for i, t in enumerate(tasks):
         c = abl[t]["chance"] * 100
         cl = abl[t]["close_prob_mass"] * 100
         fl = full_map[t] * 100
-        # Chance tick
-        ax.plot([c, c], [i - 0.28, i + 0.28], color=QUIET, lw=1.4, ls="--", zorder=1)
-        # Connecting stem
-        ax.plot([cl, fl], [i, i], color=BLUE_FILL if fl >= cl else RED_FILL, lw=3.0, zorder=2)
-        # Dots
-        ax.scatter([cl], [i], color=RED, s=52, zorder=3, label="Closing sentence only (premises removed)" if i == 0 else "")
-        ax.scatter([fl], [i], color=BLUE, s=62, zorder=4, label="Full prompt (Qwen3-0.6B-Base)" if i == 0 else "")
-        ax.text(max(cl, fl) + 1.6, i, f"{fl:.1f}%", va="center", ha="left", fontsize=8.5, fontweight="bold", color=BLUE, bbox=dict(facecolor=BG, edgecolor="none", pad=0.6))
-        ax.text(min(cl, fl) - 1.6, i, f"{cl:.1f}%", va="center", ha="right", fontsize=8.0, color=RED, bbox=dict(facecolor=BG, edgecolor="none", pad=0.6))
+        ax.plot([c, c], [i - 0.30, i + 0.30], color=QUIET, lw=1.4, ls="--", zorder=1)
+        ax.plot([cl, fl], [i, i], color=BLUE_FILL if fl >= cl else RED_FILL, lw=2.8, zorder=2)
+        # Offset dots vertically when tied (e.g., Set Membership 28.2 vs 28.2) so both remain visible
+        dy_cl = -0.14 if abs(fl - cl) < 0.8 else 0.0
+        dy_fl = +0.14 if abs(fl - cl) < 0.8 else 0.0
+        ax.scatter([cl], [i + dy_cl], color=RED, s=48, zorder=3, label="Closing sentence only (premises removed)" if i == 0 else "")
+        ax.scatter([fl], [i + dy_fl], color=BLUE, s=56, zorder=4, label="Full prompt (Qwen3-0.6B)" if i == 0 else "")
+        # Place labels clear of dashed chance tick
+        right_x = max(cl, fl, c if abs(max(cl, fl) - c) < 2.2 else 0) + 1.5
+        left_x = min(cl, fl, c if abs(min(cl, fl) - c) < 2.5 else 100) - 1.5
+        ax.text(right_x, i, f"{fl:.1f}%", va="center", ha="left", fontsize=8.4, fontweight="bold", color=BLUE,
+                bbox=dict(facecolor=BG, edgecolor="none", pad=0.8), zorder=5)
+        ax.text(left_x, i, f"{cl:.1f}%", va="center", ha="right", fontsize=8.0, color=RED,
+                bbox=dict(facecolor=BG, edgecolor="none", pad=0.8), zorder=5)
 
     ax.set_yticks(y)
-    ax.set_yticklabels([t.replace("_", " ") for t in tasks], fontsize=9.2)
-    ax.set_xlabel("Normalized Gold Probability Mass (%)", fontsize=9.8, style="italic")
-    ax.set_xlim(5, 68)
+    ax.set_yticklabels([TASK_PRETTY.get(t, t) for t in tasks], fontsize=9.0)
+    ax.set_xlabel("Normalized Gold Probability Mass (%)", fontsize=9.5, style="italic")
+    ax.set_xlim(6, 66)
     ax.grid(axis="x", color=GRID, lw=0.8)
-    ax.set_title("Premise-Ablated Leak Audit: Closing Sentence Only (red) vs. Full Prompt (blue)", loc="left", fontsize=11, fontweight="bold", pad=12)
-    ax.text(67, 0.3, "Dashed tick = task chance", ha="right", va="bottom", fontsize=8.5, style="italic", color=QUIET)
+    ax.set_title("Premise-Ablated Leak Audit: Closing Sentence Only (red) vs. Full Prompt (blue)", loc="left", fontsize=10.6, fontweight="bold", pad=10)
+    ax.text(65, 0.25, "Dashed tick = exact task chance", ha="right", va="bottom", fontsize=8.4, style="italic", color=QUIET)
 
     _save(fig, "fig2_premise_ablated")
 
@@ -216,16 +243,23 @@ def make_fig2_premise_ablated() -> None:
 def make_fig3_correlations() -> None:
     models = [
         ("Pythia-70M", "pythia_70m", QUIET),
-        ("GPT-2 124M", "gpt2_124m", QUIET),
         ("OPT-125M", "opt_125m", QUIET),
-        ("Pythia-160M", "pythia_160m", QUIET),
+        ("GPT-2 124M", "gpt2_124m", QUIET),
         ("Mamba-130M", "mamba_130m", GREEN),
-        ("SmolLM2-135M", "smollm2_135m", BLUE),
+        ("Pythia-160M", "pythia_160m", QUIET),
         ("Mamba-370M", "mamba_370m", GREEN),
+        ("SmolLM2-135M", "smollm2_135m", BLUE),
         ("LFM2-350M", "lfm2_350m", GREEN),
         ("SmolLM2-360M", "smollm2_360m", BLUE),
-        ("Karat-24K", "karat24k_release", OCHRE),
+        ("LFM2-1.2B", "lfm2_1.2b_all18", GREEN),
         ("Qwen3-0.6B", "qwen3_0.6b", BLUE),
+        ("OLMo-2-1B", "olmo2_1b_all18", OCHRE),
+        ("SmolLM2-1.7B", "smollm2_1.7b", BLUE),
+        ("Gemma-3-4B", "gemma3_4b_all18", OCHRE),
+        ("Qwen3-1.7B", "qwen3_1.7b", BLUE),
+        ("Nanbeige4-3B", "nanbeige4_3b_all18", OCHRE),
+        ("SmolLM3-3B", "smollm3_3b_all18", BLUE),
+        ("Qwen3-4B", "qwen3_4b_all18", BLUE),
     ]
     online_t = {"split_elimination", "realistic_retrieval", "negation_retraction", "container_state", "reversal_curse", "physical_affordance"}
     data = {k: json.load(open(RDIR / f"{k}.json")) for _, k, _ in models}
@@ -234,47 +268,62 @@ def make_fig3_correlations() -> None:
     y_all = np.array([data[k]["summary"]["overall"]["prob_mass"] * 100 for _, k, _ in models])
     r_on = float(np.corrcoef(x_on, y_all)[0, 1])
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.0, 4.3), gridspec_kw={"width_ratios": [1.3, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.35), gridspec_kw={"width_ratios": [1.32, 1.0]})
     fig.subplots_adjust(wspace=0.30)
 
-    # Panel A: Online vs All-18 scatter
+    # Panel A: Online vs All-18 scatter across all 18 public models (70M -> 4B)
     m_, b_ = np.polyfit(x_on, y_all, 1)
-    xs = np.linspace(x_on.min() - 1.5, x_on.max() + 1.5, 50)
+    xs = np.linspace(x_on.min() - 2.0, x_on.max() + 2.0, 50)
     ax1.plot(xs, m_ * xs + b_, color=NEUTRAL, lw=1.8, ls="--", zorder=1)
-    offsets = {
-        "Pythia-70M": (6, -10), "GPT-2 124M": (-54, 6), "OPT-125M": (6, -10),
-        "Pythia-160M": (-62, 6), "Mamba-130M": (6, -2), "SmolLM2-135M": (-70, 6),
-        "Mamba-370M": (6, -10), "LFM2-350M": (6, -6), "SmolLM2-360M": (-75, 4),
-        "Karat-24K": (7, -4), "Qwen3-0.6B": (-62, -12),
+    # Annotate clean non-overlapping anchor models spanning 70M -> 4B with subtle leader lines
+    label_pos = {
+        "Pythia-70M": (34.5, 31.2),
+        "GPT-2 124M": (29.5, 39.2),
+        "SmolLM2-135M": (44.0, 35.8),
+        "SmolLM2-360M": (40.5, 44.5),
+        "LFM2-1.2B": (55.5, 42.0),
+        "Qwen3-0.6B": (47.0, 50.2),
+        "SmolLM2-1.7B": (62.5, 48.0),
+        "Qwen3-1.7B": (54.0, 57.5),
+        "Gemma-3-4B": (69.5, 52.8),
+        "SmolLM3-3B": (61.5, 60.5),
+        "Qwen3-4B": (64.5, 63.2),
     }
     for (lbl, k, col), xo, ya in zip(models, x_on, y_all):
-        sz = 82 if lbl == "Karat-24K" else 54
+        sz = 64 if lbl in ("Qwen3-4B", "Pythia-70M", "Qwen3-0.6B") else 46
         ax1.scatter([xo], [ya], color=col, s=sz, zorder=3, edgecolor=BG, lw=0.8)
-        dx, dy = offsets.get(lbl, (6, 4))
-        ax1.annotate(lbl, (xo, ya), xytext=(dx, dy), textcoords="offset points", fontsize=8.2,
-                     fontweight="bold" if lbl in ("Karat-24K", "Qwen3-0.6B") else "normal", color=col)
-    ax1.text(0.05, 0.90, f"Pearson r = {r_on:.3f}", transform=ax1.transAxes, fontsize=10.5, fontweight="bold", color=BLUE)
+        if lbl in label_pos:
+            tx, ty = label_pos[lbl]
+            ax1.annotate(
+                lbl, (xo, ya), xytext=(tx, ty), fontsize=8.0,
+                fontweight="bold" if lbl in ("Qwen3-4B", "Qwen3-0.6B") else "normal",
+                color=col, va="center",
+                arrowprops=dict(arrowstyle="-", color=NEUTRAL, lw=0.8),
+            )
+    ax1.text(0.05, 0.90, f"Pearson r = {r_on:.3f} (18 models)", transform=ax1.transAxes, fontsize=10.2, fontweight="bold", color=BLUE)
+    ax1.set_xlim(28, 78)
+    ax1.set_ylim(30, 65.5)
     ax1.set_xlabel("Online 6-Task Proxy Mean (%)", fontsize=9.5, style="italic")
     ax1.set_ylabel("Full 18-Task Suite Mean (%)", fontsize=9.5)
     ax1.set_title("A. Fast Online Proxy vs. Full 18-Task Suite", loc="left", fontsize=10.5, fontweight="bold", pad=10)
     ax1.grid(color=GRID, lw=0.8)
 
-    # Panel B: Metric correlation heatmap
+    # Panel B: Metric correlation heatmap (all 18 public models)
     v_pm = y_all
     v_ch = np.array([data[k]["summary"]["overall"]["acc_choice"] * 100 for _, k, _ in models])
     v_gr = np.array([data[k]["summary"]["overall"]["acc_greedy"] * 100 for _, k, _ in models])
     v_bpb = np.array([-data[k]["summary"]["overall"]["bpb_gold"] for _, k, _ in models])
     mat = np.corrcoef(np.vstack([v_pm, v_ch, v_gr, v_bpb]))
     labels = ["Prob Mass", "Choice Acc", "Greedy Acc", "−Gold BPB"]
-    im = ax2.imshow(mat, vmin=0.70, vmax=1.0, cmap="Blues")
+    ax2.imshow(mat, vmin=0.80, vmax=1.0, cmap="Blues")
     for i in range(4):
         for j in range(4):
             val = mat[i, j]
-            ax2.text(j, i, f"{val:.2f}", ha="center", va="center", fontsize=10, fontweight="bold",
-                     color="#ffffff" if val > 0.89 else INK)
+            ax2.text(j, i, f"{val:.3f}", ha="center", va="center", fontsize=9.6, fontweight="bold",
+                     color="#ffffff" if val > 0.94 else INK)
     ax2.set_xticks(range(4)); ax2.set_xticklabels(labels, fontsize=8.8, rotation=20, ha="right")
     ax2.set_yticks(range(4)); ax2.set_yticklabels(labels, fontsize=8.8)
-    ax2.set_title("B. Cross-Metric Correlation (11 Models)", loc="left", fontsize=10.5, fontweight="bold", pad=10)
+    ax2.set_title("B. Cross-Metric Correlation (18 Models)", loc="left", fontsize=10.5, fontweight="bold", pad=10)
     ax2.spines["left"].set_visible(False); ax2.spines["bottom"].set_visible(False)
 
     _save(fig, "fig3_correlations")
@@ -282,62 +331,48 @@ def make_fig3_correlations() -> None:
 
 def make_fig4_length_and_recency() -> None:
     models = [
-        ("Qwen3-0.6B-Base", "qwen3_0.6b", BLUE),
-        ("SmolLM2-360M", "smollm2_360m", "#4e8098"),
+        ("Qwen3-0.6B", "qwen3_0.6b", BLUE),
+        ("SmolLM2-360M", "smollm2_360m", OCHRE),
         ("LFM2-350M", "lfm2_350m", GREEN),
         ("SmolLM2-135M", "smollm2_135m", RED),
     ]
-    lengths = ["short", "1k", "2k", "4k", "8k", "16k"]
+    lengths = ["short", "1k", "2k", "4k", "8k"]
     x_map = {lt: i for i, lt in enumerate(lengths)}
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.3))
-    fig.subplots_adjust(wspace=0.28)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.15))
+    fig.subplots_adjust(wspace=0.30)
 
-    # Panel A: Accuracy vs Context Length (short to 16K)
-    ann_cfg = {
-        "Qwen3-0.6B-Base": (4, 0.0, 1.35, "center"),
-        "SmolLM2-360M":    (2, 0.0, 1.35, "center"),
-        "LFM2-350M":       (2, 0.0, -1.55, "center"),
-        "SmolLM2-135M":    (4, 0.14, 0.0, "left"),
+    # Panel A: Prob Mass vs Context Length (Short to 8K) — right-margin labels, zero collisions
+    end_off_a = {
+        "Qwen3-0.6B": +0.6,
+        "SmolLM2-360M": +0.2,
+        "LFM2-350M": -1.1,
+        "SmolLM2-135M": 0.0,
     }
     for lbl, tag, col in models:
         d = json.load(open(DDIR / f"long_depth_{tag}.json"))
         xs, ys = [], []
-        for lt in ["short", "1k", "2k", "4k", "8k"]:
+        for lt in lengths:
             rows = [r["prob_mass"] * 100 for r in d["results"] if r["length_tier"] == lt]
             if rows:
                 xs.append(x_map[lt]); ys.append(float(np.mean(rows)))
-        ax1.plot(xs, ys, color=col, lw=2.2, marker="o", ms=5.2)
-        ai, dx, dy, ha = ann_cfg[lbl]
-        ax1.text(xs[ai] + dx, ys[ai] + dy, f"{lbl} ({ys[-1]:.1f}%)", va="center", ha=ha, fontsize=8.1, fontweight="bold", color=col)
-
-    # Overlay Karat-24K (248M) at short, 1k, 4k, 16k
-    k_short = json.load(open(RDIR / "karat24k_release.json"))
-    k_long = json.load(open(DDIR / "karat24k_release_long.json"))
-    long_tasks = {"realistic_retrieval", "negation_retraction", "container_state", "reversal_curse"}
-    k_xs = [x_map["short"]]
-    k_ys = [float(np.mean([r["prob_mass"] * 100 for r in k_short["results"] if r["task_name"] in long_tasks]))]
-    for lt in ["1k", "4k", "16k"]:
-        if lt in k_long["summary"]["by_length"]:
-            k_xs.append(x_map[lt])
-            k_ys.append(k_long["summary"]["by_length"][lt]["prob_mass"] * 100)
-    ax1.plot(k_xs, k_ys, color=OCHRE, lw=2.6, marker="D", ms=5.8, zorder=5)
-    ax1.text(k_xs[-1] + 0.12, k_ys[-1], f"Karat-24K\n({k_ys[-1]:.1f}%)", va="center", ha="left", fontsize=8.4, fontweight="bold", color=OCHRE)
+        ax1.plot(xs, ys, color=col, lw=2.3, marker="o", ms=5.5)
+        ax1.text(xs[-1] + 0.14, ys[-1] + end_off_a[lbl], f"{lbl} ({ys[-1]:.1f}%)", va="center", ha="left", fontsize=8.4, fontweight="bold", color=col)
 
     ax1.axhline(26.5, color=QUIET, ls="--", lw=1.1)
-    ax1.text(0.05, 27.2, "Chance (~26.5%)", fontsize=8.2, style="italic", color=QUIET)
-    ax1.set_xticks(range(len(lengths))); ax1.set_xticklabels(["Short", "1K", "2K", "4K", "8K", "16K"], fontsize=9.0)
-    ax1.set_xlim(-0.2, 6.25)
+    ax1.text(0.05, 27.3, "Chance (~26.5%)", fontsize=8.3, style="italic", color=QUIET)
+    ax1.set_xticks(range(len(lengths))); ax1.set_xticklabels(["Short", "1K", "2K", "4K", "8K"], fontsize=9.2)
+    ax1.set_xlim(-0.2, 5.55)
+    ax1.set_ylim(24.5, 53.5)
     ax1.set_ylabel("Mean Prob Mass across 4 Long Tasks (%)", fontsize=9.5)
     ax1.set_xlabel("Context length tier", fontsize=9.5, style="italic")
-    ax1.set_title("A. Context-Length Retention (Short to 16K Real 2026 Prose)", loc="left", fontsize=10.2, fontweight="bold", pad=10)
+    ax1.set_title("A. Context-Length Retention (Short to 8K Real 2026 Prose)", loc="left", fontsize=10.2, fontweight="bold", pad=10)
     ax1.grid(axis="y", color=GRID, lw=0.8)
 
     # Panel B: Recency / Clue-Depth Profile (binned across 1K-8K)
     bins = [(0.0, 0.25, "0–25%\n(Early)"), (0.25, 0.50, "25–50%"), (0.50, 0.75, "50–75%"), (0.75, 1.01, "75–100%\n(Recent)")]
     bx = np.arange(len(bins))
-    b_lbl = {"Qwen3-0.6B-Base": "Qwen3-0.6B", "SmolLM2-360M": "SmolLM2-360M", "LFM2-350M": "LFM2-350M", "SmolLM2-135M": "SmolLM2-135M"}
-    b_off = {"Qwen3-0.6B-Base": 0.7, "SmolLM2-360M": 0.0, "LFM2-350M": -0.7, "SmolLM2-135M": 0.0}
+    b_off = {"Qwen3-0.6B": +0.8, "SmolLM2-360M": -0.2, "LFM2-350M": -1.1, "SmolLM2-135M": 0.0}
     for lbl, tag, col in models:
         d = json.load(open(DDIR / f"long_depth_{tag}.json"))
         by_bin = [[] for _ in bins]
@@ -353,12 +388,12 @@ def make_fig4_length_and_recency() -> None:
                         by_bin[bi].append(it["prob_mass"] * 100)
                         break
         means = [float(np.mean(b)) if b else np.nan for b in by_bin]
-        ax2.plot(bx, means, color=col, lw=2.2, marker="s", ms=5.2)
-        ax2.text(bx[-1] + 0.1, means[-1] + b_off.get(lbl, 0.0), f"{b_lbl[lbl]} ({means[-1]:.1f}%)", va="center", ha="left", fontsize=8.0, fontweight="bold", color=col)
+        ax2.plot(bx, means, color=col, lw=2.3, marker="s", ms=5.4)
+        ax2.text(bx[-1] + 0.12, means[-1] + b_off[lbl], f"{lbl} ({means[-1]:.1f}%)", va="center", ha="left", fontsize=8.3, fontweight="bold", color=col)
 
     ax2.axhline(26.5, color=QUIET, ls="--", lw=1.1)
     ax2.set_xticks(bx); ax2.set_xticklabels([b[2] for b in bins], fontsize=8.8)
-    ax2.set_xlim(-0.2, 4.45)
+    ax2.set_xlim(-0.2, 4.55)
     ax2.set_xlabel("Normalized gold clue depth in prompt (1K–8K)", fontsize=9.5, style="italic")
     ax2.set_ylabel("Mean Prob Mass (%)", fontsize=9.5)
     ax2.set_title("B. Clue-Depth & Recency Profile (1K–8K)", loc="left", fontsize=10.2, fontweight="bold", pad=10)
@@ -370,47 +405,74 @@ def make_fig4_length_and_recency() -> None:
 def make_fig5_scaling_and_redundancy() -> None:
     models = [
         ("Pythia-70M (Pile)", "pythia_70m", NEUTRAL),
-        ("OPT-125M (Pile/CC)", "opt_125m", NEUTRAL),
+        ("OPT-125M (Pile+CC)", "opt_125m", NEUTRAL),
         ("GPT-2 124M (WebText)", "gpt2_124m", NEUTRAL),
-        ("Mamba-130M (Pile)", "mamba_130m", NEUTRAL),
+        ("Mamba-130M (SSM)", "mamba_130m", NEUTRAL),
         ("Pythia-160M (Pile)", "pythia_160m", NEUTRAL),
-        ("Mamba-370M (Pile)", "mamba_370m", "#c9c6be"),
+        ("Mamba-370M (SSM)", "mamba_370m", "#c9c6be"),
         ("SmolLM2-135M (FineWeb)", "smollm2_135m", BLUE_FILL),
-        ("LFM2-350M (2025 Hybrid)", "lfm2_350m", GREEN_FILL),
+        ("LFM2-350M (Hybrid)", "lfm2_350m", GREEN_FILL),
         ("SmolLM2-360M (FineWeb)", "smollm2_360m", BLUE_FILL),
-        ("Karat-24K 248M (Looped KDA)", "karat24k_release", OCHRE),
-        ("Qwen3-0.6B-Base (2025)", "qwen3_0.6b", BLUE),
+        ("LFM2-1.2B (Hybrid)", "lfm2_1.2b_all18", GREEN_FILL),
+        ("Qwen3-0.6B (2025)", "qwen3_0.6b", BLUE_FILL),
+        ("OLMo-2-1B (Dolma)", "olmo2_1b_all18", OCHRE_FILL),
+        ("SmolLM2-1.7B (FineWeb)", "smollm2_1.7b", BLUE_FILL),
+        ("Gemma-3-4B (2025)", "gemma3_4b_all18", OCHRE_FILL),
+        ("Qwen3-1.7B (2025)", "qwen3_1.7b", BLUE),
+        ("Nanbeige4-3B (2025)", "nanbeige4_3b_all18", OCHRE),
+        ("SmolLM3-3B (2025)", "smollm3_3b_all18", BLUE),
+        ("Qwen3-4B (2025)", "qwen3_4b_all18", BLUE),
     ]
     data = {k: json.load(open(RDIR / f"{k}.json")) for _, k, _ in models}
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 5.2), gridspec_kw={"width_ratios": [1.05, 1.25]})
-    fig.subplots_adjust(wspace=0.38)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 5.8), gridspec_kw={"width_ratios": [1.0, 1.32]})
+    fig.subplots_adjust(wspace=0.40)
 
-    # Panel A: Model & Data-Era Scaling Bars
+    # Panel A: Model & Data-Era Scaling Bars (all 18 public models)
     y = np.arange(len(models))
     vals = [data[k]["summary"]["overall"]["prob_mass"] * 100 for _, k, _ in models]
     cols = [c for _, _, c in models]
-    bars = ax1.barh(y, vals, color=cols, height=0.68)
+    bars = ax1.barh(y, vals, color=cols, height=0.70)
     for bar, v, (lbl, _, col) in zip(bars, vals, models):
-        txt_col = OCHRE if "Karat" in lbl else (BLUE if "Qwen3" in lbl else INK)
-        ax1.text(v + 0.5, bar.get_y() + bar.get_height() / 2, f"{v:.1f}%", va="center", ha="left", fontsize=8.8, fontweight="bold", color=txt_col)
-    ax1.set_yticks(y); ax1.set_yticklabels([m[0] for m in models], fontsize=8.6)
-    ax1.set_xlim(25, 53)
+        txt_col = BLUE if "Qwen3-4B" in lbl or "SmolLM3" in lbl else INK
+        ax1.text(v + 0.5, bar.get_y() + bar.get_height() / 2, f"{v:.1f}%", va="center", ha="left", fontsize=8.2, fontweight="bold", color=txt_col)
+    ax1.set_yticks(y); ax1.set_yticklabels([m[0] for m in models], fontsize=8.3)
+    ax1.set_xlim(25, 68)
     ax1.set_xlabel("All-18 Task Mean Prob Mass (%)", fontsize=9.5, style="italic")
-    ax1.set_title("A. Scaling Across Scale, Architecture & Data Era", loc="left", fontsize=10.5, fontweight="bold", pad=10)
+    ax1.set_title("A. Scaling Across 18 Public Models (70M–4B)", loc="left", fontsize=10.4, fontweight="bold", pad=10)
     ax1.grid(axis="x", color=GRID, lw=0.8)
 
-    # Panel B: 18x18 Task Redundancy Matrix
+    # Panel B: 18x18 Task Redundancy Matrix across all 18 public models (clean Title Case labels)
+    short_pretty = {
+        "analogical_transfer": "Analogical",
+        "conditional_modus": "Cond. Modus",
+        "container_state": "Container",
+        "multihop_3hop": "3-Hop",
+        "multihop_4hop": "4-Hop",
+        "multihop_6hop": "6-Hop",
+        "multihop_8hop": "8-Hop",
+        "multihop_bridge": "Bridge",
+        "negation_retraction": "Negation",
+        "number_pattern": "Num. Pattern",
+        "physical_affordance": "Physical",
+        "realistic_retrieval": "Retrieval",
+        "reversal_curse": "Reversal",
+        "rule_induction": "Rule Induct.",
+        "set_membership": "Set Member.",
+        "spatial_frame": "Spatial",
+        "split_elimination": "Split Elim.",
+        "transitive_order": "Transitive",
+    }
     all_tasks = sorted({r["task_name"] for r in data["qwen3_0.6b"]["results"]})
     tmat = np.array([[next(r["prob_mass"] for r in data[k]["results"] if r["task_name"] == t) for _, k, _ in models] for t in all_tasks])
     tc = np.corrcoef(tmat)
     im = ax2.imshow(tc, vmin=-0.5, vmax=1.0, cmap="RdBu_r")
-    short_names = [t.replace("multihop_", "mh_").replace("_retraction", "_ret").replace("_elimination", "_elim").replace("_membership", "_mem").replace("_affordance", "_aff").replace("_transfer", "_xfr").replace("realistic_retrieval", "real_ret").replace("conditional_modus", "cond_mod").replace("transitive_order", "trans_ord").replace("container_state", "cont_st").replace("reversal_curse", "rev_curse").replace("rule_induction", "rule_ind").replace("spatial_frame", "spatial").replace("number_pattern", "num_pat") for t in all_tasks]
-    ax2.set_xticks(range(len(all_tasks))); ax2.set_xticklabels(short_names, rotation=55, ha="right", fontsize=7.5)
-    ax2.set_yticks(range(len(all_tasks))); ax2.set_yticklabels(short_names, fontsize=7.5)
+    lbls = [short_pretty[t] for t in all_tasks]
+    ax2.set_xticks(range(len(all_tasks))); ax2.set_xticklabels(lbls, rotation=48, ha="right", fontsize=8.1)
+    ax2.set_yticks(range(len(all_tasks))); ax2.set_yticklabels(lbls, fontsize=8.1)
     cbar = fig.colorbar(im, ax=ax2, fraction=0.042, pad=0.03)
-    cbar.set_label("Cross-model Pearson r", fontsize=8.5)
-    ax2.set_title("B. 18×18 Task Correlation Matrix (11 Models)", loc="left", fontsize=10.5, fontweight="bold", pad=10)
+    cbar.set_label("Cross-model Pearson r", fontsize=8.8)
+    ax2.set_title("B. 18×18 Task Correlation Matrix (18 Models)", loc="left", fontsize=10.4, fontweight="bold", pad=10)
 
     _save(fig, "fig5_scaling_and_redundancy")
 
@@ -495,13 +557,13 @@ def make_fig0_pipeline() -> None:
     ax.add_patch(FancyBboxPatch((x2 - 0.03, 1.72), ws[1] - 0.22, 0.80, boxstyle="round,pad=0.03,rounding_size=0.06", facecolor=BG, edgecolor=NEUTRAL, lw=0.8, zorder=3))
     ax.text(x2 + 0.05, 2.13, "\"Three shipments left port...\nKenya was held; Brazil rerouted;\nPeru cleared early. The last\ncrate is bound for ____\"", fontsize=7.55, color=INK, va="center", linespacing=1.28, zorder=4)
     checks = [
-        ("• 100% symmetry", "• 0% count leak"),
-        ("• 4-g div ≥ 0.985", "• Ablated ≤ chance"),
+        ("• 100% symmetry", "• Count parity gate"),
+        ("• 4-g div ≥ 0.985", "• Ablated ≈ chance"),
     ]
     for ci, (c_left, c_right) in enumerate(checks):
         cy = 1.40 - ci * 0.30
-        ax.text(x2, cy, c_left, fontsize=7.6, fontweight="bold", color=BLUE, va="center", zorder=4)
-        ax.text(x2 + 1.32, cy, c_right, fontsize=7.6, fontweight="bold", color=BLUE, va="center", zorder=4)
+        ax.text(x2, cy, c_left, fontsize=7.9, fontweight="bold", color=BLUE, va="center", zorder=4)
+        ax.text(x2 + 1.32, cy, c_right, fontsize=7.9, fontweight="bold", color=BLUE, va="center", zorder=4)
     ax.text(x2, 0.77, "Automated 9-point audit before freeze", fontsize=7.5, style="italic", color=QUIET, va="center", zorder=4)
 
     # Subtle Fail -> Rewrite feedback arc underneath Stage 2
@@ -530,7 +592,7 @@ def make_fig0_pipeline() -> None:
         dx += dw + 0.06
     ax.text(x3, 1.44, "4 depth regimes:", fontsize=7.7, fontweight="bold", color=OCHRE, zorder=4)
     ax.text(x3, 1.19, "uniform · middle · early · Dirichlet", fontsize=7.6, color=INK, zorder=4)
-    ax.text(x3, 0.84, "Random prefix (never at token 0)\nZero surprisal spike vs. filler", fontsize=7.5, style="italic", color=QUIET, va="center", zorder=4)
+    ax.text(x3, 0.84, "Random prefix (never at token 0)\nMatched filler peak surprisal", fontsize=7.7, style="italic", color=QUIET, va="center", zorder=4)
 
     # ── Stage 4 Content: Mini Continuation Probability Bars + 4 Metrics ──
     x4 = xs[3] + 0.14
@@ -549,8 +611,8 @@ def make_fig0_pipeline() -> None:
         ax.add_patch(Rectangle((bx0, by - 0.09), bmax * bval, 0.18, facecolor=bcol, edgecolor="none", zorder=3.2))
         ax.text(bx0 + bmax * bval + 0.06, by, f"{int(bval*100)}%", fontsize=7.5, fontweight="bold" if bi == 0 else "normal", color=GREEN if bi == 0 else QUIET, va="center", zorder=4)
 
-    ax.text(x4, 1.04, "4 complementary metrics:", fontsize=7.7, fontweight="bold", color=GREEN, zorder=4)
-    ax.text(x4, 0.78, "Prob Mass · Choice · Greedy · BPB", fontsize=7.6, color=INK, zorder=4)
+    ax.text(x4, 1.04, "4 complementary metrics:", fontsize=8.0, fontweight="bold", color=GREEN, zorder=4)
+    ax.text(x4, 0.78, "Prob Mass · Choice · Greedy · BPB", fontsize=8.0, color=INK, zorder=4)
 
     _save(fig, "fig0_pipeline")
 

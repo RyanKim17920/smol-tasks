@@ -7,7 +7,7 @@
   },
   "container_state": {
     "n": 64,
-    "chance": 0.25,
+    "chance": 0.2917,
     "close_prob_mass": 0.2349,
     "close_acc_choice": 0.1875
   },
@@ -55,7 +55,7 @@
   },
   "reversal_curse": {
     "n": 64,
-    "chance": 0.25,
+    "chance": 0.2865,
     "close_prob_mass": 0.1531,
     "close_acc_choice": 0.1094
   },
@@ -79,7 +79,7 @@
   },
   "split_elimination": {
     "n": 64,
-    "chance": 0.3333,
+    "chance": 0.2917,
     "close_prob_mass": 0.2591,
     "close_acc_choice": 0.25
   },

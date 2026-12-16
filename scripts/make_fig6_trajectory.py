@@ -8,15 +8,15 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 
-ROOT = Path("/Users/ryankim/Desktop/CODING/papers/smol-tasks")
+ROOT = Path(__file__).resolve().parents[1]
 RDIR = ROOT / "results/paper_final"
 FDIR = ROOT / "paper/figures"
 FDIR.mkdir(parents=True, exist_ok=True)
 
-BG = "#fbfaf7"
+BG = "#ffffff"
 INK = "#1a1a1a"
-QUIET = "#5f5f5f"
-GRID = "#e8e6df"
+QUIET = "#555555"
+GRID = "#ededed"
 
 BLUE = "#2d5d8c"
 RED = "#a2443a"
@@ -31,17 +31,17 @@ mpl.rcParams.update({
     "savefig.facecolor": BG,
     "font.family": "sans-serif",
     "font.sans-serif": ["Helvetica Neue", "DejaVu Sans", "Arial"],
-    "axes.edgecolor": "#b8b4aa",
-    "axes.linewidth": 0.8,
+    "axes.edgecolor": "#888888",
+    "axes.linewidth": 0.9,
     "axes.labelcolor": INK,
     "xtick.color": INK,
     "ytick.color": INK,
     "text.color": INK,
-    "font.size": 10,
-    "axes.titlesize": 11,
-    "axes.labelsize": 10,
-    "xtick.labelsize": 9.5,
-    "ytick.labelsize": 9.5,
+    "font.size": 11,
+    "axes.titlesize": 11.8,
+    "axes.labelsize": 10.8,
+    "xtick.labelsize": 10.0,
+    "ytick.labelsize": 10.0,
 })
 
 tpps = [20, 30, 40]
@@ -54,57 +54,57 @@ for t in tpps:
     v_pm.append(dv["final_all18"]["_mean"] * 100)
     m_pm.append(dm["final_all18"]["_mean"] * 100)
 
-fig, axes = plt.subplots(1, 3, figsize=(13.8, 4.2), gridspec_kw={"width_ratios": [1.0, 1.0, 1.35]})
-fig.subplots_adjust(left=0.055, right=0.895, top=0.84, bottom=0.17, wspace=0.30)
+fig, axes = plt.subplots(1, 3, figsize=(11.8, 4.35), gridspec_kw={"width_ratios": [1.0, 1.0, 1.38]})
+fig.subplots_adjust(left=0.06, right=0.875, top=0.86, bottom=0.17, wspace=0.32)
 
 # --- Panel A: Controlled 150M Val NLL across 20/30/40 TPP ---
 ax = axes[0]
-ax.plot(tpps, v_nll, "-o", color=RED, lw=2.3, ms=6.2, label="Classic Pre-LN (6e-4)")
-ax.plot(tpps, m_nll, "-s", color=BLUE, lw=2.5, ms=6.2, label="Modern-2026-Dense")
+ax.plot(tpps, v_nll, "-o", color=RED, lw=2.5, ms=6.8, label="Classic Pre-LN (6e-4)")
+ax.plot(tpps, m_nll, "-s", color=BLUE, lw=2.6, ms=6.8, label="Modern 2026 Dense")
 for x, yv, ym in zip(tpps, v_nll, m_nll):
-    ax.text(x, yv + 0.015, f"{yv:.3f}", ha="center", va="bottom", fontsize=8.6, color=RED, fontweight="bold")
-    ax.text(x, ym - 0.018, f"{ym:.3f}", ha="center", va="top", fontsize=8.6, color=BLUE, fontweight="bold")
-ax.axhline(m_nll[0], color=BLUE, ls=":", lw=1.0, alpha=0.55)
+    ax.text(x, yv + 0.014, f"{yv:.3f}", ha="center", va="bottom", fontsize=9.4, color=RED, fontweight="bold")
+    ax.text(x, ym - 0.016, f"{ym:.3f}", ha="center", va="top", fontsize=9.4, color=BLUE, fontweight="bold")
+ax.axhline(m_nll[0], color=BLUE, ls=":", lw=1.1, alpha=0.6)
 ax.annotate(
     ">2x token\nefficiency",
     xy=(40, m_nll[0]),
-    xytext=(31.5, 3.055),
-    fontsize=8.6,
+    xytext=(29.0, 3.058),
+    fontsize=9.2,
     color=BLUE,
     fontweight="bold",
-    arrowprops=dict(arrowstyle="->", color=BLUE, lw=1.0),
+    arrowprops=dict(arrowstyle="->", color=BLUE, lw=1.2),
 )
-ax.set_title("A. Controlled 150M Val NLL (WSD)", loc="left", fontweight="bold", pad=8)
-ax.set_xlabel("Training Horizon (Tokens / Param)")
+ax.set_title("A. 150M Val NLL (WSD)", loc="left", fontweight="bold", pad=9)
+ax.set_xlabel("Training Horizon (TPP)")
 ax.set_ylabel("Validation NLL (1.05M tok)")
 ax.set_xticks(tpps)
-ax.set_xticklabels(["20 TPP\n(3.0B)", "30 TPP\n(4.5B)", "40 TPP\n(6.0B)"])
+ax.set_xticklabels(["20\n(3.0B)", "30\n(4.5B)", "40\n(6.0B)"])
 ax.set_xlim(17, 43)
-ax.set_ylim(2.91, 3.24)
-ax.grid(True, axis="y", color=GRID, lw=0.7)
+ax.set_ylim(2.90, 3.25)
+ax.grid(True, axis="y", color=GRID, lw=0.8)
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
-ax.legend(frameon=False, loc="upper right", fontsize=8.3)
+ax.legend(frameon=False, loc="upper right", fontsize=9.0)
 
 # --- Panel B: Controlled 150M All-18 SMOL-TASKS PM across 20/30/40 TPP ---
 ax = axes[1]
-ax.plot(tpps, v_pm, "-o", color=RED, lw=2.3, ms=6.2, label="Classic Pre-LN (6e-4)")
-ax.plot(tpps, m_pm, "-s", color=BLUE, lw=2.5, ms=6.2, label="Modern-2026-Dense")
-ax.axhline(37.3, color=QUIET, ls="--", lw=1.0, alpha=0.65)
-ax.text(17.8, 37.45, "Pythia-160M (300B tok)", fontsize=8.2, color=QUIET)
+ax.plot(tpps, v_pm, "-o", color=RED, lw=2.5, ms=6.8, label="Classic Pre-LN (6e-4)")
+ax.plot(tpps, m_pm, "-s", color=BLUE, lw=2.6, ms=6.8, label="Modern 2026 Dense")
+ax.axhline(37.3, color=QUIET, ls="--", lw=1.2, alpha=0.75)
+ax.text(17.8, 37.55, "Pythia-160M (300B Pile)", fontsize=8.8, color=QUIET, fontweight="bold")
 for x, yv, ym in zip(tpps, v_pm, m_pm):
-    ax.text(x, yv - 0.25, f"{yv:.1f}%", ha="center", va="top", fontsize=8.6, color=RED, fontweight="bold")
-    dy = 0.22 if x < 40 else -0.32
-    va = "bottom" if x < 40 else "top"
-    ax.text(x, ym + dy, f"{ym:.1f}%", ha="center", va=va, fontsize=8.6, color=BLUE, fontweight="bold")
-ax.set_title("B. Controlled 150M All-18 SMOL-TASKS", loc="left", fontweight="bold", pad=8)
-ax.set_xlabel("Training Horizon (Tokens / Param)")
+    ax.text(x, yv - 0.25, f"{yv:.1f}%", ha="center", va="top", fontsize=9.4, color=RED, fontweight="bold")
+    dy = -0.34 if x >= 30 else 0.24
+    va = "top" if x >= 30 else "bottom"
+    ax.text(x, ym + dy, f"{ym:.1f}%", ha="center", va=va, fontsize=9.4, color=BLUE, fontweight="bold")
+ax.set_title("B. 150M All-18 SMOL-TASKS", loc="left", fontweight="bold", pad=9)
+ax.set_xlabel("Training Horizon (TPP)")
 ax.set_ylabel("All-18 Prob. Mass (%)")
 ax.set_xticks(tpps)
-ax.set_xticklabels(["20 TPP\n(3.0B)", "30 TPP\n(4.5B)", "40 TPP\n(6.0B)"])
+ax.set_xticklabels(["20\n(3.0B)", "30\n(4.5B)", "40\n(6.0B)"])
 ax.set_xlim(17, 43)
-ax.set_ylim(33.5, 38.2)
-ax.grid(True, axis="y", color=GRID, lw=0.7)
+ax.set_ylim(33.4, 38.4)
+ax.grid(True, axis="y", color=GRID, lw=0.8)
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 
@@ -113,7 +113,7 @@ ax = axes[2]
 pts = [
     (70, "70M", "pythia_70m.json"),
     (135, "135M", "smollm2_135m.json"),
-    (360, "360M", "smollm2_360m.json"),
+    (360, "", "smollm2_360m.json"),
     (600, "0.6B", "qwen3_0.6b.json"),
     (1700, "1.7B", "qwen3_1.7b.json"),
     (4000, "4B", "qwen3_4b_all18.json"),
@@ -122,28 +122,29 @@ xs = [p[0] for p in pts]
 loaded = [{r["task_name"]: r["prob_mass"] * 100 for r in json.load(open(RDIR / p[2]))["results"]} for p in pts]
 
 series = [
-    ("physical_affordance", "Physical affordance", GREEN, "-", "o", 0.0),
-    ("negation_retraction", "Negation retraction", BLUE, "-", "s", 1.8),
-    ("realistic_retrieval", "Indirect retrieval", OCHRE, "-", "^", -1.8),
+    ("physical_affordance", "Physical afford.", GREEN, "-", "o", 0.0),
+    ("negation_retraction", "Negation retract.", BLUE, "-", "s", 2.2),
+    ("realistic_retrieval", "Realistic retrieval", OCHRE, "-", "^", -2.2),
     ("split_elimination", "Split elimination", PURPLE, "-", "D", 0.0),
     ("spatial_frame", "Spatial frame", SLATE, "--", "v", 0.0),
 ]
 
 for key, label, col, ls, mk, dy in series:
     ys = [d[key] for d in loaded]
-    ax.plot(xs, ys, ls=ls, marker=mk, color=col, lw=2.1, ms=5.2)
-    ax.text(xs[-1] * 1.15, ys[-1] + dy, label, va="center", ha="left", fontsize=8.5, color=col, fontweight="bold")
+    ax.plot(xs, ys, ls=ls, marker=mk, color=col, lw=2.3, ms=5.8)
+    ax.text(xs[-1] * 1.16, ys[-1] + dy, label, va="center", ha="left", fontsize=9.1, color=col, fontweight="bold")
 
 ax.set_xscale("log")
-ax.set_xticks(xs)
-ax.set_xticklabels([p[1] for p in pts])
+tick_pts = [(p[0], p[1]) for p in pts if p[1]]
+ax.set_xticks([p[0] for p in tick_pts])
+ax.set_xticklabels([p[1] for p in tick_pts])
 ax.xaxis.set_minor_formatter(mpl.ticker.NullFormatter())
-ax.set_title("C. Capability Emergence (70M to 4B)", loc="left", fontweight="bold", pad=8)
+ax.set_title("C. Capability Emergence (70M–4B)", loc="left", fontweight="bold", pad=9)
 ax.set_xlabel("Model Scale (Parameters, log)")
 ax.set_ylabel("Task Prob. Mass (%)")
-ax.set_xlim(55, 5200)
-ax.set_ylim(18, 99)
-ax.grid(True, axis="y", color=GRID, lw=0.7)
+ax.set_xlim(55, 5300)
+ax.set_ylim(18, 100)
+ax.grid(True, axis="y", color=GRID, lw=0.8)
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 
