@@ -103,10 +103,13 @@ def make_fig1_surprisal() -> None:
     ax_top.annotate(
         f"SMOL-TASKS clue max ({smol_peak:.1f} nats)",
         xy=(a_r + 3 + smol_peak_rel, smol_peak),
-        xytext=(530, 12.7),
+        xytext=(540, 11.2),
         color=BLUE, fontsize=8.6, fontweight="bold",
+        bbox=dict(facecolor=BG, edgecolor="none", pad=1.0),
         arrowprops=dict(arrowstyle="-", color=BLUE, lw=1.0),
     )
+    ax_top.axhline(13.0, color=QUIET, ls="--", lw=1.0, alpha=0.7, zorder=1)
+    ax_top.text(20, 13.3, "Normal prose ceiling (~13 nats)", fontsize=7.9, style="italic", color=QUIET)
     ax_top.set_title("A. Token-by-Token NLL Trace Across 1K Real-Prose Archive (SmolLM2-360M)", loc="left", fontsize=9.8, fontweight="bold", pad=8)
     ax_top.set_ylabel("Token NLL (nats)", fontsize=9.0)
     ax_top.set_xlabel("Token offset in 1K archive (inserted needle window shaded)", fontsize=8.6, style="italic")
@@ -134,20 +137,22 @@ def make_fig1_surprisal() -> None:
     ax_zoom.set_ylim(0, 16.5)
     ax_zoom.grid(axis="y", color=GRID, lw=0.7)
 
-    # Panel C1 (Top-Right): Peak Token NLL (max ± SE across 24 items)
-    cats = ["2026 Filler\n(baseline)", "SMOL-TASKS\n(natural clue)", "RULER\n(passkey)"]
-    vals = [summ["filler"]["max_mean"], summ["smol"]["max_mean"], summ["ruler_pk"]["max_mean"]]
-    ses = [summ["filler"]["max_se"], summ["smol"]["max_se"], summ["ruler_pk"]["max_se"]]
-    cols = [NEUTRAL, BLUE, RED]
+    # Panel C1 (Top-Right): Excess Peak Surprisal Above 2026 Filler Baseline (zero-based, 8.3x contrast)
+    f_ref = summ["filler"]["max_mean"]
+    cats = ["SMOL-TASKS\n(natural clue)", "RULER\n(passkey)"]
+    deltas = [summ["smol"]["max_mean"] - f_ref, summ["ruler_pk"]["max_mean"] - f_ref]
+    ses = [summ["smol"]["max_se"], summ["ruler_pk"]["max_se"]]
+    cols = [BLUE, RED]
     cx = np.arange(len(cats))
-    bars = ax_max.bar(cx, vals, yerr=ses, capsize=3.5, color=cols, width=0.58, error_kw=dict(ecolor=INK, lw=1.1))
-    deltas = ["ref", f"+{vals[1]-vals[0]:.2f}", f"+{vals[2]-vals[0]:.2f} (8.3x)"]
-    for bar, v, se, dl, col in zip(bars, vals, ses, deltas, [QUIET, BLUE, RED]):
-        ax_max.text(bar.get_x() + bar.get_width() / 2, v + se + 0.25, f"{v:.2f}\n({dl})", ha="center", va="bottom", fontsize=8.2, fontweight="bold", color=col)
-    ax_max.set_xticks(cx); ax_max.set_xticklabels(cats, fontsize=8.4)
-    ax_max.set_ylabel("Max token NLL (nats)", fontsize=9.0)
-    ax_max.set_title("C. Peak Surprisal Across 24 Items", loc="left", fontsize=9.8, fontweight="bold", pad=8)
-    ax_max.set_ylim(9.0, 16.8)
+    ax_max.axhline(0.0, color=QUIET, lw=1.0)
+    bars = ax_max.bar(cx, deltas, yerr=ses, capsize=3.5, color=cols, width=0.52, error_kw=dict(ecolor=INK, lw=1.1))
+    labels = [f"+{deltas[0]:.2f} nats\n(within filler noise)", f"+{deltas[1]:.2f} nats\n(8.3x outlier)"]
+    for bar, v, se, lb, col in zip(bars, deltas, ses, labels, [BLUE, RED]):
+        ax_max.text(bar.get_x() + bar.get_width() / 2, v + se + 0.12, lb, ha="center", va="bottom", fontsize=8.3, fontweight="bold", color=col)
+    ax_max.set_xticks(cx); ax_max.set_xticklabels(cats, fontsize=8.5)
+    ax_max.set_ylabel("Excess peak NLL over filler (nats)", fontsize=8.8)
+    ax_max.set_title("C. Excess Peak Surprisal (24 Items)", loc="left", fontsize=9.8, fontweight="bold", pad=8)
+    ax_max.set_ylim(-0.2, 3.35)
     ax_max.grid(axis="y", color=GRID, lw=0.7)
 
     # Panel C2 (Bottom-Right): Blind Surprisal-Detector AUROC (No Query!)
