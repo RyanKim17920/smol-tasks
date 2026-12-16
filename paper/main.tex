@@ -54,7 +54,7 @@ Early needle-in-a-haystack tests checked whether models could copy a single out-
 SMOL-TASKS combines these threads for zero-format base models. It pairs indirect retrieval, multi-premise elimination, explicit negation~\citep{zhou2026negation}, and bidirectional reversal~\citep{berglund2024reversal} inside shortcut-audited natural prose, and weaves those same passages into post-cutoff 2026 documents without extreme single-token surprisal spikes.
 
 \section{How SMOL-TASKS Is Built}
-SMOL-TASKS contains 1,024 frozen items across 18 tasks: 15 authored multi-sentence reasoning tasks (16--64 items each) and 3 short world-knowledge and pattern baselines (128 items each). Every item reads like an ordinary English passage that stops mid-sentence right before a target word or short phrase, paired with $k-1$ same-category distractors ($k \in \{2, 3, 4\}$). Figure~\ref{fig:pipeline} illustrates the end-to-end construction, audit, weaving, and scoring pipeline.
+SMOL-TASKS contains 1,024 frozen items across 18 tasks (full tier breakdown in Appendix~\ref{app:setup}): 15 authored multi-sentence reasoning tasks (16--64 items each) and 3 short world-knowledge and pattern baselines (128 items each). Every item reads like an ordinary English passage that stops mid-sentence right before a target word or short phrase, paired with $k-1$ same-category distractors ($k \in \{2, 3, 4\}$); verbatim examples of all 18 tasks appear in Appendix~\ref{app:examples}. Figure~\ref{fig:pipeline} illustrates the end-to-end construction, audit, weaving, and scoring pipeline.
 
 \begin{figure*}[t]
   \centering
@@ -136,36 +136,7 @@ ARC-Challenge & 25.0\% & 35.9$\pm$4.3 & 23.4\% & 21.8\% & $-$1.6\% \\
 \section{Multi-Architecture Scaling Results (70M to 4B)}
 With surface shortcuts audited, we evaluate 18 public open-weight base models spanning a $57\times$ parameter range across six architecture families and three pretraining data eras. Our small-model cohort covers legacy Pile and WebText Transformers (Pythia-70M/160M~\citep{biderman2023pythia}, GPT-2 124M~\citep{radford2019gpt2}, OPT-125M~\citep{zhang2022opt}), state-space models (SSM; Mamba-130M/370M~\citep{gu2023mamba}), curated-web Transformers trained on FineWeb-Edu (SmolLM2-135M/360M~\citep{allal2025smollm2,penedo2024fineweb}), and a 2025 hybrid (LFM2-350M~\citep{amini2025lfm2}). To track scaling headroom beyond small models, we extend the sweep up to 4B with OLMo-2-1B~\citep{olmo2025two}, LFM2-1.2B, SmolLM2-1.7B, SmolLM3-3B, Nanbeige4-3B, Gemma-3-4B~\citep{gemma2025gemma3}, and the Qwen3 base ladder (0.6B, 1.7B, and 4B~\citep{yang2025qwen3}).
 
-\begin{table*}[t]
-\centering
-\small
-\caption{Main results across 18 public open-weight pretrained base models spanning 70M--4B parameters (all 18 frozen tasks at short length). \textbf{All-18}, \textbf{Online} (6 tasks), \textbf{Easy} (10 tasks), and \textbf{Chal.} (Challenge, 8 tasks) report mean normalized gold probability mass (\%; higher is better, $\uparrow$). \textbf{Choice} and \textbf{Greedy} report discrete choice accuracy and strict greedy match (\% $\uparrow$); \textbf{BPB} reports gold bits-per-byte ($\downarrow$). CC = Common Crawl.}
-\label{tab:main}
-\begin{tabular}{llrrrrrrr}
-\toprule
-Model & Family / Data Era & All-18 $\uparrow$ & Choice $\uparrow$ & Greedy $\uparrow$ & BPB $\downarrow$ & Online $\uparrow$ & Easy $\uparrow$ & Chal.\ $\uparrow$ \\
-\midrule
-Pythia-70M & Dense / Pile & 32.9 & 32.2 & 6.6 & 1.421 & 32.0 & 32.3 & 33.7 \\
-OPT-125M & Dense / Pile+CC & 35.3 & 33.5 & 12.2 & 1.149 & 35.8 & 36.3 & 34.1 \\
-GPT-2 124M & Dense / WebText & 35.7 & 36.2 & 10.5 & 1.206 & 35.0 & 36.3 & 34.9 \\
-Mamba-130M & SSM / Pile & 36.0 & 32.5 & 6.6 & 1.082 & 36.1 & 38.2 & 33.1 \\
-Pythia-160M & Dense / Pile & 37.3 & 39.0 & 11.1 & 1.198 & 36.2 & 37.1 & 37.6 \\
-Mamba-370M & SSM / Pile & 38.0 & 37.2 & 10.7 & 0.981 & 40.5 & 42.1 & 32.9 \\
-SmolLM2-135M & Dense / FineWeb & 38.6 & 36.6 & 14.4 & 1.012 & 39.9 & 41.4 & 35.1 \\
-LFM2-350M & Hybrid / 2025 & 40.9 & 41.1 & 14.9 & 1.097 & 44.3 & 45.4 & 35.3 \\
-SmolLM2-360M & Dense / FineWeb & 41.2 & 41.2 & 19.2 & 0.876 & 47.3 & 47.9 & 33.0 \\
-LFM2-1.2B & Hybrid / 2025 & 44.5 & 44.8 & 19.0 & 0.924 & 51.1 & 51.7 & 35.4 \\
-Qwen3-0.6B & Dense / 2025 & 47.1 & 49.8 & 24.2 & 0.798 & 54.7 & 55.9 & 36.1 \\
-OLMo-2-1B & Dense / Dolma & 47.2 & 48.1 & 24.0 & 0.815 & 56.0 & 54.3 & 38.3 \\
-SmolLM2-1.7B & Dense / FineWeb & 49.7 & 53.4 & 28.9 & 0.716 & 58.7 & 59.3 & 37.7 \\
-Gemma-3-4B & Dense / 2025 & 55.1 & 58.4 & 29.4 & 0.642 & 66.9 & 66.5 & 40.8 \\
-Qwen3-1.7B & Dense / 2025 & 55.2 & 58.6 & 30.2 & 0.683 & 64.1 & 65.3 & 42.7 \\
-Nanbeige4-3B & Dense / 2025 & 56.6 & 61.8 & 34.8 & 0.647 & 69.1 & 69.1 & 41.0 \\
-SmolLM3-3B & Dense / 2025 & 57.2 & 61.5 & 32.0 & 0.636 & 68.8 & 68.2 & 43.5 \\
-Qwen3-4B & Dense / 2025 & \textbf{62.1} & \textbf{67.9} & \textbf{40.2} & \textbf{0.571} & \textbf{73.7} & \textbf{75.7} & \textbf{45.1} \\
-\bottomrule
-\end{tabular}
-\end{table*}
+\input{generated/tab_main.tex}
 
 Two patterns stand out in Table~\ref{tab:main}. Data era shifts performance sharply at matched size: SmolLM2-135M beats every 124M--160M Pile and WebText model and matches Mamba-370M with nearly three times fewer parameters. Above 1B, the suite continues to separate model families all the way to Qwen3-4B without approaching ceiling saturation on either the full suite or the Challenge tier.
 
@@ -209,8 +180,11 @@ Across the full 70M--4B public ladder (Figure~\ref{fig:trajectory}C), capabiliti
 
 \FloatBarrier
 
-\section{Limitations and Conclusion}
+\section{Conclusion and Limitations}
 SMOL-TASKS targets zero-format base-model evaluation and does not measure instruction following, tool use, or open-ended code synthesis. Evaluation against the frozen SHA-256-verified corpus and seeded archive weaver is bit-exact, whereas authoring a fresh natural-prose cohort from scratch requires running the rubric-guided pipeline. We release the deterministic parametric generators alongside the exact authoring rubrics and automated 9-point gate. Together, natural-prose continuation, multi-premise reasoning, long-context archive weaving, and strict shortcut audits give small-LM pretraining a harder, cleaner, and lower-variance yardstick.
+
+\section*{Impact Statement}
+This work introduces an open evaluation benchmark and auditing suite for measuring reasoning and long-context retention in small base language models. Its primary impact is methodological: reducing benchmark leakage, prompt-template sensitivity, and evaluation variance during language model pretraining research. We foresee no direct negative societal impacts beyond general considerations for language model evaluation.
 
 \FloatBarrier
 \bibliography{references}
