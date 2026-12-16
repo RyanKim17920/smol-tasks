@@ -53,7 +53,7 @@ SMOL-TASKS contains 1,024 frozen items across 18 tasks: 15 authored multi-senten
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig1_surprisal_spike.pdf}
-  \caption{\textbf{Document-level surprisal-spike and blind anomaly-detector audit (SmolLM2-360M, 1K archive, 24 items).} \textbf{A:} Mean peak token NLL ($\pm$ SE) across all 11 documents in the archive, with the needle inserted at Doc~6. RULER's synthetic passkey (red) spikes sharply above surrounding prose, while SMOL-TASKS' natural clue (blue) stays inside the 2026 filler band. \textbf{B:} Excess peak surprisal over the filler baseline ($8.3\times$ higher for RULER). \textbf{C:} A query-free surprisal detector localizes RULER needles reliably ($\text{AUROC}=0.871$) while remaining near chance on SMOL-TASKS ($0.591$).}
+  \caption{\textbf{Aligned surprisal seismograph and blind anomaly-detector audit (SmolLM2-360M, 1K archive, 24 items).} \textbf{A:} Raw token-level NLL (gray) overlaid with the 24-item 16-token sliding-max envelope ($\pm$ SE) aligned to the inserted needle at offset 0. RULER's synthetic passkey (red) erupts to $14.73$ nats, whereas SMOL-TASKS' natural clue (blue) blends smoothly into the surrounding prose envelope. \textbf{B:} Per-item excess peak surprisal over the 2026 filler baseline ($+0.29$ vs.\ $+2.42$ nats, $8.3\times$ higher). \textbf{C:} Empirical ROC curves for a query-free surprisal detector ($\text{AUROC}=0.871$ on RULER vs.\ $0.598$ on SMOL-TASKS).}
   \label{fig:surprisal}
 \end{figure*}
 
