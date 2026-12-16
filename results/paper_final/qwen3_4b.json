@@ -1,0 +1,7550 @@
+{
+  "model": "Qwen/Qwen3-4B-Base",
+  "adapter": "hf",
+  "tier": null,
+  "corpus_dir": "/workspace/smol-tasks/corpus/v1_authored",
+  "device": "cuda",
+  "max_position_embeddings": 32768,
+  "seed": 42,
+  "lengths": [
+    "short"
+  ],
+  "elapsed_total_sec": 279.55,
+  "summary": {
+    "overall": {
+      "n_evals": 12,
+      "prob_mass": 0.6397,
+      "acc_choice": 0.7038,
+      "acc_greedy": 0.4401,
+      "bpb_gold": 0.6021
+    },
+    "by_length": {
+      "short": {
+        "n_evals": 12,
+        "prob_mass": 0.6397,
+        "acc_choice": 0.7038,
+        "acc_greedy": 0.4401,
+        "bpb_gold": 0.6021
+      }
+    },
+    "by_family": {
+      "logic": {
+        "n_evals": 4,
+        "prob_mass": 0.5103,
+        "acc_choice": 0.5586,
+        "acc_greedy": 0.3125,
+        "bpb_gold": 0.8024
+      },
+      "multihop": {
+        "n_evals": 1,
+        "prob_mass": 0.4839,
+        "acc_choice": 0.5625,
+        "acc_greedy": 0.4062,
+        "bpb_gold": 0.4675
+      },
+      "math": {
+        "n_evals": 1,
+        "prob_mass": 0.7397,
+        "acc_choice": 0.8594,
+        "acc_greedy": 0.7969,
+        "bpb_gold": 0.5919
+      },
+      "state": {
+        "n_evals": 2,
+        "prob_mass": 0.4878,
+        "acc_choice": 0.5703,
+        "acc_greedy": 0.4531,
+        "bpb_gold": 0.5088
+      },
+      "icl": {
+        "n_evals": 1,
+        "prob_mass": 0.746,
+        "acc_choice": 0.875,
+        "acc_greedy": 0.3125,
+        "bpb_gold": 0.5431
+      },
+      "retrieval": {
+        "n_evals": 1,
+        "prob_mass": 0.7807,
+        "acc_choice": 0.8438,
+        "acc_greedy": 0.3906,
+        "bpb_gold": 0.6015
+      },
+      "world": {
+        "n_evals": 2,
+        "prob_mass": 0.9547,
+        "acc_choice": 0.9648,
+        "acc_greedy": 0.6094,
+        "bpb_gold": 0.3973
+      }
+    }
+  },
+  "results": [
+    {
+      "task_name": "split_elimination",
+      "family": "logic",
+      "length_tier": "short",
+      "n_items": 64,
+      "chance_acc": 0.2917,
+      "acc_choice": 0.7344,
+      "acc_choice_se": 0.0544,
+      "prob_mass": 0.6549,
+      "prob_mass_se": 0.0363,
+      "margin_nats": 1.591,
+      "margin_nats_se": 0.2807,
+      "bpb_gold": 0.434,
+      "acc_greedy": 0.4375,
+      "acc_greedy_se": 0.062,
+      "mean_prompt_tokens": 94.5,
+      "elapsed_sec": 6.22,
+      "status": "ok",
+      "extra": {}
+    },
+    {
+      "task_name": "transitive_order",
+      "family": "logic",
+      "length_tier": "short",
+      "n_items": 32,
+      "chance_acc": 0.3333,
+      "acc_choice": 0.7812,
+      "acc_choice_se": 0.0732,
+      "prob_mass": 0.6715,
+      "prob_mass_se": 0.0417,
+      "margin_nats": 1.3448,
+      "margin_nats_se": 0.2802,
+      "bpb_gold": 0.3451,
+      "acc_greedy": 0.4688,
+      "acc_greedy_se": 0.0871,
+      "mean_prompt_tokens": 53.5,
+      "elapsed_sec": 6.61,
+      "status": "ok",
+      "extra": {}
+    },
+    {
+      "task_name": "conditional_modus",
+      "family": "logic",
+      "length_tier": "short",
+      "n_items": 32,
+      "chance_acc": 0.25,
+      "acc_choice": 0.5625,
+      "acc_choice_se": 0.0867,
+      "prob_mass": 0.4723,
+      "prob_mass_se": 0.0616,
+      "margin_nats": 0.2395,
+      "margin_nats_se": 0.5624,
+      "bpb_gold": 0.9324,
+      "acc_greedy": 0.3438,
+      "acc_greedy_se": 0.0837,
+      "mean_prompt_tokens": 75.2,
+      "elapsed_sec": 5.76,
+      "status": "ok",
+      "extra": {}
+    },
+    {
+      "task_name": "spatial_frame",
+      "family": "logic",
+      "length_tier": "short",
+      "n_items": 32,
+      "chance_acc": 0.25,
+      "acc_choice": 0.1562,
+      "acc_choice_se": 0.0634,
+      "prob_mass": 0.2427,
+      "prob_mass_se": 0.0213,
+      "margin_nats": -0.4453,
+      "margin_nats_se": 0.1257,
+      "bpb_gold": 1.498,
+      "acc_greedy": 0.0,
+      "acc_greedy_se": 0.0,
+      "mean_prompt_tokens": 53.9,
+      "elapsed_sec": 1.38,
+      "status": "ok",
+      "extra": {}
+    },
+    {
+      "task_name": "multihop_bridge",
+      "family": "multihop",
+      "length_tier": "short",
+      "n_items": 32,
+      "chance_acc": 0.3333,
+      "acc_choice": 0.5625,
+      "acc_choice_se": 0.0886,
+      "prob_mass": 0.4839,
+      "prob_mass_se": 0.0495,
+      "margin_nats": 0.1667,
+      "margin_nats_se": 0.3156,
+      "bpb_gold": 0.4675,
+      "acc_greedy": 0.4062,
+      "acc_greedy_se": 0.0864,
+      "mean_prompt_tokens": 109.7,
+      "elapsed_sec": 5.52,
+      "status": "ok",
+      "extra": {}
+    },
+    {
+      "task_name": "number_pattern",
+      "family": "math",
+      "length_tier": "short",
+      "n_items": 128,
+      "chance_acc": 0.25,
+      "acc_choice": 0.8594,
+      "acc_choice_se": 0.0302,
+      "prob_mass": 0.7397,
+      "prob_mass_se": 0.0223,
+      "margin_nats": 2.1299,
+      "margin_nats_se": 0.1477,
+      "bpb_gold": 0.5919,
+      "acc_greedy": 0.7969,
+      "acc_greedy_se": 0.036,
+      "mean_prompt_tokens": 40.4,
+      "elapsed_sec": 40.59,
+      "status": "ok",
+      "extra": {}
+    },
+    {
+      "task_name": "container_state",
+      "family": "state",
+      "length_tier": "short",
+      "n_items": 64,
+      "chance_acc": 0.2917,
+      "acc_choice": 0.5781,
+      "acc_choice_se": 0.0635,
+      "prob_mass": 0.4694,
+      "prob_mass_se": 0.0329,
+      "margin_nats": 0.2069,
+      "margin_nats_se": 0.2197,
+      "bpb_gold": 0.5424,
+      "acc_greedy": 0.5156,
+      "acc_greedy_se": 0.0649,
+      "mean_prompt_tokens": 78.4,
+      "elapsed_sec": 4.33,
+      "status": "ok",
+      "extra": {}
+    },
+    {
+      "task_name": "set_membership",
+      "family": "state",
+      "length_tier": "short",
+      "n_items": 64,
+      "chance_acc": 0.25,
+      "acc_choice": 0.5625,
+      "acc_choice_se": 0.0631,
+      "prob_mass": 0.5062,
+      "prob_mass_se": 0.0393,
+      "margin_nats": 0.4764,
+      "margin_nats_se": 0.2413,
+      "bpb_gold": 0.4752,
+      "acc_greedy": 0.3906,
+      "acc_greedy_se": 0.0637,
+      "mean_prompt_tokens": 113.3,
+      "elapsed_sec": 11.81,
+      "status": "ok",
+      "extra": {}
+    },
+    {
+      "task_name": "rule_induction",
+      "family": "icl",
+      "length_tier": "short",
+      "n_items": 32,
+      "chance_acc": 0.25,
+      "acc_choice": 0.875,
+      "acc_choice_se": 0.0578,
+      "prob_mass": 0.746,
+      "prob_mass_se": 0.0462,
+      "margin_nats": 2.2651,
+      "margin_nats_se": 0.3811,
+      "bpb_gold": 0.5431,
+      "acc_greedy": 0.3125,
+      "acc_greedy_se": 0.0819,
+      "mean_prompt_tokens": 105.2,
+      "elapsed_sec": 2.83,
+      "status": "ok",
+      "extra": {}
+    },
+    {
+      "task_name": "realistic_retrieval",
+      "family": "retrieval",
+      "length_tier": "short",
+      "n_items": 64,
+      "chance_acc": 0.25,
+      "acc_choice": 0.8438,
+      "acc_choice_se": 0.0444,
+      "prob_mass": 0.7807,
+      "prob_mass_se": 0.0361,
+      "margin_nats": 2.7165,
+      "margin_nats_se": 0.3058,
+      "bpb_gold": 0.6015,
+      "acc_greedy": 0.3906,
+      "acc_greedy_se": 0.0626,
+      "mean_prompt_tokens": 101.2,
+      "elapsed_sec": 5.67,
+      "status": "ok",
+      "extra": {}
+    },
+    {
+      "task_name": "physical_affordance",
+      "family": "world",
+      "length_tier": "short",
+      "n_items": 128,
+      "chance_acc": 0.25,
+      "acc_choice": 0.9375,
+      "acc_choice_se": 0.021,
+      "prob_mass": 0.9236,
+      "prob_mass_se": 0.0179,
+      "margin_nats": 6.9008,
+      "margin_nats_se": 0.372,
+      "bpb_gold": 0.4439,
+      "acc_greedy": 0.6016,
+      "acc_greedy_se": 0.043,
+      "mean_prompt_tokens": 31.4,
+      "elapsed_sec": 7.18,
+      "status": "ok",
+      "extra": {}
+    },
+    {
+      "task_name": "analogical_transfer",
+      "family": "world",
+      "length_tier": "short",
+      "n_items": 128,
+      "chance_acc": 0.25,
+      "acc_choice": 0.9922,
+      "acc_choice_se": 0.0076,
+      "prob_mass": 0.9858,
+      "prob_mass_se": 0.0078,
+      "margin_nats": 8.8035,
+      "margin_nats_se": 0.264,
+      "bpb_gold": 0.3508,
+      "acc_greedy": 0.6172,
+      "acc_greedy_se": 0.0425,
+      "mean_prompt_tokens": 35.1,
+      "elapsed_sec": 7.83,
+      "status": "ok",
+      "extra": {}
+    }
+  ],
+  "items": {
+    "split_elimination@short": [
+      {
+        "item_id": 0,
+        "acc_choice": 1.0,
+        "prob_mass": 0.62201,
+        "margin_nats": 0.625,
+        "bpb_gold": 0.4703,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 83
+      },
+      {
+        "item_id": 1,
+        "acc_choice": 1.0,
+        "prob_mass": 0.7042,
+        "margin_nats": 1.5,
+        "bpb_gold": 1.3906,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 98
+      },
+      {
+        "item_id": 2,
+        "acc_choice": 1.0,
+        "prob_mass": 0.74786,
+        "margin_nats": 1.625,
+        "bpb_gold": 0.3285,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 100
+      },
+      {
+        "item_id": 3,
+        "acc_choice": 1.0,
+        "prob_mass": 0.7277,
+        "margin_nats": 2.0,
+        "bpb_gold": 0.5734,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 97
+      },
+      {
+        "item_id": 4,
+        "acc_choice": 1.0,
+        "prob_mass": 0.80999,
+        "margin_nats": 1.882,
+        "bpb_gold": 0.3931,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 81
+      },
+      {
+        "item_id": 5,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97052,
+        "margin_nats": 4.1243,
+        "bpb_gold": 0.2143,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 92
+      },
+      {
+        "item_id": 6,
+        "acc_choice": 1.0,
+        "prob_mass": 0.884,
+        "margin_nats": 2.5,
+        "bpb_gold": 0.8553,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 91
+      },
+      {
+        "item_id": 7,
+        "acc_choice": 1.0,
+        "prob_mass": 0.92117,
+        "margin_nats": 3.25,
+        "bpb_gold": 0.1155,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 91
+      },
+      {
+        "item_id": 8,
+        "acc_choice": 1.0,
+        "prob_mass": 0.85466,
+        "margin_nats": 1.997,
+        "bpb_gold": 0.0903,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 97
+      },
+      {
+        "item_id": 9,
+        "acc_choice": 0.0,
+        "prob_mass": 0.47136,
+        "margin_nats": -0.0479,
+        "bpb_gold": 0.7758,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 96
+      },
+      {
+        "item_id": 10,
+        "acc_choice": 1.0,
+        "prob_mass": 0.83578,
+        "margin_nats": 2.1252,
+        "bpb_gold": 0.1479,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 86
+      },
+      {
+        "item_id": 11,
+        "acc_choice": 1.0,
+        "prob_mass": 0.68977,
+        "margin_nats": 1.375,
+        "bpb_gold": 0.1379,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 83
+      },
+      {
+        "item_id": 12,
+        "acc_choice": 1.0,
+        "prob_mass": 0.95781,
+        "margin_nats": 4.0831,
+        "bpb_gold": 0.2693,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 110
+      },
+      {
+        "item_id": 13,
+        "acc_choice": 1.0,
+        "prob_mass": 0.79094,
+        "margin_nats": 2.125,
+        "bpb_gold": 0.4783,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 99
+      },
+      {
+        "item_id": 14,
+        "acc_choice": 1.0,
+        "prob_mass": 0.45988,
+        "margin_nats": 0.75,
+        "bpb_gold": 0.1891,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 111
+      },
+      {
+        "item_id": 15,
+        "acc_choice": 1.0,
+        "prob_mass": 0.68456,
+        "margin_nats": 0.875,
+        "bpb_gold": 0.3774,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 91
+      },
+      {
+        "item_id": 16,
+        "acc_choice": 1.0,
+        "prob_mass": 0.76373,
+        "margin_nats": 1.375,
+        "bpb_gold": 0.2644,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 92
+      },
+      {
+        "item_id": 17,
+        "acc_choice": 0.0,
+        "prob_mass": 0.24057,
+        "margin_nats": -0.7379,
+        "bpb_gold": 0.6226,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 96
+      },
+      {
+        "item_id": 18,
+        "acc_choice": 1.0,
+        "prob_mass": 0.57935,
+        "margin_nats": 0.375,
+        "bpb_gold": 0.6452,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 94
+      },
+      {
+        "item_id": 19,
+        "acc_choice": 0.0,
+        "prob_mass": 0.33157,
+        "margin_nats": -0.1252,
+        "bpb_gold": 0.213,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 86
+      },
+      {
+        "item_id": 20,
+        "acc_choice": 0.0,
+        "prob_mass": 0.13585,
+        "margin_nats": -1.75,
+        "bpb_gold": 1.0918,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 93
+      },
+      {
+        "item_id": 21,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99493,
+        "margin_nats": 5.5,
+        "bpb_gold": 0.3338,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 93
+      },
+      {
+        "item_id": 22,
+        "acc_choice": 0.0,
+        "prob_mass": 0.38253,
+        "margin_nats": -0.125,
+        "bpb_gold": 0.2469,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 98
+      },
+      {
+        "item_id": 23,
+        "acc_choice": 0.0,
+        "prob_mass": 0.2892,
+        "margin_nats": -0.25,
+        "bpb_gold": 0.4757,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 101
+      },
+      {
+        "item_id": 24,
+        "acc_choice": 1.0,
+        "prob_mass": 0.69451,
+        "margin_nats": 1.25,
+        "bpb_gold": 0.4591,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 93
+      },
+      {
+        "item_id": 25,
+        "acc_choice": 1.0,
+        "prob_mass": 0.65722,
+        "margin_nats": 1.125,
+        "bpb_gold": 0.1625,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 91
+      },
+      {
+        "item_id": 26,
+        "acc_choice": 1.0,
+        "prob_mass": 0.69248,
+        "margin_nats": 1.125,
+        "bpb_gold": 0.1146,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 87
+      },
+      {
+        "item_id": 27,
+        "acc_choice": 0.0,
+        "prob_mass": 0.21506,
+        "margin_nats": -1.125,
+        "bpb_gold": 0.7234,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 109
+      },
+      {
+        "item_id": 28,
+        "acc_choice": 1.0,
+        "prob_mass": 0.43097,
+        "margin_nats": 0.2483,
+        "bpb_gold": 0.2069,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 96
+      },
+      {
+        "item_id": 29,
+        "acc_choice": 1.0,
+        "prob_mass": 0.73937,
+        "margin_nats": 1.4985,
+        "bpb_gold": 0.2582,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 99
+      },
+      {
+        "item_id": 30,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98734,
+        "margin_nats": 4.875,
+        "bpb_gold": 0.1094,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 96
+      },
+      {
+        "item_id": 31,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9997,
+        "margin_nats": 8.25,
+        "bpb_gold": 0.0467,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 83
+      },
+      {
+        "item_id": 32,
+        "acc_choice": 1.0,
+        "prob_mass": 0.80233,
+        "margin_nats": 1.875,
+        "bpb_gold": 1.7306,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 88
+      },
+      {
+        "item_id": 33,
+        "acc_choice": 0.0,
+        "prob_mass": 0.30923,
+        "margin_nats": -0.375,
+        "bpb_gold": 0.5585,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 88
+      },
+      {
+        "item_id": 34,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98145,
+        "margin_nats": 4.2497,
+        "bpb_gold": 0.1472,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 97
+      },
+      {
+        "item_id": 35,
+        "acc_choice": 1.0,
+        "prob_mass": 0.52549,
+        "margin_nats": 0.625,
+        "bpb_gold": 0.4001,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 97
+      },
+      {
+        "item_id": 36,
+        "acc_choice": 1.0,
+        "prob_mass": 0.61905,
+        "margin_nats": 0.8748,
+        "bpb_gold": 0.5438,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 113
+      },
+      {
+        "item_id": 37,
+        "acc_choice": 1.0,
+        "prob_mass": 0.93197,
+        "margin_nats": 3.25,
+        "bpb_gold": 0.3388,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 89
+      },
+      {
+        "item_id": 38,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99733,
+        "margin_nats": 6.4995,
+        "bpb_gold": 0.104,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 76
+      },
+      {
+        "item_id": 39,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94061,
+        "margin_nats": 3.1381,
+        "bpb_gold": 0.0708,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 107
+      },
+      {
+        "item_id": 40,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99478,
+        "margin_nats": 5.5,
+        "bpb_gold": 0.407,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 90
+      },
+      {
+        "item_id": 41,
+        "acc_choice": 1.0,
+        "prob_mass": 0.67903,
+        "margin_nats": 0.9945,
+        "bpb_gold": 0.1669,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 93
+      },
+      {
+        "item_id": 42,
+        "acc_choice": 1.0,
+        "prob_mass": 0.91319,
+        "margin_nats": 2.3998,
+        "bpb_gold": 0.3887,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 104
+      },
+      {
+        "item_id": 43,
+        "acc_choice": 0.0,
+        "prob_mass": 0.17739,
+        "margin_nats": -1.4851,
+        "bpb_gold": 0.5765,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 89
+      },
+      {
+        "item_id": 44,
+        "acc_choice": 1.0,
+        "prob_mass": 0.80365,
+        "margin_nats": 1.625,
+        "bpb_gold": 0.5075,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 101
+      },
+      {
+        "item_id": 45,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97047,
+        "margin_nats": 4.125,
+        "bpb_gold": 0.2097,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 82
+      },
+      {
+        "item_id": 46,
+        "acc_choice": 1.0,
+        "prob_mass": 0.85642,
+        "margin_nats": 2.25,
+        "bpb_gold": 0.2984,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 97
+      },
+      {
+        "item_id": 47,
+        "acc_choice": 0.0,
+        "prob_mass": 0.09428,
+        "margin_nats": -1.875,
+        "bpb_gold": 0.6472,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 110
+      },
+      {
+        "item_id": 48,
+        "acc_choice": 1.0,
+        "prob_mass": 0.54535,
+        "margin_nats": 0.7622,
+        "bpb_gold": 0.5175,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 89
+      },
+      {
+        "item_id": 49,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98716,
+        "margin_nats": 4.75,
+        "bpb_gold": 0.0474,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 89
+      },
+      {
+        "item_id": 50,
+        "acc_choice": 0.0,
+        "prob_mass": 0.3426,
+        "margin_nats": -0.5556,
+        "bpb_gold": 0.741,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 100
+      },
+      {
+        "item_id": 51,
+        "acc_choice": 0.0,
+        "prob_mass": 0.09125,
+        "margin_nats": -2.1204,
+        "bpb_gold": 0.3524,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 86
+      },
+      {
+        "item_id": 52,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9893,
+        "margin_nats": 5.1444,
+        "bpb_gold": 0.0874,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 88
+      },
+      {
+        "item_id": 53,
+        "acc_choice": 1.0,
+        "prob_mass": 0.81427,
+        "margin_nats": 2.5,
+        "bpb_gold": 0.4513,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 95
+      },
+      {
+        "item_id": 54,
+        "acc_choice": 0.0,
+        "prob_mass": 0.4068,
+        "margin_nats": -0.2504,
+        "bpb_gold": 0.222,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 91
+      },
+      {
+        "item_id": 55,
+        "acc_choice": 0.0,
+        "prob_mass": 0.41808,
+        "margin_nats": 0.0,
+        "bpb_gold": 0.2743,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 103
+      },
+      {
+        "item_id": 56,
+        "acc_choice": 1.0,
+        "prob_mass": 0.54419,
+        "margin_nats": 0.2522,
+        "bpb_gold": 0.9131,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 96
+      },
+      {
+        "item_id": 57,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9302,
+        "margin_nats": 2.75,
+        "bpb_gold": 0.0355,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 87
+      },
+      {
+        "item_id": 58,
+        "acc_choice": 0.0,
+        "prob_mass": 0.33632,
+        "margin_nats": -0.5,
+        "bpb_gold": 0.3366,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 87
+      },
+      {
+        "item_id": 59,
+        "acc_choice": 0.0,
+        "prob_mass": 0.0614,
+        "margin_nats": -2.5,
+        "bpb_gold": 1.4549,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 97
+      },
+      {
+        "item_id": 60,
+        "acc_choice": 1.0,
+        "prob_mass": 0.75082,
+        "margin_nats": 1.5,
+        "bpb_gold": 0.3472,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 104
+      },
+      {
+        "item_id": 61,
+        "acc_choice": 1.0,
+        "prob_mass": 0.7878,
+        "margin_nats": 1.625,
+        "bpb_gold": 0.501,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 88
+      },
+      {
+        "item_id": 62,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99359,
+        "margin_nats": 5.25,
+        "bpb_gold": 0.472,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 112
+      },
+      {
+        "item_id": 63,
+        "acc_choice": 0.0,
+        "prob_mass": 0.04833,
+        "margin_nats": -2.75,
+        "bpb_gold": 1.1443,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 101
+      }
+    ],
+    "transitive_order@short": [
+      {
+        "item_id": 0,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94779,
+        "margin_nats": 3.124,
+        "bpb_gold": 0.3535,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 64
+      },
+      {
+        "item_id": 1,
+        "acc_choice": 0.0,
+        "prob_mass": 0.33429,
+        "margin_nats": -0.3775,
+        "bpb_gold": 0.2675,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 48
+      },
+      {
+        "item_id": 2,
+        "acc_choice": 1.0,
+        "prob_mass": 0.62845,
+        "margin_nats": 0.6259,
+        "bpb_gold": 0.351,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 60
+      },
+      {
+        "item_id": 3,
+        "acc_choice": 1.0,
+        "prob_mass": 0.96954,
+        "margin_nats": 3.8986,
+        "bpb_gold": 0.0915,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 57
+      },
+      {
+        "item_id": 4,
+        "acc_choice": 1.0,
+        "prob_mass": 0.63866,
+        "margin_nats": 0.886,
+        "bpb_gold": 0.1347,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 53
+      },
+      {
+        "item_id": 5,
+        "acc_choice": 1.0,
+        "prob_mass": 0.56014,
+        "margin_nats": 0.8749,
+        "bpb_gold": 0.7675,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 61
+      },
+      {
+        "item_id": 6,
+        "acc_choice": 0.0,
+        "prob_mass": 0.29675,
+        "margin_nats": -0.75,
+        "bpb_gold": 0.3596,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 47
+      },
+      {
+        "item_id": 7,
+        "acc_choice": 1.0,
+        "prob_mass": 0.739,
+        "margin_nats": 1.1196,
+        "bpb_gold": 0.0663,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 50
+      },
+      {
+        "item_id": 8,
+        "acc_choice": 1.0,
+        "prob_mass": 0.86942,
+        "margin_nats": 2.121,
+        "bpb_gold": 0.2435,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 54
+      },
+      {
+        "item_id": 9,
+        "acc_choice": 1.0,
+        "prob_mass": 0.83522,
+        "margin_nats": 1.8722,
+        "bpb_gold": 0.2885,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 53
+      },
+      {
+        "item_id": 10,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9266,
+        "margin_nats": 3.0059,
+        "bpb_gold": 0.1379,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 48
+      },
+      {
+        "item_id": 11,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97267,
+        "margin_nats": 3.8802,
+        "bpb_gold": 0.1274,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 58
+      },
+      {
+        "item_id": 12,
+        "acc_choice": 1.0,
+        "prob_mass": 0.69219,
+        "margin_nats": 1.1238,
+        "bpb_gold": 0.2622,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 47
+      },
+      {
+        "item_id": 13,
+        "acc_choice": 1.0,
+        "prob_mass": 0.5248,
+        "margin_nats": 0.1265,
+        "bpb_gold": 1.0953,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 53
+      },
+      {
+        "item_id": 14,
+        "acc_choice": 0.0,
+        "prob_mass": 0.44394,
+        "margin_nats": -0.125,
+        "bpb_gold": 0.3275,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 54
+      },
+      {
+        "item_id": 15,
+        "acc_choice": 1.0,
+        "prob_mass": 0.95366,
+        "margin_nats": 3.2497,
+        "bpb_gold": 0.3459,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 55
+      },
+      {
+        "item_id": 16,
+        "acc_choice": 1.0,
+        "prob_mass": 0.72895,
+        "margin_nats": 1.3775,
+        "bpb_gold": 0.4157,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 62
+      },
+      {
+        "item_id": 17,
+        "acc_choice": 1.0,
+        "prob_mass": 0.85116,
+        "margin_nats": 2.3766,
+        "bpb_gold": 0.1462,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 47
+      },
+      {
+        "item_id": 18,
+        "acc_choice": 1.0,
+        "prob_mass": 0.64896,
+        "margin_nats": 0.6549,
+        "bpb_gold": 0.472,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 52
+      },
+      {
+        "item_id": 19,
+        "acc_choice": 1.0,
+        "prob_mass": 0.8097,
+        "margin_nats": 1.6192,
+        "bpb_gold": 0.2,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 57
+      },
+      {
+        "item_id": 20,
+        "acc_choice": 1.0,
+        "prob_mass": 0.46921,
+        "margin_nats": 0.128,
+        "bpb_gold": 0.2822,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 49
+      },
+      {
+        "item_id": 21,
+        "acc_choice": 1.0,
+        "prob_mass": 0.43074,
+        "margin_nats": 0.0029,
+        "bpb_gold": 0.1846,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 62
+      },
+      {
+        "item_id": 22,
+        "acc_choice": 1.0,
+        "prob_mass": 0.41941,
+        "margin_nats": 0.2512,
+        "bpb_gold": 0.2045,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 48
+      },
+      {
+        "item_id": 23,
+        "acc_choice": 1.0,
+        "prob_mass": 0.85831,
+        "margin_nats": 2.0021,
+        "bpb_gold": 0.1426,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 54
+      },
+      {
+        "item_id": 24,
+        "acc_choice": 1.0,
+        "prob_mass": 0.92631,
+        "margin_nats": 3.0065,
+        "bpb_gold": 0.2084,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 51
+      },
+      {
+        "item_id": 25,
+        "acc_choice": 0.0,
+        "prob_mass": 0.13675,
+        "margin_nats": -1.818,
+        "bpb_gold": 1.0833,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 45
+      },
+      {
+        "item_id": 26,
+        "acc_choice": 1.0,
+        "prob_mass": 0.90317,
+        "margin_nats": 2.3759,
+        "bpb_gold": 0.2893,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 55
+      },
+      {
+        "item_id": 27,
+        "acc_choice": 0.0,
+        "prob_mass": 0.41546,
+        "margin_nats": -0.2524,
+        "bpb_gold": 0.3218,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 53
+      },
+      {
+        "item_id": 28,
+        "acc_choice": 0.0,
+        "prob_mass": 0.29007,
+        "margin_nats": -0.3703,
+        "bpb_gold": 0.8786,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 53
+      },
+      {
+        "item_id": 29,
+        "acc_choice": 1.0,
+        "prob_mass": 0.91586,
+        "margin_nats": 2.5137,
+        "bpb_gold": 0.0871,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 48
+      },
+      {
+        "item_id": 30,
+        "acc_choice": 0.0,
+        "prob_mass": 0.36053,
+        "margin_nats": -0.3744,
+        "bpb_gold": 0.4382,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 58
+      },
+      {
+        "item_id": 31,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98976,
+        "margin_nats": 4.885,
+        "bpb_gold": 0.4698,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 55
+      }
+    ],
+    "conditional_modus@short": [
+      {
+        "item_id": 0,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94373,
+        "margin_nats": 3.75,
+        "bpb_gold": 0.0371,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 71
+      },
+      {
+        "item_id": 1,
+        "acc_choice": 0.0,
+        "prob_mass": 0.00132,
+        "margin_nats": -6.6174,
+        "bpb_gold": 3.6722,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 73
+      },
+      {
+        "item_id": 2,
+        "acc_choice": 1.0,
+        "prob_mass": 0.68117,
+        "margin_nats": 1.375,
+        "bpb_gold": 0.1924,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 68
+      },
+      {
+        "item_id": 3,
+        "acc_choice": 1.0,
+        "prob_mass": 0.51626,
+        "margin_nats": 0.25,
+        "bpb_gold": 0.5491,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 74
+      },
+      {
+        "item_id": 4,
+        "acc_choice": 1.0,
+        "prob_mass": 0.46854,
+        "margin_nats": 0.7488,
+        "bpb_gold": 0.2907,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 79
+      },
+      {
+        "item_id": 5,
+        "acc_choice": 1.0,
+        "prob_mass": 0.6622,
+        "margin_nats": 0.75,
+        "bpb_gold": 0.1416,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 81
+      },
+      {
+        "item_id": 6,
+        "acc_choice": 1.0,
+        "prob_mass": 0.88896,
+        "margin_nats": 2.6263,
+        "bpb_gold": 0.0959,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 66
+      },
+      {
+        "item_id": 7,
+        "acc_choice": 0.0,
+        "prob_mass": 0.06243,
+        "margin_nats": -2.1119,
+        "bpb_gold": 0.8368,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 80
+      },
+      {
+        "item_id": 8,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99958,
+        "margin_nats": 8.5,
+        "bpb_gold": 0.0512,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 66
+      },
+      {
+        "item_id": 9,
+        "acc_choice": 0.0,
+        "prob_mass": 0.23389,
+        "margin_nats": -0.375,
+        "bpb_gold": 0.5245,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 78
+      },
+      {
+        "item_id": 10,
+        "acc_choice": 1.0,
+        "prob_mass": 0.58696,
+        "margin_nats": 0.9876,
+        "bpb_gold": 0.5915,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 69
+      },
+      {
+        "item_id": 11,
+        "acc_choice": 0.0,
+        "prob_mass": 0.01339,
+        "margin_nats": -3.8101,
+        "bpb_gold": 4.0843,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 84
+      },
+      {
+        "item_id": 12,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99757,
+        "margin_nats": 6.75,
+        "bpb_gold": 0.2162,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 63
+      },
+      {
+        "item_id": 13,
+        "acc_choice": 0.0,
+        "prob_mass": 0.32981,
+        "margin_nats": -0.4647,
+        "bpb_gold": 1.1405,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 85
+      },
+      {
+        "item_id": 14,
+        "acc_choice": 0.0,
+        "prob_mass": 0.26359,
+        "margin_nats": -0.2305,
+        "bpb_gold": 0.4564,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 66
+      },
+      {
+        "item_id": 15,
+        "acc_choice": 0.0,
+        "prob_mass": 0.03723,
+        "margin_nats": -2.5017,
+        "bpb_gold": 1.0267,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 82
+      },
+      {
+        "item_id": 16,
+        "acc_choice": 1.0,
+        "prob_mass": 0.51612,
+        "margin_nats": 0.3645,
+        "bpb_gold": 0.858,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 78
+      },
+      {
+        "item_id": 17,
+        "acc_choice": 0.0,
+        "prob_mass": 0.19297,
+        "margin_nats": -1.25,
+        "bpb_gold": 0.5373,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 77
+      },
+      {
+        "item_id": 18,
+        "acc_choice": 0.0,
+        "prob_mass": 0.00591,
+        "margin_nats": -4.5046,
+        "bpb_gold": 2.1412,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 65
+      },
+      {
+        "item_id": 19,
+        "acc_choice": 0.0,
+        "prob_mass": 0.08552,
+        "margin_nats": -2.2946,
+        "bpb_gold": 2.5092,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 78
+      },
+      {
+        "item_id": 20,
+        "acc_choice": 1.0,
+        "prob_mass": 0.95305,
+        "margin_nats": 3.5028,
+        "bpb_gold": 0.3537,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 75
+      },
+      {
+        "item_id": 21,
+        "acc_choice": 1.0,
+        "prob_mass": 0.47262,
+        "margin_nats": 0.3576,
+        "bpb_gold": 1.2431,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 85
+      },
+      {
+        "item_id": 22,
+        "acc_choice": 0.0,
+        "prob_mass": 0.16422,
+        "margin_nats": -1.6021,
+        "bpb_gold": 1.2457,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 77
+      },
+      {
+        "item_id": 23,
+        "acc_choice": 0.0,
+        "prob_mass": 0.001,
+        "margin_nats": -6.6638,
+        "bpb_gold": 2.7824,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 73
+      },
+      {
+        "item_id": 24,
+        "acc_choice": 1.0,
+        "prob_mass": 0.92054,
+        "margin_nats": 3.1114,
+        "bpb_gold": 0.149,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 75
+      },
+      {
+        "item_id": 25,
+        "acc_choice": 0.0,
+        "prob_mass": 0.09559,
+        "margin_nats": -1.8537,
+        "bpb_gold": 0.6018,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 86
+      },
+      {
+        "item_id": 26,
+        "acc_choice": 1.0,
+        "prob_mass": 0.73348,
+        "margin_nats": 1.3773,
+        "bpb_gold": 0.4922,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 77
+      },
+      {
+        "item_id": 27,
+        "acc_choice": 0.0,
+        "prob_mass": 0.07356,
+        "margin_nats": -1.6265,
+        "bpb_gold": 1.0451,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 77
+      },
+      {
+        "item_id": 28,
+        "acc_choice": 1.0,
+        "prob_mass": 0.78798,
+        "margin_nats": 2.0299,
+        "bpb_gold": 0.6177,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 76
+      },
+      {
+        "item_id": 29,
+        "acc_choice": 1.0,
+        "prob_mass": 0.78304,
+        "margin_nats": 1.875,
+        "bpb_gold": 0.7982,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 80
+      },
+      {
+        "item_id": 30,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97273,
+        "margin_nats": 3.7136,
+        "bpb_gold": 0.3237,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 63
+      },
+      {
+        "item_id": 31,
+        "acc_choice": 1.0,
+        "prob_mass": 0.67007,
+        "margin_nats": 1.4995,
+        "bpb_gold": 0.231,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 78
+      }
+    ],
+    "spatial_frame@short": [
+      {
+        "item_id": 0,
+        "acc_choice": 0.0,
+        "prob_mass": 0.16996,
+        "margin_nats": -0.875,
+        "bpb_gold": 0.9134,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 47
+      },
+      {
+        "item_id": 1,
+        "acc_choice": 0.0,
+        "prob_mass": 0.27151,
+        "margin_nats": -0.125,
+        "bpb_gold": 1.3187,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 53
+      },
+      {
+        "item_id": 2,
+        "acc_choice": 0.0,
+        "prob_mass": 0.19253,
+        "margin_nats": -0.375,
+        "bpb_gold": 1.2658,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 49
+      },
+      {
+        "item_id": 3,
+        "acc_choice": 0.0,
+        "prob_mass": 0.1392,
+        "margin_nats": -1.125,
+        "bpb_gold": 1.4733,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 4,
+        "acc_choice": 0.0,
+        "prob_mass": 0.25,
+        "margin_nats": 0.0,
+        "bpb_gold": 1.239,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 54
+      },
+      {
+        "item_id": 5,
+        "acc_choice": 0.0,
+        "prob_mass": 0.12672,
+        "margin_nats": -1.0,
+        "bpb_gold": 1.0621,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 44
+      },
+      {
+        "item_id": 6,
+        "acc_choice": 0.0,
+        "prob_mass": 0.22787,
+        "margin_nats": -0.5,
+        "bpb_gold": 0.7844,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 7,
+        "acc_choice": 0.0,
+        "prob_mass": 0.13717,
+        "margin_nats": -1.0,
+        "bpb_gold": 1.1924,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 42
+      },
+      {
+        "item_id": 8,
+        "acc_choice": 0.0,
+        "prob_mass": 0.28518,
+        "margin_nats": -0.25,
+        "bpb_gold": 1.1066,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 54
+      },
+      {
+        "item_id": 9,
+        "acc_choice": 1.0,
+        "prob_mass": 0.33318,
+        "margin_nats": 0.25,
+        "bpb_gold": 2.4862,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 49
+      },
+      {
+        "item_id": 10,
+        "acc_choice": 0.0,
+        "prob_mass": 0.15697,
+        "margin_nats": -1.0,
+        "bpb_gold": 1.4691,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 46
+      },
+      {
+        "item_id": 11,
+        "acc_choice": 0.0,
+        "prob_mass": 0.15378,
+        "margin_nats": -0.875,
+        "bpb_gold": 1.283,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 42
+      },
+      {
+        "item_id": 12,
+        "acc_choice": 0.0,
+        "prob_mass": 0.33312,
+        "margin_nats": 0.0,
+        "bpb_gold": 1.3633,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 50
+      },
+      {
+        "item_id": 13,
+        "acc_choice": 0.0,
+        "prob_mass": 0.08538,
+        "margin_nats": -2.0,
+        "bpb_gold": 2.4122,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 48
+      },
+      {
+        "item_id": 14,
+        "acc_choice": 0.0,
+        "prob_mass": 0.11462,
+        "margin_nats": -1.25,
+        "bpb_gold": 1.8251,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 44
+      },
+      {
+        "item_id": 15,
+        "acc_choice": 0.0,
+        "prob_mass": 0.15527,
+        "margin_nats": -0.75,
+        "bpb_gold": 1.0813,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 48
+      },
+      {
+        "item_id": 16,
+        "acc_choice": 0.0,
+        "prob_mass": 0.24001,
+        "margin_nats": -0.25,
+        "bpb_gold": 0.996,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 47
+      },
+      {
+        "item_id": 17,
+        "acc_choice": 0.0,
+        "prob_mass": 0.22069,
+        "margin_nats": -0.5,
+        "bpb_gold": 2.4036,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 44
+      },
+      {
+        "item_id": 18,
+        "acc_choice": 1.0,
+        "prob_mass": 0.41819,
+        "margin_nats": 0.5,
+        "bpb_gold": 1.8844,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 44
+      },
+      {
+        "item_id": 19,
+        "acc_choice": 0.0,
+        "prob_mass": 0.23063,
+        "margin_nats": -0.5,
+        "bpb_gold": 1.5781,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 56
+      },
+      {
+        "item_id": 20,
+        "acc_choice": 0.0,
+        "prob_mass": 0.35439,
+        "margin_nats": -0.125,
+        "bpb_gold": 1.8172,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 57
+      },
+      {
+        "item_id": 21,
+        "acc_choice": 0.0,
+        "prob_mass": 0.07736,
+        "margin_nats": -1.5,
+        "bpb_gold": 2.2163,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 61
+      },
+      {
+        "item_id": 22,
+        "acc_choice": 1.0,
+        "prob_mass": 0.43508,
+        "margin_nats": 0.375,
+        "bpb_gold": 1.1749,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 62
+      },
+      {
+        "item_id": 23,
+        "acc_choice": 0.0,
+        "prob_mass": 0.13358,
+        "margin_nats": -1.375,
+        "bpb_gold": 1.318,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 62
+      },
+      {
+        "item_id": 24,
+        "acc_choice": 0.0,
+        "prob_mass": 0.27151,
+        "margin_nats": -0.125,
+        "bpb_gold": 1.2538,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 67
+      },
+      {
+        "item_id": 25,
+        "acc_choice": 1.0,
+        "prob_mass": 0.47165,
+        "margin_nats": 0.875,
+        "bpb_gold": 1.5259,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 64
+      },
+      {
+        "item_id": 26,
+        "acc_choice": 0.0,
+        "prob_mass": 0.1653,
+        "margin_nats": -0.75,
+        "bpb_gold": 1.9498,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 63
+      },
+      {
+        "item_id": 27,
+        "acc_choice": 0.0,
+        "prob_mass": 0.31556,
+        "margin_nats": 0.0,
+        "bpb_gold": 0.7153,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 59
+      },
+      {
+        "item_id": 28,
+        "acc_choice": 1.0,
+        "prob_mass": 0.64505,
+        "margin_nats": 1.5,
+        "bpb_gold": 1.951,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 74
+      },
+      {
+        "item_id": 29,
+        "acc_choice": 0.0,
+        "prob_mass": 0.21224,
+        "margin_nats": -0.5,
+        "bpb_gold": 1.518,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 76
+      },
+      {
+        "item_id": 30,
+        "acc_choice": 0.0,
+        "prob_mass": 0.15265,
+        "margin_nats": -0.875,
+        "bpb_gold": 1.635,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 73
+      },
+      {
+        "item_id": 31,
+        "acc_choice": 0.0,
+        "prob_mass": 0.29009,
+        "margin_nats": -0.125,
+        "bpb_gold": 1.7222,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 61
+      }
+    ],
+    "multihop_bridge@short": [
+      {
+        "item_id": 0,
+        "acc_choice": 1.0,
+        "prob_mass": 0.44232,
+        "margin_nats": 0.4614,
+        "bpb_gold": 0.8404,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 117
+      },
+      {
+        "item_id": 1,
+        "acc_choice": 1.0,
+        "prob_mass": 0.8114,
+        "margin_nats": 1.8779,
+        "bpb_gold": 0.1577,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 107
+      },
+      {
+        "item_id": 2,
+        "acc_choice": 0.0,
+        "prob_mass": 0.35928,
+        "margin_nats": -0.23,
+        "bpb_gold": 0.2571,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 116
+      },
+      {
+        "item_id": 3,
+        "acc_choice": 1.0,
+        "prob_mass": 0.67979,
+        "margin_nats": 1.0,
+        "bpb_gold": 0.5411,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 122
+      },
+      {
+        "item_id": 4,
+        "acc_choice": 1.0,
+        "prob_mass": 0.95934,
+        "margin_nats": 3.25,
+        "bpb_gold": 0.1268,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 111
+      },
+      {
+        "item_id": 5,
+        "acc_choice": 1.0,
+        "prob_mass": 0.88039,
+        "margin_nats": 2.3056,
+        "bpb_gold": 0.3027,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 103
+      },
+      {
+        "item_id": 6,
+        "acc_choice": 0.0,
+        "prob_mass": 0.22025,
+        "margin_nats": -0.8929,
+        "bpb_gold": 0.6599,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 116
+      },
+      {
+        "item_id": 7,
+        "acc_choice": 0.0,
+        "prob_mass": 0.3044,
+        "margin_nats": -0.625,
+        "bpb_gold": 0.68,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 104
+      },
+      {
+        "item_id": 8,
+        "acc_choice": 1.0,
+        "prob_mass": 0.47715,
+        "margin_nats": 0.152,
+        "bpb_gold": 0.3079,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 106
+      },
+      {
+        "item_id": 9,
+        "acc_choice": 0.0,
+        "prob_mass": 0.28614,
+        "margin_nats": -0.7585,
+        "bpb_gold": 0.5405,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 125
+      },
+      {
+        "item_id": 10,
+        "acc_choice": 0.0,
+        "prob_mass": 0.34517,
+        "margin_nats": -0.5879,
+        "bpb_gold": 0.3865,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 102
+      },
+      {
+        "item_id": 11,
+        "acc_choice": 0.0,
+        "prob_mass": 0.01821,
+        "margin_nats": -3.6076,
+        "bpb_gold": 1.2157,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 112
+      },
+      {
+        "item_id": 12,
+        "acc_choice": 1.0,
+        "prob_mass": 0.66857,
+        "margin_nats": 0.7223,
+        "bpb_gold": 0.235,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 113
+      },
+      {
+        "item_id": 13,
+        "acc_choice": 1.0,
+        "prob_mass": 0.53356,
+        "margin_nats": 0.2421,
+        "bpb_gold": 0.5909,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 97
+      },
+      {
+        "item_id": 14,
+        "acc_choice": 0.0,
+        "prob_mass": 0.1682,
+        "margin_nats": -1.25,
+        "bpb_gold": 0.7469,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 109
+      },
+      {
+        "item_id": 15,
+        "acc_choice": 1.0,
+        "prob_mass": 0.69162,
+        "margin_nats": 0.9388,
+        "bpb_gold": 0.1344,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 116
+      },
+      {
+        "item_id": 16,
+        "acc_choice": 1.0,
+        "prob_mass": 0.54527,
+        "margin_nats": 0.752,
+        "bpb_gold": 0.243,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 109
+      },
+      {
+        "item_id": 17,
+        "acc_choice": 0.0,
+        "prob_mass": 0.03944,
+        "margin_nats": -2.6194,
+        "bpb_gold": 0.6331,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 113
+      },
+      {
+        "item_id": 18,
+        "acc_choice": 0.0,
+        "prob_mass": 0.02493,
+        "margin_nats": -3.6488,
+        "bpb_gold": 1.2501,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 124
+      },
+      {
+        "item_id": 19,
+        "acc_choice": 1.0,
+        "prob_mass": 0.84685,
+        "margin_nats": 2.0929,
+        "bpb_gold": 0.2683,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 106
+      },
+      {
+        "item_id": 20,
+        "acc_choice": 0.0,
+        "prob_mass": 0.4373,
+        "margin_nats": -0.0705,
+        "bpb_gold": 0.3378,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 102
+      },
+      {
+        "item_id": 21,
+        "acc_choice": 0.0,
+        "prob_mass": 0.13975,
+        "margin_nats": -1.7246,
+        "bpb_gold": 0.4084,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 116
+      },
+      {
+        "item_id": 22,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97529,
+        "margin_nats": 3.7849,
+        "bpb_gold": 0.5874,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 99
+      },
+      {
+        "item_id": 23,
+        "acc_choice": 1.0,
+        "prob_mass": 0.51811,
+        "margin_nats": 0.2436,
+        "bpb_gold": 0.68,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 109
+      },
+      {
+        "item_id": 24,
+        "acc_choice": 1.0,
+        "prob_mass": 0.91331,
+        "margin_nats": 2.9544,
+        "bpb_gold": 0.1889,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 110
+      },
+      {
+        "item_id": 25,
+        "acc_choice": 0.0,
+        "prob_mass": 0.33086,
+        "margin_nats": -0.2409,
+        "bpb_gold": 0.4031,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 113
+      },
+      {
+        "item_id": 26,
+        "acc_choice": 1.0,
+        "prob_mass": 0.51865,
+        "margin_nats": 0.5167,
+        "bpb_gold": 0.306,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 95
+      },
+      {
+        "item_id": 27,
+        "acc_choice": 1.0,
+        "prob_mass": 0.80766,
+        "margin_nats": 1.8883,
+        "bpb_gold": 0.1248,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 108
+      },
+      {
+        "item_id": 28,
+        "acc_choice": 0.0,
+        "prob_mass": 0.26598,
+        "margin_nats": -0.9312,
+        "bpb_gold": 0.4996,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 104
+      },
+      {
+        "item_id": 29,
+        "acc_choice": 0.0,
+        "prob_mass": 0.14373,
+        "margin_nats": -1.5619,
+        "bpb_gold": 0.7488,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 108
+      },
+      {
+        "item_id": 30,
+        "acc_choice": 1.0,
+        "prob_mass": 0.47356,
+        "margin_nats": 0.2459,
+        "bpb_gold": 0.3026,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 107
+      },
+      {
+        "item_id": 31,
+        "acc_choice": 1.0,
+        "prob_mass": 0.65681,
+        "margin_nats": 0.6551,
+        "bpb_gold": 0.2552,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 112
+      }
+    ],
+    "number_pattern@short": [
+      {
+        "item_id": 0,
+        "acc_choice": 1.0,
+        "prob_mass": 0.91534,
+        "margin_nats": 3.25,
+        "bpb_gold": 0.2474,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 1,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94922,
+        "margin_nats": 3.625,
+        "bpb_gold": 0.2545,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 42
+      },
+      {
+        "item_id": 2,
+        "acc_choice": 1.0,
+        "prob_mass": 0.43621,
+        "margin_nats": 0.25,
+        "bpb_gold": 1.0965,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 3,
+        "acc_choice": 1.0,
+        "prob_mass": 0.50133,
+        "margin_nats": 0.5,
+        "bpb_gold": 1.37,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 4,
+        "acc_choice": 1.0,
+        "prob_mass": 0.96543,
+        "margin_nats": 3.8551,
+        "bpb_gold": 0.3018,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 5,
+        "acc_choice": 1.0,
+        "prob_mass": 0.96783,
+        "margin_nats": 3.75,
+        "bpb_gold": 0.2589,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 6,
+        "acc_choice": 1.0,
+        "prob_mass": 0.68834,
+        "margin_nats": 1.2475,
+        "bpb_gold": 0.542,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 37
+      },
+      {
+        "item_id": 7,
+        "acc_choice": 1.0,
+        "prob_mass": 0.86662,
+        "margin_nats": 2.125,
+        "bpb_gold": 0.2485,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 39
+      },
+      {
+        "item_id": 8,
+        "acc_choice": 1.0,
+        "prob_mass": 0.96511,
+        "margin_nats": 4.0,
+        "bpb_gold": 0.2723,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 9,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97701,
+        "margin_nats": 4.6935,
+        "bpb_gold": 0.2504,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 42
+      },
+      {
+        "item_id": 10,
+        "acc_choice": 0.0,
+        "prob_mass": 0.25659,
+        "margin_nats": -0.75,
+        "bpb_gold": 1.1972,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 37
+      },
+      {
+        "item_id": 11,
+        "acc_choice": 1.0,
+        "prob_mass": 0.40694,
+        "margin_nats": 0.5,
+        "bpb_gold": 1.1668,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 12,
+        "acc_choice": 1.0,
+        "prob_mass": 0.96073,
+        "margin_nats": 3.75,
+        "bpb_gold": 0.4313,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 13,
+        "acc_choice": 1.0,
+        "prob_mass": 0.85428,
+        "margin_nats": 2.5,
+        "bpb_gold": 0.5131,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 14,
+        "acc_choice": 1.0,
+        "prob_mass": 0.70677,
+        "margin_nats": 1.5,
+        "bpb_gold": 0.5498,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 15,
+        "acc_choice": 1.0,
+        "prob_mass": 0.81201,
+        "margin_nats": 1.75,
+        "bpb_gold": 0.351,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 16,
+        "acc_choice": 1.0,
+        "prob_mass": 0.95805,
+        "margin_nats": 3.875,
+        "bpb_gold": 0.2076,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 17,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97186,
+        "margin_nats": 4.5,
+        "bpb_gold": 0.1557,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 42
+      },
+      {
+        "item_id": 18,
+        "acc_choice": 1.0,
+        "prob_mass": 0.58499,
+        "margin_nats": 0.75,
+        "bpb_gold": 1.0661,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 39
+      },
+      {
+        "item_id": 19,
+        "acc_choice": 0.0,
+        "prob_mass": 0.1252,
+        "margin_nats": -1.25,
+        "bpb_gold": 1.7917,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 20,
+        "acc_choice": 1.0,
+        "prob_mass": 0.96651,
+        "margin_nats": 3.875,
+        "bpb_gold": 0.2854,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 21,
+        "acc_choice": 1.0,
+        "prob_mass": 0.83726,
+        "margin_nats": 2.5,
+        "bpb_gold": 0.3395,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 22,
+        "acc_choice": 1.0,
+        "prob_mass": 0.8208,
+        "margin_nats": 2.0334,
+        "bpb_gold": 0.5829,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 23,
+        "acc_choice": 1.0,
+        "prob_mass": 0.76418,
+        "margin_nats": 1.375,
+        "bpb_gold": 0.4442,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 24,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97301,
+        "margin_nats": 4.25,
+        "bpb_gold": 0.2902,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 25,
+        "acc_choice": 1.0,
+        "prob_mass": 0.96723,
+        "margin_nats": 4.25,
+        "bpb_gold": 0.1407,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 42
+      },
+      {
+        "item_id": 26,
+        "acc_choice": 0.0,
+        "prob_mass": 0.2203,
+        "margin_nats": -0.5,
+        "bpb_gold": 1.4257,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 39
+      },
+      {
+        "item_id": 27,
+        "acc_choice": 1.0,
+        "prob_mass": 0.46973,
+        "margin_nats": 0.125,
+        "bpb_gold": 1.3329,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 28,
+        "acc_choice": 1.0,
+        "prob_mass": 0.96928,
+        "margin_nats": 4.2785,
+        "bpb_gold": 0.5375,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 29,
+        "acc_choice": 1.0,
+        "prob_mass": 0.83785,
+        "margin_nats": 2.0,
+        "bpb_gold": 0.3536,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 30,
+        "acc_choice": 1.0,
+        "prob_mass": 0.51678,
+        "margin_nats": 0.8542,
+        "bpb_gold": 0.6971,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 39
+      },
+      {
+        "item_id": 31,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94352,
+        "margin_nats": 3.625,
+        "bpb_gold": 0.221,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 32,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9434,
+        "margin_nats": 3.5,
+        "bpb_gold": 0.2357,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 33,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94129,
+        "margin_nats": 3.5,
+        "bpb_gold": 0.4074,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 34,
+        "acc_choice": 1.0,
+        "prob_mass": 0.44324,
+        "margin_nats": 0.75,
+        "bpb_gold": 1.1993,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 39
+      },
+      {
+        "item_id": 35,
+        "acc_choice": 1.0,
+        "prob_mass": 0.73956,
+        "margin_nats": 1.6315,
+        "bpb_gold": 0.6842,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 36,
+        "acc_choice": 1.0,
+        "prob_mass": 0.96504,
+        "margin_nats": 4.375,
+        "bpb_gold": 0.3183,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 42
+      },
+      {
+        "item_id": 37,
+        "acc_choice": 1.0,
+        "prob_mass": 0.88337,
+        "margin_nats": 2.75,
+        "bpb_gold": 0.3797,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 38,
+        "acc_choice": 1.0,
+        "prob_mass": 0.55303,
+        "margin_nats": 0.25,
+        "bpb_gold": 0.8219,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 39,
+        "acc_choice": 1.0,
+        "prob_mass": 0.80207,
+        "margin_nats": 1.75,
+        "bpb_gold": 0.3486,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 40,
+        "acc_choice": 1.0,
+        "prob_mass": 0.88617,
+        "margin_nats": 2.5,
+        "bpb_gold": 0.282,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 41,
+        "acc_choice": 1.0,
+        "prob_mass": 0.92216,
+        "margin_nats": 3.0,
+        "bpb_gold": 0.3523,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 42,
+        "acc_choice": 0.0,
+        "prob_mass": 0.25329,
+        "margin_nats": -0.5,
+        "bpb_gold": 1.4161,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 39
+      },
+      {
+        "item_id": 43,
+        "acc_choice": 0.0,
+        "prob_mass": 0.35036,
+        "margin_nats": -0.176,
+        "bpb_gold": 1.2186,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 44,
+        "acc_choice": 1.0,
+        "prob_mass": 0.82502,
+        "margin_nats": 1.9696,
+        "bpb_gold": 0.4588,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 45,
+        "acc_choice": 1.0,
+        "prob_mass": 0.69184,
+        "margin_nats": 1.0,
+        "bpb_gold": 0.5927,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 46,
+        "acc_choice": 1.0,
+        "prob_mass": 0.39076,
+        "margin_nats": 0.25,
+        "bpb_gold": 0.7689,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 47,
+        "acc_choice": 1.0,
+        "prob_mass": 0.79638,
+        "margin_nats": 1.875,
+        "bpb_gold": 0.4887,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 48,
+        "acc_choice": 1.0,
+        "prob_mass": 0.92778,
+        "margin_nats": 3.25,
+        "bpb_gold": 0.2391,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 49,
+        "acc_choice": 1.0,
+        "prob_mass": 0.95341,
+        "margin_nats": 3.625,
+        "bpb_gold": 0.1922,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 42
+      },
+      {
+        "item_id": 50,
+        "acc_choice": 1.0,
+        "prob_mass": 0.41098,
+        "margin_nats": 0.25,
+        "bpb_gold": 0.9715,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 37
+      },
+      {
+        "item_id": 51,
+        "acc_choice": 0.0,
+        "prob_mass": 0.36267,
+        "margin_nats": -0.25,
+        "bpb_gold": 1.2827,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 52,
+        "acc_choice": 1.0,
+        "prob_mass": 0.89854,
+        "margin_nats": 3.0,
+        "bpb_gold": 0.4889,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 53,
+        "acc_choice": 1.0,
+        "prob_mass": 0.79252,
+        "margin_nats": 1.5,
+        "bpb_gold": 0.3735,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 54,
+        "acc_choice": 1.0,
+        "prob_mass": 0.8156,
+        "margin_nats": 2.0,
+        "bpb_gold": 0.7349,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 55,
+        "acc_choice": 1.0,
+        "prob_mass": 0.92632,
+        "margin_nats": 3.3036,
+        "bpb_gold": 0.1744,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 56,
+        "acc_choice": 1.0,
+        "prob_mass": 0.95099,
+        "margin_nats": 3.875,
+        "bpb_gold": 0.2938,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 57,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94768,
+        "margin_nats": 3.6573,
+        "bpb_gold": 0.2096,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 42
+      },
+      {
+        "item_id": 58,
+        "acc_choice": 0.0,
+        "prob_mass": 0.25914,
+        "margin_nats": -0.75,
+        "bpb_gold": 1.012,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 39
+      },
+      {
+        "item_id": 59,
+        "acc_choice": 1.0,
+        "prob_mass": 0.84466,
+        "margin_nats": 2.0,
+        "bpb_gold": 0.497,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 60,
+        "acc_choice": 1.0,
+        "prob_mass": 0.80773,
+        "margin_nats": 2.0,
+        "bpb_gold": 0.5133,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 61,
+        "acc_choice": 1.0,
+        "prob_mass": 0.60332,
+        "margin_nats": 0.75,
+        "bpb_gold": 0.6262,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 42
+      },
+      {
+        "item_id": 62,
+        "acc_choice": 1.0,
+        "prob_mass": 0.63122,
+        "margin_nats": 1.125,
+        "bpb_gold": 0.7995,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 63,
+        "acc_choice": 1.0,
+        "prob_mass": 0.92183,
+        "margin_nats": 2.75,
+        "bpb_gold": 0.1439,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 37
+      },
+      {
+        "item_id": 64,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94484,
+        "margin_nats": 3.25,
+        "bpb_gold": 0.2558,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 65,
+        "acc_choice": 1.0,
+        "prob_mass": 0.87929,
+        "margin_nats": 2.8595,
+        "bpb_gold": 0.5115,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 42
+      },
+      {
+        "item_id": 66,
+        "acc_choice": 0.0,
+        "prob_mass": 0.31268,
+        "margin_nats": -0.25,
+        "bpb_gold": 1.1306,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 67,
+        "acc_choice": 0.0,
+        "prob_mass": 0.13604,
+        "margin_nats": -0.75,
+        "bpb_gold": 1.4849,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 68,
+        "acc_choice": 1.0,
+        "prob_mass": 0.92889,
+        "margin_nats": 3.5,
+        "bpb_gold": 0.3799,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 69,
+        "acc_choice": 1.0,
+        "prob_mass": 0.80773,
+        "margin_nats": 2.0,
+        "bpb_gold": 0.4539,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 42
+      },
+      {
+        "item_id": 70,
+        "acc_choice": 1.0,
+        "prob_mass": 0.63344,
+        "margin_nats": 1.0,
+        "bpb_gold": 0.5568,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 39
+      },
+      {
+        "item_id": 71,
+        "acc_choice": 1.0,
+        "prob_mass": 0.93208,
+        "margin_nats": 3.0,
+        "bpb_gold": 0.144,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 72,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94764,
+        "margin_nats": 3.5,
+        "bpb_gold": 0.2378,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 73,
+        "acc_choice": 1.0,
+        "prob_mass": 0.89661,
+        "margin_nats": 2.625,
+        "bpb_gold": 0.4089,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 42
+      },
+      {
+        "item_id": 74,
+        "acc_choice": 1.0,
+        "prob_mass": 0.65456,
+        "margin_nats": 1.25,
+        "bpb_gold": 0.7988,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 37
+      },
+      {
+        "item_id": 75,
+        "acc_choice": 1.0,
+        "prob_mass": 0.44034,
+        "margin_nats": 0.5,
+        "bpb_gold": 1.1483,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 76,
+        "acc_choice": 1.0,
+        "prob_mass": 0.89474,
+        "margin_nats": 2.75,
+        "bpb_gold": 0.4613,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 77,
+        "acc_choice": 1.0,
+        "prob_mass": 0.7965,
+        "margin_nats": 2.0,
+        "bpb_gold": 0.2786,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 78,
+        "acc_choice": 0.0,
+        "prob_mass": 0.29539,
+        "margin_nats": 0.0,
+        "bpb_gold": 1.2732,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 79,
+        "acc_choice": 1.0,
+        "prob_mass": 0.96706,
+        "margin_nats": 4.0,
+        "bpb_gold": 0.1356,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 80,
+        "acc_choice": 1.0,
+        "prob_mass": 0.93525,
+        "margin_nats": 3.375,
+        "bpb_gold": 0.2988,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 81,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97655,
+        "margin_nats": 4.375,
+        "bpb_gold": 0.2259,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 42
+      },
+      {
+        "item_id": 82,
+        "acc_choice": 1.0,
+        "prob_mass": 0.57833,
+        "margin_nats": 0.75,
+        "bpb_gold": 0.7601,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 39
+      },
+      {
+        "item_id": 83,
+        "acc_choice": 0.0,
+        "prob_mass": 0.24421,
+        "margin_nats": -1.0,
+        "bpb_gold": 1.3722,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 84,
+        "acc_choice": 1.0,
+        "prob_mass": 0.96619,
+        "margin_nats": 4.0,
+        "bpb_gold": 0.4435,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 85,
+        "acc_choice": 1.0,
+        "prob_mass": 0.84037,
+        "margin_nats": 2.5,
+        "bpb_gold": 0.3156,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 86,
+        "acc_choice": 1.0,
+        "prob_mass": 0.48,
+        "margin_nats": 0.5,
+        "bpb_gold": 0.9914,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 87,
+        "acc_choice": 1.0,
+        "prob_mass": 0.93514,
+        "margin_nats": 3.2837,
+        "bpb_gold": 0.4134,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 88,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94882,
+        "margin_nats": 3.75,
+        "bpb_gold": 0.216,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 89,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9768,
+        "margin_nats": 4.25,
+        "bpb_gold": 0.2173,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 42
+      },
+      {
+        "item_id": 90,
+        "acc_choice": 0.0,
+        "prob_mass": 0.34449,
+        "margin_nats": -0.5,
+        "bpb_gold": 0.9623,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 39
+      },
+      {
+        "item_id": 91,
+        "acc_choice": 0.0,
+        "prob_mass": 0.33894,
+        "margin_nats": 0.0,
+        "bpb_gold": 1.2366,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 92,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94686,
+        "margin_nats": 3.375,
+        "bpb_gold": 0.3794,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 93,
+        "acc_choice": 1.0,
+        "prob_mass": 0.92811,
+        "margin_nats": 3.3347,
+        "bpb_gold": 0.439,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 94,
+        "acc_choice": 0.0,
+        "prob_mass": 0.26187,
+        "margin_nats": -0.25,
+        "bpb_gold": 1.277,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 95,
+        "acc_choice": 1.0,
+        "prob_mass": 0.95222,
+        "margin_nats": 3.875,
+        "bpb_gold": 0.2822,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 96,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9604,
+        "margin_nats": 4.0,
+        "bpb_gold": 0.2135,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 97,
+        "acc_choice": 1.0,
+        "prob_mass": 0.93638,
+        "margin_nats": 3.5,
+        "bpb_gold": 0.27,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 42
+      },
+      {
+        "item_id": 98,
+        "acc_choice": 0.0,
+        "prob_mass": 0.12423,
+        "margin_nats": -1.5,
+        "bpb_gold": 1.5786,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 39
+      },
+      {
+        "item_id": 99,
+        "acc_choice": 1.0,
+        "prob_mass": 0.72383,
+        "margin_nats": 1.875,
+        "bpb_gold": 0.7598,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 100,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99271,
+        "margin_nats": 5.5,
+        "bpb_gold": 0.4383,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 101,
+        "acc_choice": 1.0,
+        "prob_mass": 0.91024,
+        "margin_nats": 3.0,
+        "bpb_gold": 0.3426,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 102,
+        "acc_choice": 1.0,
+        "prob_mass": 0.52111,
+        "margin_nats": 0.25,
+        "bpb_gold": 0.908,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 103,
+        "acc_choice": 1.0,
+        "prob_mass": 0.62013,
+        "margin_nats": 0.75,
+        "bpb_gold": 0.386,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 104,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97744,
+        "margin_nats": 4.375,
+        "bpb_gold": 0.2312,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 105,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97128,
+        "margin_nats": 4.5,
+        "bpb_gold": 0.1838,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 42
+      },
+      {
+        "item_id": 106,
+        "acc_choice": 0.0,
+        "prob_mass": 0.26328,
+        "margin_nats": -0.5,
+        "bpb_gold": 1.1021,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 39
+      },
+      {
+        "item_id": 107,
+        "acc_choice": 1.0,
+        "prob_mass": 0.42021,
+        "margin_nats": 0.25,
+        "bpb_gold": 1.3085,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 108,
+        "acc_choice": 1.0,
+        "prob_mass": 0.92872,
+        "margin_nats": 3.0,
+        "bpb_gold": 0.5157,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 109,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94093,
+        "margin_nats": 3.5,
+        "bpb_gold": 0.3954,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 110,
+        "acc_choice": 1.0,
+        "prob_mass": 0.75402,
+        "margin_nats": 1.378,
+        "bpb_gold": 0.5835,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 111,
+        "acc_choice": 1.0,
+        "prob_mass": 0.7436,
+        "margin_nats": 1.5,
+        "bpb_gold": 0.3361,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 112,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94704,
+        "margin_nats": 3.5,
+        "bpb_gold": 0.4148,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 113,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98623,
+        "margin_nats": 5.25,
+        "bpb_gold": 0.3697,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 42
+      },
+      {
+        "item_id": 114,
+        "acc_choice": 1.0,
+        "prob_mass": 0.39672,
+        "margin_nats": 0.25,
+        "bpb_gold": 0.893,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 115,
+        "acc_choice": 1.0,
+        "prob_mass": 0.48891,
+        "margin_nats": 0.75,
+        "bpb_gold": 1.0598,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 36
+      },
+      {
+        "item_id": 116,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94382,
+        "margin_nats": 3.5,
+        "bpb_gold": 0.3112,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 117,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9213,
+        "margin_nats": 3.169,
+        "bpb_gold": 0.3035,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 118,
+        "acc_choice": 0.0,
+        "prob_mass": 0.29021,
+        "margin_nats": -0.2057,
+        "bpb_gold": 1.1783,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 119,
+        "acc_choice": 1.0,
+        "prob_mass": 0.91284,
+        "margin_nats": 2.875,
+        "bpb_gold": 0.3276,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 120,
+        "acc_choice": 1.0,
+        "prob_mass": 0.95634,
+        "margin_nats": 3.75,
+        "bpb_gold": 0.2158,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 121,
+        "acc_choice": 1.0,
+        "prob_mass": 0.92451,
+        "margin_nats": 3.0,
+        "bpb_gold": 0.2098,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 42
+      },
+      {
+        "item_id": 122,
+        "acc_choice": 1.0,
+        "prob_mass": 0.55875,
+        "margin_nats": 1.0,
+        "bpb_gold": 0.9898,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 123,
+        "acc_choice": 0.0,
+        "prob_mass": 0.40204,
+        "margin_nats": 0.0,
+        "bpb_gold": 1.2737,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 124,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94593,
+        "margin_nats": 3.5,
+        "bpb_gold": 0.4192,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 125,
+        "acc_choice": 1.0,
+        "prob_mass": 0.92586,
+        "margin_nats": 3.25,
+        "bpb_gold": 0.314,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 126,
+        "acc_choice": 1.0,
+        "prob_mass": 0.74073,
+        "margin_nats": 1.1151,
+        "bpb_gold": 0.547,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 127,
+        "acc_choice": 1.0,
+        "prob_mass": 0.83165,
+        "margin_nats": 2.094,
+        "bpb_gold": 0.4422,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 41
+      }
+    ],
+    "container_state@short": [
+      {
+        "item_id": 0,
+        "acc_choice": 0.0,
+        "prob_mass": 0.25376,
+        "margin_nats": -0.625,
+        "bpb_gold": 0.462,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 94
+      },
+      {
+        "item_id": 1,
+        "acc_choice": 0.0,
+        "prob_mass": 0.38297,
+        "margin_nats": -0.125,
+        "bpb_gold": 0.3066,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 79
+      },
+      {
+        "item_id": 2,
+        "acc_choice": 1.0,
+        "prob_mass": 0.45152,
+        "margin_nats": 0.125,
+        "bpb_gold": 0.5564,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 84
+      },
+      {
+        "item_id": 3,
+        "acc_choice": 0.0,
+        "prob_mass": 0.37709,
+        "margin_nats": -0.25,
+        "bpb_gold": 1.3131,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 67
+      },
+      {
+        "item_id": 4,
+        "acc_choice": 0.0,
+        "prob_mass": 0.30616,
+        "margin_nats": -0.125,
+        "bpb_gold": 0.9365,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 82
+      },
+      {
+        "item_id": 5,
+        "acc_choice": 1.0,
+        "prob_mass": 0.49558,
+        "margin_nats": 0.125,
+        "bpb_gold": 0.6407,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 68
+      },
+      {
+        "item_id": 6,
+        "acc_choice": 1.0,
+        "prob_mass": 0.951,
+        "margin_nats": 3.1262,
+        "bpb_gold": 0.1851,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 80
+      },
+      {
+        "item_id": 7,
+        "acc_choice": 1.0,
+        "prob_mass": 0.32871,
+        "margin_nats": 0.125,
+        "bpb_gold": 0.5319,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 86
+      },
+      {
+        "item_id": 8,
+        "acc_choice": 0.0,
+        "prob_mass": 0.15118,
+        "margin_nats": -1.5,
+        "bpb_gold": 0.79,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 81
+      },
+      {
+        "item_id": 9,
+        "acc_choice": 1.0,
+        "prob_mass": 0.50191,
+        "margin_nats": 0.0866,
+        "bpb_gold": 0.3577,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 77
+      },
+      {
+        "item_id": 10,
+        "acc_choice": 0.0,
+        "prob_mass": 0.15644,
+        "margin_nats": -1.0,
+        "bpb_gold": 1.127,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 76
+      },
+      {
+        "item_id": 11,
+        "acc_choice": 1.0,
+        "prob_mass": 0.78347,
+        "margin_nats": 2.125,
+        "bpb_gold": 0.3117,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 74
+      },
+      {
+        "item_id": 12,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98953,
+        "margin_nats": 4.75,
+        "bpb_gold": 0.0694,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 71
+      },
+      {
+        "item_id": 13,
+        "acc_choice": 1.0,
+        "prob_mass": 0.56517,
+        "margin_nats": 0.375,
+        "bpb_gold": 0.2015,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 71
+      },
+      {
+        "item_id": 14,
+        "acc_choice": 0.0,
+        "prob_mass": 0.11176,
+        "margin_nats": -1.75,
+        "bpb_gold": 0.529,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 80
+      },
+      {
+        "item_id": 15,
+        "acc_choice": 0.0,
+        "prob_mass": 0.16289,
+        "margin_nats": -1.25,
+        "bpb_gold": 1.3791,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 70
+      },
+      {
+        "item_id": 16,
+        "acc_choice": 1.0,
+        "prob_mass": 0.73988,
+        "margin_nats": 1.125,
+        "bpb_gold": 0.3191,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 79
+      },
+      {
+        "item_id": 17,
+        "acc_choice": 1.0,
+        "prob_mass": 0.35003,
+        "margin_nats": 0.125,
+        "bpb_gold": 0.5896,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 71
+      },
+      {
+        "item_id": 18,
+        "acc_choice": 1.0,
+        "prob_mass": 0.6355,
+        "margin_nats": 1.25,
+        "bpb_gold": 1.4519,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 83
+      },
+      {
+        "item_id": 19,
+        "acc_choice": 0.0,
+        "prob_mass": 0.3204,
+        "margin_nats": -0.5,
+        "bpb_gold": 0.5574,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 79
+      },
+      {
+        "item_id": 20,
+        "acc_choice": 0.0,
+        "prob_mass": 0.42232,
+        "margin_nats": 0.0,
+        "bpb_gold": 0.3164,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 72
+      },
+      {
+        "item_id": 21,
+        "acc_choice": 1.0,
+        "prob_mass": 0.66231,
+        "margin_nats": 0.875,
+        "bpb_gold": 0.4828,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 75
+      },
+      {
+        "item_id": 22,
+        "acc_choice": 0.0,
+        "prob_mass": 0.03185,
+        "margin_nats": -3.3102,
+        "bpb_gold": 0.5871,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 79
+      },
+      {
+        "item_id": 23,
+        "acc_choice": 0.0,
+        "prob_mass": 0.28715,
+        "margin_nats": -0.5,
+        "bpb_gold": 0.8148,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 85
+      },
+      {
+        "item_id": 24,
+        "acc_choice": 0.0,
+        "prob_mass": 0.27134,
+        "margin_nats": -0.875,
+        "bpb_gold": 0.4724,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 76
+      },
+      {
+        "item_id": 25,
+        "acc_choice": 0.0,
+        "prob_mass": 0.15431,
+        "margin_nats": -1.25,
+        "bpb_gold": 0.7499,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 84
+      },
+      {
+        "item_id": 26,
+        "acc_choice": 1.0,
+        "prob_mass": 0.64963,
+        "margin_nats": 1.25,
+        "bpb_gold": 0.2259,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 71
+      },
+      {
+        "item_id": 27,
+        "acc_choice": 1.0,
+        "prob_mass": 0.52932,
+        "margin_nats": 0.75,
+        "bpb_gold": 0.3893,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 79
+      },
+      {
+        "item_id": 28,
+        "acc_choice": 1.0,
+        "prob_mass": 0.8056,
+        "margin_nats": 2.125,
+        "bpb_gold": 0.1465,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 86
+      },
+      {
+        "item_id": 29,
+        "acc_choice": 0.0,
+        "prob_mass": 0.25061,
+        "margin_nats": -0.375,
+        "bpb_gold": 0.5939,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 83
+      },
+      {
+        "item_id": 30,
+        "acc_choice": 1.0,
+        "prob_mass": 0.57359,
+        "margin_nats": 1.1155,
+        "bpb_gold": 0.308,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 84
+      },
+      {
+        "item_id": 31,
+        "acc_choice": 0.0,
+        "prob_mass": 0.09728,
+        "margin_nats": -2.0,
+        "bpb_gold": 0.7757,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 89
+      },
+      {
+        "item_id": 32,
+        "acc_choice": 1.0,
+        "prob_mass": 0.69807,
+        "margin_nats": 1.125,
+        "bpb_gold": 0.2446,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 82
+      },
+      {
+        "item_id": 33,
+        "acc_choice": 0.0,
+        "prob_mass": 0.3204,
+        "margin_nats": -0.5,
+        "bpb_gold": 0.3372,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 77
+      },
+      {
+        "item_id": 34,
+        "acc_choice": 1.0,
+        "prob_mass": 0.83017,
+        "margin_nats": 1.687,
+        "bpb_gold": 0.4687,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 76
+      },
+      {
+        "item_id": 35,
+        "acc_choice": 1.0,
+        "prob_mass": 0.55228,
+        "margin_nats": 0.25,
+        "bpb_gold": 0.5247,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 71
+      },
+      {
+        "item_id": 36,
+        "acc_choice": 1.0,
+        "prob_mass": 0.93651,
+        "margin_nats": 3.12,
+        "bpb_gold": 0.2634,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 77
+      },
+      {
+        "item_id": 37,
+        "acc_choice": 1.0,
+        "prob_mass": 0.74911,
+        "margin_nats": 1.375,
+        "bpb_gold": 0.3875,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 82
+      },
+      {
+        "item_id": 38,
+        "acc_choice": 1.0,
+        "prob_mass": 0.67993,
+        "margin_nats": 1.125,
+        "bpb_gold": 0.6839,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 80
+      },
+      {
+        "item_id": 39,
+        "acc_choice": 1.0,
+        "prob_mass": 0.67246,
+        "margin_nats": 0.75,
+        "bpb_gold": 0.217,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 79
+      },
+      {
+        "item_id": 40,
+        "acc_choice": 0.0,
+        "prob_mass": 0.38365,
+        "margin_nats": 0.0,
+        "bpb_gold": 1.1519,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 82
+      },
+      {
+        "item_id": 41,
+        "acc_choice": 1.0,
+        "prob_mass": 0.45284,
+        "margin_nats": 0.0924,
+        "bpb_gold": 0.4036,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 84
+      },
+      {
+        "item_id": 42,
+        "acc_choice": 1.0,
+        "prob_mass": 0.64273,
+        "margin_nats": 1.25,
+        "bpb_gold": 0.2363,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 82
+      },
+      {
+        "item_id": 43,
+        "acc_choice": 1.0,
+        "prob_mass": 0.75886,
+        "margin_nats": 1.625,
+        "bpb_gold": 0.4179,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 80
+      },
+      {
+        "item_id": 44,
+        "acc_choice": 1.0,
+        "prob_mass": 0.56031,
+        "margin_nats": 0.875,
+        "bpb_gold": 0.4673,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 84
+      },
+      {
+        "item_id": 45,
+        "acc_choice": 1.0,
+        "prob_mass": 0.59156,
+        "margin_nats": 0.625,
+        "bpb_gold": 0.3874,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 82
+      },
+      {
+        "item_id": 46,
+        "acc_choice": 1.0,
+        "prob_mass": 0.75329,
+        "margin_nats": 1.334,
+        "bpb_gold": 0.2614,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 72
+      },
+      {
+        "item_id": 47,
+        "acc_choice": 1.0,
+        "prob_mass": 0.44423,
+        "margin_nats": 0.125,
+        "bpb_gold": 0.3289,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 84
+      },
+      {
+        "item_id": 48,
+        "acc_choice": 1.0,
+        "prob_mass": 0.7552,
+        "margin_nats": 1.625,
+        "bpb_gold": 0.3303,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 73
+      },
+      {
+        "item_id": 49,
+        "acc_choice": 0.0,
+        "prob_mass": 0.10662,
+        "margin_nats": -2.125,
+        "bpb_gold": 0.5819,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 76
+      },
+      {
+        "item_id": 50,
+        "acc_choice": 1.0,
+        "prob_mass": 0.74405,
+        "margin_nats": 1.5,
+        "bpb_gold": 0.3437,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 80
+      },
+      {
+        "item_id": 51,
+        "acc_choice": 0.0,
+        "prob_mass": 0.23116,
+        "margin_nats": -1.0,
+        "bpb_gold": 0.7768,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 83
+      },
+      {
+        "item_id": 52,
+        "acc_choice": 1.0,
+        "prob_mass": 0.61415,
+        "margin_nats": 0.625,
+        "bpb_gold": 0.1743,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 82
+      },
+      {
+        "item_id": 53,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99146,
+        "margin_nats": 5.375,
+        "bpb_gold": 0.2169,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 77
+      },
+      {
+        "item_id": 54,
+        "acc_choice": 0.0,
+        "prob_mass": 0.37709,
+        "margin_nats": -0.25,
+        "bpb_gold": 0.4097,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 67
+      },
+      {
+        "item_id": 55,
+        "acc_choice": 0.0,
+        "prob_mass": 0.0721,
+        "margin_nats": -2.5,
+        "bpb_gold": 0.9953,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 76
+      },
+      {
+        "item_id": 56,
+        "acc_choice": 1.0,
+        "prob_mass": 0.48427,
+        "margin_nats": 0.375,
+        "bpb_gold": 0.4776,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 75
+      },
+      {
+        "item_id": 57,
+        "acc_choice": 1.0,
+        "prob_mass": 0.7472,
+        "margin_nats": 1.5,
+        "bpb_gold": 0.4209,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 85
+      },
+      {
+        "item_id": 58,
+        "acc_choice": 0.0,
+        "prob_mass": 0.00317,
+        "margin_nats": -5.75,
+        "bpb_gold": 1.6808,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 75
+      },
+      {
+        "item_id": 59,
+        "acc_choice": 1.0,
+        "prob_mass": 0.49422,
+        "margin_nats": 0.5,
+        "bpb_gold": 0.2619,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 74
+      },
+      {
+        "item_id": 60,
+        "acc_choice": 0.0,
+        "prob_mass": 0.04317,
+        "margin_nats": -2.75,
+        "bpb_gold": 0.9574,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 73
+      },
+      {
+        "item_id": 61,
+        "acc_choice": 0.0,
+        "prob_mass": 0.20829,
+        "margin_nats": -1.1338,
+        "bpb_gold": 0.6709,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 78
+      },
+      {
+        "item_id": 62,
+        "acc_choice": 0.0,
+        "prob_mass": 0.21333,
+        "margin_nats": -0.625,
+        "bpb_gold": 0.5972,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 76
+      },
+      {
+        "item_id": 63,
+        "acc_choice": 0.0,
+        "prob_mass": 0.17889,
+        "margin_nats": -1.0,
+        "bpb_gold": 0.5597,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 81
+      }
+    ],
+    "set_membership@short": [
+      {
+        "item_id": 0,
+        "acc_choice": 1.0,
+        "prob_mass": 0.72409,
+        "margin_nats": 1.5008,
+        "bpb_gold": 0.1259,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 123
+      },
+      {
+        "item_id": 1,
+        "acc_choice": 0.0,
+        "prob_mass": 0.2912,
+        "margin_nats": -0.25,
+        "bpb_gold": 0.7036,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 110
+      },
+      {
+        "item_id": 2,
+        "acc_choice": 0.0,
+        "prob_mass": 0.11913,
+        "margin_nats": -1.4997,
+        "bpb_gold": 0.4211,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 123
+      },
+      {
+        "item_id": 3,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98906,
+        "margin_nats": 5.3734,
+        "bpb_gold": 0.1493,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 112
+      },
+      {
+        "item_id": 4,
+        "acc_choice": 1.0,
+        "prob_mass": 0.43538,
+        "margin_nats": 0.4998,
+        "bpb_gold": 0.1862,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 121
+      },
+      {
+        "item_id": 5,
+        "acc_choice": 1.0,
+        "prob_mass": 0.59908,
+        "margin_nats": 0.7506,
+        "bpb_gold": 0.6718,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 113
+      },
+      {
+        "item_id": 6,
+        "acc_choice": 0.0,
+        "prob_mass": 0.40259,
+        "margin_nats": -0.2498,
+        "bpb_gold": 0.1963,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 128
+      },
+      {
+        "item_id": 7,
+        "acc_choice": 0.0,
+        "prob_mass": 0.29665,
+        "margin_nats": -0.5,
+        "bpb_gold": 1.3047,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 110
+      },
+      {
+        "item_id": 8,
+        "acc_choice": 1.0,
+        "prob_mass": 0.95421,
+        "margin_nats": 3.4998,
+        "bpb_gold": 0.0444,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 117
+      },
+      {
+        "item_id": 9,
+        "acc_choice": 0.0,
+        "prob_mass": 0.3016,
+        "margin_nats": -0.6251,
+        "bpb_gold": 0.409,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 103
+      },
+      {
+        "item_id": 10,
+        "acc_choice": 1.0,
+        "prob_mass": 0.85399,
+        "margin_nats": 2.7503,
+        "bpb_gold": 0.0942,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 122
+      },
+      {
+        "item_id": 11,
+        "acc_choice": 1.0,
+        "prob_mass": 0.78062,
+        "margin_nats": 1.6175,
+        "bpb_gold": 0.9168,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 109
+      },
+      {
+        "item_id": 12,
+        "acc_choice": 0.0,
+        "prob_mass": 0.23077,
+        "margin_nats": -0.4991,
+        "bpb_gold": 0.2761,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 114
+      },
+      {
+        "item_id": 13,
+        "acc_choice": 0.0,
+        "prob_mass": 0.26058,
+        "margin_nats": -0.625,
+        "bpb_gold": 0.9663,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 100
+      },
+      {
+        "item_id": 14,
+        "acc_choice": 1.0,
+        "prob_mass": 0.50103,
+        "margin_nats": 0.3755,
+        "bpb_gold": 0.2245,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 126
+      },
+      {
+        "item_id": 15,
+        "acc_choice": 1.0,
+        "prob_mass": 0.54352,
+        "margin_nats": 0.5,
+        "bpb_gold": 1.1299,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 106
+      },
+      {
+        "item_id": 16,
+        "acc_choice": 1.0,
+        "prob_mass": 0.57466,
+        "margin_nats": 0.9996,
+        "bpb_gold": 0.2175,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 124
+      },
+      {
+        "item_id": 17,
+        "acc_choice": 1.0,
+        "prob_mass": 0.79691,
+        "margin_nats": 2.0011,
+        "bpb_gold": 0.2652,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 105
+      },
+      {
+        "item_id": 18,
+        "acc_choice": 0.0,
+        "prob_mass": 0.07246,
+        "margin_nats": -2.5318,
+        "bpb_gold": 0.6414,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 129
+      },
+      {
+        "item_id": 19,
+        "acc_choice": 1.0,
+        "prob_mass": 0.85286,
+        "margin_nats": 2.125,
+        "bpb_gold": 0.1863,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 104
+      },
+      {
+        "item_id": 20,
+        "acc_choice": 1.0,
+        "prob_mass": 0.76784,
+        "margin_nats": 1.3754,
+        "bpb_gold": 0.1083,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 117
+      },
+      {
+        "item_id": 21,
+        "acc_choice": 0.0,
+        "prob_mass": 0.33029,
+        "margin_nats": -0.625,
+        "bpb_gold": 0.5708,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 96
+      },
+      {
+        "item_id": 22,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98122,
+        "margin_nats": 4.2507,
+        "bpb_gold": 0.0365,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 121
+      },
+      {
+        "item_id": 23,
+        "acc_choice": 0.0,
+        "prob_mass": 0.27124,
+        "margin_nats": -0.625,
+        "bpb_gold": 0.7436,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 114
+      },
+      {
+        "item_id": 24,
+        "acc_choice": 1.0,
+        "prob_mass": 0.66391,
+        "margin_nats": 0.9874,
+        "bpb_gold": 0.127,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 124
+      },
+      {
+        "item_id": 25,
+        "acc_choice": 0.0,
+        "prob_mass": 0.43536,
+        "margin_nats": -0.2504,
+        "bpb_gold": 0.2325,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 98
+      },
+      {
+        "item_id": 26,
+        "acc_choice": 0.0,
+        "prob_mass": 0.06777,
+        "margin_nats": -2.507,
+        "bpb_gold": 0.6901,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 129
+      },
+      {
+        "item_id": 27,
+        "acc_choice": 1.0,
+        "prob_mass": 0.74603,
+        "margin_nats": 1.2494,
+        "bpb_gold": 0.0927,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 98
+      },
+      {
+        "item_id": 28,
+        "acc_choice": 0.0,
+        "prob_mass": 0.02869,
+        "margin_nats": -3.4677,
+        "bpb_gold": 0.5598,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 130
+      },
+      {
+        "item_id": 29,
+        "acc_choice": 1.0,
+        "prob_mass": 0.5441,
+        "margin_nats": 0.5072,
+        "bpb_gold": 0.3152,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 94
+      },
+      {
+        "item_id": 30,
+        "acc_choice": 1.0,
+        "prob_mass": 0.45869,
+        "margin_nats": 0.0033,
+        "bpb_gold": 0.1719,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 123
+      },
+      {
+        "item_id": 31,
+        "acc_choice": 1.0,
+        "prob_mass": 0.79081,
+        "margin_nats": 1.6244,
+        "bpb_gold": 0.2848,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 95
+      },
+      {
+        "item_id": 32,
+        "acc_choice": 0.0,
+        "prob_mass": 0.15229,
+        "margin_nats": -1.5003,
+        "bpb_gold": 0.4482,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 124
+      },
+      {
+        "item_id": 33,
+        "acc_choice": 1.0,
+        "prob_mass": 0.50852,
+        "margin_nats": 0.125,
+        "bpb_gold": 0.3854,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 100
+      },
+      {
+        "item_id": 34,
+        "acc_choice": 1.0,
+        "prob_mass": 0.59153,
+        "margin_nats": 0.6239,
+        "bpb_gold": 0.1897,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 123
+      },
+      {
+        "item_id": 35,
+        "acc_choice": 0.0,
+        "prob_mass": 0.12303,
+        "margin_nats": -1.125,
+        "bpb_gold": 0.8617,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 98
+      },
+      {
+        "item_id": 36,
+        "acc_choice": 0.0,
+        "prob_mass": 0.1918,
+        "margin_nats": -0.7513,
+        "bpb_gold": 0.3816,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 126
+      },
+      {
+        "item_id": 37,
+        "acc_choice": 1.0,
+        "prob_mass": 0.87497,
+        "margin_nats": 2.3746,
+        "bpb_gold": 0.2775,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 101
+      },
+      {
+        "item_id": 38,
+        "acc_choice": 0.0,
+        "prob_mass": 0.38005,
+        "margin_nats": -0.2512,
+        "bpb_gold": 0.2478,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 119
+      },
+      {
+        "item_id": 39,
+        "acc_choice": 1.0,
+        "prob_mass": 0.93589,
+        "margin_nats": 2.75,
+        "bpb_gold": 0.1122,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 104
+      },
+      {
+        "item_id": 40,
+        "acc_choice": 1.0,
+        "prob_mass": 0.49418,
+        "margin_nats": 0.8783,
+        "bpb_gold": 0.7308,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 118
+      },
+      {
+        "item_id": 41,
+        "acc_choice": 0.0,
+        "prob_mass": 0.0758,
+        "margin_nats": -2.5,
+        "bpb_gold": 0.909,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 97
+      },
+      {
+        "item_id": 42,
+        "acc_choice": 1.0,
+        "prob_mass": 0.53222,
+        "margin_nats": 0.6292,
+        "bpb_gold": 0.1701,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 133
+      },
+      {
+        "item_id": 43,
+        "acc_choice": 0.0,
+        "prob_mass": 0.1932,
+        "margin_nats": -1.0,
+        "bpb_gold": 1.0434,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 99
+      },
+      {
+        "item_id": 44,
+        "acc_choice": 1.0,
+        "prob_mass": 0.87862,
+        "margin_nats": 2.3719,
+        "bpb_gold": 0.2519,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 126
+      },
+      {
+        "item_id": 45,
+        "acc_choice": 1.0,
+        "prob_mass": 0.86289,
+        "margin_nats": 2.0002,
+        "bpb_gold": 0.2018,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 109
+      },
+      {
+        "item_id": 46,
+        "acc_choice": 1.0,
+        "prob_mass": 0.72041,
+        "margin_nats": 1.5018,
+        "bpb_gold": 0.2465,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 122
+      },
+      {
+        "item_id": 47,
+        "acc_choice": 0.0,
+        "prob_mass": 0.2149,
+        "margin_nats": -1.125,
+        "bpb_gold": 1.4403,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 95
+      },
+      {
+        "item_id": 48,
+        "acc_choice": 0.0,
+        "prob_mass": 0.03294,
+        "margin_nats": -2.7479,
+        "bpb_gold": 1.1141,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 123
+      },
+      {
+        "item_id": 49,
+        "acc_choice": 0.0,
+        "prob_mass": 0.11651,
+        "margin_nats": -2.0021,
+        "bpb_gold": 0.7647,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 106
+      },
+      {
+        "item_id": 50,
+        "acc_choice": 1.0,
+        "prob_mass": 0.91653,
+        "margin_nats": 2.7526,
+        "bpb_gold": 0.0767,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 122
+      },
+      {
+        "item_id": 51,
+        "acc_choice": 0.0,
+        "prob_mass": 0.09455,
+        "margin_nats": -1.6247,
+        "bpb_gold": 1.2989,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 107
+      },
+      {
+        "item_id": 52,
+        "acc_choice": 0.0,
+        "prob_mass": 0.27831,
+        "margin_nats": -0.4998,
+        "bpb_gold": 0.3391,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 117
+      },
+      {
+        "item_id": 53,
+        "acc_choice": 1.0,
+        "prob_mass": 0.96517,
+        "margin_nats": 3.7488,
+        "bpb_gold": 0.241,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 106
+      },
+      {
+        "item_id": 54,
+        "acc_choice": 1.0,
+        "prob_mass": 0.95751,
+        "margin_nats": 3.2618,
+        "bpb_gold": 0.311,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 127
+      },
+      {
+        "item_id": 55,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97804,
+        "margin_nats": 3.9996,
+        "bpb_gold": 0.7633,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 111
+      },
+      {
+        "item_id": 56,
+        "acc_choice": 0.0,
+        "prob_mass": 0.03156,
+        "margin_nats": -3.0007,
+        "bpb_gold": 0.592,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 119
+      },
+      {
+        "item_id": 57,
+        "acc_choice": 1.0,
+        "prob_mass": 0.88148,
+        "margin_nats": 2.3732,
+        "bpb_gold": 0.2016,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 106
+      },
+      {
+        "item_id": 58,
+        "acc_choice": 0.0,
+        "prob_mass": 0.28449,
+        "margin_nats": -0.5023,
+        "bpb_gold": 0.6202,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 124
+      },
+      {
+        "item_id": 59,
+        "acc_choice": 1.0,
+        "prob_mass": 0.76649,
+        "margin_nats": 1.3691,
+        "bpb_gold": 0.3906,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 102
+      },
+      {
+        "item_id": 60,
+        "acc_choice": 0.0,
+        "prob_mass": 0.23377,
+        "margin_nats": -0.375,
+        "bpb_gold": 0.4249,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 118
+      },
+      {
+        "item_id": 61,
+        "acc_choice": 1.0,
+        "prob_mass": 0.5272,
+        "margin_nats": 0.875,
+        "bpb_gold": 0.6254,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 103
+      },
+      {
+        "item_id": 62,
+        "acc_choice": 1.0,
+        "prob_mass": 0.85873,
+        "margin_nats": 2.125,
+        "bpb_gold": 0.1089,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 128
+      },
+      {
+        "item_id": 63,
+        "acc_choice": 0.0,
+        "prob_mass": 0.07597,
+        "margin_nats": -2.0003,
+        "bpb_gold": 1.5782,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 100
+      }
+    ],
+    "rule_induction@short": [
+      {
+        "item_id": 0,
+        "acc_choice": 1.0,
+        "prob_mass": 0.95013,
+        "margin_nats": 3.5513,
+        "bpb_gold": 0.442,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 124
+      },
+      {
+        "item_id": 1,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99863,
+        "margin_nats": 7.375,
+        "bpb_gold": 0.2657,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 112
+      },
+      {
+        "item_id": 2,
+        "acc_choice": 1.0,
+        "prob_mass": 0.5276,
+        "margin_nats": 0.8581,
+        "bpb_gold": 0.5413,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 136
+      },
+      {
+        "item_id": 3,
+        "acc_choice": 1.0,
+        "prob_mass": 0.52144,
+        "margin_nats": 0.375,
+        "bpb_gold": 1.2279,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 95
+      },
+      {
+        "item_id": 4,
+        "acc_choice": 1.0,
+        "prob_mass": 0.92802,
+        "margin_nats": 2.625,
+        "bpb_gold": 0.6782,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 110
+      },
+      {
+        "item_id": 5,
+        "acc_choice": 1.0,
+        "prob_mass": 0.89161,
+        "margin_nats": 2.5,
+        "bpb_gold": 0.3978,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 106
+      },
+      {
+        "item_id": 6,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98948,
+        "margin_nats": 5.2094,
+        "bpb_gold": 0.2248,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 117
+      },
+      {
+        "item_id": 7,
+        "acc_choice": 1.0,
+        "prob_mass": 0.61616,
+        "margin_nats": 0.6371,
+        "bpb_gold": 0.2842,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 109
+      },
+      {
+        "item_id": 8,
+        "acc_choice": 1.0,
+        "prob_mass": 0.86386,
+        "margin_nats": 2.0,
+        "bpb_gold": 0.4511,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 102
+      },
+      {
+        "item_id": 9,
+        "acc_choice": 1.0,
+        "prob_mass": 0.83874,
+        "margin_nats": 1.75,
+        "bpb_gold": 0.6074,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 110
+      },
+      {
+        "item_id": 10,
+        "acc_choice": 1.0,
+        "prob_mass": 0.67509,
+        "margin_nats": 0.875,
+        "bpb_gold": 0.364,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 92
+      },
+      {
+        "item_id": 11,
+        "acc_choice": 0.0,
+        "prob_mass": 0.24956,
+        "margin_nats": -1.0,
+        "bpb_gold": 0.6004,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 103
+      },
+      {
+        "item_id": 12,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99222,
+        "margin_nats": 5.625,
+        "bpb_gold": 0.3074,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 100
+      },
+      {
+        "item_id": 13,
+        "acc_choice": 1.0,
+        "prob_mass": 0.86879,
+        "margin_nats": 2.375,
+        "bpb_gold": 0.6843,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 105
+      },
+      {
+        "item_id": 14,
+        "acc_choice": 1.0,
+        "prob_mass": 0.36005,
+        "margin_nats": 0.125,
+        "bpb_gold": 2.3256,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 103
+      },
+      {
+        "item_id": 15,
+        "acc_choice": 0.0,
+        "prob_mass": 0.36095,
+        "margin_nats": -0.5478,
+        "bpb_gold": 0.4049,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 96
+      },
+      {
+        "item_id": 16,
+        "acc_choice": 1.0,
+        "prob_mass": 0.87146,
+        "margin_nats": 2.5,
+        "bpb_gold": 0.2922,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 104
+      },
+      {
+        "item_id": 17,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94579,
+        "margin_nats": 3.5,
+        "bpb_gold": 0.3745,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 102
+      },
+      {
+        "item_id": 18,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99081,
+        "margin_nats": 5.0,
+        "bpb_gold": 0.162,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 111
+      },
+      {
+        "item_id": 19,
+        "acc_choice": 1.0,
+        "prob_mass": 0.84185,
+        "margin_nats": 2.1233,
+        "bpb_gold": 0.4558,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 99
+      },
+      {
+        "item_id": 20,
+        "acc_choice": 0.0,
+        "prob_mass": 0.29451,
+        "margin_nats": -0.5,
+        "bpb_gold": 0.6606,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 105
+      },
+      {
+        "item_id": 21,
+        "acc_choice": 0.0,
+        "prob_mass": 0.20989,
+        "margin_nats": -1.0,
+        "bpb_gold": 0.6631,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 102
+      },
+      {
+        "item_id": 22,
+        "acc_choice": 1.0,
+        "prob_mass": 0.49054,
+        "margin_nats": 0.375,
+        "bpb_gold": 1.0475,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 93
+      },
+      {
+        "item_id": 23,
+        "acc_choice": 1.0,
+        "prob_mass": 0.86929,
+        "margin_nats": 2.25,
+        "bpb_gold": 0.365,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 92
+      },
+      {
+        "item_id": 24,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98841,
+        "margin_nats": 4.5,
+        "bpb_gold": 0.302,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 106
+      },
+      {
+        "item_id": 25,
+        "acc_choice": 1.0,
+        "prob_mass": 0.44557,
+        "margin_nats": 0.625,
+        "bpb_gold": 0.8816,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 101
+      },
+      {
+        "item_id": 26,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94058,
+        "margin_nats": 3.5,
+        "bpb_gold": 0.2856,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 105
+      },
+      {
+        "item_id": 27,
+        "acc_choice": 1.0,
+        "prob_mass": 0.58767,
+        "margin_nats": 0.375,
+        "bpb_gold": 0.2449,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 102
+      },
+      {
+        "item_id": 28,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98619,
+        "margin_nats": 5.125,
+        "bpb_gold": 0.5749,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 101
+      },
+      {
+        "item_id": 29,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94358,
+        "margin_nats": 3.3911,
+        "bpb_gold": 0.1629,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 105
+      },
+      {
+        "item_id": 30,
+        "acc_choice": 1.0,
+        "prob_mass": 0.86595,
+        "margin_nats": 2.5,
+        "bpb_gold": 0.5173,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 109
+      },
+      {
+        "item_id": 31,
+        "acc_choice": 1.0,
+        "prob_mass": 0.96708,
+        "margin_nats": 3.8843,
+        "bpb_gold": 0.5833,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 109
+      }
+    ],
+    "realistic_retrieval@short": [
+      {
+        "item_id": 0,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99688,
+        "margin_nats": 6.0,
+        "bpb_gold": 0.5414,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 109
+      },
+      {
+        "item_id": 1,
+        "acc_choice": 0.0,
+        "prob_mass": 0.16221,
+        "margin_nats": -1.3957,
+        "bpb_gold": 1.1325,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 100
+      },
+      {
+        "item_id": 2,
+        "acc_choice": 1.0,
+        "prob_mass": 0.75902,
+        "margin_nats": 1.432,
+        "bpb_gold": 0.409,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 102
+      },
+      {
+        "item_id": 3,
+        "acc_choice": 1.0,
+        "prob_mass": 0.95038,
+        "margin_nats": 3.125,
+        "bpb_gold": 0.0833,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 104
+      },
+      {
+        "item_id": 4,
+        "acc_choice": 1.0,
+        "prob_mass": 0.43051,
+        "margin_nats": 0.125,
+        "bpb_gold": 1.1037,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 105
+      },
+      {
+        "item_id": 5,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97118,
+        "margin_nats": 3.875,
+        "bpb_gold": 0.1668,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 101
+      },
+      {
+        "item_id": 6,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94958,
+        "margin_nats": 3.25,
+        "bpb_gold": 0.3354,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 119
+      },
+      {
+        "item_id": 7,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99784,
+        "margin_nats": 6.75,
+        "bpb_gold": 0.1049,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 91
+      },
+      {
+        "item_id": 8,
+        "acc_choice": 0.0,
+        "prob_mass": 0.0152,
+        "margin_nats": -4.125,
+        "bpb_gold": 1.0493,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 92
+      },
+      {
+        "item_id": 9,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97305,
+        "margin_nats": 3.75,
+        "bpb_gold": 0.1371,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 106
+      },
+      {
+        "item_id": 10,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99131,
+        "margin_nats": 5.5,
+        "bpb_gold": 0.8177,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 100
+      },
+      {
+        "item_id": 11,
+        "acc_choice": 0.0,
+        "prob_mass": 0.45373,
+        "margin_nats": 0.0,
+        "bpb_gold": 0.9909,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 89
+      },
+      {
+        "item_id": 12,
+        "acc_choice": 1.0,
+        "prob_mass": 0.87466,
+        "margin_nats": 2.625,
+        "bpb_gold": 0.7303,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 102
+      },
+      {
+        "item_id": 13,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98465,
+        "margin_nats": 5.0,
+        "bpb_gold": 0.0592,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 80
+      },
+      {
+        "item_id": 14,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99759,
+        "margin_nats": 6.4375,
+        "bpb_gold": 1.3181,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 100
+      },
+      {
+        "item_id": 15,
+        "acc_choice": 0.0,
+        "prob_mass": 0.21328,
+        "margin_nats": -0.625,
+        "bpb_gold": 1.0748,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 98
+      },
+      {
+        "item_id": 16,
+        "acc_choice": 1.0,
+        "prob_mass": 0.92435,
+        "margin_nats": 2.75,
+        "bpb_gold": 0.4216,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 102
+      },
+      {
+        "item_id": 17,
+        "acc_choice": 1.0,
+        "prob_mass": 0.64113,
+        "margin_nats": 1.0,
+        "bpb_gold": 0.5961,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 97
+      },
+      {
+        "item_id": 18,
+        "acc_choice": 0.0,
+        "prob_mass": 0.22855,
+        "margin_nats": -0.625,
+        "bpb_gold": 1.2495,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 94
+      },
+      {
+        "item_id": 19,
+        "acc_choice": 1.0,
+        "prob_mass": 0.61268,
+        "margin_nats": 0.5052,
+        "bpb_gold": 0.2423,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 110
+      },
+      {
+        "item_id": 20,
+        "acc_choice": 1.0,
+        "prob_mass": 0.92792,
+        "margin_nats": 3.4495,
+        "bpb_gold": 0.8081,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 123
+      },
+      {
+        "item_id": 21,
+        "acc_choice": 0.0,
+        "prob_mass": 0.27196,
+        "margin_nats": -0.356,
+        "bpb_gold": 2.2083,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 97
+      },
+      {
+        "item_id": 22,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9992,
+        "margin_nats": 7.8125,
+        "bpb_gold": 0.4199,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 106
+      },
+      {
+        "item_id": 23,
+        "acc_choice": 1.0,
+        "prob_mass": 0.93831,
+        "margin_nats": 3.25,
+        "bpb_gold": 0.4505,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 103
+      },
+      {
+        "item_id": 24,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98003,
+        "margin_nats": 4.625,
+        "bpb_gold": 0.6001,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 86
+      },
+      {
+        "item_id": 25,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94075,
+        "margin_nats": 3.0869,
+        "bpb_gold": 0.2299,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 100
+      },
+      {
+        "item_id": 26,
+        "acc_choice": 1.0,
+        "prob_mass": 0.57154,
+        "margin_nats": 0.375,
+        "bpb_gold": 0.6757,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 99
+      },
+      {
+        "item_id": 27,
+        "acc_choice": 1.0,
+        "prob_mass": 0.57624,
+        "margin_nats": 0.5,
+        "bpb_gold": 0.566,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 111
+      },
+      {
+        "item_id": 28,
+        "acc_choice": 1.0,
+        "prob_mass": 0.73542,
+        "margin_nats": 1.75,
+        "bpb_gold": 0.3377,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 100
+      },
+      {
+        "item_id": 29,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98066,
+        "margin_nats": 4.2495,
+        "bpb_gold": 0.7773,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 108
+      },
+      {
+        "item_id": 30,
+        "acc_choice": 1.0,
+        "prob_mass": 0.979,
+        "margin_nats": 4.125,
+        "bpb_gold": 0.659,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 105
+      },
+      {
+        "item_id": 31,
+        "acc_choice": 1.0,
+        "prob_mass": 0.8954,
+        "margin_nats": 2.375,
+        "bpb_gold": 0.2057,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 94
+      },
+      {
+        "item_id": 32,
+        "acc_choice": 1.0,
+        "prob_mass": 0.96095,
+        "margin_nats": 3.5,
+        "bpb_gold": 0.1122,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 118
+      },
+      {
+        "item_id": 33,
+        "acc_choice": 1.0,
+        "prob_mass": 0.80296,
+        "margin_nats": 1.625,
+        "bpb_gold": 0.2583,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 100
+      },
+      {
+        "item_id": 34,
+        "acc_choice": 1.0,
+        "prob_mass": 0.58477,
+        "margin_nats": 0.875,
+        "bpb_gold": 1.0584,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 101
+      },
+      {
+        "item_id": 35,
+        "acc_choice": 1.0,
+        "prob_mass": 0.96148,
+        "margin_nats": 3.25,
+        "bpb_gold": 0.6855,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 98
+      },
+      {
+        "item_id": 36,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97184,
+        "margin_nats": 4.25,
+        "bpb_gold": 0.0905,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 95
+      },
+      {
+        "item_id": 37,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94853,
+        "margin_nats": 3.5,
+        "bpb_gold": 0.4072,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 105
+      },
+      {
+        "item_id": 38,
+        "acc_choice": 1.0,
+        "prob_mass": 0.96453,
+        "margin_nats": 3.4955,
+        "bpb_gold": 0.5672,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 106
+      },
+      {
+        "item_id": 39,
+        "acc_choice": 0.0,
+        "prob_mass": 0.05297,
+        "margin_nats": -2.125,
+        "bpb_gold": 1.3632,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 95
+      },
+      {
+        "item_id": 40,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98853,
+        "margin_nats": 4.875,
+        "bpb_gold": 1.1122,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 90
+      },
+      {
+        "item_id": 41,
+        "acc_choice": 0.0,
+        "prob_mass": 0.41249,
+        "margin_nats": -0.125,
+        "bpb_gold": 1.0051,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 88
+      },
+      {
+        "item_id": 42,
+        "acc_choice": 0.0,
+        "prob_mass": 0.28265,
+        "margin_nats": -0.5,
+        "bpb_gold": 1.9428,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 103
+      },
+      {
+        "item_id": 43,
+        "acc_choice": 1.0,
+        "prob_mass": 0.47937,
+        "margin_nats": 0.3733,
+        "bpb_gold": 0.6806,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 105
+      },
+      {
+        "item_id": 44,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97162,
+        "margin_nats": 3.8741,
+        "bpb_gold": 0.3316,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 99
+      },
+      {
+        "item_id": 45,
+        "acc_choice": 1.0,
+        "prob_mass": 0.95585,
+        "margin_nats": 3.125,
+        "bpb_gold": 0.5643,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 95
+      },
+      {
+        "item_id": 46,
+        "acc_choice": 1.0,
+        "prob_mass": 0.95738,
+        "margin_nats": 3.75,
+        "bpb_gold": 0.5216,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 109
+      },
+      {
+        "item_id": 47,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97554,
+        "margin_nats": 4.125,
+        "bpb_gold": 0.0924,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 91
+      },
+      {
+        "item_id": 48,
+        "acc_choice": 1.0,
+        "prob_mass": 0.73247,
+        "margin_nats": 1.6334,
+        "bpb_gold": 0.5215,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 104
+      },
+      {
+        "item_id": 49,
+        "acc_choice": 1.0,
+        "prob_mass": 0.95716,
+        "margin_nats": 3.75,
+        "bpb_gold": 1.0842,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 105
+      },
+      {
+        "item_id": 50,
+        "acc_choice": 1.0,
+        "prob_mass": 0.49814,
+        "margin_nats": 0.3915,
+        "bpb_gold": 0.6022,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 110
+      },
+      {
+        "item_id": 51,
+        "acc_choice": 1.0,
+        "prob_mass": 0.96094,
+        "margin_nats": 3.8764,
+        "bpb_gold": 0.1544,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 116
+      },
+      {
+        "item_id": 52,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98568,
+        "margin_nats": 4.25,
+        "bpb_gold": 0.2751,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 102
+      },
+      {
+        "item_id": 53,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97918,
+        "margin_nats": 4.0,
+        "bpb_gold": 0.173,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 112
+      },
+      {
+        "item_id": 54,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98812,
+        "margin_nats": 5.0,
+        "bpb_gold": 0.4711,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 92
+      },
+      {
+        "item_id": 55,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98765,
+        "margin_nats": 4.5,
+        "bpb_gold": 0.0636,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 92
+      },
+      {
+        "item_id": 56,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97586,
+        "margin_nats": 4.3981,
+        "bpb_gold": 1.0749,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 98
+      },
+      {
+        "item_id": 57,
+        "acc_choice": 1.0,
+        "prob_mass": 0.93046,
+        "margin_nats": 3.1689,
+        "bpb_gold": 0.3143,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 103
+      },
+      {
+        "item_id": 58,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98099,
+        "margin_nats": 4.375,
+        "bpb_gold": 0.2677,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 100
+      },
+      {
+        "item_id": 59,
+        "acc_choice": 0.0,
+        "prob_mass": 0.08318,
+        "margin_nats": -2.375,
+        "bpb_gold": 1.1538,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 84
+      },
+      {
+        "item_id": 60,
+        "acc_choice": 1.0,
+        "prob_mass": 0.78872,
+        "margin_nats": 1.4696,
+        "bpb_gold": 0.3586,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 101
+      },
+      {
+        "item_id": 61,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9968,
+        "margin_nats": 6.5224,
+        "bpb_gold": 0.1938,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 109
+      },
+      {
+        "item_id": 62,
+        "acc_choice": 1.0,
+        "prob_mass": 0.92343,
+        "margin_nats": 2.9294,
+        "bpb_gold": 0.4424,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 115
+      },
+      {
+        "item_id": 63,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99908,
+        "margin_nats": 7.5,
+        "bpb_gold": 0.0481,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 100
+      }
+    ],
+    "physical_affordance@short": [
+      {
+        "item_id": 0,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99905,
+        "margin_nats": 7.0,
+        "bpb_gold": 0.0884,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 33
+      },
+      {
+        "item_id": 1,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98143,
+        "margin_nats": 4.0,
+        "bpb_gold": 0.2322,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 33
+      },
+      {
+        "item_id": 2,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99928,
+        "margin_nats": 7.25,
+        "bpb_gold": 0.01,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 33
+      },
+      {
+        "item_id": 3,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99959,
+        "margin_nats": 7.875,
+        "bpb_gold": 0.06,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 4,
+        "acc_choice": 1.0,
+        "prob_mass": 1.0,
+        "margin_nats": 12.3125,
+        "bpb_gold": 0.0652,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 5,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9945,
+        "margin_nats": 5.375,
+        "bpb_gold": 0.7358,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 6,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99954,
+        "margin_nats": 7.75,
+        "bpb_gold": 0.1438,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 7,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99908,
+        "margin_nats": 7.0,
+        "bpb_gold": 0.1123,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 33
+      },
+      {
+        "item_id": 8,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99866,
+        "margin_nats": 6.625,
+        "bpb_gold": 0.126,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 9,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99989,
+        "margin_nats": 9.125,
+        "bpb_gold": 0.1803,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 10,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9953,
+        "margin_nats": 5.5,
+        "bpb_gold": 0.3021,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 11,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99951,
+        "margin_nats": 8.25,
+        "bpb_gold": 0.0226,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 12,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99918,
+        "margin_nats": 7.125,
+        "bpb_gold": 0.0957,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 13,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99995,
+        "margin_nats": 10.5,
+        "bpb_gold": 0.1616,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 14,
+        "acc_choice": 1.0,
+        "prob_mass": 0.83543,
+        "margin_nats": 1.625,
+        "bpb_gold": 0.1602,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 36
+      },
+      {
+        "item_id": 15,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99998,
+        "margin_nats": 11.5,
+        "bpb_gold": 0.0261,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 16,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99251,
+        "margin_nats": 5.625,
+        "bpb_gold": 0.1592,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 17,
+        "acc_choice": 1.0,
+        "prob_mass": 0.853,
+        "margin_nats": 1.875,
+        "bpb_gold": 1.1465,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 18,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9146,
+        "margin_nats": 2.375,
+        "bpb_gold": 0.6682,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 19,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97317,
+        "margin_nats": 3.625,
+        "bpb_gold": 0.4172,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 20,
+        "acc_choice": 1.0,
+        "prob_mass": 0.96759,
+        "margin_nats": 3.875,
+        "bpb_gold": 0.9748,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 27
+      },
+      {
+        "item_id": 21,
+        "acc_choice": 0.0,
+        "prob_mass": 0.24326,
+        "margin_nats": -1.125,
+        "bpb_gold": 1.1723,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 22,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99999,
+        "margin_nats": 11.6875,
+        "bpb_gold": 0.1491,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 23,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98879,
+        "margin_nats": 4.5,
+        "bpb_gold": 0.8539,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 29
+      },
+      {
+        "item_id": 24,
+        "acc_choice": 1.0,
+        "prob_mass": 0.90979,
+        "margin_nats": 2.375,
+        "bpb_gold": 0.5154,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 24
+      },
+      {
+        "item_id": 25,
+        "acc_choice": 0.0,
+        "prob_mass": 0.18145,
+        "margin_nats": -1.5,
+        "bpb_gold": 1.286,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 23
+      },
+      {
+        "item_id": 26,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97464,
+        "margin_nats": 3.875,
+        "bpb_gold": 0.063,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 27,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99708,
+        "margin_nats": 5.875,
+        "bpb_gold": 0.0909,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 28,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99984,
+        "margin_nats": 8.75,
+        "bpb_gold": 0.0766,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 29,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99969,
+        "margin_nats": 8.0827,
+        "bpb_gold": 0.7164,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 30,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99997,
+        "margin_nats": 10.625,
+        "bpb_gold": 0.0255,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 36
+      },
+      {
+        "item_id": 31,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9992,
+        "margin_nats": 7.125,
+        "bpb_gold": 0.0017,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 33
+      },
+      {
+        "item_id": 32,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99998,
+        "margin_nats": 10.875,
+        "bpb_gold": 0.0918,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 29
+      },
+      {
+        "item_id": 33,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99675,
+        "margin_nats": 5.75,
+        "bpb_gold": 0.1975,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 34,
+        "acc_choice": 0.0,
+        "prob_mass": 0.4363,
+        "margin_nats": -0.125,
+        "bpb_gold": 1.0851,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 33
+      },
+      {
+        "item_id": 35,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99999,
+        "margin_nats": 11.25,
+        "bpb_gold": 0.008,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 36,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99174,
+        "margin_nats": 4.875,
+        "bpb_gold": 0.6373,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 37,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99849,
+        "margin_nats": 6.5,
+        "bpb_gold": 0.104,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 38,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99993,
+        "margin_nats": 10.25,
+        "bpb_gold": 0.1449,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 33
+      },
+      {
+        "item_id": 39,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99888,
+        "margin_nats": 7.0,
+        "bpb_gold": 0.0692,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 40,
+        "acc_choice": 1.0,
+        "prob_mass": 0.73105,
+        "margin_nats": 1.0,
+        "bpb_gold": 0.462,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 27
+      },
+      {
+        "item_id": 41,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99951,
+        "margin_nats": 7.625,
+        "bpb_gold": 0.0129,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 42,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97819,
+        "margin_nats": 3.875,
+        "bpb_gold": 0.4175,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 33
+      },
+      {
+        "item_id": 43,
+        "acc_choice": 1.0,
+        "prob_mass": 1.0,
+        "margin_nats": 14.0,
+        "bpb_gold": 0.0012,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 28
+      },
+      {
+        "item_id": 44,
+        "acc_choice": 1.0,
+        "prob_mass": 1.0,
+        "margin_nats": 12.6875,
+        "bpb_gold": 0.1541,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 45,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9991,
+        "margin_nats": 7.375,
+        "bpb_gold": 0.5657,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 46,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99945,
+        "margin_nats": 7.625,
+        "bpb_gold": 0.3667,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 47,
+        "acc_choice": 1.0,
+        "prob_mass": 0.67642,
+        "margin_nats": 0.75,
+        "bpb_gold": 0.6906,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 48,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99903,
+        "margin_nats": 6.9345,
+        "bpb_gold": 0.2485,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 49,
+        "acc_choice": 1.0,
+        "prob_mass": 0.93244,
+        "margin_nats": 2.625,
+        "bpb_gold": 0.1128,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 50,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99149,
+        "margin_nats": 5.0,
+        "bpb_gold": 0.0404,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 26
+      },
+      {
+        "item_id": 51,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99509,
+        "margin_nats": 5.5,
+        "bpb_gold": 1.0431,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 28
+      },
+      {
+        "item_id": 52,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99976,
+        "margin_nats": 8.9375,
+        "bpb_gold": 1.1771,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 53,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99987,
+        "margin_nats": 9.375,
+        "bpb_gold": 0.6919,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 54,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99969,
+        "margin_nats": 8.25,
+        "bpb_gold": 0.1047,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 55,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99926,
+        "margin_nats": 8.0,
+        "bpb_gold": 0.1218,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 29
+      },
+      {
+        "item_id": 56,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9988,
+        "margin_nats": 7.375,
+        "bpb_gold": 0.3073,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 57,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97626,
+        "margin_nats": 4.375,
+        "bpb_gold": 0.9005,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 58,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99999,
+        "margin_nats": 11.375,
+        "bpb_gold": 0.1079,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 59,
+        "acc_choice": 1.0,
+        "prob_mass": 1.0,
+        "margin_nats": 16.9375,
+        "bpb_gold": 0.3073,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 60,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99937,
+        "margin_nats": 7.375,
+        "bpb_gold": 0.0103,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 61,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97817,
+        "margin_nats": 3.875,
+        "bpb_gold": 0.5596,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 28
+      },
+      {
+        "item_id": 62,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99995,
+        "margin_nats": 10.1875,
+        "bpb_gold": 1.1445,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 29
+      },
+      {
+        "item_id": 63,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9999,
+        "margin_nats": 9.75,
+        "bpb_gold": 0.009,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 64,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97967,
+        "margin_nats": 3.875,
+        "bpb_gold": 0.4337,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 65,
+        "acc_choice": 0.0,
+        "prob_mass": 0.00858,
+        "margin_nats": -4.75,
+        "bpb_gold": 1.5999,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 66,
+        "acc_choice": 1.0,
+        "prob_mass": 1.0,
+        "margin_nats": 13.25,
+        "bpb_gold": 0.3726,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 27
+      },
+      {
+        "item_id": 67,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99991,
+        "margin_nats": 9.75,
+        "bpb_gold": 0.2047,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 68,
+        "acc_choice": 1.0,
+        "prob_mass": 1.0,
+        "margin_nats": 13.0,
+        "bpb_gold": 0.0821,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 69,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99933,
+        "margin_nats": 7.5,
+        "bpb_gold": 0.0022,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 70,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99998,
+        "margin_nats": 11.6875,
+        "bpb_gold": 1.1768,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 71,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99997,
+        "margin_nats": 10.75,
+        "bpb_gold": 0.0969,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 72,
+        "acc_choice": 1.0,
+        "prob_mass": 1.0,
+        "margin_nats": 16.375,
+        "bpb_gold": 0.0802,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 73,
+        "acc_choice": 1.0,
+        "prob_mass": 1.0,
+        "margin_nats": 13.875,
+        "bpb_gold": 0.0967,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 74,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99993,
+        "margin_nats": 10.125,
+        "bpb_gold": 0.1197,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 33
+      },
+      {
+        "item_id": 75,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99973,
+        "margin_nats": 8.625,
+        "bpb_gold": 0.0978,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 76,
+        "acc_choice": 1.0,
+        "prob_mass": 1.0,
+        "margin_nats": 14.25,
+        "bpb_gold": 0.047,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 77,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99977,
+        "margin_nats": 8.375,
+        "bpb_gold": 0.008,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 33
+      },
+      {
+        "item_id": 78,
+        "acc_choice": 1.0,
+        "prob_mass": 0.63857,
+        "margin_nats": 0.625,
+        "bpb_gold": 1.8101,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 24
+      },
+      {
+        "item_id": 79,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99976,
+        "margin_nats": 8.625,
+        "bpb_gold": 0.8424,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 23
+      },
+      {
+        "item_id": 80,
+        "acc_choice": 1.0,
+        "prob_mass": 1.0,
+        "margin_nats": 13.8242,
+        "bpb_gold": 0.0336,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 81,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99995,
+        "margin_nats": 10.6533,
+        "bpb_gold": 0.1,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 27
+      },
+      {
+        "item_id": 82,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99874,
+        "margin_nats": 6.75,
+        "bpb_gold": 0.1004,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 83,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9976,
+        "margin_nats": 6.125,
+        "bpb_gold": 0.8514,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 84,
+        "acc_choice": 1.0,
+        "prob_mass": 1.0,
+        "margin_nats": 15.9375,
+        "bpb_gold": 0.0119,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 85,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99132,
+        "margin_nats": 4.75,
+        "bpb_gold": 0.4739,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 33
+      },
+      {
+        "item_id": 86,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94647,
+        "margin_nats": 3.0,
+        "bpb_gold": 0.3015,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 87,
+        "acc_choice": 1.0,
+        "prob_mass": 0.93226,
+        "margin_nats": 2.625,
+        "bpb_gold": 0.5472,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 88,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99892,
+        "margin_nats": 6.875,
+        "bpb_gold": 0.0511,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 89,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99974,
+        "margin_nats": 8.25,
+        "bpb_gold": 0.011,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 90,
+        "acc_choice": 1.0,
+        "prob_mass": 0.88078,
+        "margin_nats": 2.0,
+        "bpb_gold": 0.787,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 91,
+        "acc_choice": 1.0,
+        "prob_mass": 0.88079,
+        "margin_nats": 2.0,
+        "bpb_gold": 0.5232,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 92,
+        "acc_choice": 1.0,
+        "prob_mass": 0.85922,
+        "margin_nats": 1.875,
+        "bpb_gold": 0.9986,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 93,
+        "acc_choice": 0.0,
+        "prob_mass": 0.28115,
+        "margin_nats": -0.75,
+        "bpb_gold": 1.1849,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 94,
+        "acc_choice": 1.0,
+        "prob_mass": 1.0,
+        "margin_nats": 17.5,
+        "bpb_gold": 0.0011,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 95,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99869,
+        "margin_nats": 6.9575,
+        "bpb_gold": 1.128,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 96,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99099,
+        "margin_nats": 4.75,
+        "bpb_gold": 0.045,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 37
+      },
+      {
+        "item_id": 97,
+        "acc_choice": 0.0,
+        "prob_mass": 0.46875,
+        "margin_nats": -0.125,
+        "bpb_gold": 0.2363,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 98,
+        "acc_choice": 1.0,
+        "prob_mass": 1.0,
+        "margin_nats": 14.6875,
+        "bpb_gold": 0.0749,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 26
+      },
+      {
+        "item_id": 99,
+        "acc_choice": 0.0,
+        "prob_mass": 0.20181,
+        "margin_nats": -1.375,
+        "bpb_gold": 0.848,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 29
+      },
+      {
+        "item_id": 100,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99992,
+        "margin_nats": 10.125,
+        "bpb_gold": 0.5634,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 26
+      },
+      {
+        "item_id": 101,
+        "acc_choice": 1.0,
+        "prob_mass": 0.92602,
+        "margin_nats": 2.625,
+        "bpb_gold": 1.2408,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 102,
+        "acc_choice": 1.0,
+        "prob_mass": 1.0,
+        "margin_nats": 13.0,
+        "bpb_gold": 0.524,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 103,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99981,
+        "margin_nats": 8.75,
+        "bpb_gold": 0.0769,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 104,
+        "acc_choice": 1.0,
+        "prob_mass": 0.56172,
+        "margin_nats": 0.2486,
+        "bpb_gold": 0.2147,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 26
+      },
+      {
+        "item_id": 105,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99939,
+        "margin_nats": 7.5407,
+        "bpb_gold": 0.0935,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 25
+      },
+      {
+        "item_id": 106,
+        "acc_choice": 0.0,
+        "prob_mass": 0.08506,
+        "margin_nats": -2.375,
+        "bpb_gold": 1.8887,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 107,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97662,
+        "margin_nats": 3.75,
+        "bpb_gold": 2.0672,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 108,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9818,
+        "margin_nats": 4.375,
+        "bpb_gold": 0.8052,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 26
+      },
+      {
+        "item_id": 109,
+        "acc_choice": 1.0,
+        "prob_mass": 0.94779,
+        "margin_nats": 3.125,
+        "bpb_gold": 0.9329,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 26
+      },
+      {
+        "item_id": 110,
+        "acc_choice": 1.0,
+        "prob_mass": 1.0,
+        "margin_nats": 13.125,
+        "bpb_gold": 0.2551,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 111,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99999,
+        "margin_nats": 11.75,
+        "bpb_gold": 0.0426,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 112,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99927,
+        "margin_nats": 7.5625,
+        "bpb_gold": 1.2339,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 26
+      },
+      {
+        "item_id": 113,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99988,
+        "margin_nats": 9.1244,
+        "bpb_gold": 0.118,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 114,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9995,
+        "margin_nats": 7.625,
+        "bpb_gold": 0.6449,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 29
+      },
+      {
+        "item_id": 115,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99997,
+        "margin_nats": 11.4375,
+        "bpb_gold": 0.6347,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 28
+      },
+      {
+        "item_id": 116,
+        "acc_choice": 1.0,
+        "prob_mass": 0.7571,
+        "margin_nats": 1.25,
+        "bpb_gold": 2.2695,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 117,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99404,
+        "margin_nats": 5.125,
+        "bpb_gold": 1.0732,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 29
+      },
+      {
+        "item_id": 118,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9964,
+        "margin_nats": 5.625,
+        "bpb_gold": 0.2129,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 119,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99959,
+        "margin_nats": 8.0,
+        "bpb_gold": 0.2525,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 29
+      },
+      {
+        "item_id": 120,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97962,
+        "margin_nats": 3.875,
+        "bpb_gold": 0.3328,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 121,
+        "acc_choice": 1.0,
+        "prob_mass": 0.53103,
+        "margin_nats": 0.125,
+        "bpb_gold": 0.4859,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 122,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9999,
+        "margin_nats": 9.2491,
+        "bpb_gold": 0.1076,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 123,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99713,
+        "margin_nats": 5.8811,
+        "bpb_gold": 1.0481,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 124,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99909,
+        "margin_nats": 7.0,
+        "bpb_gold": 0.5472,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 125,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99958,
+        "margin_nats": 8.125,
+        "bpb_gold": 0.5064,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 126,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99961,
+        "margin_nats": 7.875,
+        "bpb_gold": 0.2292,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 127,
+        "acc_choice": 1.0,
+        "prob_mass": 0.97069,
+        "margin_nats": 3.5,
+        "bpb_gold": 0.3049,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 28
+      }
+    ],
+    "analogical_transfer@short": [
+      {
+        "item_id": 0,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99979,
+        "margin_nats": 8.5,
+        "bpb_gold": 0.0151,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 1,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99935,
+        "margin_nats": 7.625,
+        "bpb_gold": 0.0438,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 2,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99818,
+        "margin_nats": 6.375,
+        "bpb_gold": 0.8448,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 29
+      },
+      {
+        "item_id": 3,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99998,
+        "margin_nats": 11.0,
+        "bpb_gold": 0.1627,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 4,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99997,
+        "margin_nats": 10.375,
+        "bpb_gold": 0.0403,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 5,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99945,
+        "margin_nats": 7.75,
+        "bpb_gold": 0.7935,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 6,
+        "acc_choice": 1.0,
+        "prob_mass": 1.0,
+        "margin_nats": 15.375,
+        "bpb_gold": 0.0019,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 7,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99993,
+        "margin_nats": 10.375,
+        "bpb_gold": 0.0156,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 8,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99968,
+        "margin_nats": 8.125,
+        "bpb_gold": 0.0857,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 9,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99408,
+        "margin_nats": 5.125,
+        "bpb_gold": 0.0617,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 10,
+        "acc_choice": 1.0,
+        "prob_mass": 1.0,
+        "margin_nats": 13.3125,
+        "bpb_gold": 0.0788,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 11,
+        "acc_choice": 1.0,
+        "prob_mass": 1.0,
+        "margin_nats": 15.6875,
+        "bpb_gold": 0.0026,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 43
+      },
+      {
+        "item_id": 12,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99202,
+        "margin_nats": 5.066,
+        "bpb_gold": 1.3806,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 13,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99983,
+        "margin_nats": 9.0,
+        "bpb_gold": 0.4979,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 14,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98804,
+        "margin_nats": 4.6875,
+        "bpb_gold": 2.5075,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 15,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99782,
+        "margin_nats": 6.25,
+        "bpb_gold": 0.6034,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 39
+      },
+      {
+        "item_id": 16,
+        "acc_choice": 0.0,
+        "prob_mass": 0.04708,
+        "margin_nats": -3.0,
+        "bpb_gold": 1.892,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 17,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99991,
+        "margin_nats": 9.5,
+        "bpb_gold": 0.1061,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 39
+      },
+      {
+        "item_id": 18,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99981,
+        "margin_nats": 8.875,
+        "bpb_gold": 0.0698,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 19,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99959,
+        "margin_nats": 8.25,
+        "bpb_gold": 0.3331,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 20,
+        "acc_choice": 1.0,
+        "prob_mass": 0.96646,
+        "margin_nats": 3.625,
+        "bpb_gold": 1.2049,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 37
+      },
+      {
+        "item_id": 21,
+        "acc_choice": 1.0,
+        "prob_mass": 0.96957,
+        "margin_nats": 3.5,
+        "bpb_gold": 0.2447,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 22,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99997,
+        "margin_nats": 10.9375,
+        "bpb_gold": 0.2454,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 23,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99998,
+        "margin_nats": 11.125,
+        "bpb_gold": 0.0537,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 42
+      },
+      {
+        "item_id": 24,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99918,
+        "margin_nats": 7.5,
+        "bpb_gold": 0.5399,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 25,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99957,
+        "margin_nats": 7.875,
+        "bpb_gold": 0.1992,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 39
+      },
+      {
+        "item_id": 26,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99982,
+        "margin_nats": 9.625,
+        "bpb_gold": 0.4199,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 27,
+        "acc_choice": 1.0,
+        "prob_mass": 0.64006,
+        "margin_nats": 1.125,
+        "bpb_gold": 1.2594,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 39
+      },
+      {
+        "item_id": 28,
+        "acc_choice": 1.0,
+        "prob_mass": 0.9998,
+        "margin_nats": 8.875,
+        "bpb_gold": 0.0191,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 39
+      },
+      {
+        "item_id": 29,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99368,
+        "margin_nats": 5.125,
+        "bpb_gold": 0.65,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 30,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99972,
+        "margin_nats": 8.5,
+        "bpb_gold": 0.1054,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 33
+      },
+      {
+        "item_id": 31,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99997,
+        "margin_nats": 11.125,
+        "bpb_gold": 0.412,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 32,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99998,
+        "margin_nats": 11.2537,
+        "bpb_gold": 0.1419,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 37
+      },
+      {
+        "item_id": 33,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99952,
+        "margin_nats": 7.75,
+        "bpb_gold": 0.0526,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 34,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99942,
+        "margin_nats": 7.5,
+        "bpb_gold": 0.29,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 35,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99999,
+        "margin_nats": 11.625,
+        "bpb_gold": 0.1093,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 36,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99996,
+        "margin_nats": 10.5,
+        "bpb_gold": 0.2118,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 37,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99992,
+        "margin_nats": 9.625,
+        "bpb_gold": 0.169,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 37
+      },
+      {
+        "item_id": 38,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99807,
+        "margin_nats": 6.25,
+        "bpb_gold": 0.5131,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 39,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99996,
+        "margin_nats": 10.5,
+        "bpb_gold": 0.0674,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 37
+      },
+      {
+        "item_id": 40,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99998,
+        "margin_nats": 11.0,
+        "bpb_gold": 0.1837,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 41,
+        "acc_choice": 1.0,
+        "prob_mass": 1.0,
+        "margin_nats": 15.3125,
+        "bpb_gold": 0.0956,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 42,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99927,
+        "margin_nats": 7.25,
+        "bpb_gold": 0.0853,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 43,
+        "acc_choice": 1.0,
+        "prob_mass": 0.95257,
+        "margin_nats": 3.0,
+        "bpb_gold": 0.6374,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 39
+      },
+      {
+        "item_id": 44,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99991,
+        "margin_nats": 9.5,
+        "bpb_gold": 0.6532,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 36
+      },
+      {
+        "item_id": 45,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99998,
+        "margin_nats": 10.875,
+        "bpb_gold": 0.115,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 46,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99988,
+        "margin_nats": 9.125,
+        "bpb_gold": 0.0898,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 36
+      },
+      {
+        "item_id": 47,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99997,
+        "margin_nats": 10.5625,
+        "bpb_gold": 0.4081,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 48,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99998,
+        "margin_nats": 11.5,
+        "bpb_gold": 0.0562,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 49,
+        "acc_choice": 1.0,
+        "prob_mass": 1.0,
+        "margin_nats": 13.25,
+        "bpb_gold": 0.0292,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 37
+      },
+      {
+        "item_id": 50,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99963,
+        "margin_nats": 8.0,
+        "bpb_gold": 0.4594,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 33
+      },
+      {
+        "item_id": 51,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99999,
+        "margin_nats": 11.625,
+        "bpb_gold": 0.0331,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 52,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99967,
+        "margin_nats": 8.125,
+        "bpb_gold": 0.2256,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 36
+      },
+      {
+        "item_id": 53,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99999,
+        "margin_nats": 12.0,
+        "bpb_gold": 0.1205,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 37
+      },
+      {
+        "item_id": 54,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99993,
+        "margin_nats": 10.0,
+        "bpb_gold": 0.2849,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 55,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99954,
+        "margin_nats": 7.75,
+        "bpb_gold": 0.1442,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 37
+      },
+      {
+        "item_id": 56,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99998,
+        "margin_nats": 11.25,
+        "bpb_gold": 0.0168,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 57,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99994,
+        "margin_nats": 10.375,
+        "bpb_gold": 0.0708,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 58,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99998,
+        "margin_nats": 11.25,
+        "bpb_gold": 0.0361,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 59,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99682,
+        "margin_nats": 5.875,
+        "bpb_gold": 0.2488,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 60,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99997,
+        "margin_nats": 10.375,
+        "bpb_gold": 0.029,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 37
+      },
+      {
+        "item_id": 61,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99931,
+        "margin_nats": 7.375,
+        "bpb_gold": 0.6614,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 37
+      },
+      {
+        "item_id": 62,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99828,
+        "margin_nats": 6.375,
+        "bpb_gold": 0.1039,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 63,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99998,
+        "margin_nats": 11.4984,
+        "bpb_gold": 0.0159,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 64,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99791,
+        "margin_nats": 6.5,
+        "bpb_gold": 0.3817,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 65,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99895,
+        "margin_nats": 7.375,
+        "bpb_gold": 0.7411,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 36
+      },
+      {
+        "item_id": 66,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99999,
+        "margin_nats": 11.9179,
+        "bpb_gold": 0.0378,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 28
+      },
+      {
+        "item_id": 67,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99988,
+        "margin_nats": 9.8307,
+        "bpb_gold": 0.6043,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 37
+      },
+      {
+        "item_id": 68,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99987,
+        "margin_nats": 9.3741,
+        "bpb_gold": 0.1464,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 39
+      },
+      {
+        "item_id": 69,
+        "acc_choice": 1.0,
+        "prob_mass": 0.95507,
+        "margin_nats": 3.0625,
+        "bpb_gold": 1.2157,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 36
+      },
+      {
+        "item_id": 70,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98751,
+        "margin_nats": 4.7225,
+        "bpb_gold": 0.6447,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 71,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99958,
+        "margin_nats": 8.125,
+        "bpb_gold": 0.5553,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 33
+      },
+      {
+        "item_id": 72,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99997,
+        "margin_nats": 10.625,
+        "bpb_gold": 0.1313,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 73,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99727,
+        "margin_nats": 6.125,
+        "bpb_gold": 0.3334,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 74,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99995,
+        "margin_nats": 10.0,
+        "bpb_gold": 0.1699,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 25
+      },
+      {
+        "item_id": 75,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98978,
+        "margin_nats": 4.625,
+        "bpb_gold": 0.8983,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 76,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99943,
+        "margin_nats": 7.875,
+        "bpb_gold": 0.073,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 77,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99952,
+        "margin_nats": 7.875,
+        "bpb_gold": 0.0098,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 78,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99994,
+        "margin_nats": 10.375,
+        "bpb_gold": 0.0146,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 79,
+        "acc_choice": 1.0,
+        "prob_mass": 0.83366,
+        "margin_nats": 1.625,
+        "bpb_gold": 0.4889,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 80,
+        "acc_choice": 1.0,
+        "prob_mass": 1.0,
+        "margin_nats": 12.6246,
+        "bpb_gold": 0.1471,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 36
+      },
+      {
+        "item_id": 81,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99997,
+        "margin_nats": 10.75,
+        "bpb_gold": 0.0757,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 82,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99999,
+        "margin_nats": 11.8125,
+        "bpb_gold": 0.0656,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 31
+      },
+      {
+        "item_id": 83,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99471,
+        "margin_nats": 6.0,
+        "bpb_gold": 0.5835,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 39
+      },
+      {
+        "item_id": 84,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99998,
+        "margin_nats": 11.3774,
+        "bpb_gold": 0.0255,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 85,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99906,
+        "margin_nats": 7.125,
+        "bpb_gold": 0.1722,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 86,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99862,
+        "margin_nats": 6.75,
+        "bpb_gold": 0.2937,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 33
+      },
+      {
+        "item_id": 87,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99968,
+        "margin_nats": 8.25,
+        "bpb_gold": 0.4518,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 40
+      },
+      {
+        "item_id": 88,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99993,
+        "margin_nats": 10.375,
+        "bpb_gold": 0.1112,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 36
+      },
+      {
+        "item_id": 89,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99867,
+        "margin_nats": 6.625,
+        "bpb_gold": 0.2446,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 90,
+        "acc_choice": 1.0,
+        "prob_mass": 0.96478,
+        "margin_nats": 3.625,
+        "bpb_gold": 0.8162,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 26
+      },
+      {
+        "item_id": 91,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99995,
+        "margin_nats": 10.5,
+        "bpb_gold": 0.0771,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 39
+      },
+      {
+        "item_id": 92,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99999,
+        "margin_nats": 12.375,
+        "bpb_gold": 0.318,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 93,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99999,
+        "margin_nats": 11.3125,
+        "bpb_gold": 0.1721,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 94,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99956,
+        "margin_nats": 8.0,
+        "bpb_gold": 0.0661,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 95,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99484,
+        "margin_nats": 5.375,
+        "bpb_gold": 0.9522,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 96,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99988,
+        "margin_nats": 9.8125,
+        "bpb_gold": 0.5949,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 97,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98881,
+        "margin_nats": 4.625,
+        "bpb_gold": 0.858,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 98,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99999,
+        "margin_nats": 12.0,
+        "bpb_gold": 0.0423,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 28
+      },
+      {
+        "item_id": 99,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99999,
+        "margin_nats": 12.5,
+        "bpb_gold": 0.0486,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 100,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99997,
+        "margin_nats": 10.625,
+        "bpb_gold": 0.2087,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 37
+      },
+      {
+        "item_id": 101,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99998,
+        "margin_nats": 11.125,
+        "bpb_gold": 0.1132,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 102,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99992,
+        "margin_nats": 10.0,
+        "bpb_gold": 0.7893,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 36
+      },
+      {
+        "item_id": 103,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99993,
+        "margin_nats": 9.9375,
+        "bpb_gold": 0.43,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 38
+      },
+      {
+        "item_id": 104,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99994,
+        "margin_nats": 10.0,
+        "bpb_gold": 0.0333,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 37
+      },
+      {
+        "item_id": 105,
+        "acc_choice": 1.0,
+        "prob_mass": 1.0,
+        "margin_nats": 14.375,
+        "bpb_gold": 0.3326,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 36
+      },
+      {
+        "item_id": 106,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99712,
+        "margin_nats": 6.0625,
+        "bpb_gold": 1.1757,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 107,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99463,
+        "margin_nats": 5.625,
+        "bpb_gold": 0.67,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 41
+      },
+      {
+        "item_id": 108,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99995,
+        "margin_nats": 10.5,
+        "bpb_gold": 0.0277,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 109,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99991,
+        "margin_nats": 9.625,
+        "bpb_gold": 0.0603,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 110,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99998,
+        "margin_nats": 11.5,
+        "bpb_gold": 0.1759,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 29
+      },
+      {
+        "item_id": 111,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99997,
+        "margin_nats": 10.5,
+        "bpb_gold": 0.0377,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 112,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99617,
+        "margin_nats": 6.125,
+        "bpb_gold": 1.4743,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 113,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99962,
+        "margin_nats": 7.875,
+        "bpb_gold": 0.3959,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 32
+      },
+      {
+        "item_id": 114,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99949,
+        "margin_nats": 7.75,
+        "bpb_gold": 1.301,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 29
+      },
+      {
+        "item_id": 115,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99989,
+        "margin_nats": 9.375,
+        "bpb_gold": 0.2905,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 37
+      },
+      {
+        "item_id": 116,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99979,
+        "margin_nats": 9.0711,
+        "bpb_gold": 1.1093,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 36
+      },
+      {
+        "item_id": 117,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99999,
+        "margin_nats": 12.125,
+        "bpb_gold": 0.054,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 118,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99991,
+        "margin_nats": 9.375,
+        "bpb_gold": 0.1304,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 26
+      },
+      {
+        "item_id": 119,
+        "acc_choice": 1.0,
+        "prob_mass": 0.98558,
+        "margin_nats": 4.5,
+        "bpb_gold": 0.4526,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 120,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99998,
+        "margin_nats": 11.5,
+        "bpb_gold": 0.1163,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 30
+      },
+      {
+        "item_id": 121,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99975,
+        "margin_nats": 8.6108,
+        "bpb_gold": 0.4819,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 35
+      },
+      {
+        "item_id": 122,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99976,
+        "margin_nats": 8.625,
+        "bpb_gold": 0.3401,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 28
+      },
+      {
+        "item_id": 123,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99971,
+        "margin_nats": 8.625,
+        "bpb_gold": 0.2477,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 37
+      },
+      {
+        "item_id": 124,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99999,
+        "margin_nats": 11.875,
+        "bpb_gold": 0.1109,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 125,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99976,
+        "margin_nats": 8.625,
+        "bpb_gold": 0.2541,
+        "acc_greedy": 0.0,
+        "prompt_tokens": 34
+      },
+      {
+        "item_id": 126,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99984,
+        "margin_nats": 9.375,
+        "bpb_gold": 0.0669,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 27
+      },
+      {
+        "item_id": 127,
+        "acc_choice": 1.0,
+        "prob_mass": 0.99788,
+        "margin_nats": 6.25,
+        "bpb_gold": 0.2096,
+        "acc_greedy": 1.0,
+        "prompt_tokens": 33
+      }
+    ]
+  }
+}
