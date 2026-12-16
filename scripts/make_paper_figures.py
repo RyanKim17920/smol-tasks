@@ -103,8 +103,8 @@ def make_fig1_surprisal() -> None:
     ax_top.annotate(
         f"SMOL-TASKS clue max ({smol_peak:.1f} nats)",
         xy=(a_r + 3 + smol_peak_rel, smol_peak),
-        xytext=(35, 14.9),
-        color=BLUE, fontsize=8.8, fontweight="bold",
+        xytext=(530, 12.7),
+        color=BLUE, fontsize=8.6, fontweight="bold",
         arrowprops=dict(arrowstyle="-", color=BLUE, lw=1.0),
     )
     ax_top.set_title("A. Token-by-Token NLL Trace Across 1K Real-Prose Archive (SmolLM2-360M)", loc="left", fontsize=9.8, fontweight="bold", pad=8)
