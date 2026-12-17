@@ -527,7 +527,7 @@ def gen_tab_full_18x18() -> None:
 
 
 def gen_tab_olmes_traj() -> dict[str, float]:
-    """Generate Section 6 public Pythia-410M trajectory table: SMOL-TASKS PM vs. OLMES continuous PM_norm and Acc_norm."""
+    """Generate Section 6 public Pythia-410M trajectory table: SMOL-TASKS PM vs. raw OLMES PM and OLMES Acc_norm."""
     d = json.load(open(DDIR / "pythia410m_olmes_vs_smol.json"))
     traj = d["trajectory"]
     lines = [
@@ -536,21 +536,23 @@ def gen_tab_olmes_traj() -> dict[str, float]:
         r"\centering",
         r"\scriptsize",
         r"\setlength{\tabcolsep}{3.0pt}",
-        r"\caption{Public Pythia-410M pretraining trajectory comparing SMOL-TASKS (4,608 items) against six OLMES cloze suites (1,536 items) under both continuous byte-normalized PM and discrete Acc$_{\text{norm}}$. Byte-normalized OLMES PM collapses to a \smolTrajOlmesPmRange{} total range and regresses at step 64k, whereas SMOL-TASKS PM climbs monotonically by \smolTrajSmolRange{}.}",
+        r"\caption{Public Pythia-410M pretraining trajectory comparing SMOL-TASKS (4,608 items) against six OLMES cloze suites (1,536 items) under matched unnormalized continuous PM and discrete Acc$_{\text{norm}}$. SMOL-TASKS PM climbs strictly monotonically (\smolTrajSmolSnr{} total SNR), whereas both raw OLMES PM and OLMES Acc$_{\text{norm}}$ regress at step 64k.}",
         r"\label{tab:olmes_traj}",
         r"\begin{tabular}{lrrr}",
         r"\toprule",
-        r"Checkpoint & SMOL PM $\uparrow$ & OLMES PM$_{\text{norm}}$ $\uparrow$ & OLMES Acc$_{\text{norm}}$ $\uparrow$ \\",
+        r"Checkpoint & SMOL PM $\uparrow$ & OLMES PM$_{\text{raw}}$ $\uparrow$ & OLMES Acc$_{\text{norm}}$ $\uparrow$ \\",
         r"\midrule",
     ]
     olmes_pm_ses = []
+    olmes_pms = []
     for row in traj:
         rev = row["revision"].replace("step", "Step ")
         pm = row["smol_pm"] * 100
         pm_se = row["smol_pm_se"] * 100
-        opm = row["olmes_pm_norm"] * 100
         b = row["olmes_by_bench"]
-        opm_se = math.sqrt(sum((v["byte_norm"]["pm_se"] * 100) ** 2 for v in b.values())) / len(b)
+        opm = statistics.mean(v["raw"]["pm"] * 100 for v in b.values())
+        opm_se = math.sqrt(sum((v["raw"]["pm_se"] * 100) ** 2 for v in b.values())) / len(b)
+        olmes_pms.append(opm)
         olmes_pm_ses.append(opm_se)
         ol = row["olmes_acc_norm"] * 100
         ol_se = row["olmes_acc_se"] * 100
@@ -563,13 +565,16 @@ def gen_tab_olmes_traj() -> dict[str, float]:
     mean_smol_se = statistics.mean(r["smol_pm_se"] * 100 for r in traj)
     mean_olmes_se = statistics.mean(r["olmes_acc_se"] * 100 for r in traj)
     smol_range = (traj[-1]["smol_pm"] - traj[0]["smol_pm"]) * 100
-    olmes_pm_range = (traj[-1]["olmes_pm_norm"] - traj[0]["olmes_pm_norm"]) * 100
+    olmes_pm_range = olmes_pms[-1] - olmes_pms[0]
     olmes_acc_range = (traj[-1]["olmes_acc_norm"] - traj[0]["olmes_acc_norm"]) * 100
     ol_dip = (traj[4]["olmes_acc_norm"] - traj[3]["olmes_acc_norm"]) * 100
+    ol_pm_dip = olmes_pms[4] - olmes_pms[3]
     ch_dip = (traj[5]["smol_choice"] - traj[4]["smol_choice"]) * 100
     return {
         "se_ratio": mean_olmes_se / mean_smol_se,
+        "pm_se_ratio": statistics.mean(olmes_pm_ses) / mean_smol_se,
         "olmes_dip": ol_dip,
+        "olmes_pm_dip": ol_pm_dip,
         "choice_dip": ch_dip,
         "smol_range": smol_range,
         "olmes_pm_range": olmes_pm_range,
@@ -664,7 +669,9 @@ def gen_macros_manifest_and_index(
         "smolBlindTotal": str(blind["n_items"]),
         "smolBlindAmbigRate": f"{blind['ambiguous_rate']*100:.2f}\\%",
         "smolTrajSeRatio": f"\\ensuremath{{{traj_stats['se_ratio']:.1f}\\times}}",
+        "smolTrajPmSeRatio": f"\\ensuremath{{{traj_stats['pm_se_ratio']:.1f}\\times}}",
         "smolTrajOlmesDip": f"\\ensuremath{{-{abs(traj_stats['olmes_dip']):.2f}}}",
+        "smolTrajOlmesPmDip": f"\\ensuremath{{-{abs(traj_stats['olmes_pm_dip']):.2f}}}",
         "smolTrajChoiceDip": f"\\ensuremath{{-{abs(traj_stats['choice_dip']):.2f}}}",
         "smolTrajSmolRange": f"+{traj_stats['smol_range']:.2f}\\%",
         "smolTrajOlmesPmRange": f"+{traj_stats['olmes_pm_range']:.2f}\\%",
@@ -684,6 +691,12 @@ def gen_macros_manifest_and_index(
         hsign = "+" if hd >= 0 else "-"
         macros["smolHeldoutClosePm"] = f"{heldout_sum['mean_close_pm']*100:.1f}\\%"
         macros["smolHeldoutDiff"] = f"\\ensuremath{{{hsign}{abs(hd):.1f}\\%}}"
+    filler_stats_path = DDIR / "filler_corpus_stats.json"
+    if filler_stats_path.exists():
+        fs = json.load(open(filler_stats_path))
+        macros["smolFillerTokensM"] = f"{fs['est_tokens_m']:.1f}M"
+        macros["smolFillerMb"] = f"{fs['total_mb']:.1f}\\,MB"
+        macros["smolFillerDocs"] = f"{fs['n_docs']:,}"
     write_macros_tex(GDIR / "macros.tex", macros)
     print(f"Generated {GDIR / 'macros.tex'}")
 
@@ -735,6 +748,7 @@ def gen_macros_manifest_and_index(
         "legacy_head_to_head_v2_256": "results/paper_v2_256/diagnostics/legacy_head_to_head_v2_256.json",
         "pythia410m_olmes_vs_smol": "results/paper_v2_256/diagnostics/pythia410m_olmes_vs_smol.json",
         "blinded_prose_audit_150": "results/paper_v2_256/diagnostics/blinded_prose_audit_150.json",
+        "filler_corpus_stats": "results/paper_v2_256/diagnostics/filler_corpus_stats.json",
         "surprisal_detailed": "results/paper_final/diagnostics/surprisal_detailed.json",
         "long_depth128_smollm2_135m": "results/paper_v2_256/diagnostics/long_depth128_smollm2_135m.json",
         "long_depth128_smollm2_360m": "results/paper_v2_256/diagnostics/long_depth128_smollm2_360m.json",

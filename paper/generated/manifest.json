@@ -263,6 +263,10 @@
       "path": "results/paper_v2_256/diagnostics/blinded_prose_audit_150.json",
       "sha256": "9f598560af6c4783"
     },
+    "filler_corpus_stats": {
+      "path": "results/paper_v2_256/diagnostics/filler_corpus_stats.json",
+      "sha256": "db18ac857a4c2963"
+    },
     "surprisal_detailed": {
       "path": "results/paper_final/diagnostics/surprisal_detailed.json",
       "sha256": "2fb9f01f5c57260f"

@@ -1,0 +1,11 @@
+{
+  "n_docs": 32280,
+  "n_unique_paragraphs": 107762,
+  "total_chars": 105451718,
+  "total_bytes": 112372438,
+  "total_mb": 107.17,
+  "est_tokens_375": 28120458,
+  "est_tokens_m": 28.12,
+  "repeat_free_4m": true,
+  "sha256_16": "3eb71fb496b06048"
+}
