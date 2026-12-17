@@ -5,3 +5,11 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 data/natural_corpus.jsonl
+smol_tasks.egg-info/
+uv.lock
+paper/_build/
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out

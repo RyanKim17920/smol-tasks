@@ -1,0 +1,334 @@
+{
+  "track": "smol-tasks",
+  "runs": {
+    "eval_pythia_70m": {
+      "path": "results/paper_v2_256/pythia_70m.json",
+      "sha256": "2c272ed25318d40a",
+      "label": "Pythia-70M",
+      "family": "Dense / Pile"
+    },
+    "eval_pythia_160m": {
+      "path": "results/paper_v2_256/pythia_160m.json",
+      "sha256": "d1d8f58ceacd0953",
+      "label": "Pythia-160M",
+      "family": "Dense / Pile"
+    },
+    "eval_gpt2_124m": {
+      "path": "results/paper_v2_256/gpt2_124m.json",
+      "sha256": "b35f3b3fb08f0525",
+      "label": "GPT-2 124M",
+      "family": "Dense / WebText"
+    },
+    "eval_opt_125m": {
+      "path": "results/paper_v2_256/opt_125m.json",
+      "sha256": "1b3c058b7cdf7375",
+      "label": "OPT-125M",
+      "family": "Dense / Pile+CC"
+    },
+    "eval_mamba_130m": {
+      "path": "results/paper_v2_256/mamba_130m.json",
+      "sha256": "00fffbdd78ec911a",
+      "label": "Mamba-130M",
+      "family": "SSM / Pile"
+    },
+    "eval_smollm2_135m": {
+      "path": "results/paper_v2_256/smollm2_135m.json",
+      "sha256": "23d92d6a821ce249",
+      "label": "SmolLM2-135M",
+      "family": "Dense / FineWeb"
+    },
+    "eval_mamba_370m": {
+      "path": "results/paper_v2_256/mamba_370m.json",
+      "sha256": "b85d3ab1c82416f2",
+      "label": "Mamba-370M",
+      "family": "SSM / Pile"
+    },
+    "eval_lfm2_350m": {
+      "path": "results/paper_v2_256/lfm2_350m.json",
+      "sha256": "a0bfac14bea4e9f6",
+      "label": "LFM2-350M",
+      "family": "Hybrid / 2025"
+    },
+    "eval_smollm2_360m": {
+      "path": "results/paper_v2_256/smollm2_360m.json",
+      "sha256": "87edb3fa2a64695f",
+      "label": "SmolLM2-360M",
+      "family": "Dense / FineWeb"
+    },
+    "eval_lfm2_1.2b": {
+      "path": "results/paper_v2_256/lfm2_1.2b.json",
+      "sha256": "ec1b802d42628054",
+      "label": "LFM2-1.2B",
+      "family": "Hybrid / 2025"
+    },
+    "eval_olmo2_1b": {
+      "path": "results/paper_v2_256/olmo2_1b.json",
+      "sha256": "db8ca9f8d99f08b4",
+      "label": "OLMo-2-1B",
+      "family": "Dense / Dolma"
+    },
+    "eval_qwen3_0.6b": {
+      "path": "results/paper_v2_256/qwen3_0.6b.json",
+      "sha256": "8aed0a97e6d5e4db",
+      "label": "Qwen3-0.6B",
+      "family": "Dense / 2025"
+    },
+    "eval_smollm2_1.7b": {
+      "path": "results/paper_v2_256/smollm2_1.7b.json",
+      "sha256": "cab4033bc9a20bef",
+      "label": "SmolLM2-1.7B",
+      "family": "Dense / FineWeb"
+    },
+    "eval_qwen3_1.7b": {
+      "path": "results/paper_v2_256/qwen3_1.7b.json",
+      "sha256": "812cddb98eb99278",
+      "label": "Qwen3-1.7B",
+      "family": "Dense / 2025"
+    },
+    "eval_gemma3_4b": {
+      "path": "results/paper_v2_256/gemma3_4b.json",
+      "sha256": "af238be301f15458",
+      "label": "Gemma-3-4B",
+      "family": "Dense / 2025"
+    },
+    "eval_smollm3_3b": {
+      "path": "results/paper_v2_256/smollm3_3b.json",
+      "sha256": "5841f1be3a448f99",
+      "label": "SmolLM3-3B",
+      "family": "Dense / 2025"
+    },
+    "eval_nanbeige4_3b": {
+      "path": "results/paper_v2_256/nanbeige4_3b.json",
+      "sha256": "18333556bedfd928",
+      "label": "Nanbeige4-3B",
+      "family": "Dense / 2025"
+    },
+    "eval_qwen3_4b": {
+      "path": "results/paper_v2_256/qwen3_4b.json",
+      "sha256": "6bdd9e97996d8eaf",
+      "label": "Qwen3-4B",
+      "family": "Dense / 2025"
+    },
+    "causal_smollm2_360m": {
+      "path": "results/paper_v2_256/diagnostics/causal_ablations_smollm2_360m.json",
+      "sha256": "71b806b7246004d9",
+      "label": "Causal smollm2_360m"
+    },
+    "causal_qwen3_0.6b": {
+      "path": "results/paper_v2_256/diagnostics/causal_ablations_qwen3_0.6b.json",
+      "sha256": "43f879e0e2fcd74b",
+      "label": "Causal qwen3_0.6b"
+    },
+    "causal_qwen3_1.7b": {
+      "path": "results/paper_v2_256/diagnostics/causal_ablations_qwen3_1.7b.json",
+      "sha256": "2ef407bd02d290de",
+      "label": "Causal qwen3_1.7b"
+    },
+    "causal_qwen3_4b": {
+      "path": "results/paper_v2_256/diagnostics/causal_ablations_qwen3_4b.json",
+      "sha256": "fdb730f763912136",
+      "label": "Causal qwen3_4b"
+    },
+    "audit_v2_256": {
+      "path": "results/paper_final/diagnostics/audit_v2_256.json",
+      "sha256": "d32b1b2e2c76891f"
+    },
+    "legacy_head_to_head": {
+      "path": "results/paper_final/diagnostics/legacy_head_to_head.json",
+      "sha256": "b361c577e79ef740"
+    },
+    "surprisal_detailed": {
+      "path": "results/paper_final/diagnostics/surprisal_detailed.json",
+      "sha256": "2fb9f01f5c57260f"
+    },
+    "long_depth_smollm2_135m": {
+      "path": "results/paper_final/diagnostics/long_depth_smollm2_135m.json",
+      "sha256": "97833a666fdf4433"
+    },
+    "long_depth_smollm2_360m": {
+      "path": "results/paper_final/diagnostics/long_depth_smollm2_360m.json",
+      "sha256": "129c718b167aa183"
+    },
+    "long_depth_lfm2_350m": {
+      "path": "results/paper_final/diagnostics/long_depth_lfm2_350m.json",
+      "sha256": "0283b9825aabafed"
+    },
+    "long_depth_qwen3_0.6b": {
+      "path": "results/paper_final/diagnostics/long_depth_qwen3_0.6b.json",
+      "sha256": "79a8879a29e64f60"
+    }
+  },
+  "tables": {
+    "tab_legacy": {
+      "artifact": "paper/generated/tab_legacy.tex",
+      "sources": [
+        "legacy_head_to_head",
+        "audit_v2_256",
+        "eval_qwen3_0.6b"
+      ]
+    },
+    "tab_causal": {
+      "artifact": "paper/generated/tab_causal.tex",
+      "sources": [
+        "causal_smollm2_360m",
+        "causal_qwen3_0.6b",
+        "causal_qwen3_1.7b",
+        "causal_qwen3_4b"
+      ]
+    },
+    "tab_main": {
+      "artifact": "paper/generated/tab_main.tex",
+      "sources": [
+        "eval_pythia_70m",
+        "eval_pythia_160m",
+        "eval_gpt2_124m",
+        "eval_opt_125m",
+        "eval_mamba_130m",
+        "eval_smollm2_135m",
+        "eval_mamba_370m",
+        "eval_lfm2_350m",
+        "eval_smollm2_360m",
+        "eval_lfm2_1.2b",
+        "eval_olmo2_1b",
+        "eval_qwen3_0.6b",
+        "eval_smollm2_1.7b",
+        "eval_qwen3_1.7b",
+        "eval_gemma3_4b",
+        "eval_smollm3_3b",
+        "eval_nanbeige4_3b",
+        "eval_qwen3_4b"
+      ]
+    },
+    "tab_tiers": {
+      "artifact": "paper/generated/tab_tiers.tex",
+      "sources": []
+    },
+    "tab_audit": {
+      "artifact": "paper/generated/tab_audit.tex",
+      "sources": [
+        "audit_v2_256"
+      ]
+    },
+    "tab_full_18x11": {
+      "artifact": "paper/generated/tab_full_18x11.tex",
+      "sources": [
+        "eval_pythia_70m",
+        "eval_pythia_160m",
+        "eval_gpt2_124m",
+        "eval_opt_125m",
+        "eval_mamba_130m",
+        "eval_smollm2_135m",
+        "eval_mamba_370m",
+        "eval_lfm2_350m",
+        "eval_smollm2_360m",
+        "eval_lfm2_1.2b",
+        "eval_olmo2_1b",
+        "eval_qwen3_0.6b",
+        "eval_smollm2_1.7b",
+        "eval_qwen3_1.7b",
+        "eval_gemma3_4b",
+        "eval_smollm3_3b",
+        "eval_nanbeige4_3b",
+        "eval_qwen3_4b"
+      ]
+    }
+  },
+  "figures": {
+    "fig0_pipeline": {
+      "artifact": "paper/figures/fig0_pipeline.pdf",
+      "sources": []
+    },
+    "fig1_surprisal_spike": {
+      "artifact": "paper/figures/fig1_surprisal_spike.pdf",
+      "sources": [
+        "surprisal_detailed"
+      ]
+    },
+    "fig2_premise_ablated": {
+      "artifact": "paper/figures/fig2_premise_ablated.pdf",
+      "sources": [
+        "legacy_head_to_head",
+        "audit_v2_256",
+        "eval_qwen3_0.6b"
+      ]
+    },
+    "fig3_correlations": {
+      "artifact": "paper/figures/fig3_correlations.pdf",
+      "sources": [
+        "eval_pythia_70m",
+        "eval_pythia_160m",
+        "eval_gpt2_124m",
+        "eval_opt_125m",
+        "eval_mamba_130m",
+        "eval_smollm2_135m",
+        "eval_mamba_370m",
+        "eval_lfm2_350m",
+        "eval_smollm2_360m",
+        "eval_lfm2_1.2b",
+        "eval_olmo2_1b",
+        "eval_qwen3_0.6b",
+        "eval_smollm2_1.7b",
+        "eval_qwen3_1.7b",
+        "eval_gemma3_4b",
+        "eval_smollm3_3b",
+        "eval_nanbeige4_3b",
+        "eval_qwen3_4b"
+      ]
+    },
+    "fig4_length_and_recency": {
+      "artifact": "paper/figures/fig4_length_and_recency.pdf",
+      "sources": [
+        "long_depth_smollm2_135m",
+        "long_depth_smollm2_360m",
+        "long_depth_lfm2_350m",
+        "long_depth_qwen3_0.6b"
+      ]
+    },
+    "fig5_scaling_and_redundancy": {
+      "artifact": "paper/figures/fig5_scaling_and_redundancy.pdf",
+      "sources": [
+        "eval_pythia_70m",
+        "eval_pythia_160m",
+        "eval_gpt2_124m",
+        "eval_opt_125m",
+        "eval_mamba_130m",
+        "eval_smollm2_135m",
+        "eval_mamba_370m",
+        "eval_lfm2_350m",
+        "eval_smollm2_360m",
+        "eval_lfm2_1.2b",
+        "eval_olmo2_1b",
+        "eval_qwen3_0.6b",
+        "eval_smollm2_1.7b",
+        "eval_qwen3_1.7b",
+        "eval_gemma3_4b",
+        "eval_smollm3_3b",
+        "eval_nanbeige4_3b",
+        "eval_qwen3_4b"
+      ]
+    },
+    "fig6_ref_trajectory": {
+      "artifact": "paper/figures/fig6_ref_trajectory.pdf",
+      "sources": [
+        "eval_pythia_70m",
+        "eval_pythia_160m",
+        "eval_gpt2_124m",
+        "eval_opt_125m",
+        "eval_mamba_130m",
+        "eval_smollm2_135m",
+        "eval_mamba_370m",
+        "eval_lfm2_350m",
+        "eval_smollm2_360m",
+        "eval_lfm2_1.2b",
+        "eval_olmo2_1b",
+        "eval_qwen3_0.6b",
+        "eval_smollm2_1.7b",
+        "eval_qwen3_1.7b",
+        "eval_gemma3_4b",
+        "eval_smollm3_3b",
+        "eval_nanbeige4_3b",
+        "eval_qwen3_4b"
+      ]
+    }
+  }
+}

@@ -19,6 +19,7 @@
 \usepackage{icml2027}
 
 \icmltitlerunning{SMOL-TASKS: A Verified, Leak-Free Benchmark for Small Language Models}
+\input{generated/macros.tex}
 
 \begin{document}
 
@@ -37,7 +38,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Standard small-model benchmarks rely on multiple-choice templates, world-knowledge trivia, or synthetic passkey needles that stand out statistically from surrounding text. Base models often gain score on these suites through option formatting, mention-count asymmetries, or abrupt surprisal spikes instead of premise reasoning. We introduce SMOL-TASKS, a 4,608-item natural-prose continuation suite spanning 18 tasks with deterministic archive weaving into post-cutoff 2026 prose. Every multi-sentence task is built via simulator-verified scaffolding, natural-prose authoring, and a 9-point gate enforcing candidate symmetry, mention-count parity, lexical diversity, and near-chance premise-ablated scores. Across 18 open-weight base models (70M--4B), SMOL-TASKS separates scale, data era, and architecture without saturating, passes counterfactual candidate-swap and single-hop deletion audits, and resolves modern pretraining recipes where discrete accuracy stalls.
+Standard small-model benchmarks rely on multiple-choice templates, world-knowledge trivia, or synthetic passkey needles that stand out statistically from surrounding text. Base models often gain score on these suites through option formatting, mention-count asymmetries, or abrupt surprisal spikes instead of premise reasoning. We introduce SMOL-TASKS, a \smolTotalItems-item natural-prose continuation suite spanning 18 tasks with deterministic archive weaving into post-cutoff 2026 prose. Every multi-sentence task is built via simulator-verified scaffolding, natural-prose authoring, and a 9-point gate enforcing candidate symmetry, mention-count parity, lexical diversity, and near-chance premise-ablated scores. Across 18 open-weight base models (70M--4B), SMOL-TASKS separates scale, data era, and architecture without saturating, passes counterfactual candidate-swap and single-hop deletion audits, and resolves modern pretraining recipes where discrete accuracy stalls.
 \end{abstract}
 
 \section{Introduction}
@@ -111,28 +112,7 @@ Blocking statistical spikes in long context does not help if models can guess th
 
 Table~\ref{tab:legacy} runs the same context-deletion test on seven standard legacy benchmarks ($N=128$ each) under the exact same model. With all passages or questions removed, five of the seven legacy suites still beat chance on probability mass (BoolQ by $+9.5$ points and PIQA by $+11.9$ points), whereas SMOL-TASKS stays at $-0.5$ points. At matched item counts, continuous probability mass also cuts bootstrap SE by $1.5$--$1.8\times$ (mean $1.7\times$) relative to binary accuracy (Appendix~\ref{app:variance}).
 
-\begin{table}[t]
-\centering
-\scriptsize
-\setlength{\tabcolsep}{3.6pt}
-\caption{Context-ablated leakage on Qwen3-0.6B (legacy suites $N=128$; SMOL-TASKS unweighted mean across 15 multi-sentence tasks at $N=256$). $\Delta\text{PM} = \text{Abl.\ PM} - \text{Chance}$.}
-\label{tab:legacy}
-\begin{tabular}{lrrrr}
-\toprule
-Benchmark & Chance & Full Acc & Abl.\ PM & $\Delta$ PM \\
-\midrule
-BoolQ & 50.0\% & 70.3$\pm$3.9 & 59.5\% & +9.5\% \\
-PIQA & 50.0\% & 71.1$\pm$3.9 & 61.9\% & +11.9\% \\
-ARC-Easy & 25.0\% & 59.4$\pm$4.4 & 31.6\% & +6.6\% \\
-OpenBookQA & 25.0\% & 38.3$\pm$4.2 & 11.1\% & $-$13.9\% \\
-HellaSwag & 25.0\% & 46.9$\pm$4.5 & 32.1\% & +7.1\% \\
-WinoGrande & 50.0\% & 58.6$\pm$4.4 & 53.4\% & +3.4\% \\
-ARC-Challenge & 25.0\% & 35.9$\pm$4.3 & 21.8\% & $-$3.2\% \\
-\midrule
-\textbf{SMOL-TASKS} & \textbf{33.3\%} & \textbf{44.4$\pm$3.0} & \textbf{32.8\%} & \textbf{$-$0.5\%} \\
-\bottomrule
-\end{tabular}
-\end{table}
+\input{generated/tab_legacy.tex}
 
 \paragraph{Causal Necessity Audits: Counterfactual Swap and Single-Hop Deletion.}
 Premise deletion verifies that closing sentences do not leak the answer, yet a model could still exploit entity priors or read only the terminal hop of a chain. Table~\ref{tab:causal} tests both shortcuts across four scales from 360M to 4B ($N=256$ per task). In the counterfactual swap, we exchange the gold answer and first distractor throughout each prompt so the logical answer flips while syntax, mention counts, and positions stay identical. Conditioning on the originally correct subset $C_{\text{orig}} = \{i : \hat{y}_i^{\text{orig}} = 0\}$, we measure Flip Consistency $|\{i \in C_{\text{orig}} : \hat{y}_i^{\text{swap}} = 0\}| / |C_{\text{orig}}|$ and Prior Stickiness $|\{i \in C_{\text{orig}} : \hat{y}_i^{\text{swap}} = 1\}| / |C_{\text{orig}}|$ (for $k \ge 3$, the remaining fraction jumps to an unswapped distractor). Flip consistency rises steeply with scale across all five core retrieval, negation, reversal, elimination, and set tasks while prior stickiness shrinks to a small minority by 4B. By contrast, \emph{Container State} retains higher stickiness even at 4B, revealing stronger container-noun priors than entity-name tasks.
@@ -160,7 +140,7 @@ SMOL-TASKS also decouples reasoning structure from surface perplexity across arc
 \section{Online Fidelity, Long-Context Decay, and Controlled Pretraining}
 
 \paragraph{Online Proxy and Metric Alignment.}
-Running all 18 tasks every few hundred steps during pretraining would be wasteful if a compact subset preserves rank order. Figure~\ref{fig:corr} confirms that the 6-task Online tracker mirrors the full 18-task suite tightly across all 18 public models ($r = 0.997$), and continuous probability mass aligns closely with choice accuracy, greedy match, and negative gold BPB. Pairwise task-redundancy checks (Appendix~\ref{app:full_results}, Figure~\ref{fig:scaling}) show that only 3 of 105 authored task pairs correlate above $r = 0.95$ within the 70M--0.6B cohort, rising to 19 of 105 across the full $57\times$ scale range through 4B as lower variance at $N=256$ exposes shared cross-scale growth.
+Running all 18 tasks every few hundred steps during pretraining would be wasteful if a compact subset preserves rank order. Figure~\ref{fig:corr} confirms that the 6-task Online tracker mirrors the full 18-task suite tightly across all 18 public models ($r = \smolCorrOnline$), and continuous probability mass aligns closely with choice accuracy, greedy match, and negative gold BPB. Pairwise task-redundancy checks (Appendix~\ref{app:full_results}, Figure~\ref{fig:scaling}) show that only \smolRedundSmall{} of 105 authored task pairs correlate above $r = 0.95$ within the 70M--0.6B cohort, rising to \smolRedundAll{} of 105 across the full $57\times$ scale range through 4B as lower variance at $N=\smolItemsPerTask$ exposes shared cross-scale growth.
 
 \begin{figure*}[t]
   \centering
@@ -206,36 +186,7 @@ This work introduces an open evaluation benchmark and auditing suite for measuri
 \label{app:setup}
 SMOL-TASKS defines four evaluation tiers whose exact task memberships are listed in Table~\ref{tab:tiers}: Online (6 flagship tasks at short length), Easy (10 core tasks at short length), Challenge (8 tasks grouped into multi-hop, reversal, negation, logic/state, and indirect context, spanning short prompts through 16K), and Extreme (long-context tiers up to 4M tokens, 4-to-8-hop relays, and combined length-and-hop stress tests). Long-context evaluation uses a cross-tokenizer conservative density of 3.75 characters per token and chunked KV-cache prefill with dynamic-layer-safe caching for hybrid and state-space architectures. All models are evaluated with their native beginning-of-sequence conventions in bfloat16 (or float32 for Pythia and GPT-2 to avoid unscaled-logit quantization).
 
-\begin{table}[ht]
-\centering
-\small
-\caption{Task-to-tier mapping across all 18 frozen SMOL-TASKS tasks (uniform $N=256$ items per task, 4,608 total). Easy (10 tasks) and Challenge (8 tasks) partition the suite, while Online (6 tasks) provides a fast pretraining tracker.}
-\label{tab:tiers}
-\begin{tabular}{llrl}
-\toprule
-Task & Family & Exact Chance & Tier Membership \\
-\midrule
-Split Elimination & Logic \& Elimination & 29.2\% & Online, Easy \\
-Conditional Modus & Logic \& Elimination & 25.0\% & Easy \\
-Rule Induction & Logic \& Elimination & 25.0\% & Challenge \\
-Container State & State \& Retraction & 26.0\% & Online, Easy \\
-Set Membership & State \& Retraction & 25.0\% & Challenge \\
-Negation Retraction & State \& Retraction & 25.0\% & Online, Easy \\
-Transitive Order & Relational \& Multi-Hop & 33.3\% & Easy \\
-Spatial Frame & Relational \& Multi-Hop & 25.0\% & Challenge \\
-Reversal Curse & Relational \& Multi-Hop & 27.9\% & Online, Easy \\
-Multi-Hop Bridge & Relational \& Multi-Hop & 33.3\% & Challenge \\
-3-Hop Tracing & Relational \& Multi-Hop & 50.0\% & Challenge \\
-4-Hop Tracing & Relational \& Multi-Hop & 50.0\% & Challenge \\
-6-Hop Tracing & Relational \& Multi-Hop & 50.0\% & Challenge \\
-8-Hop Tracing & Relational \& Multi-Hop & 50.0\% & Challenge \\
-Realistic Retrieval & Indirect Retrieval & 25.0\% & Online, Easy \\
-Physical Affordance & Baseline Anchor & 25.0\% & Online, Easy \\
-Analogical Transfer & Baseline Anchor & 25.0\% & Easy \\
-Number Pattern & Baseline Anchor & 25.0\% & Easy \\
-\bottomrule
-\end{tabular}
-\end{table}
+\input{generated/tab_tiers.tex}
 
 \section{Extended Mechanical and Shortcut Audits}
 \label{app:audits}
@@ -254,13 +205,13 @@ Figure~\ref{fig:scaling} shows the 70M--4B scaling profile alongside the $18 \ti
   \label{fig:scaling}
 \end{figure}
 
-\input{table_full_18x11.tex}
+\input{generated/tab_full_18x11.tex}
 
 \FloatBarrier
 
 \section{Continuous Scoring and Variance Calibration}
 \label{app:variance}
-Every task evaluation computes 1,000-resample bootstrap standard errors on both discrete choice accuracy and continuous probability mass. At uniform $N=256$ items per task (4,608 total), mean single-task bootstrap SE is $\pm 1.68\%$ for continuous probability mass versus $\pm 2.80\%$ for discrete choice accuracy (a $1.5$--$1.8\times$ reduction across models, mean $1.7\times$). Combining independent tasks via $\text{SE}_{\text{agg}} = \frac{1}{18}\sqrt{\sum_{t=1}^{18}\text{SE}_t^2}$ gives a mean aggregate All-18 probability mass SE of $\pm 0.41\%$ (range $0.37\%$--$0.46\%$ across the 18 models). When comparing two models on the exact same frozen corpus (as in Section~6), paired-item differences cancel shared item variance and reduce standard error further.
+Every task evaluation computes 1,000-resample bootstrap standard errors on both discrete choice accuracy and continuous probability mass. At uniform $N=\smolItemsPerTask$ items per task (\smolTotalItems{} total), mean single-task bootstrap SE is $\pm$\smolMeanPmSe{} for continuous probability mass versus $\pm$\smolMeanChoiceSe{} for discrete choice accuracy (a \smolSeReductionRange{} reduction across models, mean \smolSeReductionMean{}). Combining independent tasks via $\text{SE}_{\text{agg}} = \frac{1}{18}\sqrt{\sum_{t=1}^{18}\text{SE}_t^2}$ gives a mean aggregate All-18 probability mass SE of $\pm$\smolAggPmSe{} (range \smolAggPmSeRange{} across the 18 models). When comparing two models on the exact same frozen corpus (as in Section~6), paired-item differences cancel shared item variance and reduce standard error further.
 
 \section{Controlled Pretraining Protocol and Reproducibility}
 \label{app:repro}
