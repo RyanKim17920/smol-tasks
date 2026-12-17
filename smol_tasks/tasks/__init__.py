@@ -272,7 +272,7 @@ TASK_REGISTRY: Dict[str, TaskSpec] = {
 
 # Clean Tier & Subgroup Presets (zero bloat for online tracking + diagnostic Challenge/Extreme!)
 TIER_PRESETS: Dict[str, Dict[str, List[str]]] = {
-    # Fast ~5-task online training tracker (<20s on 1 GPU, high SNR, corr(online, easy) >= 0.99)
+    # Fast 6-task online training tracker (<20s on 1 GPU, high SNR, corr(online, all-18) = 0.997)
     "online": {
         "tasks": [
             "split_elimination",

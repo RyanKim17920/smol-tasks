@@ -21,7 +21,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from typing import Dict, List
 
-UA = "smol-tasks-corpus-builder/1.0 (https://github.com/RyanKim17920/smol-tasks)"
+UA = "smol-tasks-corpus-builder/1.0"
 
 
 def _http_get(url: str, timeout: int = 30) -> str:

@@ -169,7 +169,7 @@ def make_fig1_surprisal() -> None:
 
     ax_roc.text(0.24, 0.89, f"RULER\nAUROC = {r_auc:.3f}", color=RED, fontsize=8.3, fontweight="bold", ha="left", va="center")
     ax_roc.text(0.47, 0.28, f"SMOL-TASKS\nAUROC = {s_auc:.3f}", color=BLUE, fontsize=8.3, fontweight="bold", ha="left", va="center")
-    ax_roc.text(0.75, 0.63, "Chance (0.50)", color=QUIET, fontsize=7.6, style="italic", ha="center", va="center", rotation=42,
+    ax_roc.text(0.75, 0.63, "Random chance", color=QUIET, fontsize=7.6, style="italic", ha="center", va="center", rotation=42,
                 bbox=dict(facecolor=BG, edgecolor="none", alpha=0.85, pad=0.8))
     ax_roc.set_xlim(-0.02, 1.02)
     ax_roc.set_ylim(-0.02, 1.02)
@@ -356,8 +356,14 @@ def make_fig4_length_and_recency() -> None:
         ax1.plot(xs, ys, color=col, lw=2.3, marker="o", ms=5.5)
         ax1.text(xs[-1] + 0.14, ys[-1] + end_off_a[lbl], f"{lbl} ({ys[-1]:.1f}%)", va="center", ha="left", fontsize=8.4, fontweight="bold", color=col)
 
-    ax1.axhline(26.0, color=QUIET, ls="--", lw=1.1)
-    ax1.text(0.05, 26.8, "Chance (~26.0%)", fontsize=8.3, style="italic", color=QUIET)
+    long_tasks = ("realistic_retrieval", "negation_retraction", "container_state", "reversal_curse")
+    cdir = ROOT / "corpus/v1_authored/short"
+    long_chance = float(np.mean([
+        np.mean([1.0 / (1 + len(json.loads(line)["distractors"])) for line in open(cdir / f"{tk}.jsonl") if line.strip()]) * 100
+        for tk in long_tasks
+    ]))
+    ax1.axhline(long_chance, color=QUIET, ls="--", lw=1.1)
+    ax1.text(0.05, long_chance + 0.8, f"Chance ({long_chance:.1f}%)", fontsize=8.3, style="italic", color=QUIET)
     ax1.set_xticks(range(len(lengths))); ax1.set_xticklabels(["Short", "1K", "2K", "4K", "8K"], fontsize=9.2)
     ax1.set_xlim(-0.2, 5.55)
     ax1.set_ylim(24.5, 53.5)
@@ -554,9 +560,11 @@ def make_fig0_pipeline() -> None:
     x2 = xs[1] + 0.14
     ax.add_patch(FancyBboxPatch((x2 - 0.03, 1.72), ws[1] - 0.22, 0.80, boxstyle="round,pad=0.03,rounding_size=0.06", facecolor=BG, edgecolor=NEUTRAL, lw=0.8, zorder=3))
     ax.text(x2 + 0.05, 2.13, "\"Three shipments left port...\nKenya was held; Brazil rerouted;\nPeru cleared early. The last\ncrate is bound for ____\"", fontsize=7.55, color=INK, va="center", linespacing=1.28, zorder=4)
+    aud_mech = json.load(open(DDIR / "audit_v2_256.json"))["mechanical"]
+    min_div4 = math.floor(min(v["div4"] for v in aud_mech.values()) * 1000) / 1000
     checks = [
         ("• 100% symmetry", "• Count parity gate"),
-        ("• 4-g div ≥ 0.985", "• Ablated ≈ chance"),
+        (f"• 4-g div ≥ {min_div4:.3f}", "• Ablated ≈ chance"),
     ]
     for ci, (c_left, c_right) in enumerate(checks):
         cy = 1.40 - ci * 0.30
