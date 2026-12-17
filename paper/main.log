@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  16 DEC 2026 16:16
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  16 DEC 2026 22:21
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -526,12 +526,8 @@ Package hyperref Info: Link coloring ON on input line 22.
 
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: End \AtBeginDocument code.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\\' on input line 34.
-
 \c@@affil@anon=\count323
+
 (/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
@@ -568,6 +564,9 @@ Underfull \hbox (badness 5217) in paragraph at lines 39--40
  []
 
 
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
 
 
 Underfull \hbox (badness 1057) in paragraph at lines 49--50
@@ -585,30 +584,39 @@ ocal/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc}
 
 
 ]
-<figures/fig0_pipeline.pdf, id=99, 727.39754pt x 213.66624pt>
+<figures/fig0_pipeline.pdf, id=97, 727.39754pt x 213.66624pt>
 File: figures/fig0_pipeline.pdf Graphic file (type pdf)
 <use figures/fig0_pipeline.pdf>
 Package pdftex.def Info: figures/fig0_pipeline.pdf  used on input line 61.
 (pdftex.def)             Requested size: 487.8225pt x 143.29582pt.
 
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+
+Underfull \vbox (badness 7944) has occurred while \output is active []
 
 
 
 [2]
-<figures/fig1_surprisal_spike.pdf, id=126, 775.43462pt x 294.33041pt>
+<figures/fig1_surprisal_spike.pdf, id=130, 775.43462pt x 294.33041pt>
 File: figures/fig1_surprisal_spike.pdf Graphic file (type pdf)
 <use figures/fig1_surprisal_spike.pdf>
 Package pdftex.def Info: figures/fig1_surprisal_spike.pdf  used on input line 9
 0.
 (pdftex.def)             Requested size: 487.8225pt x 185.16417pt.
 
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
-<figures/fig2_premise_ablated.pdf, id=131, 591.00046pt x 340.3114pt>
+
+
+<figures/fig2_premise_ablated.pdf, id=135, 591.00046pt x 339.91994pt>
 File: figures/fig2_premise_ablated.pdf Graphic file (type pdf)
 <use figures/fig2_premise_ablated.pdf>
 Package pdftex.def Info: figures/fig2_premise_ablated.pdf  used on input line 1
 03.
-(pdftex.def)             Requested size: 419.52763pt x 241.58124pt.
+(pdftex.def)             Requested size: 419.52763pt x 241.30334pt.
 
 
 [3 <./figures/fig0_pipeline.pdf>]
@@ -617,48 +625,47 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
+
+[4 <./figures/fig1_surprisal_spike.pdf> <./figures/fig2_premise_ablated.pdf>]
+(./generated/tab_causal.tex)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
-[4 <./figures/fig1_surprisal_spike.pdf> <./figures/fig2_premise_ablated.pdf>]
-<figures/fig3_correlations.pdf, id=695, 682.30157pt x 317.95439pt>
+(./generated/tab_main.tex)
+<figures/fig3_correlations.pdf, id=693, 682.30157pt x 317.95439pt>
 File: figures/fig3_correlations.pdf Graphic file (type pdf)
 <use figures/fig3_correlations.pdf>
-Package pdftex.def Info: figures/fig3_correlations.pdf  used on input line 176.
+Package pdftex.def Info: figures/fig3_correlations.pdf  used on input line 152.
 
 (pdftex.def)             Requested size: 463.42987pt x 215.96355pt.
-<figures/fig4_length_and_recency.pdf, id=699, 708.70908pt x 315.91304pt>
+<figures/fig4_length_and_recency.pdf, id=697, 708.70908pt x 315.91304pt>
 File: figures/fig4_length_and_recency.pdf Graphic file (type pdf)
 <use figures/fig4_length_and_recency.pdf>
 Package pdftex.def Info: figures/fig4_length_and_recency.pdf  used on input lin
-e 188.
+e 164.
 (pdftex.def)             Requested size: 463.42987pt x 206.57988pt.
+
+
+[5]
+<figures/fig6_ref_trajectory.pdf, id=726, 852.78598pt x 314.37451pt>
+File: figures/fig6_ref_trajectory.pdf Graphic file (type pdf)
+<use figures/fig6_ref_trajectory.pdf>
+Package pdftex.def Info: figures/fig6_ref_trajectory.pdf  used on input line 17
+4.
+(pdftex.def)             Requested size: 487.8225pt x 179.83331pt.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
-<figures/fig6_ref_trajectory.pdf, id=704, 852.78598pt x 314.37451pt>
-File: figures/fig6_ref_trajectory.pdf Graphic file (type pdf)
-<use figures/fig6_ref_trajectory.pdf>
-Package pdftex.def Info: figures/fig6_ref_trajectory.pdf  used on input line 19
-8.
-(pdftex.def)             Requested size: 487.8225pt x 179.83331pt.
 
-Underfull \hbox (badness 1895) in paragraph at lines 204--205
+Underfull \hbox (badness 1895) in paragraph at lines 180--181
  \T1/ptm/b/n/10 (+20) Con-trolled Pre-train-ing and Ca-pa-bil-ity Emer-gence.
  []
 
 
-Underfull \vbox (badness 7944) has occurred while \output is active []
-
-
-
-[5]
 Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
 
 
 
@@ -667,14 +674,23 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
-(./main.bbl
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
 
 [7 <./figures/fig4_length_and_recency.pdf> <./figures/fig6_ref_trajectory.pdf>]
+(./main.bbl
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
+
+
+
+[8]
 LaTeX Font Info:    Trying to load font information for T1+pcr on input line 13
 4.
-(/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/t1pcr.fd
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
 Package microtype Info: Loading generic protrusion settings for font family
@@ -683,7 +699,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             See the microtype manual for details.
 
 
-[8]
+
 Underfull \hbox (badness 1092) in paragraph at lines 209--214
 []\T1/ptm/m/n/10 (+20) Radford, A., Wu, J., Child, R., Luan, D., Amodei,
  []
@@ -717,41 +733,45 @@ Underfull \hbox (badness 10000) in paragraph at lines 209--214
 
 
 
-)
+[9])
 
-[9]
-<figures/fig5_scaling_and_redundancy.pdf, id=1181, 874.80966pt x 408.681pt>
+
+
+[10
+
+] (./generated/tab_audit.tex)
+<figures/fig5_scaling_and_redundancy.pdf, id=1197, 874.80966pt x 408.681pt>
 File: figures/fig5_scaling_and_redundancy.pdf Graphic file (type pdf)
 <use figures/fig5_scaling_and_redundancy.pdf>
 Package pdftex.def Info: figures/fig5_scaling_and_redundancy.pdf  used on input
- line 296.
+ line 249.
 (pdftex.def)             Requested size: 463.42987pt x 216.5001pt.
  (./table_full_18x11.tex)
 
-[10
+[11
 
 
 ]
 
-[11 <./figures/fig5_scaling_and_redundancy.pdf>]
+[12 <./figures/fig5_scaling_and_redundancy.pdf>]
 
-[12]
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 3
-37.
+[13]
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 2
+90.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
 (./appendix_examples.tex
 
-[13
+[14
 
 ]
 
-[14]
+[15]
 
-[15])
+[16])
 
-[16] (./main.aux)
+[17] (./main.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -760,13 +780,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 15847 strings out of 473190
- 251038 string characters out of 5715801
- 725666 words of memory out of 5000000
- 38358 multiletter control sequences out of 15000+600000
- 621877 words of font info for 365 fonts, out of 8000000 for 9000
+ 15895 strings out of 473190
+ 251781 string characters out of 5715801
+ 726421 words of memory out of 5000000
+ 38369 multiletter control sequences out of 15000+600000
+ 625908 words of font info for 381 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,13n,79p,1625b,620s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,13n,79p,1625b,632s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb
 ></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex9.
 pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.p
@@ -788,10 +808,10 @@ exmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/20
 -dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/font
 s/type1/urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/ur
 w/times/utmri8a.pfb>
-Output written on main.pdf (16 pages, 723894 bytes).
+Output written on main.pdf (17 pages, 730852 bytes).
 PDF statistics:
- 1477 PDF objects out of 1728 (max. 8388607)
- 490 compressed objects within 5 object streams
- 84 named destinations out of 1000 (max. 500000)
- 56868 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 1492 PDF objects out of 1728 (max. 8388607)
+ 498 compressed objects within 5 object streams
+ 87 named destinations out of 1000 (max. 500000)
+ 60964 words of extra memory for PDF output out of 61914 (max. 10000000)
 

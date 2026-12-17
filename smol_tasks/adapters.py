@@ -83,16 +83,12 @@ class HFModelAdapter(BaseLMAdapter):
         self.device = torch.device(device)
 
         if dtype is None:
-            if self.device.type == "cuda":
+            low_id = model_id.lower()
+            if "pythia" in low_id or "gpt2" in low_id or "neox" in low_id:
+                # Pythia/GPTNeoX has large unscaled logits where bf16/fp16 quantizes badly
+                dtype = torch.float32
+            elif self.device.type in ("cuda", "mps"):
                 dtype = torch.bfloat16
-            elif self.device.type == "mps":
-                # Pythia/GPTNeoX has huge logit scale where fp16 quantizes; bf16 is native on M4
-                # and fp32 is exact for small legacy models.
-                low_id = model_id.lower()
-                if "pythia" in low_id or "gpt2" in low_id or "neox" in low_id:
-                    dtype = torch.float32
-                else:
-                    dtype = torch.bfloat16
             else:
                 dtype = torch.float32
         self.dtype = dtype

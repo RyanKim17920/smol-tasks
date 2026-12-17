@@ -1,0 +1,172 @@
+{
+  "model": "Qwen/Qwen3-1.7B-Base",
+  "tag": "qwen3_1.7b",
+  "broken_chain": {
+    "multihop_bridge": {
+      "n": 256,
+      "chance": 0.3333,
+      "full_pm": 0.4177,
+      "broken_pm": 0.3721,
+      "full_acc": 0.4414,
+      "broken_acc": 0.3945
+    },
+    "multihop_3hop": {
+      "n": 256,
+      "chance": 0.5,
+      "full_pm": 0.5167,
+      "broken_pm": 0.5217,
+      "full_acc": 0.5547,
+      "broken_acc": 0.5469
+    },
+    "multihop_4hop": {
+      "n": 256,
+      "chance": 0.5,
+      "full_pm": 0.5125,
+      "broken_pm": 0.5089,
+      "full_acc": 0.5195,
+      "broken_acc": 0.5117
+    },
+    "multihop_6hop": {
+      "n": 256,
+      "chance": 0.5,
+      "full_pm": 0.5571,
+      "broken_pm": 0.5654,
+      "full_acc": 0.5703,
+      "broken_acc": 0.5977
+    },
+    "multihop_8hop": {
+      "n": 256,
+      "chance": 0.5,
+      "full_pm": 0.5062,
+      "broken_pm": 0.5055,
+      "full_acc": 0.5391,
+      "broken_acc": 0.5273
+    }
+  },
+  "counterfactual_swap": {
+    "split_elimination": {
+      "n": 256,
+      "orig_pm": 0.4844,
+      "swap_pm": 0.4498,
+      "orig_acc": 0.5547,
+      "swap_acc": 0.5781,
+      "flip_consistency": 0.7113,
+      "prior_stickiness": 0.2465,
+      "orig_correct_n": 142
+    },
+    "set_membership": {
+      "n": 256,
+      "orig_pm": 0.4001,
+      "swap_pm": 0.3993,
+      "orig_acc": 0.4492,
+      "swap_acc": 0.457,
+      "flip_consistency": 0.5913,
+      "prior_stickiness": 0.2174,
+      "orig_correct_n": 115
+    },
+    "container_state": {
+      "n": 256,
+      "orig_pm": 0.4041,
+      "swap_pm": 0.354,
+      "orig_acc": 0.4492,
+      "swap_acc": 0.4062,
+      "flip_consistency": 0.4435,
+      "prior_stickiness": 0.4783,
+      "orig_correct_n": 115
+    },
+    "negation_retraction": {
+      "n": 256,
+      "orig_pm": 0.6145,
+      "swap_pm": 0.5716,
+      "orig_acc": 0.7266,
+      "swap_acc": 0.6875,
+      "flip_consistency": 0.7688,
+      "prior_stickiness": 0.1882,
+      "orig_correct_n": 186
+    },
+    "reversal_curse": {
+      "n": 256,
+      "orig_pm": 0.6392,
+      "swap_pm": 0.6319,
+      "orig_acc": 0.7422,
+      "swap_acc": 0.7148,
+      "flip_consistency": 0.7842,
+      "prior_stickiness": 0.1474,
+      "orig_correct_n": 190
+    },
+    "realistic_retrieval": {
+      "n": 256,
+      "orig_pm": 0.4839,
+      "swap_pm": 0.4995,
+      "orig_acc": 0.5742,
+      "swap_acc": 0.5938,
+      "flip_consistency": 0.7075,
+      "prior_stickiness": 0.1837,
+      "orig_correct_n": 147
+    },
+    "multihop_bridge": {
+      "n": 256,
+      "orig_pm": 0.4177,
+      "swap_pm": 0.393,
+      "orig_acc": 0.4414,
+      "swap_acc": 0.4219,
+      "flip_consistency": 0.4336,
+      "prior_stickiness": 0.531,
+      "orig_correct_n": 113
+    },
+    "multihop_3hop": {
+      "n": 256,
+      "orig_pm": 0.5167,
+      "swap_pm": 0.4484,
+      "orig_acc": 0.5547,
+      "swap_acc": 0.4258,
+      "flip_consistency": 0.3239,
+      "prior_stickiness": 0.6761,
+      "orig_correct_n": 142
+    },
+    "multihop_4hop": {
+      "n": 256,
+      "orig_pm": 0.5125,
+      "swap_pm": 0.4887,
+      "orig_acc": 0.5195,
+      "swap_acc": 0.4883,
+      "flip_consistency": 0.3383,
+      "prior_stickiness": 0.6617,
+      "orig_correct_n": 133
+    }
+  },
+  "order_scramble": {
+    "container_state": {
+      "n": 256,
+      "orig_pm": 0.4041,
+      "scrambled_pm": 0.3911,
+      "delta_pm": -0.013,
+      "orig_acc": 0.4492,
+      "scrambled_acc": 0.4297
+    },
+    "negation_retraction": {
+      "n": 256,
+      "orig_pm": 0.6145,
+      "scrambled_pm": 0.6145,
+      "delta_pm": 0.0,
+      "orig_acc": 0.7266,
+      "scrambled_acc": 0.7266
+    },
+    "split_elimination": {
+      "n": 256,
+      "orig_pm": 0.4844,
+      "scrambled_pm": 0.4687,
+      "delta_pm": -0.0157,
+      "orig_acc": 0.5547,
+      "scrambled_acc": 0.5703
+    },
+    "realistic_retrieval": {
+      "n": 256,
+      "orig_pm": 0.4839,
+      "scrambled_pm": 0.4302,
+      "delta_pm": -0.0537,
+      "orig_acc": 0.5742,
+      "scrambled_acc": 0.5078
+    }
+  }
+}

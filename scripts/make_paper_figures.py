@@ -17,6 +17,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 RDIR = ROOT / "results/paper_final"
+R256 = ROOT / "results/paper_v2_256"
 DDIR = RDIR / "diagnostics"
 FDIR = ROOT / "paper/figures"
 FDIR.mkdir(parents=True, exist_ok=True)
@@ -202,26 +203,24 @@ TASK_PRETTY = {
 
 
 def make_fig2_premise_ablated() -> None:
-    abl = json.load(open(DDIR / "premise_ablated_qwen3_0.6b.json"))
-    full_d = json.load(open(RDIR / "qwen3_0.6b.json"))
+    aud = json.load(open(DDIR / "audit_v2_256.json"))["premise_ablated"]
+    full_d = json.load(open(R256 / "qwen3_0.6b.json"))
     full_map = {r["task_name"]: r["prob_mass"] for r in full_d["results"]}
 
-    tasks = sorted(abl.keys(), key=lambda t: full_map[t] - abl[t]["close_prob_mass"])
+    tasks = sorted(aud.keys(), key=lambda t: full_map[t] - aud[t]["close_pm"])
     y = np.arange(len(tasks))
 
     fig, ax = plt.subplots(figsize=(8.6, 4.75))
     for i, t in enumerate(tasks):
-        c = abl[t]["chance"] * 100
-        cl = abl[t]["close_prob_mass"] * 100
+        c = aud[t]["chance"] * 100
+        cl = aud[t]["close_pm"] * 100
         fl = full_map[t] * 100
         ax.plot([c, c], [i - 0.30, i + 0.30], color=QUIET, lw=1.4, ls="--", zorder=1)
         ax.plot([cl, fl], [i, i], color=BLUE_FILL if fl >= cl else RED_FILL, lw=2.8, zorder=2)
-        # Offset dots vertically when tied (e.g., Set Membership 28.2 vs 28.2) so both remain visible
-        dy_cl = -0.14 if abs(fl - cl) < 0.8 else 0.0
-        dy_fl = +0.14 if abs(fl - cl) < 0.8 else 0.0
+        dy_cl = -0.14 if abs(fl - cl) < 1.0 else 0.0
+        dy_fl = +0.14 if abs(fl - cl) < 1.0 else 0.0
         ax.scatter([cl], [i + dy_cl], color=RED, s=48, zorder=3, label="Closing sentence only (premises removed)" if i == 0 else "")
         ax.scatter([fl], [i + dy_fl], color=BLUE, s=56, zorder=4, label="Full prompt (Qwen3-0.6B)" if i == 0 else "")
-        # Place labels clear of dashed chance tick
         right_x = max(cl, fl, c if abs(max(cl, fl) - c) < 2.2 else 0) + 1.5
         left_x = min(cl, fl, c if abs(min(cl, fl) - c) < 2.5 else 100) - 1.5
         ax.text(right_x, i, f"{fl:.1f}%", va="center", ha="left", fontsize=8.4, fontweight="bold", color=BLUE,
@@ -232,10 +231,10 @@ def make_fig2_premise_ablated() -> None:
     ax.set_yticks(y)
     ax.set_yticklabels([TASK_PRETTY.get(t, t) for t in tasks], fontsize=9.0)
     ax.set_xlabel("Normalized Gold Probability Mass (%)", fontsize=9.5, style="italic")
-    ax.set_xlim(6, 66)
+    ax.set_xlim(12, 64)
     ax.grid(axis="x", color=GRID, lw=0.8)
-    ax.set_title("Premise-Ablated Leak Audit: Closing Sentence Only (red) vs. Full Prompt (blue)", loc="left", fontsize=10.6, fontweight="bold", pad=10)
-    ax.text(65, 0.25, "Dashed tick = exact task chance", ha="right", va="bottom", fontsize=8.4, style="italic", color=QUIET)
+    ax.set_title("Premise-Ablated Leak Audit (N=256/task): Closing Sentence Only (red) vs. Full Prompt (blue)", loc="left", fontsize=10.2, fontweight="bold", pad=10)
+    ax.text(63, 0.25, "Dashed tick = exact task chance", ha="right", va="bottom", fontsize=8.4, style="italic", color=QUIET)
 
     _save(fig, "fig2_premise_ablated")
 
@@ -243,26 +242,26 @@ def make_fig2_premise_ablated() -> None:
 def make_fig3_correlations() -> None:
     models = [
         ("Pythia-70M", "pythia_70m", QUIET),
-        ("OPT-125M", "opt_125m", QUIET),
-        ("GPT-2 124M", "gpt2_124m", QUIET),
-        ("Mamba-130M", "mamba_130m", GREEN),
         ("Pythia-160M", "pythia_160m", QUIET),
-        ("Mamba-370M", "mamba_370m", GREEN),
+        ("GPT-2 124M", "gpt2_124m", QUIET),
+        ("OPT-125M", "opt_125m", QUIET),
+        ("Mamba-130M", "mamba_130m", GREEN),
         ("SmolLM2-135M", "smollm2_135m", BLUE),
+        ("Mamba-370M", "mamba_370m", GREEN),
         ("LFM2-350M", "lfm2_350m", GREEN),
         ("SmolLM2-360M", "smollm2_360m", BLUE),
-        ("LFM2-1.2B", "lfm2_1.2b_all18", GREEN),
+        ("LFM2-1.2B", "lfm2_1.2b", GREEN),
+        ("OLMo-2-1B", "olmo2_1b", OCHRE),
         ("Qwen3-0.6B", "qwen3_0.6b", BLUE),
-        ("OLMo-2-1B", "olmo2_1b_all18", OCHRE),
         ("SmolLM2-1.7B", "smollm2_1.7b", BLUE),
-        ("Gemma-3-4B", "gemma3_4b_all18", OCHRE),
         ("Qwen3-1.7B", "qwen3_1.7b", BLUE),
-        ("Nanbeige4-3B", "nanbeige4_3b_all18", OCHRE),
-        ("SmolLM3-3B", "smollm3_3b_all18", BLUE),
-        ("Qwen3-4B", "qwen3_4b_all18", BLUE),
+        ("Gemma-3-4B", "gemma3_4b", OCHRE),
+        ("SmolLM3-3B", "smollm3_3b", BLUE),
+        ("Nanbeige4-3B", "nanbeige4_3b", OCHRE),
+        ("Qwen3-4B", "qwen3_4b", BLUE),
     ]
     online_t = {"split_elimination", "realistic_retrieval", "negation_retraction", "container_state", "reversal_curse", "physical_affordance"}
-    data = {k: json.load(open(RDIR / f"{k}.json")) for _, k, _ in models}
+    data = {k: json.load(open(R256 / f"{k}.json")) for _, k, _ in models}
 
     x_on = np.array([np.mean([r["prob_mass"] for r in data[k]["results"] if r["task_name"] in online_t]) * 100 for _, k, _ in models])
     y_all = np.array([data[k]["summary"]["overall"]["prob_mass"] * 100 for _, k, _ in models])
@@ -271,23 +270,21 @@ def make_fig3_correlations() -> None:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.35), gridspec_kw={"width_ratios": [1.32, 1.0]})
     fig.subplots_adjust(wspace=0.30)
 
-    # Panel A: Online vs All-18 scatter across all 18 public models (70M -> 4B)
     m_, b_ = np.polyfit(x_on, y_all, 1)
     xs = np.linspace(x_on.min() - 2.0, x_on.max() + 2.0, 50)
     ax1.plot(xs, m_ * xs + b_, color=NEUTRAL, lw=1.8, ls="--", zorder=1)
-    # Annotate clean non-overlapping anchor models spanning 70M -> 4B with subtle leader lines
     label_pos = {
-        "Pythia-70M": (34.5, 31.2),
-        "GPT-2 124M": (29.5, 39.2),
-        "SmolLM2-135M": (44.0, 35.8),
-        "SmolLM2-360M": (40.5, 44.5),
-        "LFM2-1.2B": (55.5, 42.0),
-        "Qwen3-0.6B": (47.0, 50.2),
-        "SmolLM2-1.7B": (62.5, 48.0),
-        "Qwen3-1.7B": (54.0, 57.5),
-        "Gemma-3-4B": (69.5, 52.8),
-        "SmolLM3-3B": (61.5, 60.5),
-        "Qwen3-4B": (64.5, 63.2),
+        "Pythia-70M": (35.0, 32.5),
+        "GPT-2 124M": (29.5, 40.0),
+        "SmolLM2-135M": (42.5, 36.8),
+        "SmolLM2-360M": (37.5, 44.8),
+        "LFM2-1.2B": (52.5, 42.6),
+        "Qwen3-0.6B": (42.0, 49.0),
+        "SmolLM2-1.7B": (58.5, 46.2),
+        "Qwen3-1.7B": (50.0, 55.2),
+        "Gemma-3-4B": (64.5, 51.2),
+        "Nanbeige4-3B": (55.5, 58.2),
+        "Qwen3-4B": (59.0, 60.5),
     }
     for (lbl, k, col), xo, ya in zip(models, x_on, y_all):
         sz = 64 if lbl in ("Qwen3-4B", "Pythia-70M", "Qwen3-0.6B") else 46
@@ -300,27 +297,26 @@ def make_fig3_correlations() -> None:
                 color=col, va="center",
                 arrowprops=dict(arrowstyle="-", color=NEUTRAL, lw=0.8),
             )
-    ax1.text(0.05, 0.90, f"Pearson r = {r_on:.3f} (18 models)", transform=ax1.transAxes, fontsize=10.2, fontweight="bold", color=BLUE)
-    ax1.set_xlim(28, 78)
-    ax1.set_ylim(30, 65.5)
+    ax1.text(0.05, 0.90, f"Pearson r = {r_on:.3f} (18 models, N=256)", transform=ax1.transAxes, fontsize=9.8, fontweight="bold", color=BLUE)
+    ax1.set_xlim(28, 73)
+    ax1.set_ylim(31.5, 62.5)
     ax1.set_xlabel("Online 6-Task Proxy Mean (%)", fontsize=9.5, style="italic")
     ax1.set_ylabel("Full 18-Task Suite Mean (%)", fontsize=9.5)
     ax1.set_title("A. Fast Online Proxy vs. Full 18-Task Suite", loc="left", fontsize=10.5, fontweight="bold", pad=10)
     ax1.grid(color=GRID, lw=0.8)
 
-    # Panel B: Metric correlation heatmap (all 18 public models)
     v_pm = y_all
     v_ch = np.array([data[k]["summary"]["overall"]["acc_choice"] * 100 for _, k, _ in models])
     v_gr = np.array([data[k]["summary"]["overall"]["acc_greedy"] * 100 for _, k, _ in models])
     v_bpb = np.array([-data[k]["summary"]["overall"]["bpb_gold"] for _, k, _ in models])
     mat = np.corrcoef(np.vstack([v_pm, v_ch, v_gr, v_bpb]))
     labels = ["Prob Mass", "Choice Acc", "Greedy Acc", "−Gold BPB"]
-    ax2.imshow(mat, vmin=0.80, vmax=1.0, cmap="Blues")
+    ax2.imshow(mat, vmin=0.85, vmax=1.0, cmap="Blues")
     for i in range(4):
         for j in range(4):
             val = mat[i, j]
             ax2.text(j, i, f"{val:.3f}", ha="center", va="center", fontsize=9.6, fontweight="bold",
-                     color="#ffffff" if val > 0.94 else INK)
+                     color="#ffffff" if val > 0.96 else INK)
     ax2.set_xticks(range(4)); ax2.set_xticklabels(labels, fontsize=8.8, rotation=20, ha="right")
     ax2.set_yticks(range(4)); ax2.set_yticklabels(labels, fontsize=8.8)
     ax2.set_title("B. Cross-Metric Correlation (18 Models)", loc="left", fontsize=10.5, fontweight="bold", pad=10)
@@ -405,25 +401,25 @@ def make_fig4_length_and_recency() -> None:
 def make_fig5_scaling_and_redundancy() -> None:
     models = [
         ("Pythia-70M (Pile)", "pythia_70m", NEUTRAL),
-        ("OPT-125M (Pile+CC)", "opt_125m", NEUTRAL),
-        ("GPT-2 124M (WebText)", "gpt2_124m", NEUTRAL),
-        ("Mamba-130M (SSM)", "mamba_130m", NEUTRAL),
         ("Pythia-160M (Pile)", "pythia_160m", NEUTRAL),
-        ("Mamba-370M (SSM)", "mamba_370m", "#c9c6be"),
+        ("GPT-2 124M (WebText)", "gpt2_124m", NEUTRAL),
+        ("OPT-125M (Pile+CC)", "opt_125m", NEUTRAL),
+        ("Mamba-130M (SSM)", "mamba_130m", NEUTRAL),
         ("SmolLM2-135M (FineWeb)", "smollm2_135m", BLUE_FILL),
+        ("Mamba-370M (SSM)", "mamba_370m", "#c9c6be"),
         ("LFM2-350M (Hybrid)", "lfm2_350m", GREEN_FILL),
         ("SmolLM2-360M (FineWeb)", "smollm2_360m", BLUE_FILL),
-        ("LFM2-1.2B (Hybrid)", "lfm2_1.2b_all18", GREEN_FILL),
+        ("LFM2-1.2B (Hybrid)", "lfm2_1.2b", GREEN_FILL),
+        ("OLMo-2-1B (Dolma)", "olmo2_1b", OCHRE_FILL),
         ("Qwen3-0.6B (2025)", "qwen3_0.6b", BLUE_FILL),
-        ("OLMo-2-1B (Dolma)", "olmo2_1b_all18", OCHRE_FILL),
         ("SmolLM2-1.7B (FineWeb)", "smollm2_1.7b", BLUE_FILL),
-        ("Gemma-3-4B (2025)", "gemma3_4b_all18", OCHRE_FILL),
         ("Qwen3-1.7B (2025)", "qwen3_1.7b", BLUE),
-        ("Nanbeige4-3B (2025)", "nanbeige4_3b_all18", OCHRE),
-        ("SmolLM3-3B (2025)", "smollm3_3b_all18", BLUE),
-        ("Qwen3-4B (2025)", "qwen3_4b_all18", BLUE),
+        ("Gemma-3-4B (2025)", "gemma3_4b", OCHRE_FILL),
+        ("SmolLM3-3B (2025)", "smollm3_3b", BLUE),
+        ("Nanbeige4-3B (2025)", "nanbeige4_3b", OCHRE),
+        ("Qwen3-4B (2025)", "qwen3_4b", BLUE),
     ]
-    data = {k: json.load(open(RDIR / f"{k}.json")) for _, k, _ in models}
+    data = {k: json.load(open(R256 / f"{k}.json")) for _, k, _ in models}
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 5.8), gridspec_kw={"width_ratios": [1.0, 1.32]})
     fig.subplots_adjust(wspace=0.40)

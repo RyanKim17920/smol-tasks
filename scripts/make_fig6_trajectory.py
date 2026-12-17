@@ -10,6 +10,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 RDIR = ROOT / "results/paper_final"
+R256 = ROOT / "results/paper_v2_256"
 FDIR = ROOT / "paper/figures"
 FDIR.mkdir(parents=True, exist_ok=True)
 
@@ -116,10 +117,10 @@ pts = [
     (360, "", "smollm2_360m.json"),
     (600, "0.6B", "qwen3_0.6b.json"),
     (1700, "1.7B", "qwen3_1.7b.json"),
-    (4000, "4B", "qwen3_4b_all18.json"),
+    (4000, "4B", "qwen3_4b.json"),
 ]
 xs = [p[0] for p in pts]
-loaded = [{r["task_name"]: r["prob_mass"] * 100 for r in json.load(open(RDIR / p[2]))["results"]} for p in pts]
+loaded = [{r["task_name"]: r["prob_mass"] * 100 for r in json.load(open(R256 / p[2]))["results"]} for p in pts]
 
 series = [
     ("physical_affordance", "Physical afford.", GREEN, "-", "o", 0.0),

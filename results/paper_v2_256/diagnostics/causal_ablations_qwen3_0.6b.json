@@ -1,0 +1,172 @@
+{
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "tag": "qwen3_0.6b",
+  "broken_chain": {
+    "multihop_bridge": {
+      "n": 256,
+      "chance": 0.3333,
+      "full_pm": 0.3721,
+      "broken_pm": 0.3552,
+      "full_acc": 0.3828,
+      "broken_acc": 0.3477
+    },
+    "multihop_3hop": {
+      "n": 256,
+      "chance": 0.5,
+      "full_pm": 0.5036,
+      "broken_pm": 0.5134,
+      "full_acc": 0.5156,
+      "broken_acc": 0.5273
+    },
+    "multihop_4hop": {
+      "n": 256,
+      "chance": 0.5,
+      "full_pm": 0.5214,
+      "broken_pm": 0.5109,
+      "full_acc": 0.5391,
+      "broken_acc": 0.5234
+    },
+    "multihop_6hop": {
+      "n": 256,
+      "chance": 0.5,
+      "full_pm": 0.5187,
+      "broken_pm": 0.5264,
+      "full_acc": 0.5273,
+      "broken_acc": 0.5352
+    },
+    "multihop_8hop": {
+      "n": 256,
+      "chance": 0.5,
+      "full_pm": 0.4981,
+      "broken_pm": 0.5051,
+      "full_acc": 0.5039,
+      "broken_acc": 0.5078
+    }
+  },
+  "counterfactual_swap": {
+    "split_elimination": {
+      "n": 256,
+      "orig_pm": 0.37,
+      "swap_pm": 0.3662,
+      "orig_acc": 0.418,
+      "swap_acc": 0.4258,
+      "flip_consistency": 0.5047,
+      "prior_stickiness": 0.4206,
+      "orig_correct_n": 107
+    },
+    "set_membership": {
+      "n": 256,
+      "orig_pm": 0.3326,
+      "swap_pm": 0.3286,
+      "orig_acc": 0.3867,
+      "swap_acc": 0.3867,
+      "flip_consistency": 0.5051,
+      "prior_stickiness": 0.3535,
+      "orig_correct_n": 99
+    },
+    "container_state": {
+      "n": 256,
+      "orig_pm": 0.3429,
+      "swap_pm": 0.3249,
+      "orig_acc": 0.3594,
+      "swap_acc": 0.3633,
+      "flip_consistency": 0.3043,
+      "prior_stickiness": 0.5,
+      "orig_correct_n": 92
+    },
+    "negation_retraction": {
+      "n": 256,
+      "orig_pm": 0.475,
+      "swap_pm": 0.467,
+      "orig_acc": 0.5977,
+      "swap_acc": 0.5898,
+      "flip_consistency": 0.634,
+      "prior_stickiness": 0.3072,
+      "orig_correct_n": 153
+    },
+    "reversal_curse": {
+      "n": 256,
+      "orig_pm": 0.492,
+      "swap_pm": 0.4823,
+      "orig_acc": 0.5547,
+      "swap_acc": 0.5312,
+      "flip_consistency": 0.662,
+      "prior_stickiness": 0.2817,
+      "orig_correct_n": 142
+    },
+    "realistic_retrieval": {
+      "n": 256,
+      "orig_pm": 0.4057,
+      "swap_pm": 0.4382,
+      "orig_acc": 0.4492,
+      "swap_acc": 0.5117,
+      "flip_consistency": 0.6348,
+      "prior_stickiness": 0.287,
+      "orig_correct_n": 115
+    },
+    "multihop_bridge": {
+      "n": 256,
+      "orig_pm": 0.3721,
+      "swap_pm": 0.3716,
+      "orig_acc": 0.3828,
+      "swap_acc": 0.4023,
+      "flip_consistency": 0.3776,
+      "prior_stickiness": 0.5306,
+      "orig_correct_n": 98
+    },
+    "multihop_3hop": {
+      "n": 256,
+      "orig_pm": 0.5036,
+      "swap_pm": 0.4605,
+      "orig_acc": 0.5156,
+      "swap_acc": 0.457,
+      "flip_consistency": 0.3182,
+      "prior_stickiness": 0.6818,
+      "orig_correct_n": 132
+    },
+    "multihop_4hop": {
+      "n": 256,
+      "orig_pm": 0.5214,
+      "swap_pm": 0.4992,
+      "orig_acc": 0.5391,
+      "swap_acc": 0.5039,
+      "flip_consistency": 0.3043,
+      "prior_stickiness": 0.6957,
+      "orig_correct_n": 138
+    }
+  },
+  "order_scramble": {
+    "container_state": {
+      "n": 256,
+      "orig_pm": 0.3429,
+      "scrambled_pm": 0.3869,
+      "delta_pm": 0.044,
+      "orig_acc": 0.3594,
+      "scrambled_acc": 0.418
+    },
+    "negation_retraction": {
+      "n": 256,
+      "orig_pm": 0.475,
+      "scrambled_pm": 0.475,
+      "delta_pm": 0.0,
+      "orig_acc": 0.5977,
+      "scrambled_acc": 0.5977
+    },
+    "split_elimination": {
+      "n": 256,
+      "orig_pm": 0.37,
+      "scrambled_pm": 0.3575,
+      "delta_pm": -0.0126,
+      "orig_acc": 0.418,
+      "scrambled_acc": 0.3945
+    },
+    "realistic_retrieval": {
+      "n": 256,
+      "orig_pm": 0.4057,
+      "scrambled_pm": 0.361,
+      "delta_pm": -0.0447,
+      "orig_acc": 0.4492,
+      "scrambled_acc": 0.3984
+    }
+  }
+}
