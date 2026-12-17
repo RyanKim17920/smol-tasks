@@ -549,7 +549,7 @@ def gen_tab_olmes_traj() -> dict[str, float]:
         r"\centering",
         r"\scriptsize",
         r"\setlength{\tabcolsep}{2.2pt}",
-        r"\caption{Public Pythia-410M pretraining trajectory comparing budget-matched SMOL Online (6 tasks, 1,536 items) and All-18 (4,608) against six OLMES cloze suites (1,536 items). At matched $N=1{,}536$, SMOL Online climbs strictly monotonically (\smolTrajOnlineSnr{} SNR vs.\ \smolTrajOlmesPmSnr{} for raw OLMES PM and \smolTrajOlmesAccSnr{} for OLMES Acc$_{\text{norm}}$), while both OLMES metrics regress at step 64k.}",
+        r"\caption{Public Pythia-410M pretraining trajectory comparing budget-matched SMOL Online (6 tasks, 1,536 items) and All-18 (4,608) against six OLMES cloze suites (1,536 items). At matched $N=1{,}536$, SMOL Online climbs strictly monotonically (\smolTrajOnlineSnr{} SNR vs.\ \smolTrajOlmesPmSnr{} for raw OLMES PM and \smolTrajOlmesAccSnr{} for OLMES Acc$_{\text{norm}}$), while both OLMES metrics regress at step 64k. (Per-byte softmax flattens OLMES PM temperature, so raw log-prob PM is the matched continuous metric.)}",
         r"\label{tab:olmes_traj}",
         r"\begin{tabular}{lrrrr}",
         r"\toprule",
@@ -709,9 +709,6 @@ def gen_macros_manifest_and_index(
         "smolTrajOlmesPmSnr": f"\\ensuremath{{{traj_stats['olmes_pm_snr']:.1f}\\sigma}}",
         "smolQwenGemmaGap": f"{qg_gap:.1f}",
         "smolRefNllGain": f"\\ensuremath{{-{abs(nll65_diff):.3f}}}",
-        "smolRefSmallTrail": f"{pm65_trail:.2f}",
-        "smolRefModPm": f"{r150_m40['final_all18']['_mean']*100:.1f}\\%",
-        "smolRefPythiaPm": f"{py160['summary']['overall']['prob_mass']*100:.1f}\\%",
         "smolRefChoiceStart": f"{r150_m20['final_all18']['_mean_acc']*100:.1f}\\%",
         "smolRefChoiceEnd": f"{r150_m40['final_all18']['_mean_acc']*100:.1f}\\%",
     }
@@ -737,8 +734,11 @@ def gen_macros_manifest_and_index(
     if solv_path.exists():
         sv = json.load(open(solv_path))["qwen3_14b_base"]
         macros["smolSolvSpatialAcc"] = f"{sv['spatial_frame']['acc']*100:.1f}\\%"
+        macros["smolSolvSpatialPm"] = f"{sv['spatial_frame']['pm']*100:.1f}\\pm{sv['spatial_frame']['pm_se']*100:.1f}\\%"
         macros["smolSolvThreeHopAcc"] = f"{sv['multihop_3hop']['acc']*100:.1f}\\%"
+        macros["smolSolvFourHopAcc"] = f"{sv['multihop_4hop']['acc']*100:.1f}\\%"
         macros["smolSolvSixHopAcc"] = f"{sv['multihop_6hop']['acc']*100:.1f}\\%"
+        macros["smolSolvEightHopAcc"] = f"{sv['multihop_8hop']['acc']*100:.1f}\\%"
     write_macros_tex(GDIR / "macros.tex", macros)
     print(f"Generated {GDIR / 'macros.tex'}")
 
