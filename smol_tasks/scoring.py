@@ -106,7 +106,7 @@ def evaluate_task_items(
             scores, greedy_ids = adapter.score_continuations_and_greedy(
                 prompt_ids=prompt_ids,
                 candidate_token_lists=cands,
-                greedy_len=max(1, len(gold_ids)),
+                greedy_len=min(max(len(gold_ids) + 1, 2), 12),
                 chunk_size=chunk_size,
             )
         except RuntimeError as e:
@@ -158,9 +158,15 @@ def evaluate_task_items(
         n_bytes = max(1, len(it.gold.encode("utf-8")))
         bpb = (-gold_lp / math.log(2.0)) / n_bytes
 
-        # Strict greedy match (normalized for leading whitespace / case)
-        greedy_text = adapter.decode(greedy_ids)
-        is_greedy_ok = 1.0 if _norm_str(greedy_text) == _norm_str(it.gold) else 0.0
+        # Prefix-bounded greedy match (case-insensitive, non-alphanumeric boundary)
+        greedy_text = _norm_str(adapter.decode(greedy_ids))
+        gold_norm = _norm_str(it.gold)
+        is_greedy_ok = (
+            1.0
+            if greedy_text.startswith(gold_norm)
+            and (len(greedy_text) == len(gold_norm) or not greedy_text[len(gold_norm)].isalnum())
+            else 0.0
+        )
 
         acc_choice_list.append(is_choice_ok)
         prob_mass_list.append(pmass)

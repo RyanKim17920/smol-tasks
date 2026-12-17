@@ -356,8 +356,8 @@ def make_fig4_length_and_recency() -> None:
         ax1.plot(xs, ys, color=col, lw=2.3, marker="o", ms=5.5)
         ax1.text(xs[-1] + 0.14, ys[-1] + end_off_a[lbl], f"{lbl} ({ys[-1]:.1f}%)", va="center", ha="left", fontsize=8.4, fontweight="bold", color=col)
 
-    ax1.axhline(26.5, color=QUIET, ls="--", lw=1.1)
-    ax1.text(0.05, 27.3, "Chance (~26.5%)", fontsize=8.3, style="italic", color=QUIET)
+    ax1.axhline(26.0, color=QUIET, ls="--", lw=1.1)
+    ax1.text(0.05, 26.8, "Chance (~26.0%)", fontsize=8.3, style="italic", color=QUIET)
     ax1.set_xticks(range(len(lengths))); ax1.set_xticklabels(["Short", "1K", "2K", "4K", "8K"], fontsize=9.2)
     ax1.set_xlim(-0.2, 5.55)
     ax1.set_ylim(24.5, 53.5)

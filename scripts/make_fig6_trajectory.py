@@ -91,8 +91,9 @@ ax.legend(frameon=False, loc="upper right", fontsize=9.0)
 ax = axes[1]
 ax.plot(tpps, v_pm, "-o", color=RED, lw=2.5, ms=6.8, label="Classic Pre-LN (6e-4)")
 ax.plot(tpps, m_pm, "-s", color=BLUE, lw=2.6, ms=6.8, label="Modern 2026 Dense")
-ax.axhline(37.3, color=QUIET, ls="--", lw=1.2, alpha=0.75)
-ax.text(17.8, 37.55, "Pythia-160M (300B Pile)", fontsize=8.8, color=QUIET, fontweight="bold")
+pythia160_pm = json.load(open(RDIR / "pythia_160m.json"))["summary"]["overall"]["prob_mass"] * 100
+ax.axhline(pythia160_pm, color=QUIET, ls="--", lw=1.2, alpha=0.75)
+ax.text(17.8, pythia160_pm + 0.25, "Pythia-160M (300B Pile)", fontsize=8.8, color=QUIET, fontweight="bold")
 for x, yv, ym in zip(tpps, v_pm, m_pm):
     ax.text(x, yv - 0.25, f"{yv:.1f}%", ha="center", va="top", fontsize=9.4, color=RED, fontweight="bold")
     dy = -0.34 if x >= 30 else 0.24

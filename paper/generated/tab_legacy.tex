@@ -2,22 +2,22 @@
 \begin{table}[t]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{3.6pt}
-\caption{Context-ablated leakage on Qwen3-0.6B (legacy suites $N=128$; SMOL-TASKS unweighted mean across 15 multi-sentence tasks at $N=256$). $\Delta\text{PM} = \text{Abl.\ PM} - \text{Chance}$.}
+\setlength{\tabcolsep}{3.4pt}
+\caption{Context-ablated leakage in matched probability mass (\%) on Qwen3-0.6B (legacy suites $N=128$; SMOL-TASKS 15-task unweighted mean at $N=256$ with aggregate SE, mean $|\Delta\text{PM}|=1.7\%$, max $+3.0\%$). $\Delta\text{PM} = \text{Abl.\ PM} - \text{Chance}$.}
 \label{tab:legacy}
 \begin{tabular}{lrrrr}
 \toprule
-Benchmark & Chance & Full Acc & Abl.\ PM & $\Delta$ PM \\
+Benchmark & Chance & Full PM & Abl.\ PM & $\Delta$ PM \\
 \midrule
-BoolQ & 50.0\% & 70.3$\pm$3.9 & 59.5\% & +9.5\% \\
-PIQA & 50.0\% & 71.1$\pm$3.9 & 61.9\% & +11.9\% \\
-ARC-Easy & 25.0\% & 59.4$\pm$4.4 & 31.6\% & +6.6\% \\
-OpenBookQA & 25.0\% & 38.3$\pm$4.2 & 11.1\% & $-$13.9\% \\
-HellaSwag & 25.0\% & 46.9$\pm$4.5 & 32.1\% & +7.1\% \\
-WinoGrande & 50.0\% & 58.6$\pm$4.4 & 53.4\% & +3.4\% \\
-ARC-Challenge & 25.0\% & 35.9$\pm$4.3 & 21.8\% & $-$3.2\% \\
+BoolQ & 50.0\% & 61.9$\pm$1.9\% & 59.5\% & +9.5\% \\
+PIQA & 50.0\% & 67.1$\pm$3.7\% & 61.9\% & +11.9\% \\
+ARC-Easy & 25.0\% & 55.7$\pm$3.2\% & 31.6\% & +6.6\% \\
+OpenBookQA & 25.0\% & 20.4$\pm$2.7\% & 11.1\% & $-$13.9\% \\
+HellaSwag & 25.0\% & 41.5$\pm$4.2\% & 32.1\% & +7.1\% \\
+WinoGrande & 50.0\% & 59.9$\pm$3.0\% & 53.4\% & +3.4\% \\
+ARC-Challenge & 25.0\% & 33.9$\pm$3.3\% & 21.8\% & $-$3.2\% \\
 \midrule
-\textbf{SMOL-TASKS} & \textbf{33.3\%} & \textbf{44.4$\pm$3.0} & \textbf{32.8\%} & \textbf{$-$0.5\%} \\
+\textbf{SMOL-TASKS} & \textbf{33.3\%} & \textbf{40.9$\pm$0.5\%} & \textbf{32.8\%} & \textbf{$-$0.5\%} \\
 \bottomrule
 \end{tabular}
 \end{table}
