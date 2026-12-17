@@ -124,16 +124,23 @@ loaded = [{r["task_name"]: r["prob_mass"] * 100 for r in json.load(open(R256 / p
 
 series = [
     ("physical_affordance", "Physical afford.", GREEN, "-", "o", 0.0),
-    ("negation_retraction", "Negation retract.", BLUE, "-", "s", 2.2),
-    ("realistic_retrieval", "Realistic retrieval", OCHRE, "-", "^", -2.2),
-    ("split_elimination", "Split elimination", PURPLE, "-", "D", 0.0),
+    ("negation_retraction", "Negation retract.", BLUE, "-", "s", +1.0),
+    ("realistic_retrieval", "Realistic retrieval", OCHRE, "-", "^", +3.4),
+    ("split_elimination", "Split elimination", PURPLE, "-", "D", -3.4),
     ("spatial_frame", "Spatial frame", SLATE, "--", "v", 0.0),
 ]
 
 for key, label, col, ls, mk, dy in series:
     ys = [d[key] for d in loaded]
     ax.plot(xs, ys, ls=ls, marker=mk, color=col, lw=2.3, ms=5.8)
-    ax.text(xs[-1] * 1.16, ys[-1] + dy, label, va="center", ha="left", fontsize=9.1, color=col, fontweight="bold")
+    if abs(dy) >= 2.0:
+        ax.annotate(
+            label, xy=(xs[-1], ys[-1]), xytext=(xs[-1] * 1.22, ys[-1] + dy),
+            va="center", ha="left", fontsize=9.1, color=col, fontweight="bold",
+            arrowprops=dict(arrowstyle="-", color=col, lw=0.8, alpha=0.65),
+        )
+    else:
+        ax.text(xs[-1] * 1.18, ys[-1] + dy, label, va="center", ha="left", fontsize=9.1, color=col, fontweight="bold")
 
 ax.set_xscale("log")
 tick_pts = [(p[0], p[1]) for p in pts if p[1]]

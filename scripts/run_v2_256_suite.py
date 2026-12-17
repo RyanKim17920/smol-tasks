@@ -209,7 +209,7 @@ def eval_task_fast(scorer: FastBatchedScorer, items: List[TaskItem]) -> Dict:
         m = max(lps)
         exps = [math.exp(x - m) for x in lps]
         pm = exps[0] / sum(exps)
-        acc = 1.0 if lps[0] == m else 0.0
+        acc = 1.0 if lps[0] > max(lps[1:]) else 0.0
         gold_clean = it.gold.strip().lower()
         gen_clean = gtxt.strip().lower()
         g_acc = 1.0 if (gen_clean.startswith(gold_clean) and (len(gen_clean) == len(gold_clean) or not gen_clean[len(gold_clean)].isalnum())) else 0.0
@@ -242,13 +242,13 @@ def eval_task_fast(scorer: FastBatchedScorer, items: List[TaskItem]) -> Dict:
 def swap_pair_in_text(text: str, a: str, b: str) -> str:
     sentinel = "___SWAP_SENTINEL_XYZ___"
     a_s, b_s = a.strip(), b.strip()
-    out = re.sub(re.escape(a_s), sentinel, text)
-    out = re.sub(re.escape(b_s), a_s, out)
+    out = re.sub(rf"\b{re.escape(a_s)}\b", sentinel, text)
+    out = re.sub(rf"\b{re.escape(b_s)}\b", a_s, out)
     out = out.replace(sentinel, b_s)
     if a_s and b_s and a_s[0].islower() and b_s[0].islower():
         ac, bc = a_s[0].upper() + a_s[1:], b_s[0].upper() + b_s[1:]
-        out = re.sub(re.escape(ac), sentinel, out)
-        out = re.sub(re.escape(bc), ac, out)
+        out = re.sub(rf"\b{re.escape(ac)}\b", sentinel, out)
+        out = re.sub(rf"\b{re.escape(bc)}\b", ac, out)
         out = out.replace(sentinel, bc)
     return out
 
@@ -318,8 +318,9 @@ def run_18_models(tasks: Dict[str, List[TaskItem]], model_list=None) -> None:
 def _lps_to_pm_acc_pred(lps: List[float]) -> Tuple[float, float, int]:
     m = max(lps)
     exps = [math.exp(x - m) for x in lps]
-    pred = int(max(range(len(lps)), key=lambda i: lps[i]))
-    return exps[0] / sum(exps), (1.0 if pred == 0 else 0.0), pred
+    is_gold = lps[0] > max(lps[1:])
+    pred = 0 if is_gold else int(1 + max(range(len(lps) - 1), key=lambda i: lps[i + 1]))
+    return exps[0] / sum(exps), (1.0 if is_gold else 0.0), pred
 
 
 def run_causal_ablations(tasks: Dict[str, List[TaskItem]]) -> None:

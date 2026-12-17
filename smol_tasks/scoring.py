@@ -3,7 +3,7 @@ Low-Variance Continuous + Exact-Match Scoring Engine (`scoring.py`).
 
 Computes for every pure-continuation item:
   - acc_choice   : Contrastive accuracy over {gold} U in-context distractors (zero MC prompt!)
-  - prob_mass    : Continuous P(gold) / (P(gold) + sum P(distractors))  [~5x lower variance]
+  - prob_mass    : Continuous P(gold) / (P(gold) + sum P(distractors))  [~2.8x lower variance]
   - margin_nats  : log P(gold) - max_{d in distractors} log P(d)
   - bpb_gold     : Exact bits-per-byte on gold completion (tokenizer-agnostic)
   - acc_greedy   : Strict autoregressive greedy exact match (zero teacher forcing)

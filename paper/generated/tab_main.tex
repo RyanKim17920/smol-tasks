@@ -2,7 +2,7 @@
 \begin{table*}[t]
 \centering
 \small
-\caption{Main results across 18 public open-weight pretrained base models spanning 70M--4B parameters on the uniform $N=256$ corpus (4,608 total items at short length; mean single-task PM SE $\pm 1.68\%$). \textbf{All-18}, \textbf{Online} (6 tasks), \textbf{Easy} (10 tasks), and \textbf{Chal.} (Challenge, 8 tasks) report mean normalized gold probability mass (\%; $\uparrow$). \textbf{Choice} and \textbf{Greedy} report discrete choice accuracy and strict greedy match (\% $\uparrow$); \textbf{BPB} reports gold bits-per-byte ($\downarrow$). CC = Common Crawl.}
+\caption{Main results across 18 public pretrained base models (70M--4B) at uniform $N=256$ (4,608 items, short length). All-18, Online, Easy, and Chal.\ report mean gold probability mass (\% $\uparrow$; exact chance floors 31.9\%, 27.2\%, 27.6\%, and 38.5\%).}
 \label{tab:main}
 \begin{tabular}{llrrrrrrr}
 \toprule
@@ -17,6 +17,7 @@ SmolLM2-135M & Dense / FineWeb & 39.6 & 39.2 & 11.8 & 1.202 & 38.0 & 39.7 & 39.4
 Mamba-370M & SSM / Pile & 39.9 & 41.7 & 12.4 & 1.146 & 38.8 & 40.2 & 39.5 \\
 LFM2-350M & Hybrid / 2025 & 42.0 & 42.8 & 10.9 & 1.245 & 41.9 & 42.8 & 41.0 \\
 SmolLM2-360M & Dense / FineWeb & 42.4 & 44.2 & 15.3 & 1.055 & 44.3 & 44.6 & 39.7 \\
+\midrule
 LFM2-1.2B & Hybrid / 2025 & 45.3 & 47.3 & 16.0 & 1.082 & 47.7 & 48.3 & 41.6 \\
 OLMo-2-1B & Dense / Dolma & 46.2 & 48.6 & 18.5 & 0.953 & 51.3 & 49.6 & 41.9 \\
 Qwen3-0.6B & Dense / 2025 & 46.3 & 50.4 & 18.3 & 0.980 & 49.3 & 49.3 & 42.6 \\

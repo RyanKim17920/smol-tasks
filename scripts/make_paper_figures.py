@@ -135,7 +135,8 @@ def make_fig1_surprisal() -> None:
     s_ex = np.array(pi["smol_max"]) - np.array(pi["filler_mean"])
     r_ex = np.array(pi["ruler_max"]) - np.array(pi["filler_mean"])
     deltas = [summ["smol"]["max_mean"] - f_ref, summ["ruler_pk"]["max_mean"] - f_ref]
-    ses = [summ["smol"]["max_se"], summ["ruler_pk"]["max_se"]]
+    # Paired SE of per-item excess vector (exact item-paired uncertainty)
+    ses = [float(np.std(s_ex, ddof=1) / np.sqrt(len(s_ex))), float(np.std(r_ex, ddof=1) / np.sqrt(len(r_ex)))]
     cols = [BLUE, RED]
     fills = [BLUE_FILL, RED_FILL]
     cx = np.array([0, 1])
@@ -316,7 +317,7 @@ def make_fig3_correlations() -> None:
         for j in range(4):
             val = mat[i, j]
             ax2.text(j, i, f"{val:.3f}", ha="center", va="center", fontsize=9.6, fontweight="bold",
-                     color="#ffffff" if val > 0.96 else INK)
+                     color="#ffffff" if val > 0.93 else INK)
     ax2.set_xticks(range(4)); ax2.set_xticklabels(labels, fontsize=8.8, rotation=20, ha="right")
     ax2.set_yticks(range(4)); ax2.set_yticklabels(labels, fontsize=8.8)
     ax2.set_title("B. Cross-Metric Correlation (18 Models)", loc="left", fontsize=10.5, fontweight="bold", pad=10)
@@ -338,11 +339,11 @@ def make_fig4_length_and_recency() -> None:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.15))
     fig.subplots_adjust(wspace=0.30)
 
-    # Panel A: Prob Mass vs Context Length (Short to 8K) — right-margin labels, zero collisions
+    # Panel A: Prob Mass vs Context Length (Short to 8K) — right-margin labels, generous vertical separation
     end_off_a = {
-        "Qwen3-0.6B": +0.6,
-        "SmolLM2-360M": +0.2,
-        "LFM2-350M": -1.1,
+        "Qwen3-0.6B": +1.1,
+        "SmolLM2-360M": +0.1,
+        "LFM2-350M": -1.5,
         "SmolLM2-135M": 0.0,
     }
     for lbl, tag, col in models:
@@ -421,24 +422,24 @@ def make_fig5_scaling_and_redundancy() -> None:
     ]
     data = {k: json.load(open(R256 / f"{k}.json")) for _, k, _ in models}
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 5.8), gridspec_kw={"width_ratios": [1.0, 1.32]})
-    fig.subplots_adjust(wspace=0.40)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 6.8), gridspec_kw={"width_ratios": [0.95, 1.38]})
+    fig.subplots_adjust(wspace=0.42)
 
     # Panel A: Model & Data-Era Scaling Bars (all 18 public models)
     y = np.arange(len(models))
     vals = [data[k]["summary"]["overall"]["prob_mass"] * 100 for _, k, _ in models]
     cols = [c for _, _, c in models]
-    bars = ax1.barh(y, vals, color=cols, height=0.70)
+    bars = ax1.barh(y, vals, color=cols, height=0.72)
     for bar, v, (lbl, _, col) in zip(bars, vals, models):
         txt_col = BLUE if "Qwen3-4B" in lbl or "SmolLM3" in lbl else INK
-        ax1.text(v + 0.5, bar.get_y() + bar.get_height() / 2, f"{v:.1f}%", va="center", ha="left", fontsize=8.2, fontweight="bold", color=txt_col)
-    ax1.set_yticks(y); ax1.set_yticklabels([m[0] for m in models], fontsize=8.3)
-    ax1.set_xlim(25, 68)
-    ax1.set_xlabel("All-18 Task Mean Prob Mass (%)", fontsize=9.5, style="italic")
-    ax1.set_title("A. Scaling Across 18 Public Models (70M–4B)", loc="left", fontsize=10.4, fontweight="bold", pad=10)
+        ax1.text(v + 0.5, bar.get_y() + bar.get_height() / 2, f"{v:.1f}%", va="center", ha="left", fontsize=10.2, fontweight="bold", color=txt_col)
+    ax1.set_yticks(y); ax1.set_yticklabels([m[0] for m in models], fontsize=10.4)
+    ax1.set_xlim(25, 67)
+    ax1.set_xlabel("All-18 Task Mean Prob Mass (%)", fontsize=11.0, style="italic")
+    ax1.set_title("A. Scaling Across 18 Public Models (70M–4B)", loc="left", fontsize=12.0, fontweight="bold", pad=12)
     ax1.grid(axis="x", color=GRID, lw=0.8)
 
-    # Panel B: 18x18 Task Redundancy Matrix across all 18 public models (clean Title Case labels)
+    # Panel B: 18x18 Task Redundancy Matrix across all 18 public models (large legible Title Case labels)
     short_pretty = {
         "analogical_transfer": "Analogical",
         "conditional_modus": "Cond. Modus",
@@ -464,11 +465,12 @@ def make_fig5_scaling_and_redundancy() -> None:
     tc = np.corrcoef(tmat)
     im = ax2.imshow(tc, vmin=-0.5, vmax=1.0, cmap="RdBu_r")
     lbls = [short_pretty[t] for t in all_tasks]
-    ax2.set_xticks(range(len(all_tasks))); ax2.set_xticklabels(lbls, rotation=48, ha="right", fontsize=8.1)
-    ax2.set_yticks(range(len(all_tasks))); ax2.set_yticklabels(lbls, fontsize=8.1)
+    ax2.set_xticks(range(len(all_tasks))); ax2.set_xticklabels(lbls, rotation=48, ha="right", fontsize=10.2)
+    ax2.set_yticks(range(len(all_tasks))); ax2.set_yticklabels(lbls, fontsize=10.2)
     cbar = fig.colorbar(im, ax=ax2, fraction=0.042, pad=0.03)
-    cbar.set_label("Cross-model Pearson r", fontsize=8.8)
-    ax2.set_title("B. 18×18 Task Correlation Matrix (18 Models)", loc="left", fontsize=10.4, fontweight="bold", pad=10)
+    cbar.set_label("Cross-model Pearson r", fontsize=10.5)
+    cbar.ax.tick_params(labelsize=9.5)
+    ax2.set_title("B. 18×18 Task Correlation Matrix (18 Models)", loc="left", fontsize=12.0, fontweight="bold", pad=12)
 
     _save(fig, "fig5_scaling_and_redundancy")
 
@@ -558,8 +560,8 @@ def make_fig0_pipeline() -> None:
     ]
     for ci, (c_left, c_right) in enumerate(checks):
         cy = 1.40 - ci * 0.30
-        ax.text(x2, cy, c_left, fontsize=7.9, fontweight="bold", color=BLUE, va="center", zorder=4)
-        ax.text(x2 + 1.32, cy, c_right, fontsize=7.9, fontweight="bold", color=BLUE, va="center", zorder=4)
+        ax.text(x2, cy, c_left, fontsize=8.5, fontweight="bold", color=BLUE, va="center", zorder=4)
+        ax.text(x2 + 1.34, cy, c_right, fontsize=8.5, fontweight="bold", color=BLUE, va="center", zorder=4)
     ax.text(x2, 0.77, "Automated 9-point audit before freeze", fontsize=7.5, style="italic", color=QUIET, va="center", zorder=4)
 
     # Subtle Fail -> Rewrite feedback arc underneath Stage 2
@@ -586,9 +588,9 @@ def make_fig0_pipeline() -> None:
             ax.add_patch(FancyBboxPatch((dx, 1.77), dw, 0.40, boxstyle="round,pad=0.01,rounding_size=0.04", facecolor=d_bg, edgecolor=d_ec, lw=0.95, zorder=3))
             ax.text(dx + dw / 2, 1.97, d_lbl, fontsize=6.9, fontweight="bold" if d_lbl == "Clue" else "normal", color=d_ec if d_lbl == "Clue" else INK, ha="center", va="center", zorder=4)
         dx += dw + 0.06
-    ax.text(x3, 1.44, "4 depth regimes:", fontsize=7.7, fontweight="bold", color=OCHRE, zorder=4)
-    ax.text(x3, 1.19, "uniform · middle · early · Dirichlet", fontsize=7.6, color=INK, zorder=4)
-    ax.text(x3, 0.84, "Random prefix (never at token 0)\nMatched filler peak surprisal", fontsize=7.7, style="italic", color=QUIET, va="center", zorder=4)
+    ax.text(x3, 1.44, "4 depth regimes:", fontsize=8.4, fontweight="bold", color=OCHRE, zorder=4)
+    ax.text(x3, 1.18, "uniform · middle · early · Dirichlet", fontsize=8.2, color=INK, zorder=4)
+    ax.text(x3, 0.84, "Random prefix (never at token 0)\nMatched filler peak surprisal", fontsize=8.1, style="italic", color=QUIET, va="center", zorder=4)
 
     # ── Stage 4 Content: Mini Continuation Probability Bars + 4 Metrics ──
     x4 = xs[3] + 0.14
@@ -607,8 +609,8 @@ def make_fig0_pipeline() -> None:
         ax.add_patch(Rectangle((bx0, by - 0.09), bmax * bval, 0.18, facecolor=bcol, edgecolor="none", zorder=3.2))
         ax.text(bx0 + bmax * bval + 0.06, by, f"{int(bval*100)}%", fontsize=7.5, fontweight="bold" if bi == 0 else "normal", color=GREEN if bi == 0 else QUIET, va="center", zorder=4)
 
-    ax.text(x4, 1.04, "4 complementary metrics:", fontsize=8.0, fontweight="bold", color=GREEN, zorder=4)
-    ax.text(x4, 0.78, "Prob Mass · Choice · Greedy · BPB", fontsize=8.0, color=INK, zorder=4)
+    ax.text(x4, 1.04, "4 complementary metrics:", fontsize=8.5, fontweight="bold", color=GREEN, zorder=4)
+    ax.text(x4, 0.78, "Prob Mass · Choice · Greedy · BPB", fontsize=8.4, color=INK, zorder=4)
 
     _save(fig, "fig0_pipeline")
 
