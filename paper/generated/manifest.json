@@ -259,6 +259,22 @@
       "path": "results/paper_v2_256/diagnostics/pythia410m_olmes_vs_smol.json",
       "sha256": "554a081caa83f569"
     },
+    "pythia410m_online1536_vs_olmes": {
+      "path": "results/paper_v2_256/diagnostics/pythia410m_online1536_vs_olmes.json",
+      "sha256": "6662d3d965699317"
+    },
+    "smol_norm_ablated": {
+      "path": "results/paper_v2_256/diagnostics/smol_norm_ablated.json",
+      "sha256": "2bf8951a2d27fbcd"
+    },
+    "ref_baselines_v2_4608": {
+      "path": "results/paper_v2_256/diagnostics/ref_baselines_v2_4608.json",
+      "sha256": "c8ce831cd0fefb77"
+    },
+    "solvability_5tasks_14b_cot": {
+      "path": "results/paper_v2_256/diagnostics/solvability_5tasks_14b_cot.json",
+      "sha256": "b7b3379ca7a6ba8e"
+    },
     "blinded_prose_audit_150": {
       "path": "results/paper_v2_256/diagnostics/blinded_prose_audit_150.json",
       "sha256": "9f598560af6c4783"

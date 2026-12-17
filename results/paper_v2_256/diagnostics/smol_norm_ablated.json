@@ -1,0 +1,172 @@
+{
+  "qwen3_0.6b": {
+    "model": "Qwen/Qwen3-0.6B-Base",
+    "mean_chance": 0.3331597222222222,
+    "mean_raw_pm": 0.3282315728633099,
+    "mean_norm_pm": 0.333660125410928,
+    "diff_raw": -0.0049281493589122816,
+    "diff_norm": 0.0005004031887058114,
+    "tasks": {
+      "realistic_retrieval": {
+        "chance": 0.25,
+        "raw_pm": 0.2235821282519474,
+        "norm_pm": 0.24414305844871517
+      },
+      "container_state": {
+        "chance": 0.26041666666666663,
+        "raw_pm": 0.29068370520368375,
+        "norm_pm": 0.2752867229382741
+      },
+      "reversal_curse": {
+        "chance": 0.2786458333333333,
+        "raw_pm": 0.25692697023466,
+        "norm_pm": 0.2778497776945204
+      },
+      "split_elimination": {
+        "chance": 0.29166666666666663,
+        "raw_pm": 0.2853589170525519,
+        "norm_pm": 0.29294022874677506
+      },
+      "negation_retraction": {
+        "chance": 0.25,
+        "raw_pm": 0.24380519930240577,
+        "norm_pm": 0.2604340267041955
+      },
+      "conditional_modus": {
+        "chance": 0.25,
+        "raw_pm": 0.2532502258188565,
+        "norm_pm": 0.2593117254102974
+      },
+      "transitive_order": {
+        "chance": 0.33333333333333326,
+        "raw_pm": 0.32418893821278905,
+        "norm_pm": 0.3263919669973381
+      },
+      "rule_induction": {
+        "chance": 0.25,
+        "raw_pm": 0.23684455070646482,
+        "norm_pm": 0.25306624243456777
+      },
+      "set_membership": {
+        "chance": 0.25,
+        "raw_pm": 0.2645129722608568,
+        "norm_pm": 0.2534509114719213
+      },
+      "spatial_frame": {
+        "chance": 0.25,
+        "raw_pm": 0.2585171126212299,
+        "norm_pm": 0.25022229376869526
+      },
+      "multihop_bridge": {
+        "chance": 0.33333333333333326,
+        "raw_pm": 0.3646257058816336,
+        "norm_pm": 0.3399706217353291
+      },
+      "multihop_3hop": {
+        "chance": 0.5,
+        "raw_pm": 0.48749357402980764,
+        "norm_pm": 0.4967652233952248
+      },
+      "multihop_4hop": {
+        "chance": 0.5,
+        "raw_pm": 0.45356688113951205,
+        "norm_pm": 0.47686057797982856
+      },
+      "multihop_6hop": {
+        "chance": 0.5,
+        "raw_pm": 0.5041088944143204,
+        "norm_pm": 0.5017602080150897
+      },
+      "multihop_8hop": {
+        "chance": 0.5,
+        "raw_pm": 0.476007817818928,
+        "norm_pm": 0.4964482954231479
+      }
+    }
+  },
+  "smollm2_360m": {
+    "model": "HuggingFaceTB/SmolLM2-360M",
+    "mean_chance": 0.3331597222222222,
+    "mean_raw_pm": 0.335506862597829,
+    "mean_norm_pm": 0.33561757946882215,
+    "diff_raw": 0.0023471403756068487,
+    "diff_norm": 0.0024578572465999704,
+    "tasks": {
+      "realistic_retrieval": {
+        "chance": 0.25,
+        "raw_pm": 0.2330639432688899,
+        "norm_pm": 0.24699841051650517
+      },
+      "container_state": {
+        "chance": 0.26041666666666663,
+        "raw_pm": 0.30330644163169734,
+        "norm_pm": 0.280020719487446
+      },
+      "reversal_curse": {
+        "chance": 0.2786458333333333,
+        "raw_pm": 0.26643514903735416,
+        "norm_pm": 0.2784507124091241
+      },
+      "split_elimination": {
+        "chance": 0.29166666666666663,
+        "raw_pm": 0.2703148854463132,
+        "norm_pm": 0.28738962859112294
+      },
+      "negation_retraction": {
+        "chance": 0.25,
+        "raw_pm": 0.24454449595338898,
+        "norm_pm": 0.2597814816378
+      },
+      "conditional_modus": {
+        "chance": 0.25,
+        "raw_pm": 0.24961839951575354,
+        "norm_pm": 0.25662022533506745
+      },
+      "transitive_order": {
+        "chance": 0.33333333333333326,
+        "raw_pm": 0.3367196586958978,
+        "norm_pm": 0.3321906219700592
+      },
+      "rule_induction": {
+        "chance": 0.25,
+        "raw_pm": 0.23552758083984954,
+        "norm_pm": 0.25319697273362324
+      },
+      "set_membership": {
+        "chance": 0.25,
+        "raw_pm": 0.2754590684933136,
+        "norm_pm": 0.2551762200396257
+      },
+      "spatial_frame": {
+        "chance": 0.25,
+        "raw_pm": 0.2654942450230722,
+        "norm_pm": 0.25189399750273045
+      },
+      "multihop_bridge": {
+        "chance": 0.33333333333333326,
+        "raw_pm": 0.3797510346940772,
+        "norm_pm": 0.34463078120793134
+      },
+      "multihop_3hop": {
+        "chance": 0.5,
+        "raw_pm": 0.4913294388902364,
+        "norm_pm": 0.4960528708534592
+      },
+      "multihop_4hop": {
+        "chance": 0.5,
+        "raw_pm": 0.45487086383888076,
+        "norm_pm": 0.4812430462592453
+      },
+      "multihop_6hop": {
+        "chance": 0.5,
+        "raw_pm": 0.5334548852428269,
+        "norm_pm": 0.5094658141888501
+      },
+      "multihop_8hop": {
+        "chance": 0.5,
+        "raw_pm": 0.492712848395883,
+        "norm_pm": 0.5011521892997427
+      }
+    }
+  }
+}
