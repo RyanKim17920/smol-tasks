@@ -237,11 +237,17 @@ def generate_filler_paragraphs(
     chars_per_token: float = 3.75,
     corpus_path: Optional[str] = None,
     domain: Optional[str] = None,
+    item_idx: Optional[int] = None,
+    n_items: int = 128,
+    used_paras: Optional[Set[str]] = None,
 ) -> str:
     """
     Generate natural, non-repetitive prose of approximately `target_tokens` tokens.
     Uses domain-matched real documents from `natural_corpus.jsonl` when available,
     falling back to the full real corpus and then 6-register procedural prose.
+    When `item_idx` is supplied, draws first from item `item_idx`'s disjoint stride
+    slice `[item_idx * stride : (item_idx + 1) * stride]` so all `n_items` (e.g. 128)
+    have zero cross-item filler overlap whenever the corpus pool covers `n_items * L`.
     """
     if target_tokens <= 0:
         return ""
@@ -249,41 +255,59 @@ def generate_filler_paragraphs(
     forbidden_lower = {w.strip().lower() for w in forbidden if w and len(w.strip()) >= 2}
     target_chars = int(target_tokens * chars_per_token)
     real_paras = get_domain_corpus(domain=domain or "general", corpus_path=corpus_path)
+    seen = used_paras if used_paras is not None else set()
 
     paragraphs: List[str] = []
     total_chars = 0
 
-    if real_paras:
-        n_pool = len(real_paras)
-        start_idx = rng.randrange(n_pool)
-        visited = 0
-        idx = start_idx
-        while total_chars < target_chars and visited < n_pool:
-            p = real_paras[idx]
-            idx = (idx + 1) % n_pool
-            visited += 1
-            if _contains_forbidden(p, forbidden_lower):
-                continue
-            paragraphs.append(p)
-            total_chars += len(p) + 2
+    def _consume_pool(pool: List[str], disjoint: bool) -> None:
+        nonlocal total_chars
+        if not pool or total_chars >= target_chars:
+            return
+        n_pool = len(pool)
+        if disjoint and item_idx is not None and n_items > 1 and n_pool >= n_items:
+            stride = n_pool // n_items
+            lo = (item_idx % n_items) * stride
+            hi = lo + stride if (item_idx % n_items) < n_items - 1 else n_pool
+            span = hi - lo
+            start = lo + rng.randrange(span)
+            for step in range(span):
+                if total_chars >= target_chars:
+                    break
+                p = pool[lo + ((start - lo + step) % span)]
+                if p in seen or _contains_forbidden(p, forbidden_lower):
+                    continue
+                seen.add(p)
+                paragraphs.append(p)
+                total_chars += len(p) + 2
+        else:
+            start_idx = rng.randrange(n_pool)
+            for step in range(n_pool):
+                if total_chars >= target_chars:
+                    break
+                p = pool[(start_idx + step) % n_pool]
+                if p in seen or _contains_forbidden(p, forbidden_lower):
+                    continue
+                seen.add(p)
+                paragraphs.append(p)
+                total_chars += len(p) + 2
 
+    if real_paras:
+        # 1. Item-disjoint slice of domain-matched real corpus
+        _consume_pool(real_paras, disjoint=True)
         if total_chars >= target_chars:
             return "\n\n".join(paragraphs)
 
-        # If a narrow domain bucket ran out (e.g., at 256k-4m), top up from the full real corpus first!
+        # 2. Item-disjoint slice of full real corpus (keeps all N=128 items disjoint!)
         all_paras = load_real_corpus(corpus_path)
         if all_paras and all_paras is not real_paras:
-            n_all = len(all_paras)
-            idx2 = rng.randrange(n_all)
-            vis2 = 0
-            while total_chars < target_chars and vis2 < n_all:
-                p = all_paras[idx2]
-                idx2 = (idx2 + 1) % n_all
-                vis2 += 1
-                if _contains_forbidden(p, forbidden_lower):
-                    continue
-                paragraphs.append(p)
-                total_chars += len(p) + 2
+            _consume_pool(all_paras, disjoint=True)
+            if total_chars >= target_chars:
+                return "\n\n".join(paragraphs)
+
+        # 3. Remaining non-disjoint real corpus (only if local shard < N * target_tokens)
+        if all_paras:
+            _consume_pool(all_paras, disjoint=False)
             if total_chars >= target_chars:
                 return "\n\n".join(paragraphs)
 
@@ -311,6 +335,8 @@ def weave_clues_into_narrative(
     rng: random.Random,
     forbidden: Iterable[str] = (),
     domain: Optional[str] = None,
+    item_idx: Optional[int] = None,
+    n_items: int = 128,
 ) -> str:
     """
     Weave `opening`, `clues` (1..K), and `closing` into a document of `target_tokens`
@@ -368,10 +394,14 @@ def weave_clues_into_narrative(
 
     # Auto-infer domain from opening + clues so filler matches the task's register!
     inferred_domain = domain or _classify_domain(opening + " " + " ".join(clues))
+    used_paras: Set[str] = set()
 
     # Leading filler before opening (eliminates token-0 BOS shortcut!)
     if gap_budgets[0] >= 24:
-        lead = generate_filler_paragraphs(gap_budgets[0], rng, forbidden=forbidden, domain=inferred_domain)
+        lead = generate_filler_paragraphs(
+            gap_budgets[0], rng, forbidden=forbidden, domain=inferred_domain,
+            item_idx=item_idx, n_items=n_items, used_paras=used_paras,
+        )
         if lead:
             chunks.append(lead)
 
@@ -379,7 +409,10 @@ def weave_clues_into_narrative(
         chunks.append(seg)
         gap_tok = gap_budgets[idx + 1]
         if gap_tok >= 24:
-            filler = generate_filler_paragraphs(gap_tok, rng, forbidden=forbidden, domain=inferred_domain)
+            filler = generate_filler_paragraphs(
+                gap_tok, rng, forbidden=forbidden, domain=inferred_domain,
+                item_idx=item_idx, n_items=n_items, used_paras=used_paras,
+            )
             if filler:
                 chunks.append(filler)
 

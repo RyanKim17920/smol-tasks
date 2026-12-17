@@ -1,11 +1,28 @@
 {
-  "n_docs": 32280,
-  "n_unique_paragraphs": 107762,
-  "total_chars": 105451718,
-  "total_bytes": 112372438,
-  "total_mb": 107.17,
-  "est_tokens_375": 28120458,
-  "est_tokens_m": 28.12,
+  "n_docs": 36196,
+  "n_unique_paragraphs": 214200,
+  "total_chars": 159607318,
+  "total_bytes": 165884981,
+  "total_mb": 158.2,
+  "est_tokens_375": 42561951,
+  "est_tokens_m": 42.56,
   "repeat_free_4m": true,
-  "sha256_16": "3eb71fb496b06048"
+  "source_breakdown": {
+    "arxiv_2026": {
+      "n_docs": 7987,
+      "mb": 51.0,
+      "share_pct": 33.4
+    },
+    "news_2026_09": {
+      "n_docs": 16387,
+      "mb": 50.67,
+      "share_pct": 33.2
+    },
+    "wikipedia_2026": {
+      "n_docs": 11822,
+      "mb": 50.98,
+      "share_pct": 33.4
+    }
+  },
+  "sha256_16": "d572117747b1908f"
 }

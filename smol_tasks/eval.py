@@ -6,7 +6,7 @@ Example:
       --model HuggingFaceTB/SmolLM2-135M \
       --lengths short,1k,4k \
       --tasks all \
-      --n-short 128 --n-long 32 --n-extreme 8 \
+      --n-short 256 --n-long 128 --n-extreme 128 \
       --drop-on-fail \
       --out results/smollm2_135m.json
 """
@@ -34,7 +34,8 @@ def _weave_frozen_short_to_length(items: List[TaskItem], length_tier: str, seed:
     """Deterministically weave frozen non-templated short passages into domain-matched filler for 1K..4M."""
     target_tok = LENGTH_TIERS[length_tier]
     out: List[TaskItem] = []
-    for it in items:
+    n_items = max(1, len(items))
+    for idx, it in enumerate(items):
         rng = random.Random(seed + it.item_id * 131 + target_tok)
         # Split on sentence boundaries while keeping the incomplete final sentence as `closing`
         sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", it.prompt.strip()) if s.strip()]
@@ -53,6 +54,8 @@ def _weave_frozen_short_to_length(items: List[TaskItem], length_tier: str, seed:
             rng=rng,
             forbidden=forbidden,
             domain=it.metadata.get("domain"),
+            item_idx=idx,
+            n_items=n_items,
         )
         out.append(dataclasses.replace(it, length_tier=length_tier, prompt=woven))
     return out

@@ -240,11 +240,131 @@ def fetch_wikipedia_recent_new(max_articles: int = 12000, target_mb: float = 25.
     return docs
 
 
-def fetch_continuousbench_news_2026(target_mb: float = 100.0) -> List[Dict]:
+def fetch_wikipedia_hf_2026(target_mb: float = 50.0) -> List[Dict]:
+    """Stream April-2026 English Wikipedia articles from much1na/wikipedia-20260401 parquet shards."""
+    import tempfile
+    try:
+        import pyarrow.parquet as pq
+    except ImportError:
+        print("[WARN] pyarrow not installed; skipping HF Wikipedia 2026 parquet stream.", flush=True)
+        return []
+    docs: List[Dict] = []
+    total_bytes = 0
+    target_bytes = int(target_mb * 1024 * 1024)
+    seen_titles = set()
+    for shard_idx in range(49):
+        if total_bytes >= target_bytes:
+            break
+        url = f"https://huggingface.co/datasets/much1na/wikipedia-20260401/resolve/main/train/data-{shard_idx:05d}-of-00049.parquet"
+        print(f"  [wiki-2026] downloading shard {shard_idx:05d}...", flush=True)
+        with tempfile.NamedTemporaryFile(suffix=".parquet", delete=True) as tmp:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                while True:
+                    chunk = resp.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    tmp.write(chunk)
+            tmp.flush()
+            pf = pq.ParquetFile(tmp.name)
+            for batch in pf.iter_batches(batch_size=2048, columns=["title", "text"]):
+                if total_bytes >= target_bytes:
+                    break
+                titles = batch.column("title").to_pylist()
+                texts = batch.column("text").to_pylist()
+                for title, raw_text in zip(titles, texts):
+                    if total_bytes >= target_bytes:
+                        break
+                    if not raw_text or len(raw_text) < 900:
+                        continue
+                    t = str(title or "").strip()
+                    if t and t in seen_titles:
+                        continue
+                    cleaned = _clean_prose(raw_text)
+                    if len(cleaned) < 700:
+                        continue
+                    if t:
+                        seen_titles.add(t)
+                    docs.append({
+                        "source": "wikipedia_2026",
+                        "domain": "general",
+                        "date": "2026-04-01",
+                        "title": t,
+                        "text": cleaned,
+                    })
+                    total_bytes += len(cleaned.encode("utf-8"))
+        print(f"  [wiki-2026] after shard {shard_idx:05d}: {len(docs)} docs ({total_bytes / (1024*1024):.1f} / {target_mb:.1f} MB)", flush=True)
+    return docs
+
+
+def fetch_arxiv_hf_2026(target_mb: float = 50.0) -> List[Dict]:
+    """Stream strictly 2026 (>=2026-01-01) arXiv scientific prose from TheDima/arxiv-cs-2022-2026."""
+    # Files are chronologically sorted (2022 -> 2026-07); start near the 2026 tail via HTTP Range.
+    sources = [
+        ("https://huggingface.co/datasets/TheDima/arxiv-cs-2022-2026/resolve/main/test.jsonl", 150_000_000),
+        ("https://huggingface.co/datasets/TheDima/arxiv-cs-2022-2026/resolve/main/train.jsonl", 600_000_000),
+    ]
+    docs: List[Dict] = []
+    total_bytes = 0
+    target_bytes = int(target_mb * 1024 * 1024)
+    buf: List[str] = []
+    latest_date = "2026-01-01"
+    for url, start_byte in sources:
+        if total_bytes >= target_bytes:
+            break
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Range": f"bytes={start_byte}-"})
+        try:
+            resp = urllib.request.urlopen(req, timeout=60)
+        except Exception as e:
+            print(f"[WARN] arXiv HF stream failed ({url}): {e}", flush=True)
+            continue
+        with resp:
+            first = True
+            for raw_line in resp:
+                if total_bytes >= target_bytes:
+                    break
+                if first:
+                    first = False  # skip partial line after byte-range seek
+                    continue
+                try:
+                    obj = json.loads(raw_line.decode("utf-8", errors="replace"))
+                except Exception:
+                    continue
+                pub = str(obj.get("published") or "")[:10]
+                if pub < "2026-01-01":
+                    continue
+                if pub > latest_date:
+                    latest_date = pub
+                summ = re.sub(r"\s+", " ", str(obj.get("summary") or "").strip())
+                if len(summ) < 200 or "$" in summ or "\\" in summ:
+                    continue
+                if not summ[0].isupper() or summ[-1] not in '.!?"':
+                    continue
+                buf.append(summ)
+                if len(buf) >= 5:
+                    txt = "\n\n".join(buf)
+                    docs.append({
+                        "source": "arxiv_2026",
+                        "domain": "science",
+                        "date": latest_date,
+                        "text": txt,
+                    })
+                    total_bytes += len(txt.encode("utf-8"))
+                    buf = []
+                    if len(docs) % 2000 == 0:
+                        print(f"  [arxiv-2026] {len(docs)} docs ({total_bytes / (1024*1024):.1f} / {target_mb:.1f} MB)...", flush=True)
+    if buf and total_bytes < target_bytes:
+        txt = "\n\n".join(buf)
+        docs.append({"source": "arxiv_2026", "domain": "science", "date": latest_date, "text": txt})
+    return docs
+
+
+def fetch_continuousbench_news_2026(target_mb: float = 50.0) -> List[Dict]:
     """Stream strictly post-cutoff (>= 2026-09-01) English news articles from ContinuousBench/News-2026-09."""
     urls = [
         "https://huggingface.co/datasets/ContinuousBench/News-2026-09/resolve/main/corpus_large/val.jsonl",
         "https://huggingface.co/datasets/ContinuousBench/News-2026-09/resolve/main/corpus_large/test.jsonl",
+        "https://huggingface.co/datasets/ContinuousBench/News-2026-09/resolve/main/corpus_large/train.jsonl",
     ]
     docs: List[Dict] = []
     total_bytes = 0
@@ -320,11 +440,9 @@ def fetch_continuousbench_news_2026(target_mb: float = 100.0) -> List[Dict]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Fetch strictly post-cutoff (late-2026) leak-free natural prose.")
-    parser.add_argument("--arxiv-per-domain", type=int, default=300)
-    parser.add_argument("--wiki-articles", type=int, default=0, help="Optional live Wikipedia fetch (0 skips API)")
-    parser.add_argument("--target-mb", type=float, default=100.0)
-    parser.add_argument("--keep-existing", action="store_true", default=True)
+    parser = argparse.ArgumentParser(description="Fetch strictly post-cutoff (2026) balanced multi-genre natural prose.")
+    parser.add_argument("--target-mb", type=float, default=150.0, help="Total target corpus size in MB (use 2000 for 128 disjoint 4M items)")
+    parser.add_argument("--seed", type=int, default=2026, help="Deterministic shuffle seed so disjoint item slices mix all genres")
     parser.add_argument(
         "--out",
         type=str,
@@ -335,48 +453,35 @@ def main() -> None:
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     all_docs: List[Dict] = []
 
-    if args.keep_existing and os.path.exists(args.out):
-        with open(args.out, "r", encoding="utf-8") as ef:
-            for line in ef:
-                line = line.strip()
-                if not line:
-                    continue
-                try:
-                    d = json.loads(line)
-                    if d.get("text"):
-                        all_docs.append(d)
-                except Exception:
-                    pass
-        print(f"[CORPUS] Loaded {len(all_docs)} existing 2026 seed docs from {args.out}", flush=True)
+    # Balanced 3-genre split: ~1/3 Wikipedia 2026, ~1/3 arXiv 2026, ~1/3 Sept-2026 News
+    each_mb = args.target_mb / 3.0
+    print(f"[CORPUS] Building balanced 3-genre 2026 corpus (target {args.target_mb:.1f} MB: ~{each_mb:.1f} MB each of Wiki, arXiv, News)...", flush=True)
 
-    if args.arxiv_per_domain > 0:
-        print("[CORPUS] Fetching strictly recent post-cutoff arXiv prose (tech, science, business)...", flush=True)
-        for q, dom in [
-            ("cat:cs.SE OR cat:cs.DC OR cat:cs.HC OR cat:cs.CY", "tech"),
-            ("cat:q-bio.PE OR cat:physics.soc-ph OR cat:astro-ph.EP", "science"),
-            ("cat:econ.GN OR cat:q-fin.EC OR cat:stat.AP", "business"),
-        ]:
-            all_docs.extend(fetch_arxiv_recent(q, dom, args.arxiv_per_domain))
+    wiki_docs = fetch_wikipedia_hf_2026(target_mb=each_mb + 1.0)
+    arxiv_docs = fetch_arxiv_hf_2026(target_mb=each_mb + 1.0)
+    # If arXiv 2026 tail yields less than each_mb (e.g. for 2GB builds), split remainder evenly across Wiki + News
+    arxiv_mb = sum(len(d["text"].encode("utf-8")) for d in arxiv_docs) / (1024 * 1024)
+    shortfall = max(0.0, each_mb - arxiv_mb)
+    if shortfall > 2.0:
+        wiki_docs = fetch_wikipedia_hf_2026(target_mb=each_mb + shortfall / 2.0 + 1.0)
+    news_docs = fetch_continuousbench_news_2026(target_mb=each_mb + shortfall / 2.0 + 1.0)
 
-    if args.wiki_articles > 0:
-        print(f"[CORPUS] Fetching newly created 2026 Wikipedia articles (target {args.target_mb:.1f} MB)...", flush=True)
-        all_docs.extend(fetch_wikipedia_recent_new(args.wiki_articles, target_mb=args.target_mb))
-
-    cur_bytes = sum(len(d.get("text", "").encode("utf-8")) for d in all_docs)
-    rem_mb = max(0.0, args.target_mb - cur_bytes / (1024 * 1024))
-    if rem_mb > 0.5:
-        print(f"[CORPUS] Streaming strictly post-cutoff (>=2026-09-01) ContinuousBench News-2026-09 (need {rem_mb:.1f} MB)...", flush=True)
-        all_docs.extend(fetch_continuousbench_news_2026(target_mb=rem_mb + 2.0))
-
+    all_docs = wiki_docs + arxiv_docs + news_docs
     if not all_docs:
         raise RuntimeError("Fetched 0 documents (network offline?); refusing to overwrite existing corpus.")
 
-    # Strict SHA-256 paragraph-level deduplication so every paragraph is 100% unique
+    # Deterministic shuffle so every disjoint item partition (item_idx 0..127) gets a balanced mix of all 3 genres
     import hashlib
+    import random
+    random.Random(args.seed).shuffle(all_docs)
+
+    # Strict SHA-256 paragraph-level deduplication so every paragraph is 100% unique
     seen_para = set()
     dedup_docs: List[Dict] = []
     total_chars = 0
     total_paras = 0
+    src_bytes: Dict[str, int] = {}
+    src_docs: Dict[str, int] = {}
     for doc in all_docs:
         paras = [p.strip() for p in doc["text"].split("\n\n") if p.strip()]
         uniq = []
@@ -389,8 +494,12 @@ def main() -> None:
             txt = "\n\n".join(uniq)
             doc = dict(doc, text=txt)
             dedup_docs.append(doc)
+            b_len = len(txt.encode("utf-8"))
             total_chars += len(txt)
             total_paras += len(uniq)
+            src = doc.get("source", "unknown")
+            src_bytes[src] = src_bytes.get(src, 0) + b_len
+            src_docs[src] = src_docs.get(src, 0) + 1
 
     written_bytes = 0
     h_file = hashlib.sha256()
@@ -404,6 +513,15 @@ def main() -> None:
             written_bytes += len(b)
 
     est_tokens = int(total_chars / 3.75)
+    tot_txt_bytes = max(1, sum(src_bytes.values()))
+    source_breakdown = {
+        src: {
+            "n_docs": src_docs[src],
+            "mb": round(b / (1024 * 1024), 2),
+            "share_pct": round(100.0 * b / tot_txt_bytes, 1),
+        }
+        for src, b in sorted(src_bytes.items())
+    }
     stats = {
         "n_docs": len(dedup_docs),
         "n_unique_paragraphs": total_paras,
@@ -413,6 +531,7 @@ def main() -> None:
         "est_tokens_375": est_tokens,
         "est_tokens_m": round(est_tokens / 1e6, 2),
         "repeat_free_4m": est_tokens >= 4_000_000,
+        "source_breakdown": source_breakdown,
         "sha256_16": h_file.hexdigest()[:16],
     }
     stats_path = os.path.abspath(
@@ -424,8 +543,8 @@ def main() -> None:
         sf.write("\n")
 
     print(
-        f"[CORPUS] Done! Saved {len(dedup_docs)} deduplicated post-cutoff 2026 documents "
-        f"({written_bytes / (1024*1024):.2f} MB, ~{est_tokens/1e6:.2f}M tokens, repeat_free_4m={stats['repeat_free_4m']}) -> {args.out}",
+        f"[CORPUS] Done! Saved {len(dedup_docs)} deduplicated balanced 2026 documents "
+        f"({written_bytes / (1024*1024):.2f} MB, ~{est_tokens/1e6:.2f}M tokens, sources={source_breakdown}) -> {args.out}",
         flush=True,
     )
 
