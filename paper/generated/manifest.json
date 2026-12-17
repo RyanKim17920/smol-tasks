@@ -97,6 +97,12 @@
       "label": "SmolLM3-3B",
       "family": "Dense / 2025"
     },
+    "eval_olmo3_7b": {
+      "path": "results/paper_v2_256/olmo3_7b.json",
+      "sha256": "986edef211f464dc",
+      "label": "OLMo-3-7B",
+      "family": "Dense / 2026"
+    },
     "eval_nanbeige4_3b": {
       "path": "results/paper_v2_256/nanbeige4_3b.json",
       "sha256": "18333556bedfd928",
@@ -245,38 +251,45 @@
       "path": "results/paper_v2_256/diagnostics/premise_ablated_heldout_smollm2_360m.json",
       "sha256": "4dc972c2c9348152"
     },
-    "legacy_head_to_head": {
-      "path": "results/paper_final/diagnostics/legacy_head_to_head.json",
-      "sha256": "b361c577e79ef740"
+    "legacy_head_to_head_v2_256": {
+      "path": "results/paper_v2_256/diagnostics/legacy_head_to_head_v2_256.json",
+      "sha256": "ba597b31b5c78123"
+    },
+    "pythia410m_olmes_vs_smol": {
+      "path": "results/paper_v2_256/diagnostics/pythia410m_olmes_vs_smol.json",
+      "sha256": "554a081caa83f569"
+    },
+    "blinded_prose_audit_150": {
+      "path": "results/paper_v2_256/diagnostics/blinded_prose_audit_150.json",
+      "sha256": "9f598560af6c4783"
     },
     "surprisal_detailed": {
       "path": "results/paper_final/diagnostics/surprisal_detailed.json",
       "sha256": "2fb9f01f5c57260f"
     },
-    "long_depth_smollm2_135m": {
-      "path": "results/paper_final/diagnostics/long_depth_smollm2_135m.json",
-      "sha256": "97833a666fdf4433"
+    "long_depth128_smollm2_135m": {
+      "path": "results/paper_v2_256/diagnostics/long_depth128_smollm2_135m.json",
+      "sha256": "06dee5d7ad8ca112"
     },
-    "long_depth_smollm2_360m": {
-      "path": "results/paper_final/diagnostics/long_depth_smollm2_360m.json",
-      "sha256": "129c718b167aa183"
+    "long_depth128_smollm2_360m": {
+      "path": "results/paper_v2_256/diagnostics/long_depth128_smollm2_360m.json",
+      "sha256": "ad5353cefb6fb626"
     },
-    "long_depth_lfm2_350m": {
-      "path": "results/paper_final/diagnostics/long_depth_lfm2_350m.json",
-      "sha256": "0283b9825aabafed"
+    "long_depth128_lfm2_350m": {
+      "path": "results/paper_v2_256/diagnostics/long_depth128_lfm2_350m.json",
+      "sha256": "71813ae1d043c6b7"
     },
-    "long_depth_qwen3_0.6b": {
-      "path": "results/paper_final/diagnostics/long_depth_qwen3_0.6b.json",
-      "sha256": "79a8879a29e64f60"
+    "long_depth128_qwen3_0.6b": {
+      "path": "results/paper_v2_256/diagnostics/long_depth128_qwen3_0.6b.json",
+      "sha256": "ea6d17781722e9bc"
     }
   },
   "tables": {
     "tab_legacy": {
       "artifact": "paper/generated/tab_legacy.tex",
       "sources": [
-        "legacy_head_to_head",
-        "audit_v2_256",
-        "eval_qwen3_0.6b"
+        "legacy_head_to_head_v2_256",
+        "audit_v2_256"
       ]
     },
     "tab_causal": {
@@ -307,6 +320,7 @@
         "eval_qwen3_1.7b",
         "eval_gemma3_4b",
         "eval_smollm3_3b",
+        "eval_olmo3_7b",
         "eval_nanbeige4_3b",
         "eval_qwen3_4b",
         "corpus_split_elimination",
@@ -327,6 +341,12 @@
         "corpus_physical_affordance",
         "corpus_analogical_transfer",
         "corpus_number_pattern"
+      ]
+    },
+    "tab_olmes_traj": {
+      "artifact": "paper/generated/tab_olmes_traj.tex",
+      "sources": [
+        "pythia410m_olmes_vs_smol"
       ]
     },
     "tab_tiers": {
@@ -378,6 +398,7 @@
         "eval_qwen3_1.7b",
         "eval_gemma3_4b",
         "eval_smollm3_3b",
+        "eval_olmo3_7b",
         "eval_nanbeige4_3b",
         "eval_qwen3_4b"
       ]
@@ -416,7 +437,6 @@
     "fig2_premise_ablated": {
       "artifact": "paper/figures/fig2_premise_ablated.pdf",
       "sources": [
-        "legacy_head_to_head",
         "audit_v2_256",
         "eval_qwen3_0.6b"
       ]
@@ -440,6 +460,7 @@
         "eval_qwen3_1.7b",
         "eval_gemma3_4b",
         "eval_smollm3_3b",
+        "eval_olmo3_7b",
         "eval_nanbeige4_3b",
         "eval_qwen3_4b"
       ]
@@ -447,10 +468,10 @@
     "fig4_length_and_recency": {
       "artifact": "paper/figures/fig4_length_and_recency.pdf",
       "sources": [
-        "long_depth_smollm2_135m",
-        "long_depth_smollm2_360m",
-        "long_depth_lfm2_350m",
-        "long_depth_qwen3_0.6b"
+        "long_depth128_smollm2_135m",
+        "long_depth128_smollm2_360m",
+        "long_depth128_lfm2_350m",
+        "long_depth128_qwen3_0.6b"
       ]
     },
     "fig5_scaling_and_redundancy": {
@@ -472,6 +493,7 @@
         "eval_qwen3_1.7b",
         "eval_gemma3_4b",
         "eval_smollm3_3b",
+        "eval_olmo3_7b",
         "eval_nanbeige4_3b",
         "eval_qwen3_4b"
       ]
@@ -495,6 +517,7 @@
         "eval_qwen3_1.7b",
         "eval_gemma3_4b",
         "eval_smollm3_3b",
+        "eval_olmo3_7b",
         "eval_nanbeige4_3b",
         "eval_qwen3_4b",
         "ref_ref150m_vanilla2017_lr6e4_20tpp",

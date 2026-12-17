@@ -81,7 +81,7 @@ def load_all_tasks() -> Dict[str, List[TaskItem]]:
 
 
 class FastBatchedScorer:
-    def __init__(self, model_id: str, trust_remote_code: bool = False):
+    def __init__(self, model_id: str, trust_remote_code: bool = False, revision: str | None = None):
         self.model_id = model_id
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         low_id = model_id.lower()
@@ -89,17 +89,23 @@ class FastBatchedScorer:
             self.dtype = torch.float32
         else:
             self.dtype = torch.bfloat16
-        self.tok = AutoTokenizer.from_pretrained(model_id, trust_remote_code=trust_remote_code)
+        kw = {"trust_remote_code": trust_remote_code}
+        if revision is not None:
+            kw["revision"] = revision
+        self.tok = AutoTokenizer.from_pretrained(model_id, **kw)
         if self.tok.pad_token_id is None:
             self.tok.pad_token = self.tok.eos_token
         self.pad_id = self.tok.pad_token_id
         self.model = AutoModelForCausalLM.from_pretrained(
-            model_id, dtype=self.dtype, trust_remote_code=trust_remote_code
+            model_id, dtype=self.dtype, **kw
         ).to(self.device)
         self.model.eval()
-        # Batch size tuned to fit easily in 24GB VRAM even for 4B models
+        # Batch size tuned to fit easily in 24GB VRAM even for 7B-9B models
         n_params = sum(p.numel() for p in self.model.parameters())
-        if n_params >= 2.5e9:
+        if n_params >= 6.0e9:
+            self.bs_score = 12
+            self.bs_gen = 12
+        elif n_params >= 2.5e9:
             self.bs_score = 32
             self.bs_gen = 32
         elif n_params >= 1.0e9:

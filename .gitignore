@@ -13,3 +13,5 @@ paper/*.log
 paper/*.bbl
 paper/*.blg
 paper/*.out
+results/vast/
+jobs_icml_*.jsonl

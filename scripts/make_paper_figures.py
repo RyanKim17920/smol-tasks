@@ -258,6 +258,7 @@ def make_fig3_correlations() -> None:
         ("Qwen3-1.7B", "qwen3_1.7b", BLUE),
         ("Gemma-3-4B", "gemma3_4b", OCHRE),
         ("SmolLM3-3B", "smollm3_3b", BLUE),
+        ("OLMo-3-7B", "olmo3_7b", OCHRE),
         ("Nanbeige4-3B", "nanbeige4_3b", OCHRE),
         ("Qwen3-4B", "qwen3_4b", BLUE),
     ]
@@ -298,7 +299,7 @@ def make_fig3_correlations() -> None:
                 color=col, va="center",
                 arrowprops=dict(arrowstyle="-", color=NEUTRAL, lw=0.8),
             )
-    ax1.text(0.05, 0.90, f"Pearson r = {r_on:.3f} (18 models, N=256)", transform=ax1.transAxes, fontsize=9.8, fontweight="bold", color=BLUE)
+    ax1.text(0.05, 0.90, f"Pearson r = {r_on:.3f} ({len(models)} models, N=256)", transform=ax1.transAxes, fontsize=9.8, fontweight="bold", color=BLUE)
     ax1.set_xlim(28, 73)
     ax1.set_ylim(31.5, 62.5)
     ax1.set_xlabel("Online 6-Task Proxy Mean (%)", fontsize=9.5, style="italic")
@@ -320,7 +321,7 @@ def make_fig3_correlations() -> None:
                      color="#ffffff" if val > 0.93 else INK)
     ax2.set_xticks(range(4)); ax2.set_xticklabels(labels, fontsize=8.8, rotation=20, ha="right")
     ax2.set_yticks(range(4)); ax2.set_yticklabels(labels, fontsize=8.8)
-    ax2.set_title("B. Cross-Metric Correlation (18 Models)", loc="left", fontsize=10.5, fontweight="bold", pad=10)
+    ax2.set_title(f"B. Cross-Metric Correlation ({len(models)} Models)", loc="left", fontsize=10.5, fontweight="bold", pad=10)
     ax2.spines["left"].set_visible(False); ax2.spines["bottom"].set_visible(False)
 
     _save(fig, "fig3_correlations")
@@ -339,15 +340,16 @@ def make_fig4_length_and_recency() -> None:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.15))
     fig.subplots_adjust(wspace=0.30)
 
-    # Panel A: Prob Mass vs Context Length (Short to 8K) — right-margin labels, generous vertical separation
+    # Panel A: Prob Mass vs Context Length (Short to 8K) — right-margin labels, N=128 per task
     end_off_a = {
-        "Qwen3-0.6B": +1.1,
-        "SmolLM2-360M": +0.1,
-        "LFM2-350M": -1.5,
+        "Qwen3-0.6B": +0.3,
+        "SmolLM2-360M": -0.2,
+        "LFM2-350M": 0.0,
         "SmolLM2-135M": 0.0,
     }
+    d256 = R256 / "diagnostics"
     for lbl, tag, col in models:
-        d = json.load(open(DDIR / f"long_depth_{tag}.json"))
+        d = json.load(open(d256 / f"long_depth128_{tag}.json"))
         xs, ys = [], []
         for lt in lengths:
             rows = [r["prob_mass"] * 100 for r in d["results"] if r["length_tier"] == lt]
@@ -363,38 +365,38 @@ def make_fig4_length_and_recency() -> None:
         for tk in long_tasks
     ]))
     ax1.axhline(long_chance, color=QUIET, ls="--", lw=1.1)
-    ax1.text(0.05, long_chance + 0.8, f"Chance ({long_chance:.1f}%)", fontsize=8.3, style="italic", color=QUIET)
+    ax1.text(0.05, long_chance + 0.7, f"Chance ({long_chance:.1f}%)", fontsize=8.3, style="italic", color=QUIET)
     ax1.set_xticks(range(len(lengths))); ax1.set_xticklabels(["Short", "1K", "2K", "4K", "8K"], fontsize=9.2)
     ax1.set_xlim(-0.2, 5.55)
-    ax1.set_ylim(24.5, 53.5)
+    ax1.set_ylim(24.5, 48.0)
     ax1.set_ylabel("Mean Prob Mass across 4 Long Tasks (%)", fontsize=9.5)
     ax1.set_xlabel("Context length tier", fontsize=9.5, style="italic")
-    ax1.set_title("A. Context-Length Retention (Short to 8K Real 2026 Prose)", loc="left", fontsize=10.2, fontweight="bold", pad=10)
+    ax1.set_title("A. Context-Length Retention (N=128/task, Short to 8K)", loc="left", fontsize=10.2, fontweight="bold", pad=10)
     ax1.grid(axis="y", color=GRID, lw=0.8)
 
-    # Panel B: Recency / Clue-Depth Profile (binned across 1K-8K)
+    # Panel B: Recency / Clue-Depth Profile (binned across 1K-8K, N=128/task)
     bins = [(0.0, 0.25, "0–25%\n(Early)"), (0.25, 0.50, "25–50%"), (0.50, 0.75, "50–75%"), (0.75, 1.01, "75–100%\n(Recent)")]
     bx = np.arange(len(bins))
-    b_off = {"Qwen3-0.6B": +0.8, "SmolLM2-360M": -0.2, "LFM2-350M": -1.1, "SmolLM2-135M": 0.0}
+    b_off = {"Qwen3-0.6B": +0.6, "SmolLM2-360M": -0.3, "LFM2-350M": -0.4, "SmolLM2-135M": 0.0}
     for lbl, tag, col in models:
-        d = json.load(open(DDIR / f"long_depth_{tag}.json"))
+        d = json.load(open(d256 / f"long_depth128_{tag}.json"))
         by_bin = [[] for _ in bins]
         for r in d["results"]:
             if r["length_tier"] == "short":
                 continue
-            for it in r.get("items", []):
-                gd = it.get("gold_depth", -1)
+            for it in r.get("per_item", []):
+                gd = it.get("depth", -1)
                 if gd < 0:
                     continue
                 for bi, (lo, hi, _) in enumerate(bins):
                     if lo <= gd < hi:
-                        by_bin[bi].append(it["prob_mass"] * 100)
+                        by_bin[bi].append(it["pm"] * 100)
                         break
         means = [float(np.mean(b)) if b else np.nan for b in by_bin]
         ax2.plot(bx, means, color=col, lw=2.3, marker="s", ms=5.4)
         ax2.text(bx[-1] + 0.12, means[-1] + b_off[lbl], f"{lbl} ({means[-1]:.1f}%)", va="center", ha="left", fontsize=8.3, fontweight="bold", color=col)
 
-    ax2.axhline(26.5, color=QUIET, ls="--", lw=1.1)
+    ax2.axhline(long_chance, color=QUIET, ls="--", lw=1.1)
     ax2.set_xticks(bx); ax2.set_xticklabels([b[2] for b in bins], fontsize=8.8)
     ax2.set_xlim(-0.2, 4.55)
     ax2.set_xlabel("Normalized gold clue depth in prompt (1K–8K)", fontsize=9.5, style="italic")
@@ -423,6 +425,7 @@ def make_fig5_scaling_and_redundancy() -> None:
         ("Qwen3-1.7B (2025)", "qwen3_1.7b", BLUE),
         ("Gemma-3-4B (2025)", "gemma3_4b", OCHRE_FILL),
         ("SmolLM3-3B (2025)", "smollm3_3b", BLUE),
+        ("OLMo-3-7B (2026)", "olmo3_7b", OCHRE),
         ("Nanbeige4-3B (2025)", "nanbeige4_3b", OCHRE),
         ("Qwen3-4B (2025)", "qwen3_4b", BLUE),
     ]
@@ -442,7 +445,7 @@ def make_fig5_scaling_and_redundancy() -> None:
     ax1.set_yticks(y); ax1.set_yticklabels([m[0] for m in models], fontsize=10.4)
     ax1.set_xlim(25, 67)
     ax1.set_xlabel("All-18 Task Mean Prob Mass (%)", fontsize=11.0, style="italic")
-    ax1.set_title("A. Scaling Across 18 Public Models (70M–4B)", loc="left", fontsize=12.0, fontweight="bold", pad=12)
+    ax1.set_title(f"A. Scaling Across {len(models)} Public Models (70M–7B)", loc="left", fontsize=12.0, fontweight="bold", pad=12)
     ax1.grid(axis="x", color=GRID, lw=0.8)
 
     # Panel B: 18x18 Task Redundancy Matrix across all 18 public models (large legible Title Case labels)

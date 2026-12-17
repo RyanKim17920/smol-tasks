@@ -2,7 +2,7 @@
 \begin{table*}[t]
 \centering
 \small
-\caption{Main results across 18 public pretrained base models (70M--4B) at uniform $N=256$ (4,608 items, short length). Choice, Greedy, and BPB are computed over All-18, while All-18, Online, Easy, and Chal.\ report mean gold probability mass (\% $\uparrow$).}
+\caption{Main results across 19 public pretrained base models (70M--7B, including 2026 OLMo-3-7B) at uniform $N=256$ (4,608 items, short length). Choice, Greedy, and BPB are computed over All-18, while All-18, Online, Easy, and Chal.\ report mean gold probability mass (\% $\uparrow$).}
 \label{tab:main}
 \begin{tabular}{llrrrrrrr}
 \toprule
@@ -27,6 +27,7 @@ SmolLM2-1.7B & Dense / FineWeb & 48.1 & 52.1 & 21.7 & 0.878 & 54.2 & 52.9 & 42.0
 Qwen3-1.7B & Dense / 2025 & 53.0 & 58.2 & 24.6 & 0.833 & 59.2 & 58.1 & 46.7 \\
 Gemma-3-4B & Dense / 2025 & 53.6 & 59.3 & 25.4 & 0.779 & 62.6 & 59.3 & 46.6 \\
 SmolLM3-3B & Dense / 2025 & 54.1 & 59.2 & 25.4 & 0.796 & 62.5 & 60.3 & 46.4 \\
+OLMo-3-7B & Dense / 2026 & 54.4 & 59.2 & 27.0 & 0.759 & 63.7 & 59.9 & 47.5 \\
 Nanbeige4-3B & Dense / 2025 & 55.6 & 61.0 & 26.4 & 0.801 & 64.2 & 61.3 & 48.4 \\
 Qwen3-4B & Dense / 2025 & \textbf{59.2} & \textbf{65.5} & \textbf{31.2} & \textbf{0.699} & \textbf{68.6} & \textbf{66.8} & \textbf{49.9} \\
 \bottomrule

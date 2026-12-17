@@ -1,0 +1,86 @@
+{
+  "n_items": 150,
+  "n_tasks": 15,
+  "correct": 150,
+  "accuracy": 1.0,
+  "ambiguous_count": 1,
+  "ambiguous_rate": 0.0067,
+  "by_task": {
+    "conditional_modus": {
+      "n": 10,
+      "correct": 10,
+      "ambiguous": 0
+    },
+    "container_state": {
+      "n": 10,
+      "correct": 10,
+      "ambiguous": 0
+    },
+    "multihop_3hop": {
+      "n": 10,
+      "correct": 10,
+      "ambiguous": 0
+    },
+    "multihop_4hop": {
+      "n": 10,
+      "correct": 10,
+      "ambiguous": 0
+    },
+    "multihop_6hop": {
+      "n": 10,
+      "correct": 10,
+      "ambiguous": 0
+    },
+    "multihop_8hop": {
+      "n": 10,
+      "correct": 10,
+      "ambiguous": 0
+    },
+    "multihop_bridge": {
+      "n": 10,
+      "correct": 10,
+      "ambiguous": 0
+    },
+    "negation_retraction": {
+      "n": 10,
+      "correct": 10,
+      "ambiguous": 0
+    },
+    "realistic_retrieval": {
+      "n": 10,
+      "correct": 10,
+      "ambiguous": 1
+    },
+    "reversal_curse": {
+      "n": 10,
+      "correct": 10,
+      "ambiguous": 0
+    },
+    "rule_induction": {
+      "n": 10,
+      "correct": 10,
+      "ambiguous": 0
+    },
+    "set_membership": {
+      "n": 10,
+      "correct": 10,
+      "ambiguous": 0
+    },
+    "spatial_frame": {
+      "n": 10,
+      "correct": 10,
+      "ambiguous": 0
+    },
+    "split_elimination": {
+      "n": 10,
+      "correct": 10,
+      "ambiguous": 0
+    },
+    "transitive_order": {
+      "n": 10,
+      "correct": 10,
+      "ambiguous": 0
+    }
+  },
+  "mismatches": []
+}
