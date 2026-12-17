@@ -157,7 +157,7 @@ def audit_premise_ablated(corpus_dir: str, model_id: str, trust_remote_code: boo
             m = max(lps)
             exps = [math.exp(x - m) for x in lps]
             pms.append(exps[0] / sum(exps))
-        chance = 1.0 / (1 + len(rows[0]["distractors"]))
+        chance = sum(1.0 / (1 + len(r["distractors"])) for r in rows) / len(rows)
         m_pm = sum(pms) / len(pms)
         diff = m_pm - chance
         ok = diff <= 0.06
