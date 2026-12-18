@@ -619,184 +619,203 @@ def make_fig0_pipeline() -> None:
 
 
 def make_fig7_arch_diff() -> None:
-    """Sebastian Raschka-style bottom-to-top vertical dataflow comparison:
-    Classic Pre-LN GPT-2 (left) vs. Modern 2026 Dense (right), with real
-    skip connections, internal attention/FFN sub-blocks, and highlighted upgrades.
+    """Deterministic Vaswani + Raschka-inspired bottom-to-top architecture comparison
+    built on `chartcraft.arch_diagram.ArchCanvas` with 100% PyTorch-exact dataflow
+    (verified against train_ref_baseline.py), post-attention headwise sigmoid gating,
+    true Block AttnRes depth reads/flushes, and per-tensor Muon [M] / AdamW [A] tags.
     """
-    from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Circle
+    import sys as _sys
+    _papers_root = str(ROOT.parent)
+    if _papers_root not in _sys.path:
+        _sys.path.insert(0, _papers_root)
+    from chartcraft.arch_diagram import ArchCanvas, PALETTE
 
-    fig, ax = plt.subplots(figsize=(11.6, 8.8))
-    ax.set_xlim(0, 11.6)
-    ax.set_ylim(-0.18, 8.65)
-    ax.axis("off")
+    c = ArchCanvas(width=14.0, height=11.4)
+    ax = c.ax
 
-    # Raschka-inspired soft, high-contrast academic palette
-    C_NEUT_BG = "#f4f4f2"
-    C_NEUT_EC = "#6e6e6e"
-    C_BLK_BG  = "#fafafa"
-    C_BLUE_BG = "#e3eef8"
-    C_BLUE_EC = "#245c94"
-    C_GRN_BG  = "#e4f2ea"
-    C_GRN_EC  = "#1f6e43"
-    C_AMB_BG  = "#fcf0df"
-    C_AMB_EC  = "#a85d12"
-    C_PUR_BG  = "#eee8f7"
-    C_PUR_EC  = "#5b3b8c"
-
-    def box(cx, cy, w, h, text, bg=C_NEUT_BG, ec=C_NEUT_EC, tc=INK, fs=8.3, bold=False, lw=1.05, z=4):
-        ax.add_patch(FancyBboxPatch(
-            (cx - w / 2, cy - h / 2), w, h,
-            boxstyle="round,pad=0.02,rounding_size=0.08",
-            facecolor=bg, edgecolor=ec, linewidth=lw, zorder=z,
-        ))
-        ax.text(cx, cy, text, fontsize=fs, fontweight="bold" if bold else "normal",
-                color=tc, ha="center", va="center", linespacing=1.22, zorder=z + 1)
-
-    def arrow(x0, y0, x1, y1, col="#444444", lw=1.15, z=3.5, rad=0.0):
-        ax.add_patch(FancyArrowPatch(
-            (x0, y0), (x1, y1),
-            connectionstyle=f"arc3,rad={rad}",
-            arrowstyle="-|>,head_length=5,head_width=3.2",
-            color=col, linewidth=lw, zorder=z,
-        ))
-
-    def plus_node(cx, cy, bg="#ffffff", ec="#444444", z=5):
-        ax.add_patch(Circle((cx, cy), 0.14, facecolor=bg, edgecolor=ec, linewidth=1.15, zorder=z))
-        ax.text(cx, cy - 0.005, "+", fontsize=10.5, fontweight="bold", color=ec, ha="center", va="center", zorder=z + 1)
-
-    # ── Top Titles ──
-    L_CX = 2.65
-    R_CX = 8.45
-    ax.text(L_CX, 8.32, "Classic Pre-LN GPT-2 (2017–2020)", fontsize=11.2, fontweight="bold", color=INK, ha="center", va="center")
-    ax.text(L_CX, 8.05, "64.1M (12L) / 152.8M (16L) · AdamW", fontsize=8.5, style="italic", color=QUIET, ha="center", va="center")
-    ax.text(R_CX, 8.32, "Modern 2026 Dense Recipe", fontsize=11.2, fontweight="bold", color=C_BLUE_EC, ha="center", va="center")
-    ax.text(R_CX, 8.05, "64.3M (12L) / 152.0M (16L) · Muon + AdamW", fontsize=8.5, style="italic", color=C_BLUE_EC, ha="center", va="center")
+    # ── Top Headers (40% Left / 60% Right split) ──
+    L_CX = 2.60
+    R_CX = 9.55
+    ax.text(L_CX, 11.12, "Classic Pre-LN GPT-2 (2017–2020)", fontsize=11.6, fontweight="bold", color=PALETTE["ink"], ha="center", va="center")
+    ax.text(L_CX, 10.82, "64.1M (12L, 8H) / 152.8M (16L, 12H) · All AdamW", fontsize=8.3, style="italic", color=PALETTE["muted"], ha="center", va="center")
+    ax.text(R_CX, 11.12, "Modern 2026 Dense Recipe", fontsize=11.6, fontweight="bold", color="#23538a", ha="center", va="center")
+    ax.text(R_CX, 10.82, "64.3M (12L, 8Q/2KV) / 152.0M (16L, 12Q/3KV) · Muon [M] + AdamW [A]", fontsize=8.3, style="italic", color="#23538a", ha="center", va="center")
 
     # Subtle vertical divider
-    ax.plot([5.55, 5.55], [0.25, 8.45], color="#dddddd", lw=1.0, ls="--", zorder=1)
+    ax.plot([5.15, 5.15], [0.75, 11.25], color=PALETTE["divider"], lw=1.0, ls="--", zorder=1)
 
-    # ═══════════════════════════════════════════════════════════════
-    # LEFT STACK: Classic Pre-LN GPT-2 (Bottom -> Top)
-    # ═══════════════════════════════════════════════════════════════
+    # Shared horizontal landmark Y-levels (Raschka-style side-by-side alignment!)
+    Y_IN   = 1.02
+    Y_EMB  = 1.74
+    Y_FNRM = 9.04
+    Y_HEAD = 9.64
+    Y_LOSS = 10.42
+
+    # ═══════════════════════════════════════════════════════════════════
+    # LEFT STACK: Classic Pre-LN GPT-2 (All parameters under AdamW [A])
+    # ═══════════════════════════════════════════════════════════════════
+    c.region(0.62, 1.40, 4.02, 8.76, label="AdamW [A] (all params)",
+             fc="#faf9fc", ec="#6b4fa1", tc="#573d8c", ls=":", lw=0.95, label_pos="tr", z=0.8, fs=7.2, badge=True)
+
+    c.node(L_CX, Y_IN, 2.75, 0.36, "Input Token IDs (GPT-2 BPE)", style="white", fs=8.0)
+    c.arrow(L_CX, Y_IN + 0.19, L_CX, Y_EMB - 0.24)
+    c.node(L_CX, Y_EMB, 3.25, 0.46, "Token Embedding (wte)\n+ Learned Positional Embedding", style="io", fs=7.9)
+    c.arrow(L_CX, Y_EMB + 0.24, L_CX, 2.44)
+
+    # Repeated Transformer Block (x L) with Vaswani left bracket
+    c.region(0.84, 2.46, 3.58, 5.66, fc="#ffffff", ec="#7a828e", ls="-", lw=1.0, radius=0.10, z=1.5)
+    c.bracket(0.46, 2.46, 8.12, r"$\times\, L$", side="left", color=PALETTE["muted"], fs=9.4)
+
+    # Attention sublayer
+    c.node(L_CX, 2.86, 2.50, 0.36, "Pre-LayerNorm", style="neutral", fs=8.0)
+    c.arrow(L_CX, 3.05, L_CX, 3.38)
+    c.node(L_CX, 3.60, 2.90, 0.42, r"Linear $W_Q, W_K, W_V$ (Full MHA)", style="neutral", fs=7.9)
+    c.arrow(L_CX, 3.82, L_CX, 4.16)
+    c.node(L_CX, 4.42, 2.90, 0.50, "Causal Scaled Dot-Product\nAttention (Full Sequence)", style="neutral", fs=7.9)
+    c.arrow(L_CX, 4.68, L_CX, 4.98)
+    c.node(L_CX, 5.18, 2.50, 0.36, r"Output Projection ($W_O$)", style="neutral", fs=7.9)
+    c.arrow(L_CX, 5.37, L_CX, 5.64)
+    c.op(L_CX, 5.80, "+", style="white")
+    c.ortho_arrow([(L_CX, 2.30), (1.06, 2.30), (1.06, 5.80), (L_CX - 0.16, 5.80)], color="#5c6470", lw=1.05)
+
+    # FFN sublayer
+    c.arrow(L_CX, 5.96, L_CX, 6.26)
+    c.node(L_CX, 6.46, 2.50, 0.36, "Pre-LayerNorm", style="neutral", fs=8.0)
+    c.arrow(L_CX, 6.65, L_CX, 6.94)
+    c.node(L_CX, 7.22, 2.90, 0.54, r"Feed-Forward MLP ($4d$)" + "\nLinear $\\to$ GELU $\\to$ Linear", style="neutral", fs=7.9)
+    c.arrow(L_CX, 7.50, L_CX, 7.72)
+    c.op(L_CX, 7.88, "+", style="white")
+    c.ortho_arrow([(L_CX, 6.10), (1.06, 6.10), (1.06, 7.88), (L_CX - 0.16, 7.88)], color="#5c6470", lw=1.05)
+
+    # Output Head & Loss (aligned horizontally with Modern stack!)
+    c.arrow(L_CX, 8.04, L_CX, Y_FNRM - 0.19)
+    c.node(L_CX, Y_FNRM, 2.50, 0.36, "Final LayerNorm", style="neutral", fs=8.0)
+    c.arrow(L_CX, Y_FNRM + 0.19, L_CX, Y_HEAD - 0.19)
+    c.node(L_CX, Y_HEAD, 2.75, 0.36, "LM Head (Tied wte)", style="io", fs=8.0)
+    c.arrow(L_CX, Y_HEAD + 0.19, L_CX, Y_LOSS - 0.21)
+    c.node(L_CX, Y_LOSS, 3.05, 0.40, "Logits · Standard Cross-Entropy", style="white", fs=8.0, bold=True)
+
+    # ═══════════════════════════════════════════════════════════════════
+    # RIGHT STACK: Modern 2026 Dense (100% Exact PyTorch Dataflow!)
+    # ═══════════════════════════════════════════════════════════════════
+    AX_X = 8.20   # Main attention/FFN spine center
+    G_X  = 11.20  # Parallel Headwise Sigmoid Gate track
+    BANK_X = 12.72  # 4-Block AttnRes Bank (cleanly OUTSIDE x L container!)
+
     # Input & Embeddings
-    box(L_CX, 0.42, 2.70, 0.38, "Input Tokens (GPT-2 BPE)", bg="#ffffff", ec=C_NEUT_EC, fs=8.2)
-    arrow(L_CX, 0.63, L_CX, 0.88)
-    box(L_CX, 1.12, 3.20, 0.44, "Token Embedding\n+ Learned Positional Embedding", bg=C_NEUT_BG, ec=C_NEUT_EC, fs=8.0)
-    arrow(L_CX, 1.36, L_CX, 1.82)
+    c.node(AX_X, Y_IN, 2.75, 0.36, "Input Token IDs (GPT-2 BPE)", style="white", fs=8.0)
+    c.arrow(AX_X, Y_IN + 0.19, AX_X, Y_EMB - 0.24)
+    c.node(AX_X, Y_EMB, 3.35, 0.46, "Token Embedding (wte)\n(No Learned Positional Emb)", style="io", fs=7.9, bold=True, tag="A", tag_style="opt_adam")
+    # Seed completed_blocks = [x] into the 4-Block AttnRes bank
+    c.ortho_arrow([(AX_X, Y_EMB + 0.24), (AX_X, 2.16), (BANK_X, 2.16), (BANK_X, 3.38)], color="#a85d14", lw=1.25)
+    ax.text(10.55, 2.24, "init bank = [x], partial = 0", fontsize=6.9, style="italic", color="#a85d14", ha="center", va="bottom", zorder=4)
 
-    # Transformer Block Container (x L)
-    ax.add_patch(FancyBboxPatch(
-        (0.55, 1.85), 4.20, 4.46,
-        boxstyle="round,pad=0.04,rounding_size=0.14",
-        facecolor=C_BLK_BG, edgecolor="#888888", linewidth=1.1, linestyle="--", zorder=1.5,
-    ))
-    ax.text(4.58, 6.16, r"$\times\, L$ Blocks", fontsize=8.6, fontweight="bold", color=QUIET, ha="right", va="center", zorder=3)
+    # Repeated Transformer Block (x L) cleanly enclosing all intra-block ops
+    c.region(5.48, 2.46, 6.52, 5.66, fc="#fbfcfe", ec="#23538a", ls="-", lw=1.1, radius=0.10, z=1.5)
+    c.bracket(13.48, 2.46, 8.12, r"$\times\, L$", side="right", color="#23538a", fs=9.4)
 
-    # Attention Sub-block
-    box(L_CX, 2.25, 2.75, 0.38, "Pre-LayerNorm", bg=C_NEUT_BG, ec=C_NEUT_EC, fs=8.2)
-    arrow(L_CX, 2.46, L_CX, 2.76)
-    box(L_CX, 3.16, 3.05, 0.76, "Causal Multi-Head Attention\n(Full Q/K/V, 8H or 12H)", bg=C_NEUT_BG, ec=C_NEUT_EC, fs=8.1)
-    arrow(L_CX, 3.56, L_CX, 3.84)
-    plus_node(L_CX, 4.00)
-    # Left residual bypass for Attention
-    ax.plot([L_CX, 0.88, 0.88], [1.72, 1.72, 4.00], color="#666666", lw=1.1, zorder=3)
-    arrow(0.88, 4.00, L_CX - 0.16, 4.00, col="#666666", lw=1.1)
+    # ── External 4-Block AttnRes Bank (spans full height from Attn read to SwiGLU W_down!) ──
+    c.node(BANK_X, 5.74, 1.06, 4.70, "4-Block\nAttnRes\nBank\n\n(flush\nevery\nL/4)", style="gate", fs=7.4, bold=True, lw=1.15, tag="A", tag_style="opt_adam")
 
-    # FFN Sub-block
-    arrow(L_CX, 4.16, L_CX, 4.44)
-    box(L_CX, 4.66, 2.75, 0.38, "Pre-LayerNorm", bg=C_NEUT_BG, ec=C_NEUT_EC, fs=8.2)
-    arrow(L_CX, 4.87, L_CX, 5.10)
-    box(L_CX, 5.36, 3.05, 0.48, "Feed-Forward Network\n(4d Linear + GELU)", bg=C_NEUT_BG, ec=C_NEUT_EC, fs=8.1)
-    arrow(L_CX, 5.62, L_CX, 5.84)
-    plus_node(L_CX, 5.99)
-    # Left residual bypass for FFN
-    ax.plot([L_CX, 0.88, 0.88], [4.28, 4.28, 5.99], color="#666666", lw=1.1, zorder=3)
-    arrow(0.88, 5.99, L_CX - 0.16, 5.99, col="#666666", lw=1.1)
+    # 1) Pre-Attention AttnRes Mix read -> Pre-RMSNorm
+    c.node(AX_X, 2.76, 2.95, 0.34, "Pre-RMSNorm (from AttnRes Mix)", style="norm", fs=7.6, bold=True, tag="A", tag_style="opt_adam")
+    c.ortho_arrow([(BANK_X - 0.54, 4.00), (12.08, 4.00), (12.08, 2.76), (AX_X + 1.49, 2.76)], color="#a85d14", lw=1.2)
+    ax.text(10.88, 2.84, "AttnRes read", fontsize=6.7, fontweight="bold", color="#a85d14", ha="center", va="bottom", zorder=4)
 
-    # Output Head & Optimizer
-    arrow(L_CX, 6.15, L_CX, 6.46)
-    box(L_CX, 6.66, 2.75, 0.36, "Final LayerNorm + LM Head", bg=C_NEUT_BG, ec=C_NEUT_EC, fs=8.1)
-    arrow(L_CX, 6.86, L_CX, 7.12)
-    box(L_CX, 7.42, 3.45, 0.56, "Standard Cross-Entropy Loss\nAdamW (lr = 6e-4, WD 0.01)",  # literal-ok: fixed AdamW weight decay hyperparameter
-        bg="#ffffff", ec=C_NEUT_EC, fs=8.0)
+    # Split from Pre-RMSNorm into Q, K, V, and parallel Gate g
+    y_split = 3.10
+    ax.plot([AX_X, AX_X], [2.94, y_split], color=PALETTE["line"], lw=1.05, zorder=3.2)
+    Q_X, K_X, V_X = 6.45, 8.22, 9.82
+    ax.plot([Q_X, G_X], [y_split, y_split], color=PALETTE["line"], lw=1.05, zorder=3.2)
+    c.arrow(Q_X, y_split, Q_X, 3.30)
+    c.arrow(K_X, y_split, K_X, 3.30)
+    c.arrow(V_X, y_split, V_X, 3.58)
+    c.arrow(G_X, y_split, G_X, 4.10, color="#a85d14", lw=1.15)
 
-    # ═══════════════════════════════════════════════════════════════
-    # RIGHT STACK: Modern 2026 Dense Recipe (Bottom -> Top)
-    # ═══════════════════════════════════════════════════════════════
-    # Input & Embeddings
-    box(R_CX, 0.42, 2.70, 0.38, "Input Tokens (GPT-2 BPE)", bg="#ffffff", ec=C_NEUT_EC, fs=8.2)
-    arrow(R_CX, 0.63, R_CX, 0.88)
-    box(R_CX, 1.12, 3.20, 0.44, "Token Embedding Only\n(No Learned Pos Emb)", bg=C_BLUE_BG, ec=C_BLUE_EC, tc=C_BLUE_EC, fs=8.0, bold=True)
-    arrow(R_CX, 1.36, R_CX, 1.82)
+    # Q, K, V projections (all 2D Muon [M]!) + QK-Norm
+    c.node(Q_X, 3.50, 1.52, 0.38, r"$W_Q \to$ QK-Norm", style="attn", fs=7.3, bold=True, tag="M", tag_style="opt_muon")
+    c.node(K_X, 3.50, 1.78, 0.38, r"$W_K$ (GQA) $\to$ QK-Norm", style="attn", fs=7.0, bold=True, tag="M", tag_style="opt_muon")
+    c.node(V_X, 3.84, 1.16, 0.48, r"$W_V$" + "\n(4:1 GQA)", style="attn", fs=7.3, bold=True, tag="M", tag_style="opt_muon")
 
-    # Transformer Block Container (x L)
-    ax.add_patch(FancyBboxPatch(
-        (6.05, 1.85), 4.75, 4.46,
-        boxstyle="round,pad=0.04,rounding_size=0.14",
-        facecolor="#f7fafd", edgecolor=C_BLUE_EC, linewidth=1.2, linestyle="--", zorder=1.5,
-    ))
-    ax.text(6.22, 6.16, r"$\times\, L$ Blocks", fontsize=8.6, fontweight="bold", color=C_BLUE_EC, ha="left", va="center", zorder=3)
+    # Partial-RoPE / Global SSMax (Q) and Partial-RoPE / Global NoPE (K)
+    c.arrow(Q_X, 3.70, Q_X, 3.92)
+    c.arrow(K_X, 3.70, K_X, 3.92)
+    c.node(Q_X, 4.14, 1.54, 0.42, "3:1 Partial-RoPE\n/ Global SSMax", style="gate", fs=6.9, bold=True, tag="A", tag_style="opt_adam")
+    c.node(K_X, 4.14, 1.54, 0.42, "3:1 Partial-RoPE\n/ Global NoPE", style="attn", fs=6.9, bold=True)
 
-    # Attention Sub-block (Modernized)
-    box(R_CX, 2.20, 2.85, 0.36, "Pre-RMSNorm", bg=C_GRN_BG, ec=C_GRN_EC, tc=C_GRN_EC, fs=8.2, bold=True)
-    arrow(R_CX, 2.40, R_CX, 2.58)
-    # Rich internal Attention box
-    ax.add_patch(FancyBboxPatch(
-        (R_CX - 1.78, 2.60), 3.56, 1.14,
-        boxstyle="round,pad=0.02,rounding_size=0.08",
-        facecolor=C_BLUE_BG, edgecolor=C_BLUE_EC, linewidth=1.2, zorder=3.5,
-    ))
-    ax.text(R_CX, 3.58, "Hybrid Grouped-Query Attention (4:1 GQA)", fontsize=8.1, fontweight="bold", color=C_BLUE_EC, ha="center", va="center", zorder=4.5)
-    # Three crisp mini-pills inside Attention showing exact modern pipeline
-    box(R_CX - 1.12, 3.12, 1.12, 0.34, "QK-Norm", bg="#ffffff", ec=C_BLUE_EC, tc=C_BLUE_EC, fs=7.5, bold=True, lw=0.9, z=4.5)
-    box(R_CX + 0.56, 3.12, 2.02, 0.34, "3:1 Local Partial-RoPE\n/ Global NoPE + SSMax", bg="#ffffff", ec=C_BLUE_EC, tc=C_BLUE_EC, fs=7.0, bold=True, lw=0.9, z=4.5)
-    box(R_CX, 2.76, 2.40, 0.24, "Headwise Sigmoid Output Gate", bg="#ffffff", ec=C_BLUE_EC, tc=C_BLUE_EC, fs=7.2, bold=True, lw=0.9, z=4.5)
+    # Feed Q, K, V into Scaled Dot-Product Attention
+    c.arrow(Q_X, 4.36, Q_X, 4.58)
+    c.arrow(K_X, 4.36, K_X, 4.58)
+    c.arrow(V_X, 4.09, V_X, 4.58)
+    c.node(AX_X, 4.82, 4.25, 0.44, "Scaled Dot-Product Attention (4:1 GQA)\n3:1 Local Sliding Window / Global Causal", style="attn", fs=7.4, bold=True)
 
-    arrow(R_CX, 3.76, R_CX, 3.92)
-    plus_node(R_CX, 4.06, bg=C_AMB_BG, ec=C_AMB_EC)
+    # Parallel Headwise Sigmoid Gate branch -> multiplies AFTER attention, BEFORE W_O!
+    c.node(G_X, 4.42, 1.28, 0.60, r"$\sigma(W_g h)$" + "\nHeadwise\nGate", style="gate", fs=7.1, bold=True, tag="M", tag_style="opt_muon")
+    c.arrow(AX_X, 5.05, AX_X, 5.26)
+    c.op(AX_X, 5.42, r"$\otimes$", style="gate", fs=11.0)
+    c.ortho_arrow([(G_X, 4.73), (G_X, 5.42), (AX_X + 0.16, 5.42)], color="#a85d14", lw=1.15)
 
-    # FFN Sub-block (Modernized)
-    arrow(R_CX, 4.22, R_CX, 4.44)
-    box(R_CX, 4.64, 2.85, 0.36, "Pre-RMSNorm", bg=C_GRN_BG, ec=C_GRN_EC, tc=C_GRN_EC, fs=8.2, bold=True)
-    arrow(R_CX, 4.84, R_CX, 5.06)
-    box(R_CX, 5.32, 3.10, 0.48, "SwiGLU Feed-Forward\n(Gated SiLU · Matched Params)", bg=C_GRN_BG, ec=C_GRN_EC, tc=C_GRN_EC, fs=8.0, bold=True)
-    arrow(R_CX, 5.58, R_CX, 5.84)
-    plus_node(R_CX, 5.99, bg=C_AMB_BG, ec=C_AMB_EC)
+    # Output Projection W_O (2D Muon [M]) -> direct horizontal dashed accumulate into bank!
+    c.arrow(AX_X, 5.58, AX_X, 5.76)
+    c.node(AX_X, 5.95, 2.55, 0.34, r"Output Projection ($W_O$)", style="attn", fs=7.8, bold=True, tag="M", tag_style="opt_muon")
+    c.ortho_arrow([(AX_X + 1.29, 5.95), (BANK_X - 0.54, 5.95)], color="#a85d14", lw=1.15, ls="--")
+    ax.text(10.82, 6.02, "partial += attn(h)", fontsize=6.7, style="italic", color="#a85d14", ha="center", va="bottom", zorder=4)
 
-    # Right-side 4-Block Attention Residuals Highway!
-    hx = 10.50
-    ax.plot([R_CX, hx, hx], [1.72, 1.72, 5.99], color=C_AMB_EC, lw=1.5, zorder=3)
-    arrow(hx, 4.06, R_CX + 0.16, 4.06, col=C_AMB_EC, lw=1.35)
-    arrow(hx, 5.99, R_CX + 0.16, 5.99, col=C_AMB_EC, lw=1.35)
-    ax.add_patch(FancyBboxPatch(
-        (10.86, 3.05), 0.62, 2.05,
-        boxstyle="round,pad=0.02,rounding_size=0.08",
-        facecolor=C_AMB_BG, edgecolor=C_AMB_EC, linewidth=1.1, zorder=4,
-    ))
-    ax.text(11.17, 4.07, "4-Block\nAttn\nResiduals", fontsize=7.6, fontweight="bold", color=C_AMB_EC, ha="center", va="center", rotation=90, zorder=5)
-    ax.plot([hx, 10.86], [4.07, 4.07], color=C_AMB_EC, lw=1.0, ls=":", zorder=3.5)
+    # 2) Pre-MLP AttnRes Mix read -> Pre-RMSNorm (SwiGLU)
+    c.node(AX_X, 6.56, 2.95, 0.34, "Pre-RMSNorm (from AttnRes Mix)", style="norm", fs=7.6, bold=True, tag="A", tag_style="opt_adam")
+    c.ortho_arrow([(BANK_X - 0.54, 6.56), (AX_X + 1.49, 6.56)], color="#a85d14", lw=1.2)
+    ax.text(10.92, 6.63, "AttnRes read", fontsize=6.7, fontweight="bold", color="#a85d14", ha="center", va="bottom", zorder=4)
 
-    # Output Head & Optimizer (Modernized)
-    arrow(R_CX, 6.15, R_CX, 6.46)
-    box(R_CX, 6.66, 2.85, 0.36, "Final RMSNorm + LM Head", bg=C_GRN_BG, ec=C_GRN_EC, tc=C_GRN_EC, fs=8.1, bold=True)
-    arrow(R_CX, 6.86, R_CX, 7.12)
-    box(R_CX, 7.42, 3.70, 0.56, "Cross-Entropy + 1e-4 z-loss\nMuon (2D weights) + AdamW (1D / Emb)", bg=C_PUR_BG, ec=C_PUR_EC, tc=C_PUR_EC, fs=8.0, bold=True)
+    # Symmetric Y-fork from Pre-RMSNorm into SiLU(W_gate h) and W_up h (both 2D Muon [M]!)
+    y_ffn_split = 6.88
+    ax.plot([AX_X, AX_X], [6.74, y_ffn_split], color=PALETTE["line"], lw=1.05, zorder=3.2)
+    ax.plot([6.80, 9.60], [y_ffn_split, y_ffn_split], color=PALETTE["line"], lw=1.05, zorder=3.2)
+    c.arrow(6.80, y_ffn_split, 6.80, 7.06)
+    c.arrow(9.60, y_ffn_split, 9.60, 7.06)
 
-    # Compact color legend strip at very bottom
-    leg_items = [
-        (C_NEUT_BG, C_NEUT_EC, "Shared / Classic"),
-        (C_BLUE_BG, C_BLUE_EC, "Attention & Position"),
-        (C_GRN_BG, C_GRN_EC, "Norm & FFN"),
-        (C_AMB_BG, C_AMB_EC, "Depth Residuals"),
-        (C_PUR_BG, C_PUR_EC, "Optimizer & Loss"),
-    ]
-    lx = 1.05
-    for bgc, ecc, lbl in leg_items:
-        ax.add_patch(FancyBboxPatch((lx, -0.08), 0.24, 0.14, boxstyle="round,pad=0.01,rounding_size=0.03", facecolor=bgc, edgecolor=ecc, lw=0.9, zorder=4))
-        ax.text(lx + 0.30, -0.01, lbl, fontsize=7.6, color=INK, ha="left", va="center", zorder=4)
-        lx += 1.98
+    c.node(6.80, 7.25, 1.72, 0.36, r"$\mathrm{SiLU}(W_{\mathrm{gate}} h)$", style="norm", fs=7.4, bold=True, tag="M", tag_style="opt_muon")
+    c.node(9.60, 7.25, 1.45, 0.36, r"$W_{\mathrm{up}} h$", style="norm", fs=7.4, bold=True, tag="M", tag_style="opt_muon")
+    c.op(AX_X, 7.25, r"$\otimes$", style="norm", r=0.135, fs=10.5)
+    c.arrow(7.68, 7.25, AX_X - 0.15, 7.25)
+    c.arrow(8.86, 7.25, AX_X + 0.15, 7.25)
 
-    _save(fig, "fig7_arch_diff")
+    # SwiGLU W_down (2D Muon [M]) -> direct horizontal dashed accumulate into bank!
+    c.arrow(AX_X, 7.40, AX_X, 7.62)
+    c.node(AX_X, 7.82, 3.05, 0.34, r"SwiGLU $W_{\mathrm{down}}$ ($\frac{19}{6}d$, param-matched)", style="norm", fs=7.4, bold=True, tag="M", tag_style="opt_muon")
+    c.ortho_arrow([(AX_X + 1.54, 7.82), (BANK_X - 0.54, 7.82)], color="#a85d14", lw=1.15, ls="--")
+    ax.text(10.96, 7.89, "partial += mlp(h)", fontsize=6.7, style="italic", color="#a85d14", ha="center", va="bottom", zorder=4)
+
+    # Final AttnRes Mix read after x L loop -> Final RMSNorm -> LM Head -> Logits + z-loss
+    c.node(AX_X, 8.46, 2.75, 0.32, "Final AttnRes Mix Read", style="gate", fs=7.5, bold=True, tag="A", tag_style="opt_adam")
+    c.ortho_arrow([(BANK_X, 8.10), (BANK_X, 8.46), (AX_X + 1.39, 8.46)], color="#a85d14", lw=1.25)
+    c.arrow(AX_X, 8.63, AX_X, Y_FNRM - 0.19)
+    c.node(AX_X, Y_FNRM, 2.55, 0.36, "Final RMSNorm", style="norm", fs=8.0, bold=True, tag="A", tag_style="opt_adam")
+    c.arrow(AX_X, Y_FNRM + 0.19, AX_X, Y_HEAD - 0.19)
+    c.node(AX_X, Y_HEAD, 2.85, 0.36, "LM Head (Tied wte)", style="io", fs=8.0, bold=True, tag="A", tag_style="opt_adam")
+    c.arrow(AX_X, Y_HEAD + 0.19, AX_X, Y_LOSS - 0.21)
+    c.node(AX_X, Y_LOSS, 3.55, 0.40, r"Logits · Cross-Entropy + $10^{-4}$ z-loss", style="gate", fs=8.0, bold=True)
+
+    # ── Clean Two-Row Orthogonal Legend Strip ──
+    c.legend([
+        ("neutral", "Classic / Shared"),
+        ("attn",    "Hybrid GQA & QK-Norm"),
+        ("norm",    "RMSNorm & SwiGLU"),
+        ("gate",    "Gate / RoPE / AttnRes / z-loss"),
+        ("io",      "Embeddings & Tied LM Head"),
+    ], y=0.46, x_start=0.55, gap=2.25, fs=7.5)
+
+    # Optimizer tag key (cleanly separate from component colors!)
+    m_fc, m_ec = PALETTE["opt_muon"]
+    a_fc, a_ec = PALETTE["opt_adam"]
+    ax.text(2.45, 0.14, "M", fontsize=6.8, fontweight="bold", color=m_ec, ha="center", va="center",
+            bbox=dict(boxstyle="round,pad=0.18", facecolor=m_fc, edgecolor=m_ec, lw=0.8), zorder=4)
+    ax.text(2.68, 0.14, "Muon optimizer (2D hidden projection matrices)", fontsize=7.5, color=PALETTE["ink"], ha="left", va="center", zorder=4)
+    ax.text(7.75, 0.14, "A", fontsize=6.8, fontweight="bold", color=a_ec, ha="center", va="center",
+            bbox=dict(boxstyle="round,pad=0.18", facecolor=a_fc, edgecolor=a_ec, lw=0.8), zorder=4)
+    ax.text(7.98, 0.14, "AdamW optimizer (Emb / LM Head, 1D norms, SSMax, AttnRes)", fontsize=7.5, color=PALETTE["ink"], ha="left", va="center", zorder=4)
+
+    c.save(FDIR / "fig7_arch_diff", dpi=300, strict_overlaps=True)
+    print(f"  [fig] Saved {FDIR / 'fig7_arch_diff.png'} & .pdf")
 
 
 if __name__ == "__main__":
