@@ -3,7 +3,7 @@
 \centering
 \scriptsize
 \setlength{\tabcolsep}{2.2pt}
-\caption{Public Pythia-410M pretraining trajectory comparing budget-matched SMOL Online (6 tasks, 1,536 items) and All-18 (4,608) against six OLMES cloze suites (1,536 items). At matched $N=1{,}536$, SMOL Online climbs strictly monotonically (\smolTrajOnlineSnr{} SNR vs.\ \smolTrajOlmesPmSnr{} for raw OLMES PM and \smolTrajOlmesAccSnr{} for OLMES Acc$_{\text{norm}}$), while both OLMES metrics regress at step 64k. (Per-byte softmax flattens OLMES PM temperature, so raw log-prob PM is the matched continuous metric.)}
+\caption{At exact 1:1 item-budget parity ($N=1{,}536$) on Pythia-410M, SMOL Online climbs strictly monotonically (\smolTrajOnlineSnr{} SNR vs.\ \smolTrajOlmesPmSnr{} for raw OLMES PM and \smolTrajOlmesAccSnr{} for OLMES Acc$_{\text{norm}}$), whereas both OLMES metrics regress at step 64k. Per-byte softmax flattens OLMES PM temperature, so raw log-probability PM is the matched continuous metric.}
 \label{tab:olmes_traj}
 \begin{tabular}{lrrrr}
 \toprule
