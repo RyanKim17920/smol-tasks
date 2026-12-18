@@ -556,6 +556,12 @@
         "ref_ref150m_modern2026_40tpp",
         "ref_pythia_160m"
       ]
+    },
+    "fig7_arch_diff": {
+      "artifact": "paper/figures/fig7_arch_diff.pdf",
+      "sources": [
+        "ref_baselines_v2_4608"
+      ]
     }
   }
 }

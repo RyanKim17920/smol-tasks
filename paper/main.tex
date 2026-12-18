@@ -169,7 +169,7 @@ To compare live pretraining resolution head-to-head against standard cloze harne
 \end{figure*}
 
 \paragraph{Controlled Pretraining and Capability Emergence.}
-Public checkpoints still confound architecture with training corpus and token budget. To test whether SMOL-TASKS resolves a full modern pretraining recipe during live training, we train single-seed (seed 42) parameter-matched ($\approx 0.5\%$) reference pairs from scratch at 65M and 150M on identical non-repeating FineWeb-Edu streams (context length $S=1024$) using a single-trunk warmup--stable--decay (WSD) schedule~\citep{hu2024minicpm} branching at 20, 30, and 40 tokens per parameter (TPP). We compare a Classic Pre-LN GPT-2 Transformer with AdamW against a Modern 2026 Dense recipe combining hybrid local/NoPE attention, Pre-RMSNorm, QK-Norm, GQA, SwiGLU, attention residuals, and Muon~\citep{jordan2024muon} plus AdamW (full architecture and hyperparameters in Appendix~\ref{app:repro}). Because this comparison changes architecture and optimizer jointly, it tests whether SMOL-TASKS resolves full recipe upgrades rather than isolating a single layer.
+Public checkpoints still confound architecture with training corpus and token budget. To test whether SMOL-TASKS resolves a full modern pretraining recipe during live training, we train single-seed (seed 42) parameter-matched ($\approx 0.5\%$) reference pairs from scratch at 65M and 150M on identical non-repeating FineWeb-Edu streams (context length $S=1024$) using a single-trunk warmup--stable--decay (WSD) schedule~\citep{hu2024minicpm} branching at 20, 30, and 40 tokens per parameter (TPP). We compare a Classic Pre-LN GPT-2 Transformer with AdamW against a Modern 2026 Dense recipe combining hybrid local/NoPE attention, Pre-RMSNorm, QK-Norm, GQA, SwiGLU, attention residuals, and Muon~\citep{jordan2024muon} plus AdamW (block-by-block comparison in Appendix~\ref{app:repro}, Figure~\ref{fig:arch_diff} and Table~\ref{tab:protocol}). Because this comparison changes architecture and optimizer jointly, it tests whether SMOL-TASKS resolves full recipe upgrades rather than isolating a single layer.
 
 At matched $\text{lr}=10^{-3}$ WSD, Classic Pre-LN suffers a plateau loss spike at 65M and diverges on the 150M 30-TPP plateau due to missing QK-Norm and z-loss, whereas its tuned rate ($\text{lr}=6\times 10^{-4}$) stabilizes all horizons. Re-scoring all saved WSD checkpoints on the frozen \smolTotalItems{}-item benchmark eliminates small-sample noise. At 65M (20 TPP), Modern 2026 Dense improves validation NLL by \smolRefNllGain{} and leads Classic Pre-LN by \smolRefVtwoSixFiveGain{} points on All-18. At 150M (40 TPP, 6.0B FineWeb-Edu tokens), it reaches \smolRefVtwoOneFiftyMod{} versus \smolRefVtwoOneFiftyVan{} for Classic Pre-LN and surpasses Pythia-160M (\smolRefVtwoPythia{}, 300B Pile tokens) on the same frozen suite. Along the live 150M WSD trajectory (Figure~\ref{fig:trajectory}A--B), Online SMOL-TASKS tracks negative validation NLL tightly ($r = 0.933$, and $r = 0.919$ on 20 TPP alone), while discrete choice accuracy stalls at \smolRefChoiceStart{} and dips to \smolRefChoiceEnd{} between 20 and 40 TPP.
 
@@ -233,7 +233,14 @@ Every task evaluation computes 1,000-resample bootstrap standard errors on both 
 
 \section{Pretraining Protocol and Reproducibility}
 \label{app:repro}
-Table~\ref{tab:protocol} specifies the exact architecture, optimization, data, and hardware protocol for the controlled 65M and 150M reference runs in Section~\ref{sec:online}. All code, frozen corpus files, SHA-256 checksums, authoring rubrics, automated audit gates, and evaluation logs are released in the accompanying anonymous supplementary repository for bit-exact reproduction.
+Figure~\ref{fig:arch_diff} visualizes every block-level and optimization difference between our parameter-matched Classic Pre-LN GPT-2 and Modern 2026 Dense reference architectures, and Table~\ref{tab:protocol} lists the exact training hyperparameters. All code, frozen corpus files, SHA-256 checksums, authoring rubrics, automated audit gates, and evaluation logs are released in the accompanying anonymous supplementary repository for bit-exact reproduction.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig7_arch_diff.pdf}
+  \caption{\textbf{Architecture and optimizer comparison for the controlled 65M and 150M pretraining pairs.} Modern 2026 Dense replaces learned positional embeddings, LayerNorm, full MHA, GELU, additive residuals, and plain AdamW with 3:1 hybrid local partial-RoPE / global NoPE with SSMax, Pre-RMSNorm, QK-Norm, 4:1 GQA with headwise gating, SwiGLU, 4-block attention residuals, and Muon plus AdamW with $10^{-4}$ z-loss at matched total parameters.}
+  \label{fig:arch_diff}
+\end{figure}
 
 \begin{table}[ht]
 \centering

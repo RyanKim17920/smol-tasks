@@ -890,6 +890,10 @@ def gen_macros_manifest_and_index(
                 "artifact": "paper/figures/fig6_ref_trajectory.pdf",
                 "sources": model_ids + ref150_ids,
             },
+            "fig7_arch_diff": {
+                "artifact": "paper/figures/fig7_arch_diff.pdf",
+                "sources": ["ref_baselines_v2_4608"],
+            },
         },
     }
     manifest_path = GDIR / "manifest.json"

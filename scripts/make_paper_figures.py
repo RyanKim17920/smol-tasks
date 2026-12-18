@@ -222,8 +222,8 @@ def make_fig2_premise_ablated() -> None:
         dy_fl = +0.14 if abs(fl - cl) < 1.0 else 0.0
         ax.scatter([cl], [i + dy_cl], color=RED, s=48, zorder=3, label="Closing sentence only (premises removed)" if i == 0 else "")
         ax.scatter([fl], [i + dy_fl], color=BLUE, s=56, zorder=4, label="Full prompt (Qwen3-0.6B)" if i == 0 else "")
-        right_x = max(cl, fl, c if abs(max(cl, fl) - c) < 2.2 else 0) + 1.5
-        left_x = min(cl, fl, c if abs(min(cl, fl) - c) < 2.5 else 100) - 1.5
+        right_x = max(cl, fl, c) + 1.5
+        left_x = min(cl, fl, c) - 1.5
         ax.text(right_x, i, f"{fl:.1f}%", va="center", ha="left", fontsize=8.4, fontweight="bold", color=BLUE,
                 bbox=dict(facecolor=BG, edgecolor="none", pad=0.8), zorder=5)
         ax.text(left_x, i, f"{cl:.1f}%", va="center", ha="right", fontsize=8.0, color=RED,
@@ -488,151 +488,215 @@ def make_fig0_pipeline() -> None:
     """Crisp 4-stage vector schematic of the SMOL-TASKS construction, audit, weaving, and scoring pipeline."""
     from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Rectangle
 
-    fig, ax = plt.subplots(figsize=(12.6, 3.45))
-    ax.set_xlim(0, 12.6)
-    ax.set_ylim(0, 3.45)
+    fig, ax = plt.subplots(figsize=(13.0, 3.65))
+    ax.set_xlim(0, 13.0)
+    ax.set_ylim(0, 3.65)
     ax.axis("off")
 
     CARD_BG = "#ffffff"
-    CARD_Y = 0.55
-    CARD_H = 2.68
-    xs = [0.15, 3.28, 6.45, 9.58]
-    ws = [2.78, 2.82, 2.78, 2.87]
+    CARD_Y = 0.56
+    CARD_H = 2.88
+    xs = [0.14, 3.38, 6.66, 9.90]
+    ws = [2.88, 2.92, 2.88, 2.94]
     accents = [QUIET, BLUE, OCHRE, GREEN]
     fills = ["#efede8", "#eaf0f6", "#f7f0e2", "#e8f2ea"]
     titles = [
-        "1. Verified Scaffold",
-        "2. Prose & 9-Point Gate",
+        "1. Exact Task Spec",
+        "2. Natural Prose & Gate",
         "3. 2026 Archive Weaving",
         "4. Zero-Format Scoring",
     ]
     subtitles = [
-        "Seeded logical graph",
-        "Natural vignette (no templates)",
-        "Short to 4M (1K · 4K · 16K · 4M)",
-        "Pure continuation log-probs",
+        "Deterministic rule + verified answer",
+        "Zero-template vignette + 9-point audit",
+        "Domain-matched Wiki, arXiv & News",
+        "Pure continuation log-probabilities",
     ]
 
     for x, w, acc, fl, ttl, sub in zip(xs, ws, accents, fills, titles, subtitles):
-        # Main card
         ax.add_patch(FancyBboxPatch(
             (x, CARD_Y), w, CARD_H,
             boxstyle="round,pad=0.04,rounding_size=0.10",
             facecolor=CARD_BG, edgecolor=acc, linewidth=1.25, zorder=2,
         ))
-        # Header tint band
         ax.add_patch(FancyBboxPatch(
-            (x, CARD_Y + CARD_H - 0.58), w, 0.58,
+            (x, CARD_Y + CARD_H - 0.60), w, 0.60,
             boxstyle="round,pad=0.04,rounding_size=0.10",
             facecolor=fl, edgecolor="none", zorder=2.5,
         ))
-        # Crisp divider under header
-        ax.plot([x - 0.02, x + w + 0.02], [CARD_Y + CARD_H - 0.58, CARD_Y + CARD_H - 0.58], color=acc, lw=0.8, alpha=0.55, zorder=3)
-        ax.text(x + 0.14, CARD_Y + CARD_H - 0.21, ttl, fontsize=9.6, fontweight="bold", color=INK, va="center", zorder=4)
-        ax.text(x + 0.14, CARD_Y + CARD_H - 0.44, sub, fontsize=7.9, style="italic", color=QUIET, va="center", zorder=4)
+        ax.plot([x - 0.02, x + w + 0.02], [CARD_Y + CARD_H - 0.60, CARD_Y + CARD_H - 0.60], color=acc, lw=0.8, alpha=0.55, zorder=3)
+        ax.text(x + 0.14, CARD_Y + CARD_H - 0.21, ttl, fontsize=9.8, fontweight="bold", color=INK, va="center", zorder=4)
+        ax.text(x + 0.14, CARD_Y + CARD_H - 0.45, sub, fontsize=7.8, style="italic", color=QUIET, va="center", zorder=4)
 
-    # Connecting arrows between stages
     for i in range(3):
-        x0 = xs[i] + ws[i] + 0.06
-        x1 = xs[i + 1] - 0.06
-        ym = CARD_Y + CARD_H * 0.52
+        x0 = xs[i] + ws[i] + 0.07
+        x1 = xs[i + 1] - 0.07
+        ym = CARD_Y + CARD_H * 0.50
         ax.add_patch(FancyArrowPatch(
             (x0, ym), (x1, ym),
             arrowstyle="-|>,head_length=6,head_width=3.8",
             color=QUIET, lw=1.4, zorder=5,
         ))
 
-    # ── Stage 1 Content: Concrete Verified Graph Example ──
+    # ── Stage 1: Concrete Ground-Truth Rule Spec (matches Page-1 worked example) ──
     x1 = xs[0] + 0.14
-    ax.text(x1, 2.38, "Candidates:", fontsize=8.0, fontweight="bold", color=QUIET, zorder=4)
-    ax.text(x1 + 0.92, 2.38, "{Peru, Kenya, Brazil}", fontsize=8.0, color=INK, zorder=4)
-    # Mini constraint pills
+    ax.text(x1, 2.58, "Task: Split Elimination (3 lots)", fontsize=8.0, fontweight="bold", color=INK, zorder=4)
     rows_s1 = [
-        ("Kenya", "eliminated (2×)", RED),
-        ("Brazil", "eliminated (2×)", RED),
-        ("Peru", "neutral status (2×)", GREEN),
+        ("Kenya", "held at customs (2×)", RED, "#fbeee9"),
+        ("Brazil", "ruined by leak (2×)", RED, "#fbeee9"),
+        ("Peru", r"cleared testing (2×) $\to$ Gold", GREEN, "#eaf4ec"),
     ]
-    for ri, (ent, desc, col) in enumerate(rows_s1):
-        ry = 2.02 - ri * 0.34
-        ax.add_patch(FancyBboxPatch((x1, ry - 0.11), 0.62, 0.23, boxstyle="round,pad=0.02,rounding_size=0.05", facecolor=BG, edgecolor=col, lw=0.9, zorder=3))
-        ax.text(x1 + 0.31, ry, ent, fontsize=7.7, fontweight="bold", color=col, ha="center", va="center", zorder=4)
-        ax.text(x1 + 0.72, ry, desc, fontsize=7.8, color=INK, va="center", zorder=4)
-    ax.text(x1, 0.84, "Independent simulator & graph\ntracer verify exact ground truth", fontsize=7.6, style="italic", color=QUIET, va="center", zorder=4)
+    for ri, (ent, desc, col, bgc) in enumerate(rows_s1):
+        ry = 2.18 - ri * 0.39
+        ax.add_patch(FancyBboxPatch((x1, ry - 0.13), 0.62, 0.26, boxstyle="round,pad=0.02,rounding_size=0.05", facecolor=bgc, edgecolor=col, lw=0.95, zorder=3))
+        ax.text(x1 + 0.31, ry, ent, fontsize=7.8, fontweight="bold", color=col, ha="center", va="center", zorder=4)
+        ax.text(x1 + 0.72, ry, desc, fontsize=7.6, fontweight="bold" if col == GREEN else "normal", color=col if col == GREEN else INK, va="center", zorder=4)
+    ax.text(x1, 0.86, "Independent solver verifies exact\nground truth before prose drafting", fontsize=7.6, style="italic", color=QUIET, va="center", zorder=4)
 
-    # ── Stage 2 Content: Vignette + 9-Point Gate + Rewrite Loop ──
+    # ── Stage 2: Natural Prose Vignette + 9-Point Gate ──
     x2 = xs[1] + 0.14
-    ax.add_patch(FancyBboxPatch((x2 - 0.03, 1.72), ws[1] - 0.22, 0.80, boxstyle="round,pad=0.03,rounding_size=0.06", facecolor=BG, edgecolor=NEUTRAL, lw=0.8, zorder=3))
-    ax.text(x2 + 0.05, 2.13, "\"Three shipments left port...\nKenya was held; Brazil rerouted;\nPeru cleared early. The last\ncrate is bound for ____\"", fontsize=7.55, color=INK, va="center", linespacing=1.28, zorder=4)
-    aud_mech = json.load(open(DDIR / "audit_v2_256.json"))["mechanical"]
-    authored_divs = [v["div4"] for t, v in aud_mech.items() if t not in ("physical_affordance", "world_knowledge", "number_pattern")]
-    min_div4 = math.floor(min(authored_divs) * 1000) / 1000
+    ax.add_patch(FancyBboxPatch((x2 - 0.02, 1.88), ws[1] - 0.24, 0.82, boxstyle="round,pad=0.03,rounding_size=0.06", facecolor=BG, edgecolor=NEUTRAL, lw=0.8, zorder=3))
+    ax.text(x2 + 0.05, 2.29, "\"Roastery dispatch scheduled Kenya,\nBrazil, and Peru... Kenya held; Brazil\nruined; Peru cleared. Printing the\nholiday bag labels for the lot from ___\"", fontsize=7.3, color=INK, va="center", linespacing=1.26, zorder=4)
     checks = [
-        ("• 100% symmetry", "• Count parity gate"),
-        (f"• 4-g div ≥ {min_div4:.3f}", "• Ablated ≈ chance"),
+        ("• 100% symmetry", "• 2× mention parity"),
+        ("• High 4-gram div.", "• Ablated ≈ chance"),
     ]
     for ci, (c_left, c_right) in enumerate(checks):
-        cy = 1.40 - ci * 0.30
-        ax.text(x2, cy, c_left, fontsize=7.9, fontweight="bold", color=BLUE, va="center", zorder=4)
-        ax.text(x2 + 1.24, cy, c_right, fontsize=7.9, fontweight="bold", color=BLUE, va="center", zorder=4)
-    ax.text(x2, 0.77, "Automated 9-point audit before freeze", fontsize=7.5, style="italic", color=QUIET, va="center", zorder=4)
+        cy = 1.50 - ci * 0.31
+        ax.text(x2, cy, c_left, fontsize=7.6, fontweight="bold", color=BLUE, va="center", zorder=4)
+        ax.text(x2 + 1.32, cy, c_right, fontsize=7.6, fontweight="bold", color=BLUE, va="center", zorder=4)
+    ax.text(x2, 0.80, "Automated 9-point audit before corpus freeze", fontsize=7.4, style="italic", color=QUIET, va="center", zorder=4)
 
-    # Subtle Fail -> Rewrite feedback arc underneath Stage 2
     ax.add_patch(FancyArrowPatch(
-        (xs[1] + ws[1] * 0.72, CARD_Y - 0.05),
-        (xs[1] + ws[1] * 0.22, CARD_Y - 0.05),
+        (xs[1] + ws[1] * 0.72, CARD_Y - 0.06),
+        (xs[1] + ws[1] * 0.22, CARD_Y - 0.06),
         connectionstyle="arc3,rad=-0.22",
         arrowstyle="-|>,head_length=5,head_width=3.2",
         color=RED, lw=1.15, ls="--", zorder=5,
     ))
-    ax.text(xs[1] + ws[1] * 0.47, 0.15, "If any gate fails: reject and rewrite", fontsize=7.6, fontweight="bold", color=RED, ha="center", va="center", zorder=5)
+    ax.text(xs[1] + ws[1] * 0.47, 0.14, "Any gate fails: reject and rewrite", fontsize=7.6, fontweight="bold", color=RED, ha="center", va="center", zorder=5)
 
-    # ── Stage 3 Content: Visual Document Archive Strip ──
+    # ── Stage 3: Domain-Matched 2026 Archive Stream ──
     x3 = xs[2] + 0.14
-    ax.text(x3, 2.38, "Post-cutoff 2026 Wikipedia & arXiv:", fontsize=7.8, fontweight="bold", color=INK, zorder=4)
-    # Mini document blocks
-    doc_specs = [("Doc 1", NEUTRAL, QUIET), ("Doc 2", NEUTRAL, QUIET), ("...", BG, QUIET), ("Clue", BLUE_FILL, BLUE), ("...", BG, QUIET), ("Doc N", NEUTRAL, QUIET)]
+    ax.text(x3, 2.58, "Domain-matched 2026 prose (0 leaks):", fontsize=7.8, fontweight="bold", color=INK, zorder=4)
+    doc_specs = [
+        ("Wiki", NEUTRAL, QUIET, 0.46),
+        ("News", NEUTRAL, QUIET, 0.48),
+        ("Clue", BLUE_FILL, BLUE, 0.48),
+        ("arXiv", NEUTRAL, QUIET, 0.50),
+        ("News", NEUTRAL, QUIET, 0.48),
+    ]
     dx = x3
-    for d_lbl, d_bg, d_ec in doc_specs:
-        dw = 0.36 if d_lbl != "..." else 0.24
-        if d_lbl == "...":
-            ax.text(dx + dw / 2, 1.97, "···", fontsize=9.0, color=QUIET, ha="center", va="center", zorder=4)
-        else:
-            ax.add_patch(FancyBboxPatch((dx, 1.77), dw, 0.40, boxstyle="round,pad=0.01,rounding_size=0.04", facecolor=d_bg, edgecolor=d_ec, lw=0.95, zorder=3))
-            ax.text(dx + dw / 2, 1.97, d_lbl, fontsize=6.9, fontweight="bold" if d_lbl == "Clue" else "normal", color=d_ec if d_lbl == "Clue" else INK, ha="center", va="center", zorder=4)
-        dx += dw + 0.06
-    ax.text(x3, 1.44, "4 depth regimes:", fontsize=8.4, fontweight="bold", color=OCHRE, zorder=4)
-    ax.text(x3, 1.18, "uniform · middle · early · Dirichlet", fontsize=8.2, color=INK, zorder=4)
-    ax.text(x3, 0.84, "Random prefix (never at token 0)\nMatched filler peak surprisal", fontsize=8.1, style="italic", color=QUIET, va="center", zorder=4)
+    for d_lbl, d_bg, d_ec, dw in doc_specs:
+        ax.add_patch(FancyBboxPatch((dx, 1.94), dw, 0.44, boxstyle="round,pad=0.01,rounding_size=0.04", facecolor=d_bg, edgecolor=d_ec, lw=1.05 if d_lbl == "Clue" else 0.9, zorder=3))
+        ax.text(dx + dw / 2, 2.16, d_lbl, fontsize=7.3, fontweight="bold" if d_lbl == "Clue" else "normal", color=d_ec if d_lbl == "Clue" else INK, ha="center", va="center", zorder=4)
+        dx += dw + 0.05
+    ax.text(x3, 1.56, "Register-matched & item-disjoint:", fontsize=8.0, fontweight="bold", color=OCHRE, zorder=4)
+    ax.text(x3, 1.28, "4 depth regimes (uniform · middle · early · Dir.)", fontsize=7.4, color=INK, zorder=4)
+    ax.text(x3, 0.88, "Random prefix (never at token 0)\nBlends into filler · scales 1K to 4M", fontsize=7.6, style="italic", color=QUIET, va="center", zorder=4)
 
-    # ── Stage 4 Content: Mini Continuation Probability Bars + 4 Metrics ──
+    # ── Stage 4: Zero-Format Continuation Scoring ──
     x4 = xs[3] + 0.14
-    ax.text(x4, 2.38, r"Exact $\ell_i = \log P_\theta(c_i \mid x)$:", fontsize=8.0, fontweight="bold", color=INK, zorder=4)
+    ax.text(x4, 2.58, r"Exact $\ell_i = \log P_\theta(c_i \mid x)$:", fontsize=8.1, fontweight="bold", color=INK, zorder=4)
     bar_specs = [
         ("Peru (gold)", 0.72, GREEN),
         ("Kenya", 0.17, NEUTRAL),
         ("Brazil", 0.11, NEUTRAL),
     ]
     for bi, (blbl, bval, bcol) in enumerate(bar_specs):
-        by = 2.02 - bi * 0.32
-        ax.text(x4, by, blbl, fontsize=7.7, fontweight="bold" if bi == 0 else "normal", color=GREEN if bi == 0 else QUIET, va="center", zorder=4)
-        bx0 = x4 + 0.92
-        bmax = 1.55
-        ax.add_patch(Rectangle((bx0, by - 0.09), bmax, 0.18, facecolor=GRID, edgecolor="none", zorder=2.8))
-        ax.add_patch(Rectangle((bx0, by - 0.09), bmax * bval, 0.18, facecolor=bcol, edgecolor="none", zorder=3.2))
-        ax.text(bx0 + bmax * bval + 0.06, by, f"{int(bval*100)}%", fontsize=7.5, fontweight="bold" if bi == 0 else "normal", color=GREEN if bi == 0 else QUIET, va="center", zorder=4)
+        by = 2.18 - bi * 0.35
+        ax.text(x4, by, blbl, fontsize=7.8, fontweight="bold" if bi == 0 else "normal", color=GREEN if bi == 0 else QUIET, va="center", zorder=4)
+        bx0 = x4 + 0.94
+        bmax = 1.52
+        ax.add_patch(Rectangle((bx0, by - 0.10), bmax, 0.20, facecolor=GRID, edgecolor="none", zorder=2.8))
+        ax.add_patch(Rectangle((bx0, by - 0.10), bmax * bval, 0.20, facecolor=bcol, edgecolor="none", zorder=3.2))
+        ax.text(bx0 + bmax * bval + 0.06, by, f"{int(bval*100)}%", fontsize=7.6, fontweight="bold" if bi == 0 else "normal", color=GREEN if bi == 0 else QUIET, va="center", zorder=4)
 
-    ax.text(x4, 1.04, "4 complementary metrics:", fontsize=8.5, fontweight="bold", color=GREEN, zorder=4)
-    ax.text(x4, 0.78, "Prob Mass · Choice · Greedy · BPB", fontsize=8.4, color=INK, zorder=4)
+    ax.text(x4, 1.12, "4 complementary metrics:", fontsize=8.1, fontweight="bold", color=GREEN, zorder=4)
+    ax.text(x4, 0.84, "Prob Mass · Choice · Greedy · Gold BPB", fontsize=7.8, color=INK, zorder=4)
 
     _save(fig, "fig0_pipeline")
 
 
+def make_fig7_arch_diff() -> None:
+    """Side-by-side block architecture comparison: Classic Pre-LN GPT-2 vs Modern 2026 Dense."""
+    from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+
+    fig, ax = plt.subplots(figsize=(11.8, 4.8))
+    ax.set_xlim(0, 11.8)
+    ax.set_ylim(0, 4.8)
+    ax.axis("off")
+
+    # Outer panel cards
+    panels = [
+        (0.20, 5.10, "#efede8", QUIET, "Classic Pre-LN GPT-2 (2017–2020)", "64.1M (12L) / 152.8M (16L) · AdamW"),
+        (6.50, 5.10, "#eaf0f6", BLUE, "Modern 2026 Dense Recipe", "64.3M (12L) / 152.0M (16L) · Muon + AdamW"),
+    ]
+    for px, pw, hdr_bg, acc, ttl, sub in panels:
+        ax.add_patch(FancyBboxPatch((px, 0.18), pw, 4.44, boxstyle="round,pad=0.04,rounding_size=0.10", facecolor="#ffffff", edgecolor=acc, lw=1.3, zorder=1))
+        ax.add_patch(FancyBboxPatch((px, 4.02), pw, 0.60, boxstyle="round,pad=0.04,rounding_size=0.10", facecolor=hdr_bg, edgecolor="none", zorder=1.5))
+        ax.plot([px - 0.02, px + pw + 0.02], [4.02, 4.02], color=acc, lw=0.85, alpha=0.6, zorder=2)
+        ax.text(px + pw / 2, 4.41, ttl, fontsize=10.2, fontweight="bold", color=INK, ha="center", va="center", zorder=3)
+        ax.text(px + pw / 2, 4.17, sub, fontsize=8.2, style="italic", color=QUIET, ha="center", va="center", zorder=3)
+
+    # Row-by-row matched architectural blocks (top = input, bottom = opt/loss)
+    rows = [
+        (
+            3.42,
+            "Token + Learned Positional Embedding",
+            "Token Embedding Only (No Learned Pos Emb)",
+            "Positional",
+        ),
+        (
+            2.68,
+            r"Pre-LayerNorm $\to$ Full Multi-Head Attention",
+            r"Pre-RMSNorm $\to$ 3:1 Local Partial-RoPE / Global NoPE+SSMax" + "\n+ QK-Norm + 4:1 GQA + Headwise Gate",
+            "Attention",
+        ),
+        (
+            1.88,
+            r"Pre-LayerNorm $\to$ 4d GELU MLP",
+            r"Pre-RMSNorm $\to$ SwiGLU MLP (Matched Params)",
+            "FFN",
+        ),
+        (
+            1.16,
+            "Standard Additive Residual Stream (x + f(x))",
+            "4-Block Attention Residuals Across Depth",
+            "Residual",
+        ),
+        (
+            0.46,
+            "AdamW (lr = 6e-4, WD 0.01) · Standard CE Loss",  # literal-ok: fixed AdamW weight decay hyperparameter
+            "Muon (2D) + AdamW (1D/Emb) · CE + 1e-4 z-loss",
+            "Optimizer",
+        ),
+    ]
+
+    for ry, left_txt, right_txt, tag in rows:
+        bh = 0.56 if "\n" in right_txt else 0.46
+        # Left box (Classic)
+        ax.add_patch(FancyBboxPatch((0.42, ry - bh / 2), 4.66, bh, boxstyle="round,pad=0.02,rounding_size=0.06", facecolor=BG, edgecolor=NEUTRAL, lw=0.95, zorder=2.5))
+        ax.text(2.75, ry, left_txt, fontsize=8.2, color=INK, ha="center", va="center", zorder=3)
+
+        # Right box (Modern 2026 Dense - highlighted)
+        ax.add_patch(FancyBboxPatch((6.72, ry - bh / 2), 4.66, bh, boxstyle="round,pad=0.02,rounding_size=0.06", facecolor="#eaf0f6", edgecolor=BLUE, lw=1.1, zorder=2.5))
+        ax.text(9.05, ry, right_txt, fontsize=8.0, fontweight="bold", color=BLUE, ha="center", va="center", linespacing=1.22, zorder=3)
+
+        # Center diff arrow + category tag
+        ax.add_patch(FancyArrowPatch((5.36, ry), (6.44, ry), arrowstyle="-|>,head_length=5,head_width=3.2", color=BLUE, lw=1.2, zorder=4))
+        ax.text(5.90, ry + 0.16, tag, fontsize=7.5, fontweight="bold", color=QUIET, ha="center", va="center", zorder=4)
+
+    _save(fig, "fig7_arch_diff")
+
+
 if __name__ == "__main__":
-    print("Generating all 6 paper figures...")
+    print("Generating all 7 paper figures...")
     make_fig0_pipeline()
     make_fig1_surprisal()
     make_fig2_premise_ablated()
     make_fig3_correlations()
     make_fig4_length_and_recency()
     make_fig5_scaling_and_redundancy()
+    make_fig7_arch_diff()
     print("Done!")
