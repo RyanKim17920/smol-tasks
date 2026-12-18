@@ -638,8 +638,8 @@ def make_fig7_arch_diff() -> None:
     R_CX = 9.55
     ax.text(L_CX, 11.12, "Classic Pre-LN GPT-2 (2017–2020)", fontsize=11.6, fontweight="bold", color=PALETTE["ink"], ha="center", va="center")
     ax.text(L_CX, 10.82, "64.1M (12L, 8H) / 152.8M (16L, 12H) · All AdamW", fontsize=8.3, style="italic", color=PALETTE["muted"], ha="center", va="center")
-    ax.text(R_CX, 11.12, "Modern 2026 Dense Recipe", fontsize=11.6, fontweight="bold", color="#23538a", ha="center", va="center")
-    ax.text(R_CX, 10.82, "64.3M (12L, 8Q/2KV) / 152.0M (16L, 12Q/3KV) · Muon [M] + AdamW [A]", fontsize=8.3, style="italic", color="#23538a", ha="center", va="center")
+    ax.text(R_CX, 11.12, "Modern 2026 Dense Recipe", fontsize=11.6, fontweight="bold", color="#1d4ed8", ha="center", va="center")
+    ax.text(R_CX, 10.82, "64.3M (12L, 8Q/2KV) / 152.0M (16L, 12Q/3KV) · Border = Optimizer", fontsize=8.3, style="italic", color="#1d4ed8", ha="center", va="center")
 
     # Subtle vertical divider
     ax.plot([5.15, 5.15], [0.75, 11.25], color=PALETTE["divider"], lw=1.0, ls="--", zorder=1)
@@ -652,73 +652,70 @@ def make_fig7_arch_diff() -> None:
     Y_LOSS = 10.42
 
     # ═══════════════════════════════════════════════════════════════════
-    # LEFT STACK: Classic Pre-LN GPT-2 (All parameters under AdamW [A])
+    # LEFT STACK: Classic Pre-LN GPT-2 (Every learnable block = AdamW border)
     # ═══════════════════════════════════════════════════════════════════
-    c.region(0.62, 1.40, 4.02, 8.76, label="AdamW [A] (all params)",
-             fc="#faf9fc", ec="#6b4fa1", tc="#573d8c", ls=":", lw=0.95, label_pos="tr", z=0.8, fs=7.2, badge=True)
-
-    c.node(L_CX, Y_IN, 2.75, 0.36, "Input Token IDs (GPT-2 BPE)", style="white", fs=8.0)
+    c.node(L_CX, Y_IN, 2.75, 0.36, "Input Token IDs (GPT-2 BPE)", style="white", fs=8.0, opt="none")
     c.arrow(L_CX, Y_IN + 0.19, L_CX, Y_EMB - 0.24)
-    c.node(L_CX, Y_EMB, 3.25, 0.46, "Token Embedding (wte)\n+ Learned Positional Embedding", style="io", fs=7.9)
+    c.node(L_CX, Y_EMB, 3.25, 0.46, "Token Embedding (wte)\n+ Learned Positional Embedding", style="io", fs=7.9, opt="adamw")
     c.arrow(L_CX, Y_EMB + 0.24, L_CX, 2.44)
 
     # Repeated Transformer Block (x L) with Vaswani left bracket
-    c.region(0.84, 2.46, 3.58, 5.66, fc="#ffffff", ec="#7a828e", ls="-", lw=1.0, radius=0.10, z=1.5)
+    c.region(0.84, 2.46, 3.58, 5.66, fc="#ffffff", ec="#94a3b8", ls="-", lw=0.95, radius=0.10, z=1.5)
     c.bracket(0.46, 2.46, 8.12, r"$\times\, L$", side="left", color=PALETTE["muted"], fs=9.4)
 
     # Attention sublayer
-    c.node(L_CX, 2.86, 2.50, 0.36, "Pre-LayerNorm", style="neutral", fs=8.0)
+    c.node(L_CX, 2.86, 2.50, 0.36, "Pre-LayerNorm", style="neutral", fs=8.0, opt="adamw")
     c.arrow(L_CX, 3.05, L_CX, 3.38)
-    c.node(L_CX, 3.60, 2.90, 0.42, r"Linear $W_Q, W_K, W_V$ (Full MHA)", style="neutral", fs=7.9)
+    c.node(L_CX, 3.60, 2.90, 0.42, r"Linear $W_Q, W_K, W_V$ (Full MHA)", style="neutral", fs=7.9, opt="adamw")
     c.arrow(L_CX, 3.82, L_CX, 4.16)
-    c.node(L_CX, 4.42, 2.90, 0.50, "Causal Scaled Dot-Product\nAttention (Full Sequence)", style="neutral", fs=7.9)
+    c.node(L_CX, 4.42, 2.90, 0.50, "Causal Scaled Dot-Product\nAttention (Full Sequence)", style="neutral", fs=7.9, opt="none")
     c.arrow(L_CX, 4.68, L_CX, 4.98)
-    c.node(L_CX, 5.18, 2.50, 0.36, r"Output Projection ($W_O$)", style="neutral", fs=7.9)
+    c.node(L_CX, 5.18, 2.50, 0.36, r"Output Projection ($W_O$)", style="neutral", fs=7.9, opt="adamw")
     c.arrow(L_CX, 5.37, L_CX, 5.64)
     c.op(L_CX, 5.80, "+", style="white")
     c.ortho_arrow([(L_CX, 2.30), (1.06, 2.30), (1.06, 5.80), (L_CX - 0.16, 5.80)], color="#5c6470", lw=1.05)
 
     # FFN sublayer
     c.arrow(L_CX, 5.96, L_CX, 6.26)
-    c.node(L_CX, 6.46, 2.50, 0.36, "Pre-LayerNorm", style="neutral", fs=8.0)
+    c.node(L_CX, 6.46, 2.50, 0.36, "Pre-LayerNorm", style="neutral", fs=8.0, opt="adamw")
     c.arrow(L_CX, 6.65, L_CX, 6.94)
-    c.node(L_CX, 7.22, 2.90, 0.54, r"Feed-Forward MLP ($4d$)" + "\nLinear $\\to$ GELU $\\to$ Linear", style="neutral", fs=7.9)
+    c.node(L_CX, 7.22, 2.90, 0.54, r"Feed-Forward MLP ($4d$)" + "\nLinear $\\to$ GELU $\\to$ Linear", style="neutral", fs=7.9, opt="adamw")
     c.arrow(L_CX, 7.50, L_CX, 7.72)
     c.op(L_CX, 7.88, "+", style="white")
     c.ortho_arrow([(L_CX, 6.10), (1.06, 6.10), (1.06, 7.88), (L_CX - 0.16, 7.88)], color="#5c6470", lw=1.05)
 
     # Output Head & Loss (aligned horizontally with Modern stack!)
     c.arrow(L_CX, 8.04, L_CX, Y_FNRM - 0.19)
-    c.node(L_CX, Y_FNRM, 2.50, 0.36, "Final LayerNorm", style="neutral", fs=8.0)
+    c.node(L_CX, Y_FNRM, 2.50, 0.36, "Final LayerNorm", style="neutral", fs=8.0, opt="adamw")
     c.arrow(L_CX, Y_FNRM + 0.19, L_CX, Y_HEAD - 0.19)
-    c.node(L_CX, Y_HEAD, 2.75, 0.36, "LM Head (Tied wte)", style="io", fs=8.0)
+    c.node(L_CX, Y_HEAD, 2.75, 0.36, "LM Head (Tied wte)", style="io", fs=8.0, opt="adamw")
     c.arrow(L_CX, Y_HEAD + 0.19, L_CX, Y_LOSS - 0.21)
-    c.node(L_CX, Y_LOSS, 3.05, 0.40, "Logits · Standard Cross-Entropy", style="white", fs=8.0, bold=True)
+    c.node(L_CX, Y_LOSS, 3.05, 0.40, "Logits · Standard Cross-Entropy", style="white", fs=8.0, bold=True, opt="none")
 
     # ═══════════════════════════════════════════════════════════════════
-    # RIGHT STACK: Modern 2026 Dense (100% Exact PyTorch Dataflow!)
+    # RIGHT STACK: Modern 2026 Dense (Fill = Role, Border = Optimizer!)
     # ═══════════════════════════════════════════════════════════════════
     AX_X = 8.20   # Main attention/FFN spine center
     G_X  = 11.20  # Parallel Headwise Sigmoid Gate track
     BANK_X = 12.72  # 4-Block AttnRes Bank (cleanly OUTSIDE x L container!)
 
     # Input & Embeddings
-    c.node(AX_X, Y_IN, 2.75, 0.36, "Input Token IDs (GPT-2 BPE)", style="white", fs=8.0)
+    c.node(AX_X, Y_IN, 2.75, 0.36, "Input Token IDs (GPT-2 BPE)", style="white", fs=8.0, opt="none")
     c.arrow(AX_X, Y_IN + 0.19, AX_X, Y_EMB - 0.24)
-    c.node(AX_X, Y_EMB, 3.35, 0.46, "Token Embedding (wte)\n(No Learned Positional Emb)", style="io", fs=7.9, bold=True, tag="A", tag_style="opt_adam")
+    c.node(AX_X, Y_EMB, 3.35, 0.46, "Token Embedding (wte)\n(No Learned Positional Emb)", style="io", fs=7.9, bold=True, opt="adamw")
     # Seed completed_blocks = [x] into the 4-Block AttnRes bank
     c.ortho_arrow([(AX_X, Y_EMB + 0.24), (AX_X, 2.16), (BANK_X, 2.16), (BANK_X, 3.38)], color="#a85d14", lw=1.25)
     ax.text(10.55, 2.24, "init bank = [x], partial = 0", fontsize=6.9, style="italic", color="#a85d14", ha="center", va="bottom", zorder=4)
 
     # Repeated Transformer Block (x L) cleanly enclosing all intra-block ops
-    c.region(5.48, 2.46, 6.52, 5.66, fc="#fbfcfe", ec="#23538a", ls="-", lw=1.1, radius=0.10, z=1.5)
-    c.bracket(13.48, 2.46, 8.12, r"$\times\, L$", side="right", color="#23538a", fs=9.4)
+    c.region(5.48, 2.46, 6.52, 5.66, fc="#fbfcfe", ec="#94a3b8", ls="-", lw=0.95, radius=0.10, z=1.5)
+    c.bracket(13.48, 2.46, 8.12, r"$\times\, L$", side="right", color=PALETTE["muted"], fs=9.4)
 
-    # ── External 4-Block AttnRes Bank (spans full height from Attn read to SwiGLU W_down!) ──
-    c.node(BANK_X, 5.74, 1.06, 4.70, "4-Block\nAttnRes\nBank\n\n(flush\nevery\nL/4)", style="gate", fs=7.4, bold=True, lw=1.15, tag="A", tag_style="opt_adam")
+    # ── External 4-Block AttnRes Bank (AdamW border!) ──
+    c.node(BANK_X, 5.74, 1.06, 4.70, "4-Block\nAttnRes\nBank\n\n(flush\nevery\nL/4)", style="gate", fs=7.4, bold=True, opt="adamw")
 
-    # 1) Pre-Attention AttnRes Mix read -> Pre-RMSNorm
-    c.node(AX_X, 2.76, 2.95, 0.34, "Pre-RMSNorm (from AttnRes Mix)", style="norm", fs=7.6, bold=True, tag="A", tag_style="opt_adam")
+    # 1) Pre-Attention AttnRes Mix read -> Pre-RMSNorm (AdamW border)
+    c.node(AX_X, 2.76, 2.95, 0.34, "Pre-RMSNorm (from AttnRes Mix)", style="norm", fs=7.6, bold=True, opt="adamw")
     c.ortho_arrow([(BANK_X - 0.54, 4.00), (12.08, 4.00), (12.08, 2.76), (AX_X + 1.49, 2.76)], color="#a85d14", lw=1.2)
     ax.text(10.88, 2.84, "AttnRes read", fontsize=6.7, fontweight="bold", color="#a85d14", ha="center", va="bottom", zorder=4)
 
@@ -732,70 +729,70 @@ def make_fig7_arch_diff() -> None:
     c.arrow(V_X, y_split, V_X, 3.58)
     c.arrow(G_X, y_split, G_X, 4.10, color="#a85d14", lw=1.15)
 
-    # Q, K, V projections (all 2D Muon [M]!) + QK-Norm
-    c.node(Q_X, 3.50, 1.52, 0.38, r"$W_Q \to$ QK-Norm", style="attn", fs=7.3, bold=True, tag="M", tag_style="opt_muon")
-    c.node(K_X, 3.50, 1.78, 0.38, r"$W_K$ (GQA) $\to$ QK-Norm", style="attn", fs=7.0, bold=True, tag="M", tag_style="opt_muon")
-    c.node(V_X, 3.84, 1.16, 0.48, r"$W_V$" + "\n(4:1 GQA)", style="attn", fs=7.3, bold=True, tag="M", tag_style="opt_muon")
+    # Q, K, V projections (2D Muon solid cobalt border!) + QK-Norm
+    c.node(Q_X, 3.50, 1.52, 0.38, r"$W_Q \to$ QK-Norm", style="attn", fs=7.3, bold=True, opt="muon")
+    c.node(K_X, 3.50, 1.78, 0.38, r"$W_K$ (GQA) $\to$ QK-Norm", style="attn", fs=7.0, bold=True, opt="muon")
+    c.node(V_X, 3.84, 1.16, 0.48, r"$W_V$" + "\n(4:1 GQA)", style="attn", fs=7.3, bold=True, opt="muon")
 
-    # Partial-RoPE / Global SSMax (Q) and Partial-RoPE / Global NoPE (K)
+    # Partial-RoPE / Global SSMax (AdamW border) and Partial-RoPE / Global NoPE (param-free)
     c.arrow(Q_X, 3.70, Q_X, 3.92)
     c.arrow(K_X, 3.70, K_X, 3.92)
-    c.node(Q_X, 4.14, 1.54, 0.42, "3:1 Partial-RoPE\n/ Global SSMax", style="gate", fs=6.9, bold=True, tag="A", tag_style="opt_adam")
-    c.node(K_X, 4.14, 1.54, 0.42, "3:1 Partial-RoPE\n/ Global NoPE", style="attn", fs=6.9, bold=True)
+    c.node(Q_X, 4.14, 1.54, 0.42, "3:1 Partial-RoPE\n/ Global SSMax", style="gate", fs=6.9, bold=True, opt="adamw")
+    c.node(K_X, 4.14, 1.54, 0.42, "3:1 Partial-RoPE\n/ Global NoPE", style="attn", fs=6.9, bold=True, opt="none")
 
-    # Feed Q, K, V into Scaled Dot-Product Attention
+    # Feed Q, K, V into Scaled Dot-Product Attention (param-free)
     c.arrow(Q_X, 4.36, Q_X, 4.58)
     c.arrow(K_X, 4.36, K_X, 4.58)
     c.arrow(V_X, 4.09, V_X, 4.58)
-    c.node(AX_X, 4.82, 4.25, 0.44, "Scaled Dot-Product Attention (4:1 GQA)\n3:1 Local Sliding Window / Global Causal", style="attn", fs=7.4, bold=True)
+    c.node(AX_X, 4.82, 4.25, 0.44, "Scaled Dot-Product Attention (4:1 GQA)\n3:1 Local Sliding Window / Global Causal", style="attn", fs=7.4, bold=True, opt="none")
 
-    # Parallel Headwise Sigmoid Gate branch -> multiplies AFTER attention, BEFORE W_O!
-    c.node(G_X, 4.42, 1.28, 0.60, r"$\sigma(W_g h)$" + "\nHeadwise\nGate", style="gate", fs=7.1, bold=True, tag="M", tag_style="opt_muon")
+    # Parallel Headwise Sigmoid Gate branch (2D W_g -> Muon border!) -> multiplies AFTER attention, BEFORE W_O!
+    c.node(G_X, 4.42, 1.28, 0.60, r"$\sigma(W_g h)$" + "\nHeadwise\nGate", style="gate", fs=7.1, bold=True, opt="muon")
     c.arrow(AX_X, 5.05, AX_X, 5.26)
     c.op(AX_X, 5.42, r"$\otimes$", style="gate", fs=11.0)
     c.ortho_arrow([(G_X, 4.73), (G_X, 5.42), (AX_X + 0.16, 5.42)], color="#a85d14", lw=1.15)
 
-    # Output Projection W_O (2D Muon [M]) -> direct horizontal dashed accumulate into bank!
+    # Output Projection W_O (2D Muon border!) -> direct horizontal dashed accumulate into bank!
     c.arrow(AX_X, 5.58, AX_X, 5.76)
-    c.node(AX_X, 5.95, 2.55, 0.34, r"Output Projection ($W_O$)", style="attn", fs=7.8, bold=True, tag="M", tag_style="opt_muon")
+    c.node(AX_X, 5.95, 2.55, 0.34, r"Output Projection ($W_O$)", style="attn", fs=7.8, bold=True, opt="muon")
     c.ortho_arrow([(AX_X + 1.29, 5.95), (BANK_X - 0.54, 5.95)], color="#a85d14", lw=1.15, ls="--")
     ax.text(10.82, 6.02, "partial += attn(h)", fontsize=6.7, style="italic", color="#a85d14", ha="center", va="bottom", zorder=4)
 
-    # 2) Pre-MLP AttnRes Mix read -> Pre-RMSNorm (SwiGLU)
-    c.node(AX_X, 6.56, 2.95, 0.34, "Pre-RMSNorm (from AttnRes Mix)", style="norm", fs=7.6, bold=True, tag="A", tag_style="opt_adam")
+    # 2) Pre-MLP AttnRes Mix read -> Pre-RMSNorm (AdamW border)
+    c.node(AX_X, 6.56, 2.95, 0.34, "Pre-RMSNorm (from AttnRes Mix)", style="norm", fs=7.6, bold=True, opt="adamw")
     c.ortho_arrow([(BANK_X - 0.54, 6.56), (AX_X + 1.49, 6.56)], color="#a85d14", lw=1.2)
     ax.text(10.92, 6.63, "AttnRes read", fontsize=6.7, fontweight="bold", color="#a85d14", ha="center", va="bottom", zorder=4)
 
-    # Symmetric Y-fork from Pre-RMSNorm into SiLU(W_gate h) and W_up h (both 2D Muon [M]!)
+    # Symmetric Y-fork from Pre-RMSNorm into SiLU(W_gate h) and W_up h (both 2D Muon border!)
     y_ffn_split = 6.88
     ax.plot([AX_X, AX_X], [6.74, y_ffn_split], color=PALETTE["line"], lw=1.05, zorder=3.2)
     ax.plot([6.80, 9.60], [y_ffn_split, y_ffn_split], color=PALETTE["line"], lw=1.05, zorder=3.2)
     c.arrow(6.80, y_ffn_split, 6.80, 7.06)
     c.arrow(9.60, y_ffn_split, 9.60, 7.06)
 
-    c.node(6.80, 7.25, 1.72, 0.36, r"$\mathrm{SiLU}(W_{\mathrm{gate}} h)$", style="norm", fs=7.4, bold=True, tag="M", tag_style="opt_muon")
-    c.node(9.60, 7.25, 1.45, 0.36, r"$W_{\mathrm{up}} h$", style="norm", fs=7.4, bold=True, tag="M", tag_style="opt_muon")
+    c.node(6.80, 7.25, 1.72, 0.36, r"$\mathrm{SiLU}(W_{\mathrm{gate}} h)$", style="norm", fs=7.4, bold=True, opt="muon")
+    c.node(9.60, 7.25, 1.45, 0.36, r"$W_{\mathrm{up}} h$", style="norm", fs=7.4, bold=True, opt="muon")
     c.op(AX_X, 7.25, r"$\otimes$", style="norm", r=0.135, fs=10.5)
     c.arrow(7.68, 7.25, AX_X - 0.15, 7.25)
     c.arrow(8.86, 7.25, AX_X + 0.15, 7.25)
 
-    # SwiGLU W_down (2D Muon [M]) -> direct horizontal dashed accumulate into bank!
+    # SwiGLU W_down (2D Muon border!) -> direct horizontal dashed accumulate into bank!
     c.arrow(AX_X, 7.40, AX_X, 7.62)
-    c.node(AX_X, 7.82, 3.05, 0.34, r"SwiGLU $W_{\mathrm{down}}$ ($\frac{19}{6}d$, param-matched)", style="norm", fs=7.4, bold=True, tag="M", tag_style="opt_muon")
+    c.node(AX_X, 7.82, 3.05, 0.34, r"SwiGLU $W_{\mathrm{down}}$ ($\frac{19}{6}d$, param-matched)", style="norm", fs=7.4, bold=True, opt="muon")
     c.ortho_arrow([(AX_X + 1.54, 7.82), (BANK_X - 0.54, 7.82)], color="#a85d14", lw=1.15, ls="--")
     ax.text(10.96, 7.89, "partial += mlp(h)", fontsize=6.7, style="italic", color="#a85d14", ha="center", va="bottom", zorder=4)
 
     # Final AttnRes Mix read after x L loop -> Final RMSNorm -> LM Head -> Logits + z-loss
-    c.node(AX_X, 8.46, 2.75, 0.32, "Final AttnRes Mix Read", style="gate", fs=7.5, bold=True, tag="A", tag_style="opt_adam")
+    c.node(AX_X, 8.46, 2.75, 0.32, "Final AttnRes Mix Read", style="gate", fs=7.5, bold=True, opt="adamw")
     c.ortho_arrow([(BANK_X, 8.10), (BANK_X, 8.46), (AX_X + 1.39, 8.46)], color="#a85d14", lw=1.25)
     c.arrow(AX_X, 8.63, AX_X, Y_FNRM - 0.19)
-    c.node(AX_X, Y_FNRM, 2.55, 0.36, "Final RMSNorm", style="norm", fs=8.0, bold=True, tag="A", tag_style="opt_adam")
+    c.node(AX_X, Y_FNRM, 2.55, 0.36, "Final RMSNorm", style="norm", fs=8.0, bold=True, opt="adamw")
     c.arrow(AX_X, Y_FNRM + 0.19, AX_X, Y_HEAD - 0.19)
-    c.node(AX_X, Y_HEAD, 2.85, 0.36, "LM Head (Tied wte)", style="io", fs=8.0, bold=True, tag="A", tag_style="opt_adam")
+    c.node(AX_X, Y_HEAD, 2.85, 0.36, "LM Head (Tied wte)", style="io", fs=8.0, bold=True, opt="adamw")
     c.arrow(AX_X, Y_HEAD + 0.19, AX_X, Y_LOSS - 0.21)
-    c.node(AX_X, Y_LOSS, 3.55, 0.40, r"Logits · Cross-Entropy + $10^{-4}$ z-loss", style="gate", fs=8.0, bold=True)
+    c.node(AX_X, Y_LOSS, 3.55, 0.40, r"Logits · Cross-Entropy + $10^{-4}$ z-loss", style="gate", fs=8.0, bold=True, opt="none")
 
-    # ── Clean Two-Row Orthogonal Legend Strip ──
+    # ── Clean Two-Row Orthogonal Legend Strip (Row 1 = Fill Role, Row 2 = Border Optimizer) ──
     c.legend([
         ("neutral", "Classic / Shared"),
         ("attn",    "Hybrid GQA & QK-Norm"),
@@ -804,15 +801,19 @@ def make_fig7_arch_diff() -> None:
         ("io",      "Embeddings & Tied LM Head"),
     ], y=0.46, x_start=0.55, gap=2.25, fs=7.5)
 
-    # Optimizer tag key (cleanly separate from component colors!)
-    m_fc, m_ec = PALETTE["opt_muon"]
-    a_fc, a_ec = PALETTE["opt_adam"]
-    ax.text(2.45, 0.14, "M", fontsize=6.8, fontweight="bold", color=m_ec, ha="center", va="center",
-            bbox=dict(boxstyle="round,pad=0.18", facecolor=m_fc, edgecolor=m_ec, lw=0.8), zorder=4)
-    ax.text(2.68, 0.14, "Muon optimizer (2D hidden projection matrices)", fontsize=7.5, color=PALETTE["ink"], ha="left", va="center", zorder=4)
-    ax.text(7.75, 0.14, "A", fontsize=6.8, fontweight="bold", color=a_ec, ha="center", va="center",
-            bbox=dict(boxstyle="round,pad=0.18", facecolor=a_fc, edgecolor=a_ec, lw=0.8), zorder=4)
-    ax.text(7.98, 0.14, "AdamW optimizer (Emb / LM Head, 1D norms, SSMax, AttnRes)", fontsize=7.5, color=PALETTE["ink"], ha="left", va="center", zorder=4)
+    # Row 2: Border = Optimizer legend!
+    from matplotlib.patches import FancyBboxPatch as _FBP
+    opt_leg = [
+        (0.55,  "border_muon",  "Solid Blue Border: Muon (2D hidden matrices)"),
+        (5.45,  "border_adamw", "Dashed Purple Border: AdamW (Emb/Head, 1D norms, SSMax, AttnRes)"),
+        (11.35, "border_none",  "Thin Gray: Param-free op"),
+    ]
+    for ox, bkey, olbl in opt_leg:
+        bec, blw, bls = PALETTE[bkey]
+        ax.add_patch(_FBP((ox, 0.065), 0.34, 0.15, boxstyle="round,pad=0.01,rounding_size=0.03",
+                          facecolor="#ffffff", edgecolor=bec, linewidth=blw, linestyle=bls, zorder=4))
+        ax.text(ox + 0.42, 0.14, olbl, fontsize=7.4, fontweight="bold" if bkey != "border_none" else "normal",
+                color=PALETTE["ink"], ha="left", va="center", zorder=4)
 
     c.save(FDIR / "fig7_arch_diff", dpi=300, strict_overlaps=True)
     print(f"  [fig] Saved {FDIR / 'fig7_arch_diff.png'} & .pdf")
