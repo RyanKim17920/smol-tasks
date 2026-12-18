@@ -758,6 +758,41 @@ def gen_macros_manifest_and_index(
         macros["smolNanSpatialAcc"] = f"{nb['spatial_frame']['acc']*100:.1f}\\%"
         macros["smolNanFourHopAcc"] = f"{nb['multihop_4hop']['acc']*100:.1f}\\%"
         macros["smolNanSixHopAcc"] = f"{nb['multihop_6hop']['acc']*100:.1f}\\%"
+    mt_surp_path = DDIR / "surprisal_multitok_audit.json"
+    if mt_surp_path.exists():
+        mts = json.load(open(mt_surp_path))
+        smol_maxs, smol_means, pk_means = [], [], []
+        for mdata in mts["models"].values():
+            for cell in mdata["cells"].values():
+                smol_maxs.append(cell["smol"]["auroc_max"])
+                smol_means.append(cell["smol"]["auroc_mean"])
+                pk_means.append(cell["ruler_pk"]["auroc_mean"])
+        macros["smolMultiTokPeakMin"] = f"{min(smol_maxs):.2f}"
+        macros["smolMultiTokPeakMax"] = f"{max(smol_maxs):.2f}"
+        macros["smolMultiTokMeanMin"] = f"{min(smol_means):.2f}"
+        macros["smolMultiTokMeanMax"] = f"{max(smol_means):.2f}"
+        macros["smolMultiTokPkMeanMin"] = f"{min(pk_means):.2f}"
+        macros["smolMultiTokPkMeanMax"] = f"{max(pk_means):.2f}"
+    on5_path = DDIR / "pythia410m_online5_authored.json"
+    if on5_path.exists():
+        on5 = json.load(open(on5_path))["snr_step143k_vs_1k"]["online5_authored"]
+        macros["smolTrajOnlineFiveStart"] = f"{on5['start_pm']*100:.1f}\\%"
+        macros["smolTrajOnlineFiveEnd"] = f"{on5['end_pm']*100:.1f}\\%"
+        macros["smolTrajOnlineFiveIndepSnr"] = f"\\ensuremath{{{on5['indep_snr']:.1f}\\sigma}}"
+        macros["smolTrajOnlineFivePairedSnr"] = f"\\ensuremath{{{on5['paired_snr']:.1f}\\sigma}}"
+    ref_pair_path = DDIR / "ref_baselines_v2_paired_se.json"
+    if ref_pair_path.exists():
+        rp = json.load(open(ref_pair_path))["paired_comparisons"]
+        p65 = rp["65m_20tpp"]["all18_pm"]
+        p150_40 = rp["150m_40tpp"]["all18_pm"]
+        p150_30 = rp["150m_30tpp"]["all18_pm"]
+        on6_zs = [rp[k]["online6_pm"]["z"] for k in ("65m_20tpp", "150m_20tpp", "150m_30tpp", "150m_40tpp")]
+        macros["smolRefPairedSixFiveAll"] = f"\\ensuremath{{+{p65['delta']*100:.2f} \\pm {p65['paired_se']*100:.2f}}}"
+        macros["smolRefPairedSixFiveZ"] = f"{p65['z']:.1f}"
+        macros["smolRefPairedOneFiftyFortyAll"] = f"\\ensuremath{{+{p150_40['delta']*100:.2f} \\pm {p150_40['paired_se']*100:.2f}}}"
+        macros["smolRefPairedOneFiftyFortyZ"] = f"{p150_40['z']:.1f}"
+        macros["smolRefPairedOneFiftyPeakZ"] = f"{p150_30['z']:.1f}"
+        macros["smolRefPairedOnlineZRange"] = f"{min(on6_zs):.1f}\\text{{--}}{max(on6_zs):.1f}"
     write_macros_tex(GDIR / "macros.tex", macros)
     print(f"Generated {GDIR / 'macros.tex'}")
 
@@ -817,6 +852,9 @@ def gen_macros_manifest_and_index(
         "blinded_prose_audit_150": "results/paper_v2_256/diagnostics/blinded_prose_audit_150.json",
         "filler_corpus_stats": "results/paper_v2_256/diagnostics/filler_corpus_stats.json",
         "surprisal_detailed": "results/paper_final/diagnostics/surprisal_detailed.json",
+        "surprisal_multitok_audit": "results/paper_v2_256/diagnostics/surprisal_multitok_audit.json",
+        "pythia410m_online5_authored": "results/paper_v2_256/diagnostics/pythia410m_online5_authored.json",
+        "ref_baselines_v2_paired_se": "results/paper_v2_256/diagnostics/ref_baselines_v2_paired_se.json",
         "long_depth128_smollm2_135m": "results/paper_v2_256/diagnostics/long_depth128_smollm2_135m.json",
         "long_depth128_smollm2_360m": "results/paper_v2_256/diagnostics/long_depth128_smollm2_360m.json",
         "long_depth128_lfm2_350m": "results/paper_v2_256/diagnostics/long_depth128_lfm2_350m.json",
@@ -872,9 +910,12 @@ def gen_macros_manifest_and_index(
                     "blinded_prose_audit_150",
                     "filler_corpus_stats",
                     "surprisal_detailed",
+                    "surprisal_multitok_audit",
                     "pythia410m_olmes_vs_smol",
                     "pythia410m_online1536_vs_olmes",
+                    "pythia410m_online5_authored",
                     "ref_baselines_v2_4608",
+                    "ref_baselines_v2_paired_se",
                     "solvability_5tasks_14b_cot",
                     "inkling2_mini_24k_vllm_hard5",
                     "nanbeige43_3b_vllm_hard5",

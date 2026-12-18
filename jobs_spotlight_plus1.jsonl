@@ -1,0 +1,1 @@
+{"name": "spotlight_plus1", "cmd": "pip install -q transformers huggingface_hub tiktoken accelerate sentencepiece && PYTHONUNBUFFERED=1 python3 scripts/run_spotlight_plus1.py --part all --out-dir /workspace/results", "est_minutes": 8, "gpus": 1}

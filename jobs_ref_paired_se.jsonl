@@ -1,0 +1,1 @@
+{"name": "ref_paired_se", "cmd": "pip install -q huggingface_hub tiktoken && PYTHONUNBUFFERED=1 python3 scripts/run_spotlight_plus1.py --part ref_paired_se --out-dir /workspace/results", "est_minutes": 3, "gpus": 1}
