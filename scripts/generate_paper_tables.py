@@ -739,6 +739,24 @@ def gen_macros_manifest_and_index(
         macros["smolSolvFourHopAcc"] = f"{sv['multihop_4hop']['acc']*100:.1f}\\%"
         macros["smolSolvSixHopAcc"] = f"{sv['multihop_6hop']['acc']*100:.1f}\\%"
         macros["smolSolvEightHopAcc"] = f"{sv['multihop_8hop']['acc']*100:.1f}\\%"
+    ink_path = DDIR / "inkling2_mini_24k_vllm_hard5.json"
+    if ink_path.exists():
+        ik = json.load(open(ink_path))["cot"]
+        macros["smolInkSpatialAcc"] = f"{ik['spatial_frame']['acc']*100:.1f}\\%"
+        macros["smolInkThreeHopAcc"] = f"{ik['multihop_3hop']['acc']*100:.1f}\\%"
+        macros["smolInkFourHopAcc"] = f"{ik['multihop_4hop']['acc']*100:.1f}\\%"
+        macros["smolInkSixHopAcc"] = f"{ik['multihop_6hop']['acc']*100:.1f}\\%"
+        macros["smolInkEightHopAcc"] = f"{ik['multihop_8hop']['acc']*100:.1f}\\%"
+        tot_stop = sum(v["finished_stop"] for v in ik.values())
+        tot_corr_stop = sum(round(v["acc_if_stop"] * v["finished_stop"]) for v in ik.values())
+        macros["smolInkFinishedAllAcc"] = f"{(tot_corr_stop / tot_stop)*100:.1f}\\%"
+        macros["smolInkSpatialMedToks"] = f"{int(round(ik['spatial_frame']['median_gen_toks'])):,}"
+        macros["smolInkSixHopMedToks"] = f"{int(round(ik['multihop_6hop']['median_gen_toks'])):,}"
+    nan_path = DDIR / "nanbeige43_3b_vllm_hard5.json"
+    if nan_path.exists():
+        nb = json.load(open(nan_path))["cot"]
+        macros["smolNanSpatialAcc"] = f"{nb['spatial_frame']['acc']*100:.1f}\\%"
+        macros["smolNanFourHopAcc"] = f"{nb['multihop_4hop']['acc']*100:.1f}\\%"
     write_macros_tex(GDIR / "macros.tex", macros)
     print(f"Generated {GDIR / 'macros.tex'}")
 
@@ -793,6 +811,8 @@ def gen_macros_manifest_and_index(
         "smol_norm_ablated": "results/paper_v2_256/diagnostics/smol_norm_ablated.json",
         "ref_baselines_v2_4608": "results/paper_v2_256/diagnostics/ref_baselines_v2_4608.json",
         "solvability_5tasks_14b_cot": "results/paper_v2_256/diagnostics/solvability_5tasks_14b_cot.json",
+        "inkling2_mini_24k_vllm_hard5": "results/paper_v2_256/diagnostics/inkling2_mini_24k_vllm_hard5.json",
+        "nanbeige43_3b_vllm_hard5": "results/paper_v2_256/diagnostics/nanbeige43_3b_vllm_hard5.json",
         "blinded_prose_audit_150": "results/paper_v2_256/diagnostics/blinded_prose_audit_150.json",
         "filler_corpus_stats": "results/paper_v2_256/diagnostics/filler_corpus_stats.json",
         "surprisal_detailed": "results/paper_final/diagnostics/surprisal_detailed.json",

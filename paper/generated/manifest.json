@@ -275,6 +275,14 @@
       "path": "results/paper_v2_256/diagnostics/solvability_5tasks_14b_cot.json",
       "sha256": "b7b3379ca7a6ba8e"
     },
+    "inkling2_mini_24k_vllm_hard5": {
+      "path": "results/paper_v2_256/diagnostics/inkling2_mini_24k_vllm_hard5.json",
+      "sha256": "c3f2692d33d101b2"
+    },
+    "nanbeige43_3b_vllm_hard5": {
+      "path": "results/paper_v2_256/diagnostics/nanbeige43_3b_vllm_hard5.json",
+      "sha256": "97592126a6f4096a"
+    },
     "blinded_prose_audit_150": {
       "path": "results/paper_v2_256/diagnostics/blinded_prose_audit_150.json",
       "sha256": "9f598560af6c4783"

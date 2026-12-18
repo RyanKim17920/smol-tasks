@@ -1,0 +1,100 @@
+{
+  "model": "Nanbeige/Nanbeige4.3-3B",
+  "tasks": [
+    "spatial_frame",
+    "multihop_3hop",
+    "multihop_4hop",
+    "multihop_6hop",
+    "multihop_8hop"
+  ],
+  "direct": {
+    "spatial_frame": {
+      "n": 256,
+      "chance": 0.25,
+      "pm": 0.2814720745810478,
+      "pm_se": 0.009831764931382174,
+      "acc": 0.359375,
+      "acc_se": 0.0300473227657999
+    },
+    "multihop_3hop": {
+      "n": 256,
+      "chance": 0.5,
+      "pm": 0.4540498751918338,
+      "pm_se": 0.02493070626707394,
+      "acc": 0.4453125,
+      "acc_se": 0.031123364739703004
+    },
+    "multihop_4hop": {
+      "n": 256,
+      "chance": 0.5,
+      "pm": 0.5085824258039939,
+      "pm_se": 0.02471661552617641,
+      "acc": 0.53125,
+      "acc_se": 0.03125
+    },
+    "multihop_6hop": {
+      "n": 256,
+      "chance": 0.5,
+      "pm": 0.5051502344413141,
+      "pm_se": 0.023340170028676128,
+      "acc": 0.49609375,
+      "acc_se": 0.03131025899724026
+    },
+    "multihop_8hop": {
+      "n": 256,
+      "chance": 0.5,
+      "pm": 0.49932648122405726,
+      "pm_se": 0.021521407940134685,
+      "acc": 0.5,
+      "acc_se": 0.03131121455425748
+    }
+  },
+  "cot": {
+    "spatial_frame": {
+      "n": 64,
+      "chance": 0.25,
+      "acc": 0.984375,
+      "acc_se": 0.015502449088269086,
+      "finished_think": 63,
+      "parsed_final": 63,
+      "mean_gen_toks": 1056.0
+    },
+    "multihop_3hop": {
+      "n": 64,
+      "chance": 0.5,
+      "acc": 0.640625,
+      "acc_se": 0.059977158331187844,
+      "finished_think": 55,
+      "parsed_final": 64,
+      "mean_gen_toks": 4186.5
+    },
+    "multihop_4hop": {
+      "n": 64,
+      "chance": 0.5,
+      "acc": 0.671875,
+      "acc_se": 0.05869132500514344,
+      "finished_think": 51,
+      "parsed_final": 62,
+      "mean_gen_toks": 5185.0
+    },
+    "multihop_6hop": {
+      "n": 64,
+      "chance": 0.5,
+      "acc": 0.390625,
+      "acc_se": 0.060986308578109355,
+      "finished_think": 32,
+      "parsed_final": 60,
+      "mean_gen_toks": 6808.6
+    },
+    "multihop_8hop": {
+      "n": 64,
+      "chance": 0.5,
+      "acc": 0.390625,
+      "acc_se": 0.060986308578109355,
+      "finished_think": 30,
+      "parsed_final": 59,
+      "mean_gen_toks": 6751.6
+    }
+  },
+  "n_wrong": 123
+}
