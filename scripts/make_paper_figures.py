@@ -216,7 +216,7 @@ def make_fig2_premise_ablated() -> None:
         c = aud[t]["chance"] * 100
         cl = aud[t]["close_pm"] * 100
         fl = full_map[t] * 100
-        ax.plot([c, c], [i - 0.30, i + 0.30], color=QUIET, lw=1.4, ls="--", zorder=1)
+        ax.plot([c, c], [i - 0.30, i + 0.30], color="#222222", lw=1.6, ls="--", zorder=2.5)
         ax.plot([cl, fl], [i, i], color=BLUE_FILL if fl >= cl else RED_FILL, lw=2.8, zorder=2)
         dy_cl = -0.14 if abs(fl - cl) < 1.0 else 0.0
         dy_fl = +0.14 if abs(fl - cl) < 1.0 else 0.0
@@ -295,7 +295,7 @@ def make_fig3_correlations() -> None:
             tx, ty = label_pos[lbl]
             ax1.annotate(
                 lbl, (xo, ya), xytext=(tx, ty), fontsize=8.0,
-                fontweight="bold" if lbl in ("Qwen3-4B", "Qwen3-0.6B") else "normal",
+                fontweight="normal",
                 color=col, va="center",
                 arrowprops=dict(arrowstyle="-", color=NEUTRAL, lw=0.8),
             )
@@ -479,7 +479,7 @@ def make_fig5_scaling_and_redundancy() -> None:
     cbar = fig.colorbar(im, ax=ax2, fraction=0.042, pad=0.03)
     cbar.set_label("Cross-model Pearson r", fontsize=10.5)
     cbar.ax.tick_params(labelsize=9.5)
-    ax2.set_title("B. 18×18 Task Correlation Matrix (18 Models)", loc="left", fontsize=12.0, fontweight="bold", pad=12)
+    ax2.set_title(f"B. 18×18 Task Correlation Matrix ({len(models)} Models)", loc="left", fontsize=12.0, fontweight="bold", pad=12, y=1.01)
 
     _save(fig, "fig5_scaling_and_redundancy")
 
@@ -564,15 +564,16 @@ def make_fig0_pipeline() -> None:
     ax.add_patch(FancyBboxPatch((x2 - 0.03, 1.72), ws[1] - 0.22, 0.80, boxstyle="round,pad=0.03,rounding_size=0.06", facecolor=BG, edgecolor=NEUTRAL, lw=0.8, zorder=3))
     ax.text(x2 + 0.05, 2.13, "\"Three shipments left port...\nKenya was held; Brazil rerouted;\nPeru cleared early. The last\ncrate is bound for ____\"", fontsize=7.55, color=INK, va="center", linespacing=1.28, zorder=4)
     aud_mech = json.load(open(DDIR / "audit_v2_256.json"))["mechanical"]
-    min_div4 = math.floor(min(v["div4"] for v in aud_mech.values()) * 1000) / 1000
+    authored_divs = [v["div4"] for t, v in aud_mech.items() if t not in ("physical_affordance", "world_knowledge", "number_pattern")]
+    min_div4 = math.floor(min(authored_divs) * 1000) / 1000
     checks = [
         ("• 100% symmetry", "• Count parity gate"),
         (f"• 4-g div ≥ {min_div4:.3f}", "• Ablated ≈ chance"),
     ]
     for ci, (c_left, c_right) in enumerate(checks):
         cy = 1.40 - ci * 0.30
-        ax.text(x2, cy, c_left, fontsize=8.5, fontweight="bold", color=BLUE, va="center", zorder=4)
-        ax.text(x2 + 1.34, cy, c_right, fontsize=8.5, fontweight="bold", color=BLUE, va="center", zorder=4)
+        ax.text(x2, cy, c_left, fontsize=7.9, fontweight="bold", color=BLUE, va="center", zorder=4)
+        ax.text(x2 + 1.24, cy, c_right, fontsize=7.9, fontweight="bold", color=BLUE, va="center", zorder=4)
     ax.text(x2, 0.77, "Automated 9-point audit before freeze", fontsize=7.5, style="italic", color=QUIET, va="center", zorder=4)
 
     # Subtle Fail -> Rewrite feedback arc underneath Stage 2
