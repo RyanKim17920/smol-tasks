@@ -619,73 +619,182 @@ def make_fig0_pipeline() -> None:
 
 
 def make_fig7_arch_diff() -> None:
-    """Side-by-side block architecture comparison: Classic Pre-LN GPT-2 vs Modern 2026 Dense."""
-    from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+    """Sebastian Raschka-style bottom-to-top vertical dataflow comparison:
+    Classic Pre-LN GPT-2 (left) vs. Modern 2026 Dense (right), with real
+    skip connections, internal attention/FFN sub-blocks, and highlighted upgrades.
+    """
+    from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Circle
 
-    fig, ax = plt.subplots(figsize=(11.8, 4.8))
-    ax.set_xlim(0, 11.8)
-    ax.set_ylim(0, 4.8)
+    fig, ax = plt.subplots(figsize=(11.6, 8.8))
+    ax.set_xlim(0, 11.6)
+    ax.set_ylim(-0.18, 8.65)
     ax.axis("off")
 
-    # Outer panel cards
-    panels = [
-        (0.20, 5.10, "#efede8", QUIET, "Classic Pre-LN GPT-2 (2017–2020)", "64.1M (12L) / 152.8M (16L) · AdamW"),
-        (6.50, 5.10, "#eaf0f6", BLUE, "Modern 2026 Dense Recipe", "64.3M (12L) / 152.0M (16L) · Muon + AdamW"),
+    # Raschka-inspired soft, high-contrast academic palette
+    C_NEUT_BG = "#f4f4f2"
+    C_NEUT_EC = "#6e6e6e"
+    C_BLK_BG  = "#fafafa"
+    C_BLUE_BG = "#e3eef8"
+    C_BLUE_EC = "#245c94"
+    C_GRN_BG  = "#e4f2ea"
+    C_GRN_EC  = "#1f6e43"
+    C_AMB_BG  = "#fcf0df"
+    C_AMB_EC  = "#a85d12"
+    C_PUR_BG  = "#eee8f7"
+    C_PUR_EC  = "#5b3b8c"
+
+    def box(cx, cy, w, h, text, bg=C_NEUT_BG, ec=C_NEUT_EC, tc=INK, fs=8.3, bold=False, lw=1.05, z=4):
+        ax.add_patch(FancyBboxPatch(
+            (cx - w / 2, cy - h / 2), w, h,
+            boxstyle="round,pad=0.02,rounding_size=0.08",
+            facecolor=bg, edgecolor=ec, linewidth=lw, zorder=z,
+        ))
+        ax.text(cx, cy, text, fontsize=fs, fontweight="bold" if bold else "normal",
+                color=tc, ha="center", va="center", linespacing=1.22, zorder=z + 1)
+
+    def arrow(x0, y0, x1, y1, col="#444444", lw=1.15, z=3.5, rad=0.0):
+        ax.add_patch(FancyArrowPatch(
+            (x0, y0), (x1, y1),
+            connectionstyle=f"arc3,rad={rad}",
+            arrowstyle="-|>,head_length=5,head_width=3.2",
+            color=col, linewidth=lw, zorder=z,
+        ))
+
+    def plus_node(cx, cy, bg="#ffffff", ec="#444444", z=5):
+        ax.add_patch(Circle((cx, cy), 0.14, facecolor=bg, edgecolor=ec, linewidth=1.15, zorder=z))
+        ax.text(cx, cy - 0.005, "+", fontsize=10.5, fontweight="bold", color=ec, ha="center", va="center", zorder=z + 1)
+
+    # ── Top Titles ──
+    L_CX = 2.65
+    R_CX = 8.45
+    ax.text(L_CX, 8.32, "Classic Pre-LN GPT-2 (2017–2020)", fontsize=11.2, fontweight="bold", color=INK, ha="center", va="center")
+    ax.text(L_CX, 8.05, "64.1M (12L) / 152.8M (16L) · AdamW", fontsize=8.5, style="italic", color=QUIET, ha="center", va="center")
+    ax.text(R_CX, 8.32, "Modern 2026 Dense Recipe", fontsize=11.2, fontweight="bold", color=C_BLUE_EC, ha="center", va="center")
+    ax.text(R_CX, 8.05, "64.3M (12L) / 152.0M (16L) · Muon + AdamW", fontsize=8.5, style="italic", color=C_BLUE_EC, ha="center", va="center")
+
+    # Subtle vertical divider
+    ax.plot([5.55, 5.55], [0.25, 8.45], color="#dddddd", lw=1.0, ls="--", zorder=1)
+
+    # ═══════════════════════════════════════════════════════════════
+    # LEFT STACK: Classic Pre-LN GPT-2 (Bottom -> Top)
+    # ═══════════════════════════════════════════════════════════════
+    # Input & Embeddings
+    box(L_CX, 0.42, 2.70, 0.38, "Input Tokens (GPT-2 BPE)", bg="#ffffff", ec=C_NEUT_EC, fs=8.2)
+    arrow(L_CX, 0.63, L_CX, 0.88)
+    box(L_CX, 1.12, 3.20, 0.44, "Token Embedding\n+ Learned Positional Embedding", bg=C_NEUT_BG, ec=C_NEUT_EC, fs=8.0)
+    arrow(L_CX, 1.36, L_CX, 1.82)
+
+    # Transformer Block Container (x L)
+    ax.add_patch(FancyBboxPatch(
+        (0.55, 1.85), 4.20, 4.46,
+        boxstyle="round,pad=0.04,rounding_size=0.14",
+        facecolor=C_BLK_BG, edgecolor="#888888", linewidth=1.1, linestyle="--", zorder=1.5,
+    ))
+    ax.text(4.58, 6.16, r"$\times\, L$ Blocks", fontsize=8.6, fontweight="bold", color=QUIET, ha="right", va="center", zorder=3)
+
+    # Attention Sub-block
+    box(L_CX, 2.25, 2.75, 0.38, "Pre-LayerNorm", bg=C_NEUT_BG, ec=C_NEUT_EC, fs=8.2)
+    arrow(L_CX, 2.46, L_CX, 2.76)
+    box(L_CX, 3.16, 3.05, 0.76, "Causal Multi-Head Attention\n(Full Q/K/V, 8H or 12H)", bg=C_NEUT_BG, ec=C_NEUT_EC, fs=8.1)
+    arrow(L_CX, 3.56, L_CX, 3.84)
+    plus_node(L_CX, 4.00)
+    # Left residual bypass for Attention
+    ax.plot([L_CX, 0.88, 0.88], [1.72, 1.72, 4.00], color="#666666", lw=1.1, zorder=3)
+    arrow(0.88, 4.00, L_CX - 0.16, 4.00, col="#666666", lw=1.1)
+
+    # FFN Sub-block
+    arrow(L_CX, 4.16, L_CX, 4.44)
+    box(L_CX, 4.66, 2.75, 0.38, "Pre-LayerNorm", bg=C_NEUT_BG, ec=C_NEUT_EC, fs=8.2)
+    arrow(L_CX, 4.87, L_CX, 5.10)
+    box(L_CX, 5.36, 3.05, 0.48, "Feed-Forward Network\n(4d Linear + GELU)", bg=C_NEUT_BG, ec=C_NEUT_EC, fs=8.1)
+    arrow(L_CX, 5.62, L_CX, 5.84)
+    plus_node(L_CX, 5.99)
+    # Left residual bypass for FFN
+    ax.plot([L_CX, 0.88, 0.88], [4.28, 4.28, 5.99], color="#666666", lw=1.1, zorder=3)
+    arrow(0.88, 5.99, L_CX - 0.16, 5.99, col="#666666", lw=1.1)
+
+    # Output Head & Optimizer
+    arrow(L_CX, 6.15, L_CX, 6.46)
+    box(L_CX, 6.66, 2.75, 0.36, "Final LayerNorm + LM Head", bg=C_NEUT_BG, ec=C_NEUT_EC, fs=8.1)
+    arrow(L_CX, 6.86, L_CX, 7.12)
+    box(L_CX, 7.42, 3.45, 0.56, "Standard Cross-Entropy Loss\nAdamW (lr = 6e-4, WD 0.01)",  # literal-ok: fixed AdamW weight decay hyperparameter
+        bg="#ffffff", ec=C_NEUT_EC, fs=8.0)
+
+    # ═══════════════════════════════════════════════════════════════
+    # RIGHT STACK: Modern 2026 Dense Recipe (Bottom -> Top)
+    # ═══════════════════════════════════════════════════════════════
+    # Input & Embeddings
+    box(R_CX, 0.42, 2.70, 0.38, "Input Tokens (GPT-2 BPE)", bg="#ffffff", ec=C_NEUT_EC, fs=8.2)
+    arrow(R_CX, 0.63, R_CX, 0.88)
+    box(R_CX, 1.12, 3.20, 0.44, "Token Embedding Only\n(No Learned Pos Emb)", bg=C_BLUE_BG, ec=C_BLUE_EC, tc=C_BLUE_EC, fs=8.0, bold=True)
+    arrow(R_CX, 1.36, R_CX, 1.82)
+
+    # Transformer Block Container (x L)
+    ax.add_patch(FancyBboxPatch(
+        (6.05, 1.85), 4.75, 4.46,
+        boxstyle="round,pad=0.04,rounding_size=0.14",
+        facecolor="#f7fafd", edgecolor=C_BLUE_EC, linewidth=1.2, linestyle="--", zorder=1.5,
+    ))
+    ax.text(6.22, 6.16, r"$\times\, L$ Blocks", fontsize=8.6, fontweight="bold", color=C_BLUE_EC, ha="left", va="center", zorder=3)
+
+    # Attention Sub-block (Modernized)
+    box(R_CX, 2.20, 2.85, 0.36, "Pre-RMSNorm", bg=C_GRN_BG, ec=C_GRN_EC, tc=C_GRN_EC, fs=8.2, bold=True)
+    arrow(R_CX, 2.40, R_CX, 2.58)
+    # Rich internal Attention box
+    ax.add_patch(FancyBboxPatch(
+        (R_CX - 1.78, 2.60), 3.56, 1.14,
+        boxstyle="round,pad=0.02,rounding_size=0.08",
+        facecolor=C_BLUE_BG, edgecolor=C_BLUE_EC, linewidth=1.2, zorder=3.5,
+    ))
+    ax.text(R_CX, 3.58, "Hybrid Grouped-Query Attention (4:1 GQA)", fontsize=8.1, fontweight="bold", color=C_BLUE_EC, ha="center", va="center", zorder=4.5)
+    # Three crisp mini-pills inside Attention showing exact modern pipeline
+    box(R_CX - 1.12, 3.12, 1.12, 0.34, "QK-Norm", bg="#ffffff", ec=C_BLUE_EC, tc=C_BLUE_EC, fs=7.5, bold=True, lw=0.9, z=4.5)
+    box(R_CX + 0.56, 3.12, 2.02, 0.34, "3:1 Local Partial-RoPE\n/ Global NoPE + SSMax", bg="#ffffff", ec=C_BLUE_EC, tc=C_BLUE_EC, fs=7.0, bold=True, lw=0.9, z=4.5)
+    box(R_CX, 2.76, 2.40, 0.24, "Headwise Sigmoid Output Gate", bg="#ffffff", ec=C_BLUE_EC, tc=C_BLUE_EC, fs=7.2, bold=True, lw=0.9, z=4.5)
+
+    arrow(R_CX, 3.76, R_CX, 3.92)
+    plus_node(R_CX, 4.06, bg=C_AMB_BG, ec=C_AMB_EC)
+
+    # FFN Sub-block (Modernized)
+    arrow(R_CX, 4.22, R_CX, 4.44)
+    box(R_CX, 4.64, 2.85, 0.36, "Pre-RMSNorm", bg=C_GRN_BG, ec=C_GRN_EC, tc=C_GRN_EC, fs=8.2, bold=True)
+    arrow(R_CX, 4.84, R_CX, 5.06)
+    box(R_CX, 5.32, 3.10, 0.48, "SwiGLU Feed-Forward\n(Gated SiLU · Matched Params)", bg=C_GRN_BG, ec=C_GRN_EC, tc=C_GRN_EC, fs=8.0, bold=True)
+    arrow(R_CX, 5.58, R_CX, 5.84)
+    plus_node(R_CX, 5.99, bg=C_AMB_BG, ec=C_AMB_EC)
+
+    # Right-side 4-Block Attention Residuals Highway!
+    hx = 10.50
+    ax.plot([R_CX, hx, hx], [1.72, 1.72, 5.99], color=C_AMB_EC, lw=1.5, zorder=3)
+    arrow(hx, 4.06, R_CX + 0.16, 4.06, col=C_AMB_EC, lw=1.35)
+    arrow(hx, 5.99, R_CX + 0.16, 5.99, col=C_AMB_EC, lw=1.35)
+    ax.add_patch(FancyBboxPatch(
+        (10.86, 3.05), 0.62, 2.05,
+        boxstyle="round,pad=0.02,rounding_size=0.08",
+        facecolor=C_AMB_BG, edgecolor=C_AMB_EC, linewidth=1.1, zorder=4,
+    ))
+    ax.text(11.17, 4.07, "4-Block\nAttn\nResiduals", fontsize=7.6, fontweight="bold", color=C_AMB_EC, ha="center", va="center", rotation=90, zorder=5)
+    ax.plot([hx, 10.86], [4.07, 4.07], color=C_AMB_EC, lw=1.0, ls=":", zorder=3.5)
+
+    # Output Head & Optimizer (Modernized)
+    arrow(R_CX, 6.15, R_CX, 6.46)
+    box(R_CX, 6.66, 2.85, 0.36, "Final RMSNorm + LM Head", bg=C_GRN_BG, ec=C_GRN_EC, tc=C_GRN_EC, fs=8.1, bold=True)
+    arrow(R_CX, 6.86, R_CX, 7.12)
+    box(R_CX, 7.42, 3.70, 0.56, "Cross-Entropy + 1e-4 z-loss\nMuon (2D weights) + AdamW (1D / Emb)", bg=C_PUR_BG, ec=C_PUR_EC, tc=C_PUR_EC, fs=8.0, bold=True)
+
+    # Compact color legend strip at very bottom
+    leg_items = [
+        (C_NEUT_BG, C_NEUT_EC, "Shared / Classic"),
+        (C_BLUE_BG, C_BLUE_EC, "Attention & Position"),
+        (C_GRN_BG, C_GRN_EC, "Norm & FFN"),
+        (C_AMB_BG, C_AMB_EC, "Depth Residuals"),
+        (C_PUR_BG, C_PUR_EC, "Optimizer & Loss"),
     ]
-    for px, pw, hdr_bg, acc, ttl, sub in panels:
-        ax.add_patch(FancyBboxPatch((px, 0.18), pw, 4.44, boxstyle="round,pad=0.04,rounding_size=0.10", facecolor="#ffffff", edgecolor=acc, lw=1.3, zorder=1))
-        ax.add_patch(FancyBboxPatch((px, 4.02), pw, 0.60, boxstyle="round,pad=0.04,rounding_size=0.10", facecolor=hdr_bg, edgecolor="none", zorder=1.5))
-        ax.plot([px - 0.02, px + pw + 0.02], [4.02, 4.02], color=acc, lw=0.85, alpha=0.6, zorder=2)
-        ax.text(px + pw / 2, 4.41, ttl, fontsize=10.2, fontweight="bold", color=INK, ha="center", va="center", zorder=3)
-        ax.text(px + pw / 2, 4.17, sub, fontsize=8.2, style="italic", color=QUIET, ha="center", va="center", zorder=3)
-
-    # Row-by-row matched architectural blocks (top = input, bottom = opt/loss)
-    rows = [
-        (
-            3.42,
-            "Token + Learned Positional Embedding",
-            "Token Embedding Only (No Learned Pos Emb)",
-            "Positional",
-        ),
-        (
-            2.68,
-            r"Pre-LayerNorm $\to$ Full Multi-Head Attention",
-            r"Pre-RMSNorm $\to$ 3:1 Local Partial-RoPE / Global NoPE+SSMax" + "\n+ QK-Norm + 4:1 GQA + Headwise Gate",
-            "Attention",
-        ),
-        (
-            1.88,
-            r"Pre-LayerNorm $\to$ 4d GELU MLP",
-            r"Pre-RMSNorm $\to$ SwiGLU MLP (Matched Params)",
-            "FFN",
-        ),
-        (
-            1.16,
-            "Standard Additive Residual Stream (x + f(x))",
-            "4-Block Attention Residuals Across Depth",
-            "Residual",
-        ),
-        (
-            0.46,
-            "AdamW (lr = 6e-4, WD 0.01) · Standard CE Loss",  # literal-ok: fixed AdamW weight decay hyperparameter
-            "Muon (2D) + AdamW (1D/Emb) · CE + 1e-4 z-loss",
-            "Optimizer",
-        ),
-    ]
-
-    for ry, left_txt, right_txt, tag in rows:
-        bh = 0.56 if "\n" in right_txt else 0.46
-        # Left box (Classic)
-        ax.add_patch(FancyBboxPatch((0.42, ry - bh / 2), 4.66, bh, boxstyle="round,pad=0.02,rounding_size=0.06", facecolor=BG, edgecolor=NEUTRAL, lw=0.95, zorder=2.5))
-        ax.text(2.75, ry, left_txt, fontsize=8.2, color=INK, ha="center", va="center", zorder=3)
-
-        # Right box (Modern 2026 Dense - highlighted)
-        ax.add_patch(FancyBboxPatch((6.72, ry - bh / 2), 4.66, bh, boxstyle="round,pad=0.02,rounding_size=0.06", facecolor="#eaf0f6", edgecolor=BLUE, lw=1.1, zorder=2.5))
-        ax.text(9.05, ry, right_txt, fontsize=8.0, fontweight="bold", color=BLUE, ha="center", va="center", linespacing=1.22, zorder=3)
-
-        # Center diff arrow + category tag
-        ax.add_patch(FancyArrowPatch((5.36, ry), (6.44, ry), arrowstyle="-|>,head_length=5,head_width=3.2", color=BLUE, lw=1.2, zorder=4))
-        ax.text(5.90, ry + 0.16, tag, fontsize=7.5, fontweight="bold", color=QUIET, ha="center", va="center", zorder=4)
+    lx = 1.05
+    for bgc, ecc, lbl in leg_items:
+        ax.add_patch(FancyBboxPatch((lx, -0.08), 0.24, 0.14, boxstyle="round,pad=0.01,rounding_size=0.03", facecolor=bgc, edgecolor=ecc, lw=0.9, zorder=4))
+        ax.text(lx + 0.30, -0.01, lbl, fontsize=7.6, color=INK, ha="left", va="center", zorder=4)
+        lx += 1.98
 
     _save(fig, "fig7_arch_diff")
 
