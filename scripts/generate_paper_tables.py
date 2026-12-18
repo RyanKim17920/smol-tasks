@@ -775,10 +775,13 @@ def gen_macros_manifest_and_index(
         macros["smolMultiTokPkMeanMax"] = f"{max(pk_means):.2f}"
     on5_path = DDIR / "pythia410m_online5_authored.json"
     if on5_path.exists():
-        on5 = json.load(open(on5_path))["snr_step143k_vs_1k"]["online5_authored"]
+        on5_doc = json.load(open(on5_path))
+        on5 = on5_doc["snr_step143k_vs_1k"]["online5_authored"]
+        on5_mean_se = statistics.mean(r["online5_authored"]["pm_se"] for r in on5_doc["trajectory"])
+        on5_table_snr = on5["delta"] / on5_mean_se
         macros["smolTrajOnlineFiveStart"] = f"{on5['start_pm']*100:.1f}\\%"
         macros["smolTrajOnlineFiveEnd"] = f"{on5['end_pm']*100:.1f}\\%"
-        macros["smolTrajOnlineFiveIndepSnr"] = f"\\ensuremath{{{on5['indep_snr']:.1f}\\sigma}}"
+        macros["smolTrajOnlineFiveSnr"] = f"\\ensuremath{{{on5_table_snr:.1f}\\sigma}}"
         macros["smolTrajOnlineFivePairedSnr"] = f"\\ensuremath{{{on5['paired_snr']:.1f}\\sigma}}"
     ref_pair_path = DDIR / "ref_baselines_v2_paired_se.json"
     if ref_pair_path.exists():
