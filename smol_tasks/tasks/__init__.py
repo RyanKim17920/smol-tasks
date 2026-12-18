@@ -272,46 +272,59 @@ TASK_REGISTRY: Dict[str, TaskSpec] = {
 
 # Clean Tier & Subgroup Presets (zero bloat for online tracking + diagnostic Challenge/Extreme!)
 TIER_PRESETS: Dict[str, Dict[str, List[str]]] = {
-    # Fast 6-task online training tracker (<20s on 1 GPU, high SNR, corr(online, all-18) = 0.997)
+    # Fast 6-task online training tracker (<20s on 1 GPU, high SNR, corr(online, all-18) = 0.997). These are the 6
+    # the paper defines and measures (tab_tiers, generate_paper_tables.py ONLINE_TASKS, make_paper_figures.py,
+    # train_ref_baseline.py). Before 2026-12-17 this preset listed 5 different tasks (split_elimination,
+    # set_membership, realistic_retrieval, number_pattern, physical_affordance); "online" scores logged through it
+    # before then are that 5-task mean, not comparable with this one.
     "online": {
         "tasks": [
             "split_elimination",
-            "set_membership",
             "realistic_retrieval",
-            "number_pattern",
+            "negation_retraction",
+            "container_state",
+            "reversal_curse",
             "physical_affordance",
         ],
         "lengths": ["short"],
     },
-    # Tight 8-task Easy suite (replaces PIQA / HellaSwag / ARC-E / Winogrande)
+    # 10-task Easy suite (matches paper Table tab:tiers)
     "easy": {
         "tasks": [
             "split_elimination",
-            "set_membership",
-            "container_state",
-            "realistic_retrieval",
-            "number_pattern",
             "conditional_modus",
+            "container_state",
+            "negation_retraction",
+            "transitive_order",
+            "reversal_curse",
+            "realistic_retrieval",
             "physical_affordance",
             "analogical_transfer",
+            "number_pattern",
+        ],
+        "lengths": ["short"],
+    },
+    # 8-task Challenge suite (matches paper Table tab:tiers)
+    "challenge": {
+        "tasks": [
+            "rule_induction",
+            "set_membership",
+            "spatial_frame",
+            "multihop_bridge",
+            "multihop_3hop",
+            "multihop_4hop",
+            "multihop_6hop",
+            "multihop_8hop",
         ],
         "lengths": ["short"],
     },
     # Challenge subgroups (ARC-C analog with clean per-subgroup reporting)
     "challenge:multihop": {
-        "tasks": ["multihop_bridge", "multihop_3hop", "multihop_4hop"],
-        "lengths": ["short"],
-    },
-    "challenge:reversal": {
-        "tasks": ["reversal_curse"],
-        "lengths": ["short"],
-    },
-    "challenge:negation": {
-        "tasks": ["negation_retraction"],
+        "tasks": ["multihop_bridge", "multihop_3hop", "multihop_4hop", "multihop_6hop", "multihop_8hop"],
         "lengths": ["short"],
     },
     "challenge:logic_state": {
-        "tasks": ["transitive_order", "spatial_frame", "rule_induction"],
+        "tasks": ["rule_induction", "set_membership", "spatial_frame"],
         "lengths": ["short"],
     },
     "challenge:context": {

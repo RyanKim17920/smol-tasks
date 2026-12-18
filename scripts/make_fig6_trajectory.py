@@ -1,4 +1,4 @@
-"""Generate Figure 6: Controlled 150M (20/30/40 TPP WSD) Reference Comparison + 70M-to-4B Capability Emergence."""
+"""Generate Figure 6: Controlled 150M (20/30/40 TPP WSD) Reference Comparison + 70M-to-7B Capability Emergence."""
 from __future__ import annotations
 
 import json
@@ -46,14 +46,15 @@ mpl.rcParams.update({
 })
 
 tpps = [20, 30, 40]
+rv2 = json.load(open(R256 / "diagnostics/ref_baselines_v2_4608.json"))
 v_nll, m_nll, v_pm, m_pm = [], [], [], []
 for t in tpps:
     dv = json.load(open(RDIR / f"ref150m_vanilla2017_lr6e4_{t}tpp.json"))
     dm = json.load(open(RDIR / f"ref150m_modern2026_{t}tpp.json"))
     v_nll.append(dv["final_val_nll"])
     m_nll.append(dm["final_val_nll"])
-    v_pm.append(dv["final_all18"]["_mean"] * 100)
-    m_pm.append(dm["final_all18"]["_mean"] * 100)
+    v_pm.append(rv2[f"ref150m_vanilla2017_{t}tpp"]["all18_pm"] * 100)
+    m_pm.append(rv2[f"ref150m_modern2026_{t}tpp"]["all18_pm"] * 100)
 
 fig, axes = plt.subplots(1, 3, figsize=(11.8, 4.35), gridspec_kw={"width_ratios": [1.0, 1.0, 1.38]})
 fig.subplots_adjust(left=0.06, right=0.875, top=0.86, bottom=0.17, wspace=0.32)
@@ -87,30 +88,29 @@ ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 ax.legend(frameon=False, loc="upper right", fontsize=9.0)
 
-# --- Panel B: Controlled 150M All-18 SMOL-TASKS PM across 20/30/40 TPP ---
+# --- Panel B: Controlled 150M All-18 SMOL-TASKS PM across 20/30/40 TPP (frozen 4,608-item v2) ---
 ax = axes[1]
 ax.plot(tpps, v_pm, "-o", color=RED, lw=2.5, ms=6.8, label="Classic Pre-LN (6e-4)")
 ax.plot(tpps, m_pm, "-s", color=BLUE, lw=2.6, ms=6.8, label="Modern 2026 Dense")
-pythia160_pm = json.load(open(RDIR / "pythia_160m.json"))["summary"]["overall"]["prob_mass"] * 100
+pythia160_pm = json.load(open(R256 / "pythia_160m.json"))["summary"]["overall"]["prob_mass"] * 100
 ax.axhline(pythia160_pm, color=QUIET, ls="--", lw=1.2, alpha=0.75)
-ax.text(17.8, pythia160_pm + 0.25, "Pythia-160M (300B Pile)", fontsize=8.8, color=QUIET, fontweight="bold")
+ax.text(17.8, pythia160_pm - 0.14, f"Pythia-160M ({pythia160_pm:.1f}%, 300B Pile)", fontsize=8.6, color=QUIET, fontweight="bold", va="top")
 for x, yv, ym in zip(tpps, v_pm, m_pm):
-    ax.text(x, yv - 0.25, f"{yv:.1f}%", ha="center", va="top", fontsize=9.4, color=RED, fontweight="bold")
-    dy = -0.34 if x >= 30 else 0.24
-    va = "top" if x >= 30 else "bottom"
-    ax.text(x, ym + dy, f"{ym:.1f}%", ha="center", va=va, fontsize=9.4, color=BLUE, fontweight="bold")
+    ax.text(x, yv + 0.14, f"{yv:.1f}%", ha="center", va="bottom", fontsize=9.4, color=RED, fontweight="bold")
+    ax.text(x, ym + 0.14, f"{ym:.1f}%", ha="center", va="bottom", fontsize=9.4, color=BLUE, fontweight="bold")
 ax.set_title("B. 150M All-18 SMOL-TASKS", loc="left", fontweight="bold", pad=9)
 ax.set_xlabel("Training Horizon (TPP)")
 ax.set_ylabel("All-18 Prob. Mass (%)")
 ax.set_xticks(tpps)
 ax.set_xticklabels(["20\n(3.0B)", "30\n(4.5B)", "40\n(6.0B)"])
 ax.set_xlim(17, 43)
-ax.set_ylim(33.4, 38.4)
+ax.set_ylim(35.0, 39.2)
+ax.set_yticks([35, 36, 37, 38, 39])
 ax.grid(True, axis="y", color=GRID, lw=0.8)
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 
-# --- Panel C: 3-Stage Capability Emergence Ladder (70M -> 4B) ---
+# --- Panel C: 3-Stage Capability Emergence Ladder (70M -> 7B) ---
 ax = axes[2]
 pts = [
     (70, "70M", "pythia_70m.json"),
@@ -119,15 +119,16 @@ pts = [
     (600, "0.6B", "qwen3_0.6b.json"),
     (1700, "1.7B", "qwen3_1.7b.json"),
     (4000, "4B", "qwen3_4b.json"),
+    (7000, "7B", "olmo3_7b.json"),
 ]
 xs = [p[0] for p in pts]
 loaded = [{r["task_name"]: r["prob_mass"] * 100 for r in json.load(open(R256 / p[2]))["results"]} for p in pts]
 
 series = [
     ("physical_affordance", "Physical afford.", GREEN, "-", "o", 0.0),
-    ("negation_retraction", "Negation retract.", BLUE, "-", "s", +1.0),
-    ("realistic_retrieval", "Realistic retrieval", OCHRE, "-", "^", +3.4),
-    ("split_elimination", "Split elimination", PURPLE, "-", "D", -3.4),
+    ("negation_retraction", "Negation retract.", BLUE, "-", "s", +2.0),
+    ("realistic_retrieval", "Realistic retrieval", OCHRE, "-", "^", +1.0),
+    ("split_elimination", "Split elimination", PURPLE, "-", "D", -2.5),
     ("spatial_frame", "Spatial frame", SLATE, "--", "v", 0.0),
 ]
 
@@ -148,10 +149,10 @@ tick_pts = [(p[0], p[1]) for p in pts if p[1]]
 ax.set_xticks([p[0] for p in tick_pts])
 ax.set_xticklabels([p[1] for p in tick_pts])
 ax.xaxis.set_minor_formatter(mpl.ticker.NullFormatter())
-ax.set_title("C. Capability Emergence (70M–4B)", loc="left", fontweight="bold", pad=9)
+ax.set_title("C. Capability Emergence (70M–7B)", loc="left", fontweight="bold", pad=9)
 ax.set_xlabel("Model Scale (Parameters, log)")
 ax.set_ylabel("Task Prob. Mass (%)")
-ax.set_xlim(55, 5300)
+ax.set_xlim(55, 9500)
 ax.set_ylim(18, 100)
 ax.grid(True, axis="y", color=GRID, lw=0.8)
 ax.spines["top"].set_visible(False)
