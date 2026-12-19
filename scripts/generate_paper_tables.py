@@ -173,7 +173,7 @@ def gen_tab_legacy() -> dict[str, float]:
         r"\centering",
         r"\scriptsize",
         r"\setlength{\tabcolsep}{3.0pt}",
-        r"\caption{Unlike legacy cloze suites, SMOL-TASKS sits at chance without byte-length normalization (Qwen3-0.6B, $N=256$ per suite, SMOL-TASKS 15-task unweighted mean; MAD \smolQwenAblMad{}, max \smolQwenAblMax{}). Because per-byte softmax flattens temperature on multi-word options, we report temperature-invariant byte-normalized choice accuracy (Norm Acc) for legacy suites; $\Delta = \text{Score} - \text{Chance}$.}",
+        r"\caption{Unlike legacy cloze suites, SMOL-TASKS sits at chance without byte-length normalization (Qwen3-0.6B, $N=256$ per suite, with 255 on ARC-Easy and 252 on ARC-Challenge after 4-choice filtering; SMOL-TASKS 15-task unweighted mean; MAD \smolQwenAblMad{}, max \smolQwenAblMax{}). Because per-byte softmax flattens temperature on multi-word options, we report temperature-invariant byte-normalized choice accuracy (Norm Acc) for legacy suites; $\Delta = \text{Score} - \text{Chance}$.}",
         r"\label{tab:legacy}",
         r"\begin{tabular}{lrrrrr}",
         r"\toprule",
@@ -593,7 +593,7 @@ def gen_tab_solvability() -> None:
         r"\centering",
         r"\scriptsize",
         r"\setlength{\tabcolsep}{3.5pt}",
-        r"\caption{Solvability verification on the five CoT-gated Challenge tasks. Qwen3-14B-Base ($N=256$, zero-format choice accuracy) lifts modestly above chance without scratchpads. With greedy/low-temperature chain-of-thought ($N=64$, exact final-answer extraction), Inkling-2-Mini (24K token budget) solves all five tasks cleanly, Nanbeige4.3-3B (8K cap) solves up to 4-hop before truncating on 6--8-hop, and an under-budgeted Qwen3-8B short-CoT run fails from premature truncation.}",
+        r"\caption{Solvability verification on the five CoT-gated Challenge tasks. Qwen3-14B-Base ($N=256$, zero-format choice accuracy) lifts modestly above chance without scratchpads. With low-temperature chain-of-thought ($N=64$, $T=0.6, p=0.95$, unambiguous final-answer extraction), Inkling-2-Mini (24K token budget) solves all five tasks cleanly, Nanbeige4.3-3B (8K cap) solves up to 4-hop before truncating on 6--8-hop, and an under-budgeted Qwen3-8B short-CoT run fails from premature truncation.}",
         r"\label{tab:solvability}",
         r"\begin{tabular}{lrrrrr}",
         r"\toprule",
@@ -608,10 +608,15 @@ def gen_tab_solvability() -> None:
         ch = q14["chance"] * 100
         i_se = math.sqrt(iv["acc"] * (1 - iv["acc"]) / iv["n"]) * 100
         n_se = math.sqrt(nv["acc"] * (1 - nv["acc"]) / nv["n"]) * 100
+        row_max = max(round(q14["acc"] * 100, 1), round(iv["acc"] * 100, 1), round(nv["acc"] * 100, 1), round(q8["acc"] * 100, 1))
+        def _fmt_cell(val: float, se: float) -> str:
+            v1 = round(val * 100, 1)
+            vs = f"\\textbf{{{v1:.1f}}}" if v1 == row_max else f"{v1:.1f}"
+            return f"{vs}$\\pm${se:.1f}\\%"
         lines.append(
-            f"{TASK_PRETTY[tk]} ({ch:.0f}\\%) & {q14['acc']*100:.1f}$\\pm${q14['acc_se']*100:.1f}\\% "
-            f"& \\textbf{{{iv['acc']*100:.1f}}}$\\pm${i_se:.1f}\\% & {int(round(iv['median_gen_toks'])):,} "
-            f"& {nv['acc']*100:.1f}$\\pm${n_se:.1f}\\% & {q8['acc']*100:.1f}$\\pm${q8['acc_se']*100:.1f}\\% \\\\"
+            f"{TASK_PRETTY[tk]} ({ch:.0f}\\%) & {_fmt_cell(q14['acc'], q14['acc_se']*100)} "
+            f"& {_fmt_cell(iv['acc'], i_se)} & {int(round(iv['median_gen_toks'])):,} "
+            f"& {_fmt_cell(nv['acc'], n_se)} & {_fmt_cell(q8['acc'], q8['acc_se']*100)} \\\\"
         )
     lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     (GDIR / "tab_solvability.tex").write_text("\n".join(lines) + "\n")
@@ -896,7 +901,7 @@ def gen_macros_manifest_and_index(
         macros["smolTrajOnlineFiveStart"] = f"{on5['start_pm']*100:.1f}\\%"
         macros["smolTrajOnlineFiveEnd"] = f"{on5['end_pm']*100:.1f}\\%"
         macros["smolTrajOnlineFiveSnr"] = f"{traj_stats['online5_snr']:.1f}"
-        macros["smolTrajOnlineFivePairedSnr"] = f"\\ensuremath{{{on5['paired_snr']:.1f}\\sigma}}"
+        macros["smolTrajOnlineFivePairedSnr"] = f"{on5['paired_snr']:.1f}"
     reg_surp_path = DDIR / "surprisal_register_matched.json"
     if reg_surp_path.exists():
         rs = json.load(open(reg_surp_path))
@@ -925,6 +930,7 @@ def gen_macros_manifest_and_index(
         macros["smolEmMeanMin"] = f"{min(em_means):.2f}"
         macros["smolEmMeanMax"] = f"{max(em_means):.2f}"
         macros["smolEmMeanAvg"] = f"{statistics.mean(em_means):.2f}"
+        macros["smolEmInvPeakMax"] = f"{1.0 - min(em_maxs):.2f}"
     long32_path = DDIR / "long_context_16k_32k_matched.json"
     if long32_path.exists():
         l32 = json.load(open(long32_path))["models"]
@@ -940,6 +946,7 @@ def gen_macros_manifest_and_index(
         macros["smolOlmoOnSixRatio"] = f"{o2s['online6_ratio']:.1f}"
         macros["smolOlmoOnFiveRatio"] = f"{o2s['online5_ratio']:.1f}"
         macros["smolOlmoOlmesAccRatio"] = f"{o2s['olmes_norm_acc_ratio']:.1f}"
+        macros["smolOlmoOlmesPmRatio"] = f"{o2s['olmes_raw_pm_ratio']:.1f}"
         macros["smolOlmoOnFiveStart"] = f"{o2t[0]['online5_authored']['pm']*100:.1f}\\%"
         macros["smolOlmoOnFiveEnd"] = f"{o2t[-1]['online5_authored']['pm']*100:.1f}\\%"
         macros["smolOlmoLateOnFiveGain"] = f"+{(o2t[-1]['online5_authored']['pm'] - o2t[-2]['online5_authored']['pm'])*100:.1f}"
@@ -1173,13 +1180,13 @@ def gen_tab_olmo2_and_long32k() -> None:
             "% Auto-generated by scripts/generate_paper_tables.py from olmo2_1b_trajectory_vs_olmes.json",
             "\\begin{table}[ht]",
             "\\centering",
-            "\\caption{\\textbf{Modern 2025 public pretraining trajectory on OLMo-2-1B (Stage 1, 1B--4T tokens).} Stratified SEs across tasks/suites match Table~\\ref{tab:olmes_traj}. Online-6 (1,536 items) and Online-5 Authored (1,280 items, excluding \\emph{Physical Affordance}) climb strictly monotonically and resolve late-stage gains from 1.9T to 4T tokens where OLMES Acc$_{\\text{norm}}$ stalls inside noise.}",
-            "\\label{tab:olmo2_traj}",
             "\\small",
             "\\setlength{\\tabcolsep}{5pt}",
-            "\\begin{tabular}{@{}lcccc@{}}",
+            "\\caption{Modern 2025 public pretraining trajectory on OLMo-2-1B (Stage 1, 1B--4T tokens). Stratified SEs across tasks/suites match Table~\\ref{tab:olmes_traj}. Online-6 (1,536 items) and Online-5 Authored (1,280 items, excluding \\emph{Physical Affordance}) climb strictly monotonically and resolve late-stage gains from 1.9T to 4T tokens where OLMES stalls inside noise.}",
+            "\\label{tab:olmo2_traj}",
+            "\\begin{tabular}{@{}lrrrr@{}}",
             "\\toprule",
-            "\\textbf{Tokens} & \\textbf{Online-6 PM} & \\textbf{Online-5 Auth.} & \\textbf{OLMES Raw PM} & \\textbf{OLMES Acc$_{\\text{norm}}$} \\\\",
+            "Tokens & Online-6 PM & Online-5 Auth. & OLMES Raw PM & OLMES Acc$_{\\text{norm}}$ \\\\",
             "\\midrule",
         ]
         for r in o2["trajectory"]:
@@ -1193,9 +1200,13 @@ def gen_tab_olmo2_and_long32k() -> None:
                 f"{ol['norm_acc']*100:.1f} $\\pm$ {ol['norm_acc_se_strat']*100:.1f} \\\\"
             )
         s = o2["summary"]
+        ratios = [s["online6_ratio"], s["online5_ratio"], s["olmes_raw_pm_ratio"], s["olmes_norm_acc_ratio"]]
+        rmax = max(round(v, 1) for v in ratios)
+        def _fr(v: float) -> str:
+            return f"\\textbf{{{v:.1f}}}" if round(v, 1) == rmax else f"{v:.1f}"
         lines.extend([
             "\\midrule",
-            f"\\textbf{{Gain / mean SE}} & \\textbf{{{s['online6_ratio']:.1f}}} & \\textbf{{{s['online5_ratio']:.1f}}} & {s['olmes_raw_pm_ratio']:.1f} & {s['olmes_norm_acc_ratio']:.1f} \\\\",
+            f"Gain / mean SE & {_fr(s['online6_ratio'])} & {_fr(s['online5_ratio'])} & {_fr(s['olmes_raw_pm_ratio'])} & {_fr(s['olmes_norm_acc_ratio'])} \\\\",
             "\\bottomrule",
             "\\end{tabular}",
             "\\end{table}",
@@ -1210,16 +1221,16 @@ def gen_tab_olmo2_and_long32k() -> None:
             "% Auto-generated by scripts/generate_paper_tables.py from long_context_16k_32k_matched.json",
             "\\begin{table}[ht]",
             "\\centering",
-            "\\caption{\\textbf{Native 16K and 32K long-context retention on entropy-matched 2026 news filler ($N=64$ per cell, non-repeating documents).} Normalized probability mass ($\\pm 1$ SE) and discrete choice accuracy on \\emph{Realistic Retrieval} and \\emph{Negation Retraction} (chance 25.0\\%).}",
-            "\\label{tab:long32k}",
             "\\small",
             "\\setlength{\\tabcolsep}{5pt}",
-            "\\begin{tabular}{@{}llcccc@{}}",
+            "\\caption{Native 16K and 32K long-context retention on entropy-matched 2026 news filler ($N=64$ per cell, non-repeating documents). Normalized probability mass ($\\pm 1$ SE) and discrete choice accuracy on \\emph{Realistic Retrieval} and \\emph{Negation Retraction} (chance 25.0\\%). All four length tiers evaluate the same fixed first-64 item slice for paired length decay, yielding a higher Short baseline than the full $N=256$ task in Table~\\ref{tab:full_mid}.}",
+            "\\label{tab:long32k}",
+            "\\begin{tabular}{@{}llrrrr@{}}",
             "\\toprule",
-            "\\textbf{Model} & \\textbf{Length} & \\textbf{Retr.\\ PM} & \\textbf{Retr.\\ Acc} & \\textbf{Neg.\\ PM} & \\textbf{Neg.\\ Acc} \\\\",
+            "Model & Length & Retr.\\ PM & Retr.\\ Acc & Neg.\\ PM & Neg.\\ Acc \\\\",
             "\\midrule",
         ]
-        labels = [("qwen3_0.6b", "Qwen3-0.6B-Base"), ("qwen3_1.7b", "Qwen3-1.7B-Base")]
+        labels = [("qwen3_0.6b", "Qwen3-0.6B"), ("qwen3_1.7b", "Qwen3-1.7B")]
         for idx_m, (stem, mname) in enumerate(labels):
             by_l = l32[stem]["by_length"]
             for lt, llab in [("short", "Short"), ("8k", "8K"), ("16k", "16K"), ("32k", "32K")]:

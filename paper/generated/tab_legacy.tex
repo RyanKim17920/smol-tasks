@@ -3,7 +3,7 @@
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3.0pt}
-\caption{Unlike legacy cloze suites, SMOL-TASKS sits at chance without byte-length normalization (Qwen3-0.6B, $N=256$ per suite, SMOL-TASKS 15-task unweighted mean; MAD \smolQwenAblMad{}, max \smolQwenAblMax{}). Because per-byte softmax flattens temperature on multi-word options, we report temperature-invariant byte-normalized choice accuracy (Norm Acc) for legacy suites; $\Delta = \text{Score} - \text{Chance}$.}
+\caption{Unlike legacy cloze suites, SMOL-TASKS sits at chance without byte-length normalization (Qwen3-0.6B, $N=256$ per suite, with 255 on ARC-Easy and 252 on ARC-Challenge after 4-choice filtering; SMOL-TASKS 15-task unweighted mean; MAD \smolQwenAblMad{}, max \smolQwenAblMax{}). Because per-byte softmax flattens temperature on multi-word options, we report temperature-invariant byte-normalized choice accuracy (Norm Acc) for legacy suites; $\Delta = \text{Score} - \text{Chance}$.}
 \label{tab:legacy}
 \begin{tabular}{lrrrrr}
 \toprule

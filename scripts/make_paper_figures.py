@@ -117,15 +117,15 @@ def make_fig1_surprisal() -> None:
     )
     ax_sig.text(
         -290, 1.15, "Raw token-level NLL (1K prose)",
-        fontsize=7.8, style="italic", color=QUIET, zorder=8,
+        fontsize=9.2, style="italic", color=QUIET, zorder=8,
         bbox=dict(facecolor=BG, edgecolor=NEUTRAL, lw=0.6, alpha=0.95, pad=2.0),
     )
     ax_sig.set_xlim(-300, 300)
     ax_sig.set_ylim(0, 16.8)
     ax_sig.set_xticks([-300, -200, -100, 0, 100, 200, 300])
-    ax_sig.set_xticklabels(["-300", "-200", "-100", "0\n(Needle)", "+100", "+200", "+300"], fontsize=8.3)
-    ax_sig.set_ylabel("Token NLL / 16-Tok Peak (nats)", fontsize=8.9)
-    ax_sig.set_xlabel("Token offset relative to inserted needle (24-item envelope + raw trace)", fontsize=8.4, style="italic")
+    ax_sig.set_xticklabels(["-300", "-200", "-100", "0\n(Needle)", "+100", "+200", "+300"], fontsize=9.0)
+    ax_sig.set_ylabel("Token NLL / 16-Tok Peak (nats)", fontsize=9.4)
+    ax_sig.set_xlabel("Token offset relative to inserted needle (24-item envelope + raw trace)", fontsize=9.4, style="italic")
     ax_sig.set_title("A. Aligned Surprisal Seismograph Around Needle", loc="left", fontsize=9.8, fontweight="bold", pad=8)
     ax_sig.grid(axis="y", color=GRID, lw=0.7)
 
@@ -167,7 +167,7 @@ def make_fig1_surprisal() -> None:
     ax_roc.fill_between(sf, sf, st, where=(st >= sf), color=BLUE_FILL, alpha=0.35, zorder=2)
     ax_roc.plot(sf, st, color=BLUE, lw=2.1, zorder=5)
 
-    ax_roc.text(0.18, 0.85, f"RULER\nAUROC = {r_auc:.2f}", color=RED, fontsize=8.6, fontweight="bold", ha="left", va="center")
+    ax_roc.text(0.23, 0.86, f"RULER\nAUROC = {r_auc:.2f}", color=RED, fontsize=8.6, fontweight="bold", ha="left", va="center")
     ax_roc.text(0.47, 0.26, f"SMOL-TASKS\nAUROC = {s_auc:.2f}", color=BLUE, fontsize=8.8, fontweight="bold", ha="left", va="center")
     ax_roc.text(0.74, 0.61, "Random chance", color=QUIET, fontsize=8.2, style="italic", ha="center", va="center", rotation=42,
                 bbox=dict(facecolor=BG, edgecolor="none", alpha=0.85, pad=0.8))
@@ -221,18 +221,13 @@ def make_fig2_premise_ablated() -> None:
         near = abs(fl - cl) < 2.2
         dy_cl = -0.18 if near else 0.0
         dy_fl = +0.18 if near else 0.0
-        ax.scatter([cl], [i + dy_cl], color=RED, facecolor=BG if near else RED, edgecolor=RED, lw=1.6 if near else 0.6, s=46, zorder=4, label="Closing sentence only (premises removed)" if i == 0 else "")
+        ax.scatter([cl], [i + dy_cl], facecolor=BG, edgecolor=RED, lw=1.6, s=46, zorder=4, label="Closing sentence only (premises removed)" if i == 0 else "")
         ax.scatter([fl], [i + dy_fl], color=BLUE, s=54, zorder=3, label="Full prompt (Qwen3-0.6B)" if i == 0 else "")
         if fl >= cl:
             right_x = max(fl, c) + 1.4
-            left_x = min(cl, c) - 1.4 if cl < c else cl - 1.5
-            # Anchor red label close to red dot without crossing dashed chance tick when cl > c
-            if cl > c + 0.8:
-                ax.text(cl + 1.2 if fl - cl > 4.5 else min(c, cl) - 1.4, i - 0.02, f"{cl:.1f}%", va="center", ha="left" if fl - cl > 4.5 else "right", fontsize=8.4, color=RED,
-                        bbox=dict(facecolor=BG, edgecolor="none", pad=0.6), zorder=5)
-            else:
-                ax.text(left_x, i, f"{cl:.1f}%", va="center", ha="right", fontsize=8.4, color=RED,
-                        bbox=dict(facecolor=BG, edgecolor="none", pad=0.6), zorder=5)
+            left_x = min(cl, c) - 1.4
+            ax.text(left_x, i, f"{cl:.1f}%", va="center", ha="right", fontsize=8.4, color=RED,
+                    bbox=dict(facecolor=BG, edgecolor="none", pad=0.6), zorder=5)
             ax.text(right_x, i, f"{fl:.1f}%", va="center", ha="left", fontsize=8.6, fontweight="bold", color=BLUE,
                     bbox=dict(facecolor=BG, edgecolor="none", pad=0.6), zorder=5)
         else:
@@ -296,7 +291,7 @@ def make_fig3_correlations() -> None:
         "Qwen3-0.6B": (42.0, 49.0),
         "SmolLM2-1.7B": (58.5, 46.2),
         "Qwen3-1.7B": (50.0, 55.2),
-        "Gemma-3-4B": (64.5, 51.2),
+        "Gemma-3-4B": (64.8, 50.6),
         "Nanbeige4-3B": (55.5, 58.2),
         "Qwen3-4B": (59.0, 60.5),
     }
@@ -308,9 +303,17 @@ def make_fig3_correlations() -> None:
             ax1.annotate(
                 lbl, (xo, ya), xytext=(tx, ty), fontsize=8.0,
                 fontweight="normal",
-                color=col, va="center",
+                color=col, va="center", zorder=5,
                 arrowprops=dict(arrowstyle="-", color=NEUTRAL, lw=0.8),
             )
+    from matplotlib.lines import Line2D
+    fam_handles = [
+        Line2D([0], [0], marker="o", color="w", label="Legacy (Pythia/GPT-2/OPT)", markerfacecolor=QUIET, markersize=6.2),
+        Line2D([0], [0], marker="o", color="w", label="SSM / Hybrid (Mamba/LFM2)", markerfacecolor=GREEN, markersize=6.2),
+        Line2D([0], [0], marker="o", color="w", label="SmolLM2/3 & Qwen3", markerfacecolor=BLUE, markersize=6.2),
+        Line2D([0], [0], marker="o", color="w", label="OLMo / Gemma / Nanbeige", markerfacecolor=OCHRE, markersize=6.2),
+    ]
+    ax1.legend(handles=fam_handles, frameon=True, facecolor=BG, edgecolor=GRID, loc="lower right", fontsize=7.6, borderpad=0.35, labelspacing=0.25, handletextpad=0.3)
     ax1.text(0.05, 0.90, f"Pearson r = {r_on:.3f} ({len(models)} models, N=256)", transform=ax1.transAxes, fontsize=9.8, fontweight="bold", color=BLUE)
     ax1.set_xlim(28, 73)
     ax1.set_ylim(31.5, 62.5)

@@ -15,6 +15,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import glob
 import hashlib
 import json
@@ -24,26 +25,7 @@ from pathlib import Path
 from smol_tasks.tasks import TASK_REGISTRY
 from pipeline.audit import audit_mechanical
 
-DEFAULT_COUNTS = {
-    "split_elimination": 64,
-    "set_membership": 64,
-    "realistic_retrieval": 64,
-    "container_state": 64,
-    "negation_retraction": 64,
-    "reversal_curse": 64,
-    "conditional_modus": 32,
-    "transitive_order": 32,
-    "spatial_frame": 32,
-    "rule_induction": 32,
-    "multihop_bridge": 32,
-    "multihop_3hop": 32,
-    "multihop_4hop": 32,
-    "multihop_6hop": 16,
-    "multihop_8hop": 16,
-    "physical_affordance": 128,
-    "analogical_transfer": 128,
-    "number_pattern": 128,
-}
+DEFAULT_COUNTS = {name: 256 for name in TASK_REGISTRY}
 
 
 def cmd_scaffold(out_dir: str, seed: int) -> None:
@@ -51,12 +33,12 @@ def cmd_scaffold(out_dir: str, seed: int) -> None:
     short_dir.mkdir(parents=True, exist_ok=True)
     total = 0
     for name, n in DEFAULT_COUNTS.items():
-        gen = TASK_REGISTRY[name]
-        items = gen(n=n, length_tier="short", seed=seed)
+        spec = TASK_REGISTRY[name]
+        items = spec.generator(n, "short", seed)
         out_path = short_dir / f"{name}.jsonl"
         with open(out_path, "w") as f:
             for it in items:
-                f.write(json.dumps(it.to_dict(), ensure_ascii=False) + "\n")
+                f.write(json.dumps(dataclasses.asdict(it), ensure_ascii=False) + "\n")
         total += len(items)
         print(f"  [scaffold] {name:22s} -> {len(items):3d} items ({out_path})")
     print(f"[OK] Generated {total} deterministic parametric scaffold items in {short_dir}")

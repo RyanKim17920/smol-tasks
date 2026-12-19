@@ -47,8 +47,25 @@ mpl.rcParams.update({
 
 tpps = [20, 30, 40]
 rp_doc = json.load(open(R256 / "diagnostics/ref_baselines_v2_paired_se.json"))
+r4608 = json.load(open(R256 / "diagnostics/ref_baselines_v2_4608.json"))
+ONLINE6_TASKS = {
+    "split_elimination",
+    "realistic_retrieval",
+    "negation_retraction",
+    "container_state",
+    "reversal_curse",
+    "physical_affordance",
+}
+
+
+def _strat_se(per_task: dict, subset: set[str] | None = None) -> float:
+    keys = [k for k in per_task if subset is None or k in subset]
+    return float(np.sqrt(sum(per_task[k]["pm_se"] ** 2 for k in keys)) / len(keys)) * 100.0
+
+
 rv2 = rp_doc["summaries"]
 v_nll, m_nll, v_pm, m_pm, v_on, m_on = [], [], [], [], [], []
+v_all_se, m_all_se, v_on_se, m_on_se = [], [], [], []
 for t in tpps:
     dv = json.load(open(RDIR / f"ref150m_vanilla2017_lr6e4_{t}tpp.json"))
     dm = json.load(open(RDIR / f"ref150m_modern2026_{t}tpp.json"))
@@ -58,6 +75,12 @@ for t in tpps:
     m_pm.append(rv2[f"ref150m_modern2026_{t}tpp"]["all18_pm"] * 100)
     v_on.append(rv2[f"ref150m_vanilla2017_{t}tpp"]["online6_pm"] * 100)
     m_on.append(rv2[f"ref150m_modern2026_{t}tpp"]["online6_pm"] * 100)
+    v_pt = r4608[f"ref150m_vanilla2017_{t}tpp"]["per_task"]
+    m_pt = r4608[f"ref150m_modern2026_{t}tpp"]["per_task"]
+    v_all_se.append(_strat_se(v_pt))
+    m_all_se.append(_strat_se(m_pt))
+    v_on_se.append(_strat_se(v_pt, ONLINE6_TASKS))
+    m_on_se.append(_strat_se(m_pt, ONLINE6_TASKS))
 
 fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.85), gridspec_kw={"width_ratios": [1.0, 1.05, 1.42]})
 fig.subplots_adjust(left=0.06, right=0.87, top=0.86, bottom=0.18, wspace=0.33)
@@ -91,17 +114,15 @@ ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 ax.legend(frameon=False, loc="upper right", fontsize=9.0)
 
-# --- Panel B: Controlled 150M All-18 & Online-6 SMOL-TASKS PM with ±1 SE error bars ---
+# --- Panel B: Controlled 150M All-18 & Online-6 SMOL-TASKS PM with ±1 marginal stratified SE ---
 ax = axes[1]
-all18_se = [rp_doc["paired_comparisons"][f"150m_{t}tpp"]["all18_pm"]["paired_se"] * 100 / np.sqrt(2) for t in tpps]
-on6_se = [rp_doc["paired_comparisons"][f"150m_{t}tpp"]["online6_pm"]["paired_se"] * 100 / np.sqrt(2) for t in tpps]
-ax.errorbar(tpps, m_pm, yerr=all18_se, fmt="-s", color=BLUE, lw=2.4, ms=6.2, capsize=3.2, label="Modern All-18")
-ax.errorbar(tpps, v_pm, yerr=all18_se, fmt="-o", color=RED, lw=2.2, ms=6.0, capsize=3.2, label="Classic All-18")
-ax.errorbar(tpps, m_on, yerr=on6_se, fmt="--s", color=BLUE, lw=1.7, ms=5.0, alpha=0.78, capsize=2.6, label="Modern Online-6")
-ax.errorbar(tpps, v_on, yerr=on6_se, fmt="--o", color=RED, lw=1.6, ms=4.8, alpha=0.78, capsize=2.6, label="Classic Online-6")
+ax.errorbar(tpps, m_pm, yerr=m_all_se, fmt="-s", color=BLUE, lw=2.4, ms=6.2, capsize=3.2, label="Modern All-18")
+ax.errorbar(tpps, v_pm, yerr=v_all_se, fmt="-o", color=RED, lw=2.2, ms=6.0, capsize=3.2, label="Classic All-18")
+ax.errorbar(tpps, m_on, yerr=m_on_se, fmt="--s", color=BLUE, lw=1.7, ms=5.0, alpha=0.78, capsize=2.6, label="Modern Online-6")
+ax.errorbar(tpps, v_on, yerr=v_on_se, fmt="--o", color=RED, lw=1.6, ms=4.8, alpha=0.78, capsize=2.6, label="Classic Online-6")
 pythia160_pm = json.load(open(R256 / "pythia_160m.json"))["summary"]["overall"]["prob_mass"] * 100
 ax.axhline(pythia160_pm, color=QUIET, ls=":", lw=1.2, alpha=0.8)
-ax.text(17.5, pythia160_pm - 0.18, f"Pythia-160M All-18 ({pythia160_pm:.1f}%)", fontsize=8.4, color=QUIET, fontweight="bold", va="top")
+ax.text(17.5, pythia160_pm - 0.68, f"Pythia-160M All-18 ({pythia160_pm:.1f}%)", fontsize=8.2, color=QUIET, fontweight="bold", va="top")
 ax.set_title("B. 150M Frozen SMOL-TASKS", loc="left", fontweight="bold", pad=9)
 ax.set_xlabel("Training Horizon (TPP)")
 ax.set_ylabel("Prob. Mass (% ± SE)")
