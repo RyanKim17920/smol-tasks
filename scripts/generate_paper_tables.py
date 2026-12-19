@@ -644,12 +644,12 @@ def gen_tab_olmes_traj() -> dict[str, float]:
         r"\begin{table}[t]",
         r"\centering",
         r"\scriptsize",
-        r"\setlength{\tabcolsep}{2.2pt}",
-        r"\caption{Pythia-410M pretraining trajectory at matched item budget ($N=1{,}536$ for Online-6 vs.\ $N=1{,}535$ for six OLMES suites) with uniform stratified SE across all columns. SMOL Online-6 climbs strictly monotonically (gain-to-SE ratio \smolTrajOnlineSnr{} vs.\ \smolTrajOlmesPmSnr{} for raw OLMES PM and \smolTrajOlmesAccSnr{} for OLMES Acc$_{\text{norm}}$ over steps 1k--143k), whereas both OLMES metrics regress at step 64k. Per-byte softmax flattens OLMES PM temperature, so raw log-probability PM is the matched continuous baseline.}",
+        r"\setlength{\tabcolsep}{1.4pt}",
+        r"\caption{Pythia-410M pretraining trajectory at matched item budget ($N=1{,}536$ Online-6, $N=1{,}280$ Online-5 Authored, $N=1{,}535$ OLMES) with uniform stratified SE. Both Online-6 and Online-5 Authored climb strictly monotonically, while both OLMES metrics dip at step 64k. Per-byte softmax flattens OLMES PM temperature, so raw log-probability PM is the matched continuous baseline.}",
         r"\label{tab:olmes_traj}",
-        r"\begin{tabular}{lrrrr}",
+        r"\begin{tabular}{@{}lrrrrr@{}}",
         r"\toprule",
-        r"Step & Online-6 (1.5k) & All-18 & OLMES PM$_{\text{raw}}$ & OLMES Acc$_{\text{norm}}$ \\",
+        r"Step & On-6 & On-5 Auth. & All-18 & OLMES PM & OLMES Acc \\",
         r"\midrule",
     ]
     olmes_pm_ses = []
@@ -669,8 +669,10 @@ def gen_tab_olmes_traj() -> dict[str, float]:
         on_pms.append(opm_s)
         on_ses.append(opm_s_se)
         on5_tasks = [t for t in ONLINE_TASKS if t != "physical_affordance"]
-        on5_pms.append(onr["online5_authored"]["pm"] * 100)
-        on5_ses.append(math.sqrt(sum((pt[t]["pm_se"] * 100) ** 2 for t in on5_tasks)) / len(on5_tasks))
+        on5_val = onr["online5_authored"]["pm"] * 100
+        on5_se_v = math.sqrt(sum((pt[t]["pm_se"] * 100) ** 2 for t in on5_tasks)) / len(on5_tasks)
+        on5_pms.append(on5_val)
+        on5_ses.append(on5_se_v)
 
         pm = row["smol_pm"] * 100
         pm_se = row["smol_pm_se"] * 100
@@ -682,11 +684,8 @@ def gen_tab_olmes_traj() -> dict[str, float]:
         ol = row["olmes_acc_norm"] * 100
         ol_se = row["olmes_acc_se"] * 100
         lines.append(
-            f"{rev} & {opm_s:.1f}$\\pm${opm_s_se:.1f} & {pm:.1f}$\\pm${pm_se:.1f} & {opm:.1f}$\\pm${opm_se:.1f} & {ol:.1f}$\\pm${ol_se:.1f} \\\\"
+            f"{rev} & {opm_s:.1f}$\\pm${opm_s_se:.1f} & {on5_val:.1f}$\\pm${on5_se_v:.1f} & {pm:.1f}$\\pm${pm_se:.1f} & {opm:.1f}$\\pm${opm_se:.1f} & {ol:.1f}$\\pm${ol_se:.1f} \\\\"
         )
-    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
-    (GDIR / "tab_olmes_traj.tex").write_text("\n".join(lines) + "\n")
-    print(f"Generated {GDIR / 'tab_olmes_traj.tex'}")
     mean_smol_se = statistics.mean(r["smol_pm_se"] * 100 for r in traj)
     mean_olmes_se = statistics.mean(r["olmes_acc_se"] * 100 for r in traj)
     mean_on_se = statistics.mean(on_ses)
@@ -696,6 +695,15 @@ def gen_tab_olmes_traj() -> dict[str, float]:
     on5_range = on5_pms[-1] - on5_pms[0]
     olmes_pm_range = olmes_pms[-1] - olmes_pms[0]
     olmes_acc_range = (traj[-1]["olmes_acc_norm"] - traj[0]["olmes_acc_norm"]) * 100
+    lines += [
+        r"\midrule",
+        f"Gain/SE & \\textbf{{{on_range/mean_on_se:.1f}}} & {on5_range/mean_on5_se:.1f} & {smol_range/mean_smol_se:.1f} & {olmes_pm_range/statistics.mean(olmes_pm_ses):.1f} & {olmes_acc_range/mean_olmes_se:.1f} \\\\",
+        r"\bottomrule",
+        r"\end{tabular}",
+        r"\end{table}",
+    ]
+    (GDIR / "tab_olmes_traj.tex").write_text("\n".join(lines) + "\n")
+    print(f"Generated {GDIR / 'tab_olmes_traj.tex'}")
     ol_dip = (traj[4]["olmes_acc_norm"] - traj[3]["olmes_acc_norm"]) * 100
     ol_pm_dip = olmes_pms[4] - olmes_pms[3]
     ch_dip = (traj[5]["smol_choice"] - traj[4]["smol_choice"]) * 100
