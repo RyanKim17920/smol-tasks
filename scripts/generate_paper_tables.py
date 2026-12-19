@@ -563,7 +563,7 @@ def gen_tab_ref_paired() -> None:
         r"\centering",
         r"\scriptsize",
         r"\setlength{\tabcolsep}{3.5pt}",
-        r"\caption{Single-seed paired-item comparisons (Modern 2026 Dense minus Classic Pre-LN) on the exact same controlled WSD checkpoints across SMOL-TASKS All-18 ($N=4{,}608$), budget-matched Online-6 ($N=1{,}536$), and item-matched OLMES 6 suites ($N=1{,}535$). Paired SEs reflect item-sampling uncertainty on the shared corpus rather than multi-seed training variance.}",
+        r"\caption{Single-seed paired-item comparisons (Modern 2026 Dense minus Classic Pre-LN) on the exact same controlled WSD checkpoints across SMOL-TASKS All-18 ($N=4{,}608$), budget-matched Online-6 ($N=1{,}536$, bold $z$), and item-matched OLMES 6 suites ($N=1{,}535$). Online-6 separates both recipes at every horizon, whereas OLMES Acc$_{\text{norm}}$ misses significance on three of four horizons ($p \ge 0.051$) and raw OLMES PM collapses at 40 TPP. Paired SEs reflect item-sampling uncertainty on the shared corpus rather than multi-seed training variance.}",
         r"\label{tab:ref_paired}",
         r"\begin{tabular}{@{}lrrrrrr@{}}",
         r"\toprule",
@@ -576,12 +576,12 @@ def gen_tab_ref_paired() -> None:
         oa = ol[key]["olmes_norm_acc"]
         op = ol[key]["olmes_raw_pm"]
         oa_sign = "+" if oa["delta"] >= 0 else ""
-        op_z = f"{op['z']:.1f}"
+        op_z = f"${op['z']:.2f}$"
         lines.append(
             f"{lbl} & {a['mean_a']*100:.1f}\\% & {a['mean_b']*100:.1f}\\% & "
-            f"$+{a['delta']*100:.2f} \\pm {a['paired_se']*100:.2f}$ ({a['z']:.1f}) & "
-            f"\\textbf{{{o['z']:.1f}}} & "
-            f"${oa_sign}{oa['delta']*100:.2f} \\pm {oa['paired_se']*100:.2f}$ ({oa['z']:.1f}) & "
+            f"$+{a['delta']*100:.2f} \\pm {a['paired_se']*100:.2f}$ ({a['z']:.2f}) & "
+            f"\\textbf{{{o['z']:.2f}}} & "
+            f"${oa_sign}{oa['delta']*100:.2f} \\pm {oa['paired_se']*100:.2f}$ ({oa['z']:.2f}) & "
             f"{op_z} \\\\"
         )
     lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
@@ -601,22 +601,21 @@ def gen_tab_solvability() -> None:
         r"\centering",
         r"\scriptsize",
         r"\setlength{\tabcolsep}{3.5pt}",
-        r"\caption{Solvability verification on the five CoT-gated Challenge tasks. Qwen3-14B-Base ($N=256$, zero-format choice accuracy) lifts modestly above chance without scratchpads. With low-temperature chain-of-thought ($N=64$, $T=0.6, p=0.95$, unambiguous final-answer extraction), Inkling-2-Mini (24K token budget) solves all five tasks cleanly, Nanbeige4.3-3B (8K cap) solves up to 4-hop before truncating on 6--8-hop, and an under-budgeted Qwen3-8B short-CoT run fails from premature truncation.}",
+        r"\caption{Solvability verification on the five CoT-gated Challenge tasks. Qwen3-14B-Base ($N=256$, zero-format choice accuracy) lifts modestly above chance without scratchpads. With low-temperature chain-of-thought ($N=64$, $T=0.6, p=0.95$, unambiguous final-answer extraction), Inkling-2-Mini (24K token budget) solves all five tasks cleanly, while Nanbeige4.3-3B (8K cap) solves up to 4-hop before truncating on 6--8-hop chains.}",
         r"\label{tab:solvability}",
-        r"\begin{tabular}{lrrrrr}",
+        r"\begin{tabular}{lrrrr}",
         r"\toprule",
-        r"Task (Chance) & Qwen3-14B-Base & Inkling-2-Mini (24K) & Med.\ CoT Toks & Nanbeige4.3-3B (8K) & Qwen3-8B (Short CoT) \\",
+        r"Task (Chance) & Qwen3-14B-Base & Inkling-2-Mini (24K) & Med.\ CoT Toks & Nanbeige4.3-3B (8K) \\",
         r"\midrule",
     ]
     for tk in tasks:
         q14 = sv["qwen3_14b_base"][tk]
-        q8 = sv["qwen3_8b_cot"][tk]
         iv = ik[tk]
         nv = nb[tk]
         ch = q14["chance"] * 100
         i_se = math.sqrt(iv["acc"] * (1 - iv["acc"]) / iv["n"]) * 100
         n_se = math.sqrt(nv["acc"] * (1 - nv["acc"]) / nv["n"]) * 100
-        row_max = max(round(q14["acc"] * 100, 1), round(iv["acc"] * 100, 1), round(nv["acc"] * 100, 1), round(q8["acc"] * 100, 1))
+        row_max = max(round(q14["acc"] * 100, 1), round(iv["acc"] * 100, 1), round(nv["acc"] * 100, 1))
         def _fmt_cell(val: float, se: float) -> str:
             v1 = round(val * 100, 1)
             vs = f"\\textbf{{{v1:.1f}}}" if v1 == row_max else f"{v1:.1f}"
@@ -624,7 +623,7 @@ def gen_tab_solvability() -> None:
         lines.append(
             f"{TASK_PRETTY[tk]} ({ch:.0f}\\%) & {_fmt_cell(q14['acc'], q14['acc_se']*100)} "
             f"& {_fmt_cell(iv['acc'], i_se)} & {int(round(iv['median_gen_toks'])):,} "
-            f"& {_fmt_cell(nv['acc'], n_se)} & {_fmt_cell(q8['acc'], q8['acc_se']*100)} \\\\"
+            f"& {_fmt_cell(nv['acc'], n_se)} \\\\"
         )
     lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     (GDIR / "tab_solvability.tex").write_text("\n".join(lines) + "\n")
@@ -644,7 +643,7 @@ def gen_tab_olmes_traj() -> dict[str, float]:
         r"\centering",
         r"\scriptsize",
         r"\setlength{\tabcolsep}{2.2pt}",
-        r"\caption{Pythia-410M pretraining trajectory at 1:1 item parity ($N=1{,}536$) with uniform stratified SE across all columns. SMOL Online-6 climbs strictly monotonically (gain-to-SE ratio \smolTrajOnlineSnr{} vs.\ \smolTrajOlmesPmSnr{} for raw OLMES PM and \smolTrajOlmesAccSnr{} for OLMES Acc$_{\text{norm}}$ over steps 1k--143k), whereas both OLMES metrics regress at step 64k. Per-byte softmax flattens OLMES PM temperature, so raw log-probability PM is the matched continuous baseline.}",
+        r"\caption{Pythia-410M pretraining trajectory at matched item budget ($N=1{,}536$ for Online-6 vs.\ $N=1{,}535$ for six OLMES suites) with uniform stratified SE across all columns. SMOL Online-6 climbs strictly monotonically (gain-to-SE ratio \smolTrajOnlineSnr{} vs.\ \smolTrajOlmesPmSnr{} for raw OLMES PM and \smolTrajOlmesAccSnr{} for OLMES Acc$_{\text{norm}}$ over steps 1k--143k), whereas both OLMES metrics regress at step 64k. Per-byte softmax flattens OLMES PM temperature, so raw log-probability PM is the matched continuous baseline.}",
         r"\label{tab:olmes_traj}",
         r"\begin{tabular}{lrrrr}",
         r"\toprule",
@@ -965,11 +964,11 @@ def gen_macros_manifest_and_index(
         rp_olmes = json.load(open(ref_olmes_path))["paired_comparisons"]
         on6_zs = [rp_smol[k]["online6_pm"]["z"] for k in ("65m_20tpp", "150m_20tpp", "150m_30tpp", "150m_40tpp")]
         ol_acc_ns = [rp_olmes[k]["olmes_norm_acc"]["z"] for k in ("65m_20tpp", "150m_20tpp", "150m_30tpp")]
-        macros["smolRefOnlineSixMinZ"] = f"{min(on6_zs):.1f}"
-        macros["smolRefOnlineSixMaxZ"] = f"{max(on6_zs):.1f}"
-        macros["smolRefOlmesAccMinZ"] = f"{min(ol_acc_ns):.1f}"
-        macros["smolRefOlmesAccMidZ"] = f"{max(ol_acc_ns):.1f}"
-        macros["smolRefOlmesPmFortyZ"] = f"{rp_olmes['150m_40tpp']['olmes_raw_pm']['z']:.1f}"
+        macros["smolRefOnlineSixMinZ"] = f"{min(on6_zs):.2f}"
+        macros["smolRefOnlineSixMaxZ"] = f"{max(on6_zs):.2f}"
+        macros["smolRefOlmesAccMinZ"] = f"{min(ol_acc_ns):.2f}"
+        macros["smolRefOlmesAccMidZ"] = f"{max(ol_acc_ns):.2f}"
+        macros["smolRefOlmesPmFortyZ"] = f"{rp_olmes['150m_40tpp']['olmes_raw_pm']['z']:.2f}"
     write_macros_tex(GDIR / "macros.tex", macros)
     print(f"Generated {GDIR / 'macros.tex'}")
 
@@ -1244,7 +1243,7 @@ def gen_tab_olmo2_and_long32k() -> None:
             "\\centering",
             "\\small",
             "\\setlength{\\tabcolsep}{5pt}",
-            "\\caption{Native 16K and 32K long-context retention on entropy-matched 2026 news filler ($N=64$ per cell, non-repeating documents). Normalized probability mass ($\\pm 1$ SE) and discrete choice accuracy on \\emph{Realistic Retrieval} and \\emph{Negation Retraction} (chance 25.0\\%). All four length tiers evaluate the same fixed first-64 item slice for paired length decay, yielding a higher Short baseline than the full $N=256$ task in Table~\\ref{tab:full_mid}.}",
+            "\\caption{Native 16K and 32K long-context retention on entropy-matched 2026 news filler ($N=64$ per cell, non-repeating documents). Qwen3-0.6B drops to chance on \\emph{Realistic Retrieval} by 32K, whereas Qwen3-1.7B retains clear signal on \\emph{Negation Retraction} and stays slightly above the 25.0\\% floor on \\emph{Realistic Retrieval}. Normalized probability mass ($\\pm 1$ SE) and discrete choice accuracy evaluate the same fixed first-64 item slice across all four lengths for paired decay, yielding a higher Short baseline than the full $N=256$ task in Table~\\ref{tab:full_mid}.}",
             "\\label{tab:long32k}",
             "\\begin{tabular}{@{}llrrrr@{}}",
             "\\toprule",

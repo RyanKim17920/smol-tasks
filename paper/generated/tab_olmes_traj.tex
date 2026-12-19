@@ -3,7 +3,7 @@
 \centering
 \scriptsize
 \setlength{\tabcolsep}{2.2pt}
-\caption{Pythia-410M pretraining trajectory at 1:1 item parity ($N=1{,}536$) with uniform stratified SE across all columns. SMOL Online-6 climbs strictly monotonically (gain-to-SE ratio \smolTrajOnlineSnr{} vs.\ \smolTrajOlmesPmSnr{} for raw OLMES PM and \smolTrajOlmesAccSnr{} for OLMES Acc$_{\text{norm}}$ over steps 1k--143k), whereas both OLMES metrics regress at step 64k. Per-byte softmax flattens OLMES PM temperature, so raw log-probability PM is the matched continuous baseline.}
+\caption{Pythia-410M pretraining trajectory at matched item budget ($N=1{,}536$ for Online-6 vs.\ $N=1{,}535$ for six OLMES suites) with uniform stratified SE across all columns. SMOL Online-6 climbs strictly monotonically (gain-to-SE ratio \smolTrajOnlineSnr{} vs.\ \smolTrajOlmesPmSnr{} for raw OLMES PM and \smolTrajOlmesAccSnr{} for OLMES Acc$_{\text{norm}}$ over steps 1k--143k), whereas both OLMES metrics regress at step 64k. Per-byte softmax flattens OLMES PM temperature, so raw log-probability PM is the matched continuous baseline.}
 \label{tab:olmes_traj}
 \begin{tabular}{lrrrr}
 \toprule
