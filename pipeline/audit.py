@@ -99,9 +99,9 @@ def audit_mechanical(corpus_dir: str) -> Dict[str, Dict]:
             if g_in_pct < 1.0 or d_in_pct < 1.0:
                 status = "FAIL(in_prompt)"
                 failures.append(f"{name}: g_in={g_in_pct:.2f}, d_in={d_in_pct:.2f}")
-            if div < 0.98:
+            if div < 0.985:
                 status = "FAIL(div)"
-                failures.append(f"{name}: 4g_div={div:.4f} < 0.98")
+                failures.append(f"{name}: 4g_div={div:.4f} < 0.985")
         if name in EXACT_2X_TASKS and exact_2x_ok != n:
             status = "FAIL(2x_cnt)"
             failures.append(f"{name}: exact_2x={exact_2x_ok}/{n}")

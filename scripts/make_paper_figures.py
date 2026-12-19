@@ -70,7 +70,7 @@ def make_fig1_surprisal() -> None:
     pi = d["per_item_24"]
     roc = d["roc_24"]
 
-    fig = plt.figure(figsize=(12.8, 3.85))
+    fig = plt.figure(figsize=(12.8, 3.65))
     gs = fig.add_gridspec(1, 3, width_ratios=[2.15, 0.90, 0.95], wspace=0.28)
     ax_sig = fig.add_subplot(gs[0, 0])
     ax_exc = fig.add_subplot(gs[0, 1])
@@ -148,12 +148,12 @@ def make_fig1_surprisal() -> None:
     ax_exc.scatter(np.ones_like(r_ex) + rng.uniform(-0.15, 0.15, len(r_ex)), r_ex, color=RED, s=16, alpha=0.68, edgecolor=BG, lw=0.35, zorder=3)
     ax_exc.errorbar(cx, deltas, yerr=ses, fmt="none", ecolor=INK, elinewidth=1.4, capsize=4.0, zorder=4)
 
-    ax_exc.text(0, max(float(s_ex.max()), deltas[0] + ses[0]) + 0.25, f"+{deltas[0]:.2f} nats\n(filler noise)", ha="center", va="bottom", fontsize=8.1, fontweight="bold", color=BLUE)
-    ax_exc.text(1, max(float(r_ex.max()), deltas[1] + ses[1]) + 0.25, f"+{deltas[1]:.2f} nats\n(8.3x higher)", ha="center", va="bottom", fontsize=8.1, fontweight="bold", color=RED)
+    ax_exc.text(0, max(float(s_ex.max()), deltas[0] + ses[0]) + 0.25, f"+{deltas[0]:.2f} nats\n(filler noise)", ha="center", va="bottom", fontsize=8.8, fontweight="bold", color=BLUE)
+    ax_exc.text(1, max(float(r_ex.max()), deltas[1] + ses[1]) + 0.25, f"+{deltas[1]:.2f} nats\n({deltas[1]/deltas[0]:.1f}x higher)", ha="center", va="bottom", fontsize=8.8, fontweight="bold", color=RED)
     ax_exc.set_xticks(cx)
-    ax_exc.set_xticklabels(["SMOL-TASKS\n(natural clue)", "RULER\n(passkey)"], fontsize=8.3)
-    ax_exc.set_ylabel("Excess Peak NLL (nats)", fontsize=8.9)
-    ax_exc.set_title("B. Excess Over Filler", loc="left", fontsize=9.8, fontweight="bold", pad=8)
+    ax_exc.set_xticklabels(["SMOL-TASKS\n(natural clue)", "RULER\n(passkey)"], fontsize=9.0)
+    ax_exc.set_ylabel("Excess Peak NLL (nats)", fontsize=9.4)
+    ax_exc.set_title("B. Excess Over Filler", loc="left", fontsize=10.2, fontweight="bold", pad=8)
     ax_exc.set_ylim(-2.1, 4.9)
     ax_exc.grid(axis="y", color=GRID, lw=0.7)
 
@@ -167,15 +167,15 @@ def make_fig1_surprisal() -> None:
     ax_roc.fill_between(sf, sf, st, where=(st >= sf), color=BLUE_FILL, alpha=0.35, zorder=2)
     ax_roc.plot(sf, st, color=BLUE, lw=2.1, zorder=5)
 
-    ax_roc.text(0.24, 0.89, f"RULER\nAUROC = {r_auc:.3f}", color=RED, fontsize=8.3, fontweight="bold", ha="left", va="center")
-    ax_roc.text(0.47, 0.28, f"SMOL-TASKS\nAUROC = {s_auc:.3f}", color=BLUE, fontsize=8.3, fontweight="bold", ha="left", va="center")
-    ax_roc.text(0.75, 0.63, "Random chance", color=QUIET, fontsize=7.6, style="italic", ha="center", va="center", rotation=42,
+    ax_roc.text(0.18, 0.85, f"RULER\nAUROC = {r_auc:.2f}", color=RED, fontsize=8.6, fontweight="bold", ha="left", va="center")
+    ax_roc.text(0.47, 0.26, f"SMOL-TASKS\nAUROC = {s_auc:.2f}", color=BLUE, fontsize=8.8, fontweight="bold", ha="left", va="center")
+    ax_roc.text(0.74, 0.61, "Random chance", color=QUIET, fontsize=8.2, style="italic", ha="center", va="center", rotation=42,
                 bbox=dict(facecolor=BG, edgecolor="none", alpha=0.85, pad=0.8))
     ax_roc.set_xlim(-0.02, 1.02)
     ax_roc.set_ylim(-0.02, 1.02)
-    ax_roc.set_xlabel("False Positive Rate", fontsize=8.8, style="italic")
-    ax_roc.set_ylabel("True Positive Rate", fontsize=8.9)
-    ax_roc.set_title("C. Blind Detector ROC", loc="left", fontsize=9.8, fontweight="bold", pad=8)
+    ax_roc.set_xlabel("False Positive Rate", fontsize=9.4, style="italic")
+    ax_roc.set_ylabel("True Positive Rate", fontsize=9.4)
+    ax_roc.set_title("C. Blind Detector ROC", loc="left", fontsize=10.2, fontweight="bold", pad=8)
     ax_roc.grid(color=GRID, lw=0.7)
 
     _save(fig, "fig1_surprisal_spike")
@@ -211,31 +211,43 @@ def make_fig2_premise_ablated() -> None:
     tasks = sorted(aud.keys(), key=lambda t: full_map[t] - aud[t]["close_pm"])
     y = np.arange(len(tasks))
 
-    fig, ax = plt.subplots(figsize=(8.6, 4.75))
+    fig, ax = plt.subplots(figsize=(8.6, 4.30))
     for i, t in enumerate(tasks):
         c = aud[t]["chance"] * 100
         cl = aud[t]["close_pm"] * 100
         fl = full_map[t] * 100
         ax.plot([c, c], [i - 0.30, i + 0.30], color="#222222", lw=1.6, ls="--", zorder=2.5)
         ax.plot([cl, fl], [i, i], color=BLUE_FILL if fl >= cl else RED_FILL, lw=2.8, zorder=2)
-        dy_cl = -0.14 if abs(fl - cl) < 1.0 else 0.0
-        dy_fl = +0.14 if abs(fl - cl) < 1.0 else 0.0
-        ax.scatter([cl], [i + dy_cl], color=RED, s=48, zorder=3, label="Closing sentence only (premises removed)" if i == 0 else "")
-        ax.scatter([fl], [i + dy_fl], color=BLUE, s=56, zorder=4, label="Full prompt (Qwen3-0.6B)" if i == 0 else "")
-        right_x = max(cl, fl, c) + 1.5
-        left_x = min(cl, fl, c) - 1.5
-        ax.text(right_x, i, f"{fl:.1f}%", va="center", ha="left", fontsize=8.4, fontweight="bold", color=BLUE,
-                bbox=dict(facecolor=BG, edgecolor="none", pad=0.8), zorder=5)
-        ax.text(left_x, i, f"{cl:.1f}%", va="center", ha="right", fontsize=8.0, color=RED,
-                bbox=dict(facecolor=BG, edgecolor="none", pad=0.8), zorder=5)
+        near = abs(fl - cl) < 2.2
+        dy_cl = -0.18 if near else 0.0
+        dy_fl = +0.18 if near else 0.0
+        ax.scatter([cl], [i + dy_cl], color=RED, facecolor=BG if near else RED, edgecolor=RED, lw=1.6 if near else 0.6, s=46, zorder=4, label="Closing sentence only (premises removed)" if i == 0 else "")
+        ax.scatter([fl], [i + dy_fl], color=BLUE, s=54, zorder=3, label="Full prompt (Qwen3-0.6B)" if i == 0 else "")
+        if fl >= cl:
+            right_x = max(fl, c) + 1.4
+            left_x = min(cl, c) - 1.4 if cl < c else cl - 1.5
+            # Anchor red label close to red dot without crossing dashed chance tick when cl > c
+            if cl > c + 0.8:
+                ax.text(cl + 1.2 if fl - cl > 4.5 else min(c, cl) - 1.4, i - 0.02, f"{cl:.1f}%", va="center", ha="left" if fl - cl > 4.5 else "right", fontsize=8.4, color=RED,
+                        bbox=dict(facecolor=BG, edgecolor="none", pad=0.6), zorder=5)
+            else:
+                ax.text(left_x, i, f"{cl:.1f}%", va="center", ha="right", fontsize=8.4, color=RED,
+                        bbox=dict(facecolor=BG, edgecolor="none", pad=0.6), zorder=5)
+            ax.text(right_x, i, f"{fl:.1f}%", va="center", ha="left", fontsize=8.6, fontweight="bold", color=BLUE,
+                    bbox=dict(facecolor=BG, edgecolor="none", pad=0.6), zorder=5)
+        else:
+            ax.text(cl + 1.4, i, f"{cl:.1f}%", va="center", ha="left", fontsize=8.4, color=RED,
+                    bbox=dict(facecolor=BG, edgecolor="none", pad=0.6), zorder=5)
+            ax.text(fl - 1.4, i, f"{fl:.1f}%", va="center", ha="right", fontsize=8.6, fontweight="bold", color=BLUE,
+                    bbox=dict(facecolor=BG, edgecolor="none", pad=0.6), zorder=5)
 
     ax.set_yticks(y)
-    ax.set_yticklabels([TASK_PRETTY.get(t, t) for t in tasks], fontsize=9.0)
-    ax.set_xlabel("Normalized Gold Probability Mass (%)", fontsize=9.5, style="italic")
+    ax.set_yticklabels([TASK_PRETTY.get(t, t) for t in tasks], fontsize=9.4)
+    ax.set_xlabel("Normalized Gold Probability Mass (%)", fontsize=9.8, style="italic")
     ax.set_xlim(12, 64)
     ax.grid(axis="x", color=GRID, lw=0.8)
-    ax.set_title("Premise-Ablated Leak Audit (N=256/task): Closing Sentence Only (red) vs. Full Prompt (blue)", loc="left", fontsize=10.2, fontweight="bold", pad=10)
-    ax.text(63, 0.25, "Dashed tick = exact task chance", ha="right", va="bottom", fontsize=8.4, style="italic", color=QUIET)
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.45, 1.01), ncol=2, fontsize=9.0)
+    ax.text(63, 0.08, "Dashed tick = exact task chance", ha="right", va="bottom", fontsize=8.4, style="italic", color=QUIET)
 
     _save(fig, "fig2_premise_ablated")
 
@@ -337,7 +349,7 @@ def make_fig4_length_and_recency() -> None:
     lengths = ["short", "1k", "2k", "4k", "8k"]
     x_map = {lt: i for i, lt in enumerate(lengths)}
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.15))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 3.80))
     fig.subplots_adjust(wspace=0.30)
 
     # Panel A: Prob Mass vs Context Length (Short to 8K) — right-margin labels, N=128 per task
@@ -397,8 +409,11 @@ def make_fig4_length_and_recency() -> None:
         ax2.text(bx[-1] + 0.12, means[-1] + b_off[lbl], f"{lbl} ({means[-1]:.1f}%)", va="center", ha="left", fontsize=8.3, fontweight="bold", color=col)
 
     ax2.axhline(long_chance, color=QUIET, ls="--", lw=1.1)
+    ax2.text(0.05, long_chance + 0.5, f"Chance ({long_chance:.1f}%)", fontsize=8.3, style="italic", color=QUIET)
     ax2.set_xticks(bx); ax2.set_xticklabels([b[2] for b in bins], fontsize=8.8)
-    ax2.set_xlim(-0.2, 4.55)
+    ax2.set_xlim(-0.2, 4.65)
+    ax2.set_ylim(24.5, 45.5)
+    ax2.set_yticks([25, 30, 35, 40, 45])
     ax2.set_xlabel("Normalized gold clue depth in prompt (1K–8K)", fontsize=9.5, style="italic")
     ax2.set_ylabel("Mean Prob Mass (%)", fontsize=9.5)
     ax2.set_title("B. Clue-Depth & Recency Profile (1K–8K)", loc="left", fontsize=10.2, fontweight="bold", pad=10)
@@ -447,6 +462,16 @@ def make_fig5_scaling_and_redundancy() -> None:
     ax1.set_xlabel("All-18 Task Mean Prob Mass (%)", fontsize=11.0, style="italic")
     ax1.set_title(f"A. Scaling Across {len(models)} Public Models (70M–7B)", loc="left", fontsize=12.0, fontweight="bold", pad=12)
     ax1.grid(axis="x", color=GRID, lw=0.8)
+    from matplotlib.patches import Patch
+    ax1.legend(
+        handles=[
+            Patch(facecolor=NEUTRAL, label="Legacy Pile / WebText / SSM"),
+            Patch(facecolor=BLUE, label="Curated FineWeb / Qwen3 / SmolLM3"),
+            Patch(facecolor=GREEN_FILL, label="Hybrid (LFM2)"),
+            Patch(facecolor=OCHRE, label="OLMo / Gemma-3 / Nanbeige4"),
+        ],
+        frameon=False, loc="upper center", bbox_to_anchor=(0.45, -0.11), ncol=2, fontsize=8.6, columnspacing=1.0,
+    )
 
     # Panel B: 18x18 Task Redundancy Matrix across all 18 public models (large legible Title Case labels)
     short_pretty = {
@@ -528,7 +553,7 @@ def make_fig0_pipeline() -> None:
         ax.add_patch(FancyArrowPatch(
             (x0, ym), (x1, ym),
             arrowstyle="-|>,head_length=6,head_width=3.8",
-            color=QUIET, lw=1.4, zorder=5,
+            color=INK, lw=1.35, zorder=5,
         ))
 
     # ── Stage 1: Concrete Ground-Truth Rule Spec ──
@@ -569,7 +594,7 @@ def make_fig0_pipeline() -> None:
 
     # ── Stage 3: Domain-Matched 2026 Archive Stream ──
     x3 = xs[2] + 0.14
-    ax.text(x3, 2.26, "Domain-matched 2026 prose (0 leaks):", fontsize=8.1, fontweight="bold", color=INK, zorder=4)
+    ax.text(x3, 2.26, "Post-cutoff 2026 prose:", fontsize=8.2, fontweight="bold", color=INK, zorder=4)
     doc_specs = [
         ("Wiki", NEUTRAL, QUIET, 0.46),
         ("News", NEUTRAL, QUIET, 0.48),
@@ -602,7 +627,7 @@ def make_fig0_pipeline() -> None:
         ax.add_patch(Rectangle((bx0, by - 0.10), bmax * bval, 0.20, facecolor=bcol, edgecolor="none", zorder=3.2))
         ax.text(bx0 + bmax * bval + 0.06, by, f"{int(bval*100)}%", fontsize=7.9, fontweight="bold" if bi == 0 else "normal", color=GREEN if bi == 0 else QUIET, va="center", zorder=4)
 
-    ax.text(x4, 0.84, "Prob Mass · Choice · Greedy · Gold BPB", fontsize=8.0, fontweight="bold", color=GREEN, zorder=4)
+    ax.text(x4, 0.84, "Prob Mass · Choice · Greedy · Gold BPB", fontsize=7.6, fontweight="bold", color=GREEN, zorder=4)
 
     _save(fig, "fig0_pipeline")
 

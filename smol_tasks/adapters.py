@@ -204,7 +204,10 @@ class HFModelAdapter(BaseLMAdapter):
                     lp = F.log_softmax(logits, dim=-1)
                     scores.append(sum(float(lp[t, cand[t]].item()) for t in range(len(cand))))
                 else:
-                    scores.append(float(first_log_probs[cand[0]].item()))
+                    raise NotImplementedError(
+                        f"Multi-token candidate scoring above chunk_size={chunk_size} requires a croppable KV cache "
+                        f"(prompt length={n}, candidate length={len(cand)})."
+                    )
 
         # Strict autoregressive greedy decoding (zero teacher forcing)
         greedy: List[int] = []

@@ -2,22 +2,22 @@
 \begin{table}[t]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{3.1pt}
-\caption{Unlike legacy cloze suites, SMOL-TASKS sits at chance without byte-length normalization (Qwen3-0.6B, $N=256$ per suite, SMOL-TASKS 15-task unweighted mean). Raw continuation log-probability versus OLMES byte-length normalization; $\Delta = \text{Abl.\ PM} - \text{Chance}$.}
+\setlength{\tabcolsep}{3.0pt}
+\caption{Unlike legacy cloze suites, SMOL-TASKS sits at chance without byte-length normalization (Qwen3-0.6B, $N=256$ per suite, SMOL-TASKS 15-task unweighted mean; MAD \smolQwenAblMad{}, max \smolQwenAblMax{}). Because per-byte softmax flattens temperature on multi-word options, we report temperature-invariant byte-normalized choice accuracy (Norm Acc) for legacy suites; $\Delta = \text{Score} - \text{Chance}$.}
 \label{tab:legacy}
 \begin{tabular}{lrrrrr}
 \toprule
-Benchmark & Chance & Raw Abl. & $\Delta$ Raw & Norm Abl. & $\Delta$ Norm \\
+Benchmark & Chance & Raw PM & $\Delta$ Raw & Norm Acc & $\Delta$ Norm \\
 \midrule
-BoolQ & 50.0\% & 57.6\% & +7.6\% & 58.6\% & +8.6\% \\
-PIQA & 50.0\% & 64.8\% & +14.8\% & 50.7\% & +0.7\% \\
-ARC-Easy & 25.0\% & 34.4\% & +9.4\% & 24.2\% & $-$0.8\% \\
-OpenBookQA & 25.0\% & 14.9\% & $-$10.1\% & 25.6\% & +0.6\% \\
-HellaSwag & 25.0\% & 33.2\% & +8.2\% & 25.8\% & +0.8\% \\
-WinoGrande & 50.0\% & 53.6\% & +3.6\% & 50.3\% & +0.3\% \\
-ARC-Challenge & 25.0\% & 22.4\% & $-$2.6\% & 25.9\% & +0.9\% \\
+BoolQ & 50.0\% & 57.6\% & +7.6\% & 63.3\% & +13.3\% \\
+PIQA & 50.0\% & 64.8\% & +14.8\% & 66.8\% & +16.8\% \\
+ARC-Easy & 25.0\% & 34.4\% & +9.4\% & 25.5\% & +0.5\% \\
+OpenBookQA & 25.0\% & 14.9\% & $-$10.1\% & 27.3\% & +2.3\% \\
+HellaSwag & 25.0\% & 33.2\% & +8.2\% & 27.0\% & +2.0\% \\
+WinoGrande & 50.0\% & 53.6\% & +3.6\% & 52.7\% & +2.7\% \\
+ARC-Challenge & 25.0\% & 22.4\% & $-$2.6\% & 30.2\% & +5.2\% \\
 \midrule
-\textbf{SMOL-TASKS} & \textbf{33.3\%} & \textbf{32.8\%} & \textbf{$-$0.5\%} & \textbf{33.4\%} & \textbf{+0.1\%} \\
+\textbf{SMOL-TASKS} & \textbf{33.3\%} & \textbf{32.8\%} & \textbf{$-$0.5\%} & --- & --- \\
 \bottomrule
 \end{tabular}
 \end{table}

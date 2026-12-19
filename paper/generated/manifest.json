@@ -239,10 +239,6 @@
       "path": "results/paper_final/ref150m_modern2026_40tpp.json",
       "sha256": "64f97f48ea4c039f"
     },
-    "ref_pythia_160m": {
-      "path": "results/paper_final/pythia_160m.json",
-      "sha256": "3e909a5abd12a67a"
-    },
     "audit_v2_256": {
       "path": "results/paper_final/diagnostics/audit_v2_256.json",
       "sha256": "d32b1b2e2c76891f"
@@ -388,7 +384,7 @@
       "artifact": "paper/generated/tab_olmes_traj.tex",
       "sources": [
         "pythia410m_olmes_vs_smol",
-        "pythia410m_online1536_vs_olmes"
+        "pythia410m_online5_authored"
       ]
     },
     "tab_tiers": {
@@ -444,6 +440,20 @@
         "eval_nanbeige4_3b",
         "eval_qwen3_4b"
       ]
+    },
+    "tab_ref_paired": {
+      "artifact": "paper/generated/tab_ref_paired.tex",
+      "sources": [
+        "ref_baselines_v2_paired_se"
+      ]
+    },
+    "tab_solvability": {
+      "artifact": "paper/generated/tab_solvability.tex",
+      "sources": [
+        "solvability_5tasks_14b_cot",
+        "inkling2_mini_24k_vllm_hard5",
+        "nanbeige43_3b_vllm_hard5"
+      ]
     }
   },
   "macros": {
@@ -451,6 +461,7 @@
       "artifact": "paper/generated/macros.tex",
       "sources": [
         "audit_v2_256",
+        "smol_norm_ablated",
         "heldout_smollm2_360m",
         "legacy_head_to_head_v2_256",
         "blinded_prose_audit_150",
@@ -458,22 +469,56 @@
         "surprisal_detailed",
         "surprisal_multitok_audit",
         "pythia410m_olmes_vs_smol",
-        "pythia410m_online1536_vs_olmes",
         "pythia410m_online5_authored",
-        "ref_baselines_v2_4608",
         "ref_baselines_v2_paired_se",
         "solvability_5tasks_14b_cot",
         "inkling2_mini_24k_vllm_hard5",
         "nanbeige43_3b_vllm_hard5",
         "ref_ref65m_vanilla2017_lr6e4_20tpp",
         "ref_ref65m_modern2026_wsd_20tpp",
+        "eval_pythia_70m",
+        "eval_pythia_160m",
+        "eval_gpt2_124m",
+        "eval_opt_125m",
+        "eval_mamba_130m",
+        "eval_smollm2_135m",
+        "eval_mamba_370m",
+        "eval_lfm2_350m",
+        "eval_smollm2_360m",
+        "eval_lfm2_1.2b",
+        "eval_olmo2_1b",
+        "eval_qwen3_0.6b",
+        "eval_smollm2_1.7b",
+        "eval_qwen3_1.7b",
+        "eval_gemma3_4b",
+        "eval_smollm3_3b",
+        "eval_olmo3_7b",
+        "eval_nanbeige4_3b",
+        "eval_qwen3_4b",
+        "corpus_split_elimination",
+        "corpus_conditional_modus",
+        "corpus_rule_induction",
+        "corpus_container_state",
+        "corpus_set_membership",
+        "corpus_negation_retraction",
+        "corpus_transitive_order",
+        "corpus_spatial_frame",
+        "corpus_reversal_curse",
+        "corpus_multihop_bridge",
+        "corpus_multihop_3hop",
+        "corpus_multihop_4hop",
+        "corpus_multihop_6hop",
+        "corpus_multihop_8hop",
+        "corpus_realistic_retrieval",
+        "corpus_physical_affordance",
+        "corpus_analogical_transfer",
+        "corpus_number_pattern",
         "ref_ref150m_vanilla2017_lr6e4_20tpp",
         "ref_ref150m_vanilla2017_lr6e4_30tpp",
         "ref_ref150m_vanilla2017_lr6e4_40tpp",
         "ref_ref150m_modern2026_20tpp",
         "ref_ref150m_modern2026_30tpp",
-        "ref_ref150m_modern2026_40tpp",
-        "ref_pythia_160m"
+        "ref_ref150m_modern2026_40tpp"
       ]
     }
   },
@@ -599,8 +644,7 @@
         "ref_ref150m_modern2026_20tpp",
         "ref_ref150m_modern2026_30tpp",
         "ref_ref150m_modern2026_40tpp",
-        "ref_pythia_160m",
-        "ref_baselines_v2_4608"
+        "ref_baselines_v2_paired_se"
       ]
     },
     "fig7_arch_diff": {
