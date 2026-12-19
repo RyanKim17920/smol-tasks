@@ -39,6 +39,8 @@ flowchart LR
   tab_full_18x11["Table: tab_full_18x11 (19 logs)"]
   tab_ref_paired["Table: tab_ref_paired (1 logs)"]
   tab_solvability["Table: tab_solvability (3 logs)"]
+  tab_olmo2_traj["Table: tab_olmo2_traj (1 logs)"]
+  tab_long32k["Table: tab_long32k (1 logs)"]
   fig0_pipeline["Figure: fig0_pipeline (18 logs)"]
   fig1_surprisal_spike["Figure: fig1_surprisal_spike (1 logs)"]
   fig2_premise_ablated["Figure: fig2_premise_ablated (2 logs)"]

@@ -466,6 +466,18 @@
         "inkling2_mini_24k_vllm_hard5",
         "nanbeige43_3b_vllm_hard5"
       ]
+    },
+    "tab_olmo2_traj": {
+      "artifact": "paper/generated/tab_olmo2_traj.tex",
+      "sources": [
+        "olmo2_1b_trajectory_vs_olmes"
+      ]
+    },
+    "tab_long32k": {
+      "artifact": "paper/generated/tab_long32k.tex",
+      "sources": [
+        "long_context_16k_32k"
+      ]
     }
   },
   "macros": {
