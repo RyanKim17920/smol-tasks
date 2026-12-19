@@ -319,6 +319,10 @@
       "path": "results/paper_v2_256/diagnostics/ref_baselines_v2_paired_se.json",
       "sha256": "2e3a284aa8262b57"
     },
+    "ref_baselines_olmes_head2head": {
+      "path": "results/paper_v2_256/diagnostics/ref_baselines_olmes_head2head.json",
+      "sha256": "9398b3b1c18c1bd3"
+    },
     "long_depth128_smollm2_135m": {
       "path": "results/paper_v2_256/diagnostics/long_depth128_smollm2_135m.json",
       "sha256": "06dee5d7ad8ca112"
@@ -460,7 +464,8 @@
     "tab_ref_paired": {
       "artifact": "paper/generated/tab_ref_paired.tex",
       "sources": [
-        "ref_baselines_v2_paired_se"
+        "ref_baselines_v2_paired_se",
+        "ref_baselines_olmes_head2head"
       ]
     },
     "tab_solvability": {
@@ -503,6 +508,7 @@
         "pythia410m_olmes_vs_smol",
         "pythia410m_online5_authored",
         "ref_baselines_v2_paired_se",
+        "ref_baselines_olmes_head2head",
         "solvability_5tasks_14b_cot",
         "inkling2_mini_24k_vllm_hard5",
         "nanbeige43_3b_vllm_hard5",

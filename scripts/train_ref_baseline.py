@@ -140,7 +140,7 @@ class Modern2026Block(nn.Module):
 
         if (not self.is_global) and (block_mask is not None) and _HAS_FLEX:
             q, k = q.to(v.dtype), k.to(v.dtype)
-        y = flex_attention(q, k, v, block_mask=block_mask, enable_gqa=(self.n_kv_head != self.n_head))
+            y = flex_attention(q, k, v, block_mask=block_mask, enable_gqa=(self.n_kv_head != self.n_head))
         else:
             if self.n_kv_head != self.n_head:
                 rep = self.n_head // self.n_kv_head

@@ -1,0 +1,1 @@
+{"name": "ref_olmes_h2h", "cmd": "pip install -q transformers datasets tiktoken huggingface_hub && PYTHONPATH=.:.. PYTHONUNBUFFERED=1 python3 scripts/eval_ref_olmes_head2head.py", "est_minutes": 3, "gpus": 1}
