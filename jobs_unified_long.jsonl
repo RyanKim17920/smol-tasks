@@ -1,0 +1,1 @@
+{"name": "unified_matched_long", "cmd": "pip install -q transformers accelerate && PYTHONPATH=.:.. PYTHONUNBUFFERED=1 python3 scripts/run_unified_matched_long.py", "gpus": 1, "est_minutes": 25}

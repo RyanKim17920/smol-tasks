@@ -412,10 +412,10 @@ def make_fig4_length_and_recency() -> None:
         ax2.text(bx[-1] + 0.12, means[-1] + b_off[lbl], f"{lbl} ({means[-1]:.1f}%)", va="center", ha="left", fontsize=8.3, fontweight="bold", color=col)
 
     ax2.axhline(long_chance, color=QUIET, ls="--", lw=1.1)
-    ax2.text(0.05, long_chance + 0.5, f"Chance ({long_chance:.1f}%)", fontsize=8.3, style="italic", color=QUIET)
+    ax2.text(2.95, long_chance - 0.35, f"Chance ({long_chance:.1f}%)", ha="right", va="top", fontsize=8.3, style="italic", color=QUIET)
     ax2.set_xticks(bx); ax2.set_xticklabels([b[2] for b in bins], fontsize=8.8)
     ax2.set_xlim(-0.2, 4.65)
-    ax2.set_ylim(24.5, 45.5)
+    ax2.set_ylim(24.0, 45.5)
     ax2.set_yticks([25, 30, 35, 40, 45])
     ax2.set_xlabel("Normalized gold clue depth in prompt (1K–8K)", fontsize=9.5, style="italic")
     ax2.set_ylabel("Mean Prob Mass (%)", fontsize=9.5)

@@ -1,5 +1,72 @@
 {
   "n_items": 64,
+  "sampling": "stratified_mod4_wave4_of_256",
+  "strat_indices": [
+    0,
+    5,
+    10,
+    15,
+    16,
+    21,
+    26,
+    31,
+    32,
+    37,
+    42,
+    47,
+    48,
+    53,
+    58,
+    63,
+    64,
+    69,
+    74,
+    79,
+    80,
+    85,
+    90,
+    95,
+    96,
+    101,
+    106,
+    111,
+    112,
+    117,
+    122,
+    127,
+    128,
+    133,
+    138,
+    143,
+    144,
+    149,
+    154,
+    159,
+    160,
+    165,
+    170,
+    175,
+    176,
+    181,
+    186,
+    191,
+    192,
+    197,
+    202,
+    207,
+    208,
+    213,
+    218,
+    223,
+    224,
+    229,
+    234,
+    239,
+    240,
+    245,
+    250,
+    255
+  ],
   "filler_source": "news_2026_09 entropy-matched (800/10k via SmolLM2-135M)",
   "tasks": [
     "realistic_retrieval",
@@ -18,71 +85,71 @@
         "short": {
           "realistic_retrieval": {
             "n": 64,
-            "avg_tokens": 101.2,
-            "pm": 0.5774,
-            "pm_se": 0.0368,
-            "acc": 0.6562,
-            "acc_se": 0.0598
+            "avg_tokens": 95.2,
+            "pm": 0.3968,
+            "pm_se": 0.0397,
+            "acc": 0.3906,
+            "acc_se": 0.0615
           },
           "negation_retraction": {
             "n": 64,
-            "avg_tokens": 69.3,
-            "pm": 0.5792,
-            "pm_se": 0.0335,
-            "acc": 0.7031,
-            "acc_se": 0.0576
+            "avg_tokens": 62.4,
+            "pm": 0.4536,
+            "pm_se": 0.038,
+            "acc": 0.5156,
+            "acc_se": 0.063
           }
         },
         "8k": {
           "realistic_retrieval": {
             "n": 64,
-            "avg_tokens": 7644.1,
-            "pm": 0.3132,
-            "pm_se": 0.0302,
-            "acc": 0.3281,
-            "acc_se": 0.0592
-          },
-          "negation_retraction": {
-            "n": 64,
-            "avg_tokens": 7621.1,
-            "pm": 0.3601,
-            "pm_se": 0.0394,
-            "acc": 0.3906,
-            "acc_se": 0.0615
-          }
-        },
-        "16k": {
-          "realistic_retrieval": {
-            "n": 64,
-            "avg_tokens": 15360.7,
-            "pm": 0.2607,
-            "pm_se": 0.0271,
-            "acc": 0.2656,
-            "acc_se": 0.0556
-          },
-          "negation_retraction": {
-            "n": 64,
-            "avg_tokens": 15333.9,
-            "pm": 0.324,
-            "pm_se": 0.0368,
-            "acc": 0.3594,
-            "acc_se": 0.0605
-          }
-        },
-        "32k": {
-          "realistic_retrieval": {
-            "n": 64,
-            "avg_tokens": 30227.0,
-            "pm": 0.2408,
-            "pm_se": 0.0245,
+            "avg_tokens": 7642.5,
+            "pm": 0.2704,
+            "pm_se": 0.0318,
             "acc": 0.25,
             "acc_se": 0.0546
           },
           "negation_retraction": {
             "n": 64,
-            "avg_tokens": 30195.1,
-            "pm": 0.2999,
-            "pm_se": 0.0353,
+            "avg_tokens": 7616.2,
+            "pm": 0.3197,
+            "pm_se": 0.0378,
+            "acc": 0.3438,
+            "acc_se": 0.0598
+          }
+        },
+        "16k": {
+          "realistic_retrieval": {
+            "n": 64,
+            "avg_tokens": 15354.7,
+            "pm": 0.2644,
+            "pm_se": 0.0327,
+            "acc": 0.2344,
+            "acc_se": 0.0534
+          },
+          "negation_retraction": {
+            "n": 64,
+            "avg_tokens": 15327.2,
+            "pm": 0.2916,
+            "pm_se": 0.0378,
+            "acc": 0.3281,
+            "acc_se": 0.0592
+          }
+        },
+        "32k": {
+          "realistic_retrieval": {
+            "n": 64,
+            "avg_tokens": 30221.0,
+            "pm": 0.2729,
+            "pm_se": 0.034,
+            "acc": 0.2812,
+            "acc_se": 0.0566
+          },
+          "negation_retraction": {
+            "n": 64,
+            "avg_tokens": 30188.2,
+            "pm": 0.3038,
+            "pm_se": 0.0388,
             "acc": 0.3438,
             "acc_se": 0.0598
           }
@@ -95,73 +162,73 @@
         "short": {
           "realistic_retrieval": {
             "n": 64,
-            "avg_tokens": 101.2,
-            "pm": 0.6461,
-            "pm_se": 0.039,
-            "acc": 0.7188,
-            "acc_se": 0.0566
+            "avg_tokens": 95.2,
+            "pm": 0.4796,
+            "pm_se": 0.0397,
+            "acc": 0.5,
+            "acc_se": 0.063
           },
           "negation_retraction": {
             "n": 64,
-            "avg_tokens": 69.3,
-            "pm": 0.7449,
-            "pm_se": 0.0288,
-            "acc": 0.8906,
-            "acc_se": 0.0393
+            "avg_tokens": 62.4,
+            "pm": 0.5823,
+            "pm_se": 0.0404,
+            "acc": 0.6406,
+            "acc_se": 0.0605
           }
         },
         "8k": {
           "realistic_retrieval": {
             "n": 64,
-            "avg_tokens": 7644.1,
-            "pm": 0.3529,
+            "avg_tokens": 7642.5,
+            "pm": 0.3458,
             "pm_se": 0.038,
             "acc": 0.3594,
             "acc_se": 0.0605
           },
           "negation_retraction": {
             "n": 64,
-            "avg_tokens": 7621.1,
-            "pm": 0.4475,
-            "pm_se": 0.0423,
-            "acc": 0.4688,
-            "acc_se": 0.0629
+            "avg_tokens": 7616.2,
+            "pm": 0.4373,
+            "pm_se": 0.0415,
+            "acc": 0.5156,
+            "acc_se": 0.063
           }
         },
         "16k": {
           "realistic_retrieval": {
             "n": 64,
-            "avg_tokens": 15360.7,
-            "pm": 0.2944,
-            "pm_se": 0.0358,
-            "acc": 0.2969,
-            "acc_se": 0.0576
+            "avg_tokens": 15354.7,
+            "pm": 0.3406,
+            "pm_se": 0.0371,
+            "acc": 0.3438,
+            "acc_se": 0.0598
           },
           "negation_retraction": {
             "n": 64,
-            "avg_tokens": 15333.9,
-            "pm": 0.4413,
-            "pm_se": 0.0437,
-            "acc": 0.4688,
-            "acc_se": 0.0629
+            "avg_tokens": 15327.2,
+            "pm": 0.4347,
+            "pm_se": 0.0431,
+            "acc": 0.4844,
+            "acc_se": 0.063
           }
         },
         "32k": {
           "realistic_retrieval": {
             "n": 64,
-            "avg_tokens": 30227.0,
-            "pm": 0.2817,
-            "pm_se": 0.0344,
+            "avg_tokens": 30221.0,
+            "pm": 0.3088,
+            "pm_se": 0.036,
             "acc": 0.2969,
             "acc_se": 0.0576
           },
           "negation_retraction": {
             "n": 64,
-            "avg_tokens": 30195.1,
-            "pm": 0.4119,
-            "pm_se": 0.0445,
-            "acc": 0.4375,
-            "acc_se": 0.0625
+            "avg_tokens": 30188.2,
+            "pm": 0.3847,
+            "pm_se": 0.0437,
+            "acc": 0.4688,
+            "acc_se": 0.0629
           }
         }
       }

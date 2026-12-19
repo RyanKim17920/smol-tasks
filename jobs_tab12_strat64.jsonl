@@ -1,0 +1,1 @@
+{"name": "tab12_strat64", "cmd": "pip install -q transformers accelerate && PYTHONPATH=.:.. PYTHONUNBUFFERED=1 python3 scripts/run_tab12_strat64.py", "gpus": 1, "est_minutes": 25}

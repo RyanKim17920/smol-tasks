@@ -562,17 +562,18 @@ def gen_tab_ref_paired() -> None:
         r"\begin{table}[ht]",
         r"\centering",
         r"\scriptsize",
-        r"\setlength{\tabcolsep}{3.5pt}",
-        r"\caption{Single-seed paired-item comparisons (Modern 2026 Dense minus Classic Pre-LN) on the exact same controlled WSD checkpoints across SMOL-TASKS All-18 ($N=4{,}608$), budget-matched Online-6 ($N=1{,}536$, bold $z$), and item-matched OLMES 6 suites ($N=1{,}535$). Online-6 separates both recipes at every horizon, whereas OLMES Acc$_{\text{norm}}$ misses significance on three of four horizons ($p \ge 0.051$) and raw OLMES PM collapses at 40 TPP. Paired SEs reflect item-sampling uncertainty on the shared corpus rather than multi-seed training variance.}",
+        r"\setlength{\tabcolsep}{3pt}",
+        r"\caption{Single-seed paired-item comparisons (Modern 2026 Dense minus Classic Pre-LN) on the exact same controlled WSD checkpoints across SMOL-TASKS All-18 ($N=4{,}608$), budget-matched Online-6 ($N=1{,}536$, bold $z$), purely authored Online-5 ($N=1{,}280$, excluding \emph{Physical Affordance}), and item-matched OLMES 6 suites ($N=1{,}535$). Both Online-6 and Online-5 Authored separate the two recipes at every horizon ($p \le 0.026$), whereas OLMES Acc$_{\text{norm}}$ misses significance on three of four horizons ($p \ge 0.051$) and raw OLMES PM collapses at 40 TPP. Paired SEs reflect item-sampling uncertainty on the shared corpus rather than multi-seed training variance.}",
         r"\label{tab:ref_paired}",
-        r"\begin{tabular}{@{}lrrrrrr@{}}",
+        r"\begin{tabular}{@{}lrrrrrrr@{}}",
         r"\toprule",
-        r"Horizon & Modern & Classic & SMOL All-18 $\Delta$ ($z$) & Online-6 $z$ & OLMES Acc$_{\text{norm}}$ $\Delta$ ($z$) & OLMES Raw PM $z$ \\",
+        r"Horizon & Mod. & Clas. & All-18 $\Delta$ ($z$) & On-6 $z$ & On-5 Auth.\ $z$ & OLMES Acc$_{\text{norm}}$ $\Delta$ ($z$) & OLMES PM $z$ \\",
         r"\midrule",
     ]
     for lbl, key in horizons:
         a = rp[key]["all18_pm"]
         o = rp[key]["online6_pm"]
+        o5 = rp[key]["online5_authored_pm"]
         oa = ol[key]["olmes_norm_acc"]
         op = ol[key]["olmes_raw_pm"]
         oa_sign = "+" if oa["delta"] >= 0 else ""
@@ -581,6 +582,7 @@ def gen_tab_ref_paired() -> None:
             f"{lbl} & {a['mean_a']*100:.1f}\\% & {a['mean_b']*100:.1f}\\% & "
             f"$+{a['delta']*100:.2f} \\pm {a['paired_se']*100:.2f}$ ({a['z']:.2f}) & "
             f"\\textbf{{{o['z']:.2f}}} & "
+            f"{o5['z']:.2f} & "
             f"${oa_sign}{oa['delta']*100:.2f} \\pm {oa['paired_se']*100:.2f}$ ({oa['z']:.2f}) & "
             f"{op_z} \\\\"
         )
@@ -963,9 +965,12 @@ def gen_macros_manifest_and_index(
         rp_smol = json.load(open(DDIR / "ref_baselines_v2_paired_se.json"))["paired_comparisons"]
         rp_olmes = json.load(open(ref_olmes_path))["paired_comparisons"]
         on6_zs = [rp_smol[k]["online6_pm"]["z"] for k in ("65m_20tpp", "150m_20tpp", "150m_30tpp", "150m_40tpp")]
+        on5_zs = [rp_smol[k]["online5_authored_pm"]["z"] for k in ("65m_20tpp", "150m_20tpp", "150m_30tpp", "150m_40tpp")]
         ol_acc_ns = [rp_olmes[k]["olmes_norm_acc"]["z"] for k in ("65m_20tpp", "150m_20tpp", "150m_30tpp")]
         macros["smolRefOnlineSixMinZ"] = f"{min(on6_zs):.2f}"
         macros["smolRefOnlineSixMaxZ"] = f"{max(on6_zs):.2f}"
+        macros["smolRefOnlineFiveMinZ"] = f"{min(on5_zs):.2f}"
+        macros["smolRefOnlineFiveMaxZ"] = f"{max(on5_zs):.2f}"
         macros["smolRefOlmesAccMinZ"] = f"{min(ol_acc_ns):.2f}"
         macros["smolRefOlmesAccMidZ"] = f"{max(ol_acc_ns):.2f}"
         macros["smolRefOlmesPmFortyZ"] = f"{rp_olmes['150m_40tpp']['olmes_raw_pm']['z']:.2f}"
@@ -1243,7 +1248,7 @@ def gen_tab_olmo2_and_long32k() -> None:
             "\\centering",
             "\\small",
             "\\setlength{\\tabcolsep}{5pt}",
-            "\\caption{Native 16K and 32K long-context retention on entropy-matched 2026 news filler ($N=64$ per cell, non-repeating documents). Qwen3-0.6B drops to chance on \\emph{Realistic Retrieval} by 32K, whereas Qwen3-1.7B retains clear signal on \\emph{Negation Retraction} and stays slightly above the 25.0\\% floor on \\emph{Realistic Retrieval}. Normalized probability mass ($\\pm 1$ SE) and discrete choice accuracy evaluate the same fixed first-64 item slice across all four lengths for paired decay, yielding a higher Short baseline than the full $N=256$ task in Table~\\ref{tab:full_mid}.}",
+            "\\caption{Native 16K and 32K long-context retention on entropy-matched 2026 news filler (position- and wave-stratified $N=64$ per cell, non-repeating documents; chance 25.0\\%). Normalized probability mass ($\\pm 1$ SE) and discrete choice accuracy evaluate the same stratified slice across all four lengths for paired decay, matching the full $N=256$ Short baselines in Table~\\ref{tab:full_mid}.}",
             "\\label{tab:long32k}",
             "\\begin{tabular}{@{}llrrrr@{}}",
             "\\toprule",

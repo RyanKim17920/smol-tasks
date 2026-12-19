@@ -305,7 +305,7 @@
     },
     "long_context_16k_32k_matched": {
       "path": "results/paper_v2_256/diagnostics/long_context_16k_32k_matched.json",
-      "sha256": "1b09ff35c176518f"
+      "sha256": "16862cb06a5e82fd"
     },
     "olmo2_1b_trajectory_vs_olmes": {
       "path": "results/paper_v2_256/diagnostics/olmo2_1b_trajectory_vs_olmes.json",
@@ -325,19 +325,19 @@
     },
     "long_depth128_smollm2_135m": {
       "path": "results/paper_v2_256/diagnostics/long_depth128_smollm2_135m.json",
-      "sha256": "06dee5d7ad8ca112"
+      "sha256": "b18e848b1d467a91"
     },
     "long_depth128_smollm2_360m": {
       "path": "results/paper_v2_256/diagnostics/long_depth128_smollm2_360m.json",
-      "sha256": "ad5353cefb6fb626"
+      "sha256": "d8f40ba8be773df3"
     },
     "long_depth128_lfm2_350m": {
       "path": "results/paper_v2_256/diagnostics/long_depth128_lfm2_350m.json",
-      "sha256": "71813ae1d043c6b7"
+      "sha256": "70e834ad870b4084"
     },
     "long_depth128_qwen3_0.6b": {
       "path": "results/paper_v2_256/diagnostics/long_depth128_qwen3_0.6b.json",
-      "sha256": "ea6d17781722e9bc"
+      "sha256": "a7bfee3bc4dc4112"
     }
   },
   "tables": {
