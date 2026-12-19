@@ -897,6 +897,37 @@ def gen_macros_manifest_and_index(
         macros["smolTrajOnlineFiveEnd"] = f"{on5['end_pm']*100:.1f}\\%"
         macros["smolTrajOnlineFiveSnr"] = f"{traj_stats['online5_snr']:.1f}"
         macros["smolTrajOnlineFivePairedSnr"] = f"\\ensuremath{{{on5['paired_snr']:.1f}\\sigma}}"
+    reg_surp_path = DDIR / "surprisal_register_matched.json"
+    if reg_surp_path.exists():
+        rs = json.load(open(reg_surp_path))
+        in_maxs, in_means = [], []
+        for mdata in rs["models"].values():
+            for cell in mdata["cells"].values():
+                in_maxs.append(cell["smol_inline"]["auroc_max"])
+                in_means.append(cell["smol_inline"]["auroc_mean"])
+        macros["smolInlinePeakMin"] = f"{min(in_maxs):.2f}"
+        macros["smolInlinePeakMax"] = f"{max(in_maxs):.2f}"
+        macros["smolInlineMeanMin"] = f"{min(in_means):.2f}"
+        macros["smolInlineMeanMax"] = f"{max(in_means):.2f}"
+    long32_path = DDIR / "long_context_16k_32k.json"
+    if long32_path.exists():
+        l32 = json.load(open(long32_path))["models"]
+        macros["smolLongZeroSixRetShort"] = f"{l32['qwen3_0.6b']['by_length']['short']['realistic_retrieval']['pm']*100:.1f}\\%"
+        macros["smolLongZeroSixRetThirtyTwo"] = f"{l32['qwen3_0.6b']['by_length']['32k']['realistic_retrieval']['pm']*100:.1f}\\%"
+        macros["smolLongOneSevenRetThirtyTwo"] = f"{l32['qwen3_1.7b']['by_length']['32k']['realistic_retrieval']['pm']*100:.1f}\\%"
+        macros["smolLongOneSevenNegShort"] = f"{l32['qwen3_1.7b']['by_length']['short']['negation_retraction']['pm']*100:.1f}\\%"
+        macros["smolLongOneSevenNegThirtyTwo"] = f"{l32['qwen3_1.7b']['by_length']['32k']['negation_retraction']['pm']*100:.1f}\\%"
+    olmo2_path = DDIR / "olmo2_1b_trajectory_vs_olmes.json"
+    if olmo2_path.exists():
+        o2 = json.load(open(olmo2_path))
+        o2s, o2t = o2["summary"], o2["trajectory"]
+        macros["smolOlmoOnSixRatio"] = f"{o2s['online6_ratio']:.1f}"
+        macros["smolOlmoOnFiveRatio"] = f"{o2s['online5_ratio']:.1f}"
+        macros["smolOlmoOlmesAccRatio"] = f"{o2s['olmes_norm_acc_ratio']:.1f}"
+        macros["smolOlmoOnFiveStart"] = f"{o2t[0]['online5_authored']['pm']*100:.1f}\\%"
+        macros["smolOlmoOnFiveEnd"] = f"{o2t[-1]['online5_authored']['pm']*100:.1f}\\%"
+        macros["smolOlmoLateOnFiveGain"] = f"+{(o2t[-1]['online5_authored']['pm'] - o2t[-2]['online5_authored']['pm'])*100:.1f}"
+        macros["smolOlmoLateOlmesGain"] = f"+{(o2t[-1]['olmes']['norm_acc'] - o2t[-2]['olmes']['norm_acc'])*100:.1f}"
     write_macros_tex(GDIR / "macros.tex", macros)
     print(f"Generated {GDIR / 'macros.tex'}")
 
@@ -956,6 +987,9 @@ def gen_macros_manifest_and_index(
         "filler_corpus_stats": "results/paper_v2_256/diagnostics/filler_corpus_stats.json",
         "surprisal_detailed": "results/paper_final/diagnostics/surprisal_detailed.json",
         "surprisal_multitok_audit": "results/paper_v2_256/diagnostics/surprisal_multitok_audit.json",
+        "surprisal_register_matched": "results/paper_v2_256/diagnostics/surprisal_register_matched.json",
+        "long_context_16k_32k": "results/paper_v2_256/diagnostics/long_context_16k_32k.json",
+        "olmo2_1b_trajectory_vs_olmes": "results/paper_v2_256/diagnostics/olmo2_1b_trajectory_vs_olmes.json",
         "pythia410m_online5_authored": "results/paper_v2_256/diagnostics/pythia410m_online5_authored.json",
         "ref_baselines_v2_paired_se": "results/paper_v2_256/diagnostics/ref_baselines_v2_paired_se.json",
         "long_depth128_smollm2_135m": "results/paper_v2_256/diagnostics/long_depth128_smollm2_135m.json",
@@ -1023,6 +1057,9 @@ def gen_macros_manifest_and_index(
                     "filler_corpus_stats",
                     "surprisal_detailed",
                     "surprisal_multitok_audit",
+                    "surprisal_register_matched",
+                    "long_context_16k_32k",
+                    "olmo2_1b_trajectory_vs_olmes",
                     "pythia410m_olmes_vs_smol",
                     "pythia410m_online5_authored",
                     "ref_baselines_v2_paired_se",

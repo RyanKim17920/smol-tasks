@@ -1,0 +1,352 @@
+{
+  "n_items": 64,
+  "tasks": [
+    "realistic_retrieval",
+    "split_elimination"
+  ],
+  "lengths": [
+    "1k",
+    "4k"
+  ],
+  "models": {
+    "smollm2_360m": {
+      "model_id": "HuggingFaceTB/SmolLM2-360M",
+      "cells": {
+        "realistic_retrieval__1k": {
+          "n_items": 64,
+          "avg_seq_tokens": 1335.4,
+          "filler_mean_nll": 2.8503,
+          "filler_max_nll": 13.3216,
+          "smol_inline": {
+            "mean_nll": 3.8822,
+            "max_nll": 14.21,
+            "auroc_max": 0.6577,
+            "auroc_mean": 0.9432,
+            "auroc_p95": 0.8685
+          },
+          "ruler_pk_inline": {
+            "mean_nll": 3.4467,
+            "max_nll": 15.0826,
+            "auroc_max": 0.7676,
+            "auroc_mean": 0.8055,
+            "auroc_p95": 0.861
+          },
+          "ruler_kv_inline": {
+            "mean_nll": 2.9317,
+            "max_nll": 12.7537,
+            "auroc_max": 0.4347,
+            "auroc_mean": 0.5542,
+            "auroc_p95": 0.4118
+          }
+        },
+        "realistic_retrieval__4k": {
+          "n_items": 64,
+          "avg_seq_tokens": 4469.2,
+          "filler_mean_nll": 2.8078,
+          "filler_max_nll": 12.8554,
+          "smol_inline": {
+            "mean_nll": 3.9054,
+            "max_nll": 14.3946,
+            "auroc_max": 0.7324,
+            "auroc_mean": 0.9541,
+            "auroc_p95": 0.8791
+          },
+          "ruler_pk_inline": {
+            "mean_nll": 3.5033,
+            "max_nll": 14.9474,
+            "auroc_max": 0.8304,
+            "auroc_mean": 0.837,
+            "auroc_p95": 0.8808
+          },
+          "ruler_kv_inline": {
+            "mean_nll": 2.9268,
+            "max_nll": 12.5423,
+            "auroc_max": 0.4711,
+            "auroc_mean": 0.5749,
+            "auroc_p95": 0.3984
+          }
+        },
+        "split_elimination__1k": {
+          "n_items": 64,
+          "avg_seq_tokens": 1335.1,
+          "filler_mean_nll": 2.8496,
+          "filler_max_nll": 13.3329,
+          "smol_inline": {
+            "mean_nll": 3.881,
+            "max_nll": 14.9177,
+            "auroc_max": 0.7084,
+            "auroc_mean": 0.9473,
+            "auroc_p95": 0.9131
+          },
+          "ruler_pk_inline": {
+            "mean_nll": 3.4467,
+            "max_nll": 15.0826,
+            "auroc_max": 0.7683,
+            "auroc_mean": 0.8055,
+            "auroc_p95": 0.8612
+          },
+          "ruler_kv_inline": {
+            "mean_nll": 2.9317,
+            "max_nll": 12.7537,
+            "auroc_max": 0.4336,
+            "auroc_mean": 0.5542,
+            "auroc_p95": 0.4121
+          }
+        },
+        "split_elimination__4k": {
+          "n_items": 64,
+          "avg_seq_tokens": 4468.9,
+          "filler_mean_nll": 2.8077,
+          "filler_max_nll": 12.8564,
+          "smol_inline": {
+            "mean_nll": 3.913,
+            "max_nll": 14.6784,
+            "auroc_max": 0.7466,
+            "auroc_mean": 0.9536,
+            "auroc_p95": 0.9268
+          },
+          "ruler_pk_inline": {
+            "mean_nll": 3.5033,
+            "max_nll": 14.9474,
+            "auroc_max": 0.8305,
+            "auroc_mean": 0.8371,
+            "auroc_p95": 0.8811
+          },
+          "ruler_kv_inline": {
+            "mean_nll": 2.9268,
+            "max_nll": 12.5423,
+            "auroc_max": 0.4709,
+            "auroc_mean": 0.5751,
+            "auroc_p95": 0.3986
+          }
+        }
+      }
+    },
+    "qwen3_0.6b": {
+      "model_id": "Qwen/Qwen3-0.6B-Base",
+      "cells": {
+        "realistic_retrieval__1k": {
+          "n_items": 64,
+          "avg_seq_tokens": 1279.3,
+          "filler_mean_nll": 2.9149,
+          "filler_max_nll": 12.8407,
+          "smol_inline": {
+            "mean_nll": 4.0074,
+            "max_nll": 14.8694,
+            "auroc_max": 0.7522,
+            "auroc_mean": 0.9356,
+            "auroc_p95": 0.8742
+          },
+          "ruler_pk_inline": {
+            "mean_nll": 3.5192,
+            "max_nll": 12.8512,
+            "auroc_max": 0.5123,
+            "auroc_mean": 0.7848,
+            "auroc_p95": 0.7403
+          },
+          "ruler_kv_inline": {
+            "mean_nll": 2.9518,
+            "max_nll": 12.7473,
+            "auroc_max": 0.4856,
+            "auroc_mean": 0.5258,
+            "auroc_p95": 0.4497
+          }
+        },
+        "realistic_retrieval__4k": {
+          "n_items": 64,
+          "avg_seq_tokens": 4277.4,
+          "filler_mean_nll": 2.8872,
+          "filler_max_nll": 12.7204,
+          "smol_inline": {
+            "mean_nll": 4.0327,
+            "max_nll": 14.905,
+            "auroc_max": 0.7917,
+            "auroc_mean": 0.9388,
+            "auroc_p95": 0.8643
+          },
+          "ruler_pk_inline": {
+            "mean_nll": 3.5838,
+            "max_nll": 12.8658,
+            "auroc_max": 0.5374,
+            "auroc_mean": 0.8105,
+            "auroc_p95": 0.7644
+          },
+          "ruler_kv_inline": {
+            "mean_nll": 2.9585,
+            "max_nll": 12.8408,
+            "auroc_max": 0.5326,
+            "auroc_mean": 0.5413,
+            "auroc_p95": 0.4525
+          }
+        },
+        "split_elimination__1k": {
+          "n_items": 64,
+          "avg_seq_tokens": 1278.8,
+          "filler_mean_nll": 2.9143,
+          "filler_max_nll": 12.835,
+          "smol_inline": {
+            "mean_nll": 3.9872,
+            "max_nll": 14.953,
+            "auroc_max": 0.7638,
+            "auroc_mean": 0.9359,
+            "auroc_p95": 0.8959
+          },
+          "ruler_pk_inline": {
+            "mean_nll": 3.5192,
+            "max_nll": 12.8512,
+            "auroc_max": 0.5134,
+            "auroc_mean": 0.7853,
+            "auroc_p95": 0.7409
+          },
+          "ruler_kv_inline": {
+            "mean_nll": 2.9518,
+            "max_nll": 12.7473,
+            "auroc_max": 0.4858,
+            "auroc_mean": 0.5265,
+            "auroc_p95": 0.4501
+          }
+        },
+        "split_elimination__4k": {
+          "n_items": 64,
+          "avg_seq_tokens": 4276.9,
+          "filler_mean_nll": 2.8871,
+          "filler_max_nll": 12.7191,
+          "smol_inline": {
+            "mean_nll": 4.0354,
+            "max_nll": 15.1225,
+            "auroc_max": 0.8067,
+            "auroc_mean": 0.941,
+            "auroc_p95": 0.8974
+          },
+          "ruler_pk_inline": {
+            "mean_nll": 3.5838,
+            "max_nll": 12.8658,
+            "auroc_max": 0.5376,
+            "auroc_mean": 0.8106,
+            "auroc_p95": 0.7651
+          },
+          "ruler_kv_inline": {
+            "mean_nll": 2.9585,
+            "max_nll": 12.8408,
+            "auroc_max": 0.5329,
+            "auroc_mean": 0.5415,
+            "auroc_p95": 0.4526
+          }
+        }
+      }
+    },
+    "lfm2_350m": {
+      "model_id": "LiquidAI/LFM2-350M",
+      "cells": {
+        "realistic_retrieval__1k": {
+          "n_items": 64,
+          "avg_seq_tokens": 1281.6,
+          "filler_mean_nll": 3.3295,
+          "filler_max_nll": 12.9447,
+          "smol_inline": {
+            "mean_nll": 4.2593,
+            "max_nll": 14.1194,
+            "auroc_max": 0.7022,
+            "auroc_mean": 0.9146,
+            "auroc_p95": 0.8342
+          },
+          "ruler_pk_inline": {
+            "mean_nll": 4.4584,
+            "max_nll": 13.2741,
+            "auroc_max": 0.57,
+            "auroc_mean": 0.9257,
+            "auroc_p95": 0.8804
+          },
+          "ruler_kv_inline": {
+            "mean_nll": 3.4238,
+            "max_nll": 12.8872,
+            "auroc_max": 0.4823,
+            "auroc_mean": 0.553,
+            "auroc_p95": 0.518
+          }
+        },
+        "realistic_retrieval__4k": {
+          "n_items": 64,
+          "avg_seq_tokens": 4292.5,
+          "filler_mean_nll": 3.2861,
+          "filler_max_nll": 12.7229,
+          "smol_inline": {
+            "mean_nll": 4.2542,
+            "max_nll": 14.1523,
+            "auroc_max": 0.7077,
+            "auroc_mean": 0.9094,
+            "auroc_p95": 0.8332
+          },
+          "ruler_pk_inline": {
+            "mean_nll": 4.5369,
+            "max_nll": 12.9662,
+            "auroc_max": 0.5388,
+            "auroc_mean": 0.929,
+            "auroc_p95": 0.8502
+          },
+          "ruler_kv_inline": {
+            "mean_nll": 3.3892,
+            "max_nll": 12.569,
+            "auroc_max": 0.4853,
+            "auroc_mean": 0.5456,
+            "auroc_p95": 0.5008
+          }
+        },
+        "split_elimination__1k": {
+          "n_items": 64,
+          "avg_seq_tokens": 1281.3,
+          "filler_mean_nll": 3.3278,
+          "filler_max_nll": 12.9396,
+          "smol_inline": {
+            "mean_nll": 4.235,
+            "max_nll": 14.3598,
+            "auroc_max": 0.7272,
+            "auroc_mean": 0.91,
+            "auroc_p95": 0.8611
+          },
+          "ruler_pk_inline": {
+            "mean_nll": 4.4584,
+            "max_nll": 13.2741,
+            "auroc_max": 0.5727,
+            "auroc_mean": 0.9258,
+            "auroc_p95": 0.8827
+          },
+          "ruler_kv_inline": {
+            "mean_nll": 3.4238,
+            "max_nll": 12.8872,
+            "auroc_max": 0.484,
+            "auroc_mean": 0.5542,
+            "auroc_p95": 0.5181
+          }
+        },
+        "split_elimination__4k": {
+          "n_items": 64,
+          "avg_seq_tokens": 4292.2,
+          "filler_mean_nll": 3.286,
+          "filler_max_nll": 12.7232,
+          "smol_inline": {
+            "mean_nll": 4.2263,
+            "max_nll": 14.3775,
+            "auroc_max": 0.7374,
+            "auroc_mean": 0.909,
+            "auroc_p95": 0.8489
+          },
+          "ruler_pk_inline": {
+            "mean_nll": 4.5369,
+            "max_nll": 12.9662,
+            "auroc_max": 0.5383,
+            "auroc_mean": 0.929,
+            "auroc_p95": 0.8495
+          },
+          "ruler_kv_inline": {
+            "mean_nll": 3.3892,
+            "max_nll": 12.569,
+            "auroc_max": 0.4852,
+            "auroc_mean": 0.5457,
+            "auroc_p95": 0.5008
+          }
+        }
+      }
+    }
+  }
+}

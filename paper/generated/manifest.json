@@ -295,6 +295,18 @@
       "path": "results/paper_v2_256/diagnostics/surprisal_multitok_audit.json",
       "sha256": "439111982ab89da4"
     },
+    "surprisal_register_matched": {
+      "path": "results/paper_v2_256/diagnostics/surprisal_register_matched.json",
+      "sha256": "f1e85e3163f35a76"
+    },
+    "long_context_16k_32k": {
+      "path": "results/paper_v2_256/diagnostics/long_context_16k_32k.json",
+      "sha256": "fd551a387d6c6041"
+    },
+    "olmo2_1b_trajectory_vs_olmes": {
+      "path": "results/paper_v2_256/diagnostics/olmo2_1b_trajectory_vs_olmes.json",
+      "sha256": "cfbc018b0b6e23bd"
+    },
     "pythia410m_online5_authored": {
       "path": "results/paper_v2_256/diagnostics/pythia410m_online5_authored.json",
       "sha256": "680f9acb98750ba1"
@@ -468,6 +480,9 @@
         "filler_corpus_stats",
         "surprisal_detailed",
         "surprisal_multitok_audit",
+        "surprisal_register_matched",
+        "long_context_16k_32k",
+        "olmo2_1b_trajectory_vs_olmes",
         "pythia410m_olmes_vs_smol",
         "pythia410m_online5_authored",
         "ref_baselines_v2_paired_se",

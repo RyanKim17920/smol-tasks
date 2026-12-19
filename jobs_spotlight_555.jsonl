@@ -1,0 +1,1 @@
+{"name": "spotlight_long_olmo2", "cmd": "pip install -q transformers huggingface_hub datasets accelerate sentencepiece && PYTHONUNBUFFERED=1 python3 scripts/run_spotlight_555.py --part long_and_olmo2 --out-dir /workspace/results", "est_minutes": 20, "gpus": 1}

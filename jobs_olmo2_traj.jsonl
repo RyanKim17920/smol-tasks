@@ -1,0 +1,1 @@
+{"name": "olmo2_traj", "cmd": "pip install -q transformers huggingface_hub datasets accelerate sentencepiece && PYTHONUNBUFFERED=1 python3 scripts/run_spotlight_555.py --part olmo2_traj --out-dir /workspace/results", "est_minutes": 10, "gpus": 1}

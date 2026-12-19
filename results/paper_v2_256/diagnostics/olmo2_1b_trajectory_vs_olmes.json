@@ -1,0 +1,983 @@
+{
+  "model": "allenai/OLMo-2-0425-1B",
+  "summary": {
+    "online6_ratio": 30.9,
+    "online5_ratio": 19.72,
+    "olmes_raw_pm_ratio": 20.11,
+    "olmes_norm_acc_ratio": 16.8
+  },
+  "trajectory": [
+    {
+      "tokens_label": "1B",
+      "revision": "stage1-step300-tokens1B",
+      "online6": {
+        "pm": 0.2744,
+        "pm_se_strat": 0.0079,
+        "acc": 0.2793
+      },
+      "online5_authored": {
+        "pm": 0.2541,
+        "pm_se_strat": 0.0087,
+        "acc": 0.25
+      },
+      "olmes": {
+        "raw_pm": 0.3635,
+        "raw_pm_se_strat": 0.0089,
+        "norm_acc": 0.381,
+        "norm_acc_se_strat": 0.0116
+      },
+      "per_task_smol": {
+        "split_elimination": {
+          "n": 256,
+          "pm": 0.3023,
+          "pm_se": 0.022,
+          "acc": 0.293,
+          "acc_se": 0.0285
+        },
+        "realistic_retrieval": {
+          "n": 256,
+          "pm": 0.2285,
+          "pm_se": 0.0197,
+          "acc": 0.2227,
+          "acc_se": 0.0261
+        },
+        "negation_retraction": {
+          "n": 256,
+          "pm": 0.1908,
+          "pm_se": 0.0167,
+          "acc": 0.1914,
+          "acc_se": 0.0246
+        },
+        "container_state": {
+          "n": 256,
+          "pm": 0.2744,
+          "pm_se": 0.0189,
+          "acc": 0.2578,
+          "acc_se": 0.0274
+        },
+        "reversal_curse": {
+          "n": 256,
+          "pm": 0.2743,
+          "pm_se": 0.0198,
+          "acc": 0.2852,
+          "acc_se": 0.0283
+        },
+        "physical_affordance": {
+          "n": 256,
+          "pm": 0.3763,
+          "pm_se": 0.0191,
+          "acc": 0.4258,
+          "acc_se": 0.031
+        }
+      },
+      "olmes_by_bench": {
+        "PIQA": {
+          "n": 256,
+          "chance": 0.5,
+          "raw": {
+            "pm": 0.5023,
+            "pm_se": 0.0261,
+            "acc": 0.5,
+            "acc_se": 0.03
+          },
+          "byte_norm": {
+            "pm": 0.4978,
+            "pm_se": 0.0031,
+            "acc": 0.4766,
+            "acc_se": 0.0308
+          }
+        },
+        "HellaSwag": {
+          "n": 256,
+          "chance": 0.25,
+          "raw": {
+            "pm": 0.2892,
+            "pm_se": 0.0264,
+            "acc": 0.2852,
+            "acc_se": 0.0275
+          },
+          "byte_norm": {
+            "pm": 0.2559,
+            "pm_se": 0.0025,
+            "acc": 0.2969,
+            "acc_se": 0.0288
+          }
+        },
+        "ARC-Easy": {
+          "n": 255,
+          "chance": 0.25,
+          "raw": {
+            "pm": 0.3035,
+            "pm_se": 0.0217,
+            "acc": 0.302,
+            "acc_se": 0.027
+          },
+          "byte_norm": {
+            "pm": 0.2361,
+            "pm_se": 0.0049,
+            "acc": 0.1412,
+            "acc_se": 0.0221
+          }
+        },
+        "WinoGrande": {
+          "n": 256,
+          "chance": 0.5,
+          "raw": {
+            "pm": 0.4911,
+            "pm_se": 0.0222,
+            "acc": 0.5,
+            "acc_se": 0.0328
+          },
+          "byte_norm": {
+            "pm": 0.4975,
+            "pm_se": 0.0029,
+            "acc": 0.4844,
+            "acc_se": 0.0315
+          }
+        },
+        "BoolQ": {
+          "n": 256,
+          "chance": 0.5,
+          "raw": {
+            "pm": 0.442,
+            "pm_se": 0.0134,
+            "acc": 0.3711,
+            "acc_se": 0.0293
+          },
+          "byte_norm": {
+            "pm": 0.5625,
+            "pm_se": 0.0141,
+            "acc": 0.6328,
+            "acc_se": 0.0292
+          }
+        },
+        "OpenBookQA": {
+          "n": 256,
+          "chance": 0.25,
+          "raw": {
+            "pm": 0.1529,
+            "pm_se": 0.0177,
+            "acc": 0.1484,
+            "acc_se": 0.022
+          },
+          "byte_norm": {
+            "pm": 0.2431,
+            "pm_se": 0.0059,
+            "acc": 0.2539,
+            "acc_se": 0.0277
+          }
+        }
+      }
+    },
+    {
+      "tokens_label": "21B",
+      "revision": "stage1-step10000-tokens21B",
+      "online6": {
+        "pm": 0.3709,
+        "pm_se_strat": 0.0067,
+        "acc": 0.3861
+      },
+      "online5_authored": {
+        "pm": 0.2845,
+        "pm_se_strat": 0.0073,
+        "acc": 0.2891
+      },
+      "olmes": {
+        "raw_pm": 0.4768,
+        "raw_pm_se_strat": 0.0088,
+        "norm_acc": 0.5087,
+        "norm_acc_se_strat": 0.0121
+      },
+      "per_task_smol": {
+        "split_elimination": {
+          "n": 256,
+          "pm": 0.268,
+          "pm_se": 0.0158,
+          "acc": 0.25,
+          "acc_se": 0.0271
+        },
+        "realistic_retrieval": {
+          "n": 256,
+          "pm": 0.2768,
+          "pm_se": 0.016,
+          "acc": 0.293,
+          "acc_se": 0.0285
+        },
+        "negation_retraction": {
+          "n": 256,
+          "pm": 0.2835,
+          "pm_se": 0.0167,
+          "acc": 0.3047,
+          "acc_se": 0.0288
+        },
+        "container_state": {
+          "n": 256,
+          "pm": 0.3379,
+          "pm_se": 0.0174,
+          "acc": 0.3672,
+          "acc_se": 0.0302
+        },
+        "reversal_curse": {
+          "n": 256,
+          "pm": 0.2564,
+          "pm_se": 0.0158,
+          "acc": 0.2305,
+          "acc_se": 0.0264
+        },
+        "physical_affordance": {
+          "n": 256,
+          "pm": 0.8026,
+          "pm_se": 0.0172,
+          "acc": 0.8711,
+          "acc_se": 0.021
+        }
+      },
+      "olmes_by_bench": {
+        "PIQA": {
+          "n": 256,
+          "chance": 0.5,
+          "raw": {
+            "pm": 0.6805,
+            "pm_se": 0.025,
+            "acc": 0.7188,
+            "acc_se": 0.0274
+          },
+          "byte_norm": {
+            "pm": 0.5078,
+            "pm_se": 0.0021,
+            "acc": 0.7227,
+            "acc_se": 0.0278
+          }
+        },
+        "HellaSwag": {
+          "n": 256,
+          "chance": 0.25,
+          "raw": {
+            "pm": 0.3798,
+            "pm_se": 0.0286,
+            "acc": 0.375,
+            "acc_se": 0.0301
+          },
+          "byte_norm": {
+            "pm": 0.2692,
+            "pm_se": 0.0022,
+            "acc": 0.4336,
+            "acc_se": 0.0299
+          }
+        },
+        "ARC-Easy": {
+          "n": 255,
+          "chance": 0.25,
+          "raw": {
+            "pm": 0.5394,
+            "pm_se": 0.0233,
+            "acc": 0.5843,
+            "acc_se": 0.0312
+          },
+          "byte_norm": {
+            "pm": 0.2726,
+            "pm_se": 0.0036,
+            "acc": 0.4,
+            "acc_se": 0.0309
+          }
+        },
+        "WinoGrande": {
+          "n": 256,
+          "chance": 0.5,
+          "raw": {
+            "pm": 0.54,
+            "pm_se": 0.0198,
+            "acc": 0.5625,
+            "acc_se": 0.031
+          },
+          "byte_norm": {
+            "pm": 0.5034,
+            "pm_se": 0.0021,
+            "acc": 0.5312,
+            "acc_se": 0.031
+          }
+        },
+        "BoolQ": {
+          "n": 256,
+          "chance": 0.5,
+          "raw": {
+            "pm": 0.5577,
+            "pm_se": 0.0119,
+            "acc": 0.5898,
+            "acc_se": 0.0304
+          },
+          "byte_norm": {
+            "pm": 0.5544,
+            "pm_se": 0.0108,
+            "acc": 0.6328,
+            "acc_se": 0.0292
+          }
+        },
+        "OpenBookQA": {
+          "n": 256,
+          "chance": 0.25,
+          "raw": {
+            "pm": 0.1633,
+            "pm_se": 0.0169,
+            "acc": 0.1523,
+            "acc_se": 0.0227
+          },
+          "byte_norm": {
+            "pm": 0.261,
+            "pm_se": 0.0051,
+            "acc": 0.332,
+            "acc_se": 0.0296
+          }
+        }
+      }
+    },
+    {
+      "tokens_label": "105B",
+      "revision": "stage1-step50000-tokens105B",
+      "online6": {
+        "pm": 0.4248,
+        "pm_se_strat": 0.007,
+        "acc": 0.4551
+      },
+      "online5_authored": {
+        "pm": 0.3378,
+        "pm_se_strat": 0.0078,
+        "acc": 0.3664
+      },
+      "olmes": {
+        "raw_pm": 0.4974,
+        "raw_pm_se_strat": 0.0088,
+        "norm_acc": 0.5368,
+        "norm_acc_se_strat": 0.0122
+      },
+      "per_task_smol": {
+        "split_elimination": {
+          "n": 256,
+          "pm": 0.3214,
+          "pm_se": 0.0157,
+          "acc": 0.3555,
+          "acc_se": 0.03
+        },
+        "realistic_retrieval": {
+          "n": 256,
+          "pm": 0.3077,
+          "pm_se": 0.016,
+          "acc": 0.3359,
+          "acc_se": 0.0296
+        },
+        "negation_retraction": {
+          "n": 256,
+          "pm": 0.3723,
+          "pm_se": 0.0178,
+          "acc": 0.4141,
+          "acc_se": 0.0308
+        },
+        "container_state": {
+          "n": 256,
+          "pm": 0.372,
+          "pm_se": 0.0183,
+          "acc": 0.4062,
+          "acc_se": 0.0308
+        },
+        "reversal_curse": {
+          "n": 256,
+          "pm": 0.3153,
+          "pm_se": 0.0191,
+          "acc": 0.3203,
+          "acc_se": 0.0292
+        },
+        "physical_affordance": {
+          "n": 256,
+          "pm": 0.8603,
+          "pm_se": 0.0157,
+          "acc": 0.8984,
+          "acc_se": 0.0189
+        }
+      },
+      "olmes_by_bench": {
+        "PIQA": {
+          "n": 256,
+          "chance": 0.5,
+          "raw": {
+            "pm": 0.6911,
+            "pm_se": 0.0253,
+            "acc": 0.707,
+            "acc_se": 0.0282
+          },
+          "byte_norm": {
+            "pm": 0.5109,
+            "pm_se": 0.002,
+            "acc": 0.7305,
+            "acc_se": 0.0276
+          }
+        },
+        "HellaSwag": {
+          "n": 256,
+          "chance": 0.25,
+          "raw": {
+            "pm": 0.4091,
+            "pm_se": 0.0293,
+            "acc": 0.4219,
+            "acc_se": 0.0311
+          },
+          "byte_norm": {
+            "pm": 0.2751,
+            "pm_se": 0.0022,
+            "acc": 0.4922,
+            "acc_se": 0.0305
+          }
+        },
+        "ARC-Easy": {
+          "n": 255,
+          "chance": 0.25,
+          "raw": {
+            "pm": 0.5883,
+            "pm_se": 0.0226,
+            "acc": 0.651,
+            "acc_se": 0.0292
+          },
+          "byte_norm": {
+            "pm": 0.2798,
+            "pm_se": 0.0037,
+            "acc": 0.4941,
+            "acc_se": 0.0304
+          }
+        },
+        "WinoGrande": {
+          "n": 256,
+          "chance": 0.5,
+          "raw": {
+            "pm": 0.5612,
+            "pm_se": 0.0189,
+            "acc": 0.582,
+            "acc_se": 0.0309
+          },
+          "byte_norm": {
+            "pm": 0.5047,
+            "pm_se": 0.0021,
+            "acc": 0.543,
+            "acc_se": 0.0299
+          }
+        },
+        "BoolQ": {
+          "n": 256,
+          "chance": 0.5,
+          "raw": {
+            "pm": 0.5352,
+            "pm_se": 0.0093,
+            "acc": 0.5859,
+            "acc_se": 0.0301
+          },
+          "byte_norm": {
+            "pm": 0.5472,
+            "pm_se": 0.0092,
+            "acc": 0.625,
+            "acc_se": 0.0294
+          }
+        },
+        "OpenBookQA": {
+          "n": 256,
+          "chance": 0.25,
+          "raw": {
+            "pm": 0.1996,
+            "pm_se": 0.0191,
+            "acc": 0.1953,
+            "acc_se": 0.0246
+          },
+          "byte_norm": {
+            "pm": 0.2659,
+            "pm_se": 0.0052,
+            "acc": 0.3359,
+            "acc_se": 0.0308
+          }
+        }
+      }
+    },
+    {
+      "tokens_label": "420B",
+      "revision": "stage1-step200000-tokens420B",
+      "online6": {
+        "pm": 0.4492,
+        "pm_se_strat": 0.0068,
+        "acc": 0.4922
+      },
+      "online5_authored": {
+        "pm": 0.3598,
+        "pm_se_strat": 0.0078,
+        "acc": 0.4047
+      },
+      "olmes": {
+        "raw_pm": 0.5167,
+        "raw_pm_se_strat": 0.0089,
+        "norm_acc": 0.5642,
+        "norm_acc_se_strat": 0.0121
+      },
+      "per_task_smol": {
+        "split_elimination": {
+          "n": 256,
+          "pm": 0.3275,
+          "pm_se": 0.0162,
+          "acc": 0.3438,
+          "acc_se": 0.0297
+        },
+        "realistic_retrieval": {
+          "n": 256,
+          "pm": 0.3262,
+          "pm_se": 0.0166,
+          "acc": 0.3633,
+          "acc_se": 0.0301
+        },
+        "negation_retraction": {
+          "n": 256,
+          "pm": 0.4354,
+          "pm_se": 0.0185,
+          "acc": 0.5234,
+          "acc_se": 0.0313
+        },
+        "container_state": {
+          "n": 256,
+          "pm": 0.3765,
+          "pm_se": 0.0173,
+          "acc": 0.4375,
+          "acc_se": 0.0311
+        },
+        "reversal_curse": {
+          "n": 256,
+          "pm": 0.3333,
+          "pm_se": 0.0181,
+          "acc": 0.3555,
+          "acc_se": 0.03
+        },
+        "physical_affordance": {
+          "n": 256,
+          "pm": 0.8965,
+          "pm_se": 0.0133,
+          "acc": 0.9297,
+          "acc_se": 0.016
+        }
+      },
+      "olmes_by_bench": {
+        "PIQA": {
+          "n": 256,
+          "chance": 0.5,
+          "raw": {
+            "pm": 0.7041,
+            "pm_se": 0.0251,
+            "acc": 0.7148,
+            "acc_se": 0.028
+          },
+          "byte_norm": {
+            "pm": 0.512,
+            "pm_se": 0.0021,
+            "acc": 0.7539,
+            "acc_se": 0.0268
+          }
+        },
+        "HellaSwag": {
+          "n": 256,
+          "chance": 0.25,
+          "raw": {
+            "pm": 0.4338,
+            "pm_se": 0.0293,
+            "acc": 0.4453,
+            "acc_se": 0.0313
+          },
+          "byte_norm": {
+            "pm": 0.2769,
+            "pm_se": 0.0022,
+            "acc": 0.5469,
+            "acc_se": 0.0308
+          }
+        },
+        "ARC-Easy": {
+          "n": 255,
+          "chance": 0.25,
+          "raw": {
+            "pm": 0.6124,
+            "pm_se": 0.0221,
+            "acc": 0.6745,
+            "acc_se": 0.0286
+          },
+          "byte_norm": {
+            "pm": 0.2883,
+            "pm_se": 0.0036,
+            "acc": 0.5569,
+            "acc_se": 0.0309
+          }
+        },
+        "WinoGrande": {
+          "n": 256,
+          "chance": 0.5,
+          "raw": {
+            "pm": 0.5788,
+            "pm_se": 0.0201,
+            "acc": 0.5898,
+            "acc_se": 0.0304
+          },
+          "byte_norm": {
+            "pm": 0.506,
+            "pm_se": 0.0022,
+            "acc": 0.5547,
+            "acc_se": 0.0314
+          }
+        },
+        "BoolQ": {
+          "n": 256,
+          "chance": 0.5,
+          "raw": {
+            "pm": 0.5648,
+            "pm_se": 0.0093,
+            "acc": 0.6523,
+            "acc_se": 0.0286
+          },
+          "byte_norm": {
+            "pm": 0.5587,
+            "pm_se": 0.0096,
+            "acc": 0.6328,
+            "acc_se": 0.0286
+          }
+        },
+        "OpenBookQA": {
+          "n": 256,
+          "chance": 0.25,
+          "raw": {
+            "pm": 0.2061,
+            "pm_se": 0.0194,
+            "acc": 0.2148,
+            "acc_se": 0.0251
+          },
+          "byte_norm": {
+            "pm": 0.2659,
+            "pm_se": 0.0053,
+            "acc": 0.3398,
+            "acc_se": 0.0297
+          }
+        }
+      }
+    },
+    {
+      "tokens_label": "1909B",
+      "revision": "stage1-step910000-tokens1909B",
+      "online6": {
+        "pm": 0.4722,
+        "pm_se_strat": 0.0072,
+        "acc": 0.5143
+      },
+      "online5_authored": {
+        "pm": 0.3876,
+        "pm_se_strat": 0.0081,
+        "acc": 0.432
+      },
+      "olmes": {
+        "raw_pm": 0.5334,
+        "raw_pm_se_strat": 0.0091,
+        "norm_acc": 0.5804,
+        "norm_acc_se_strat": 0.012
+      },
+      "per_task_smol": {
+        "split_elimination": {
+          "n": 256,
+          "pm": 0.3412,
+          "pm_se": 0.0166,
+          "acc": 0.3516,
+          "acc_se": 0.0299
+        },
+        "realistic_retrieval": {
+          "n": 256,
+          "pm": 0.3939,
+          "pm_se": 0.0195,
+          "acc": 0.4414,
+          "acc_se": 0.0311
+        },
+        "negation_retraction": {
+          "n": 256,
+          "pm": 0.4571,
+          "pm_se": 0.0183,
+          "acc": 0.543,
+          "acc_se": 0.0312
+        },
+        "container_state": {
+          "n": 256,
+          "pm": 0.3568,
+          "pm_se": 0.0177,
+          "acc": 0.4023,
+          "acc_se": 0.0307
+        },
+        "reversal_curse": {
+          "n": 256,
+          "pm": 0.3891,
+          "pm_se": 0.0187,
+          "acc": 0.4219,
+          "acc_se": 0.0309
+        },
+        "physical_affordance": {
+          "n": 256,
+          "pm": 0.8949,
+          "pm_se": 0.014,
+          "acc": 0.9258,
+          "acc_se": 0.0164
+        }
+      },
+      "olmes_by_bench": {
+        "PIQA": {
+          "n": 256,
+          "chance": 0.5,
+          "raw": {
+            "pm": 0.7197,
+            "pm_se": 0.0245,
+            "acc": 0.7305,
+            "acc_se": 0.0275
+          },
+          "byte_norm": {
+            "pm": 0.513,
+            "pm_se": 0.002,
+            "acc": 0.7891,
+            "acc_se": 0.0254
+          }
+        },
+        "HellaSwag": {
+          "n": 256,
+          "chance": 0.25,
+          "raw": {
+            "pm": 0.4483,
+            "pm_se": 0.0303,
+            "acc": 0.457,
+            "acc_se": 0.0319
+          },
+          "byte_norm": {
+            "pm": 0.2805,
+            "pm_se": 0.0023,
+            "acc": 0.5625,
+            "acc_se": 0.0304
+          }
+        },
+        "ARC-Easy": {
+          "n": 255,
+          "chance": 0.25,
+          "raw": {
+            "pm": 0.6551,
+            "pm_se": 0.023,
+            "acc": 0.7098,
+            "acc_se": 0.0288
+          },
+          "byte_norm": {
+            "pm": 0.2939,
+            "pm_se": 0.0039,
+            "acc": 0.549,
+            "acc_se": 0.0303
+          }
+        },
+        "WinoGrande": {
+          "n": 256,
+          "chance": 0.5,
+          "raw": {
+            "pm": 0.5962,
+            "pm_se": 0.0202,
+            "acc": 0.6172,
+            "acc_se": 0.0297
+          },
+          "byte_norm": {
+            "pm": 0.507,
+            "pm_se": 0.0022,
+            "acc": 0.5859,
+            "acc_se": 0.031
+          }
+        },
+        "BoolQ": {
+          "n": 256,
+          "chance": 0.5,
+          "raw": {
+            "pm": 0.5594,
+            "pm_se": 0.0118,
+            "acc": 0.6133,
+            "acc_se": 0.03
+          },
+          "byte_norm": {
+            "pm": 0.5598,
+            "pm_se": 0.0087,
+            "acc": 0.6445,
+            "acc_se": 0.0291
+          }
+        },
+        "OpenBookQA": {
+          "n": 256,
+          "chance": 0.25,
+          "raw": {
+            "pm": 0.2219,
+            "pm_se": 0.0204,
+            "acc": 0.2227,
+            "acc_se": 0.026
+          },
+          "byte_norm": {
+            "pm": 0.2693,
+            "pm_se": 0.0056,
+            "acc": 0.3516,
+            "acc_se": 0.0299
+          }
+        }
+      }
+    },
+    {
+      "tokens_label": "4001B",
+      "revision": "stage1-step1907359-tokens4001B",
+      "online6": {
+        "pm": 0.4938,
+        "pm_se_strat": 0.007,
+        "acc": 0.5514
+      },
+      "online5_authored": {
+        "pm": 0.4109,
+        "pm_se_strat": 0.008,
+        "acc": 0.4742
+      },
+      "olmes": {
+        "raw_pm": 0.5425,
+        "raw_pm_se_strat": 0.0089,
+        "norm_acc": 0.5831,
+        "norm_acc_se_strat": 0.0122
+      },
+      "per_task_smol": {
+        "split_elimination": {
+          "n": 256,
+          "pm": 0.3903,
+          "pm_se": 0.0164,
+          "acc": 0.4609,
+          "acc_se": 0.0312
+        },
+        "realistic_retrieval": {
+          "n": 256,
+          "pm": 0.422,
+          "pm_se": 0.0191,
+          "acc": 0.4727,
+          "acc_se": 0.0313
+        },
+        "negation_retraction": {
+          "n": 256,
+          "pm": 0.4623,
+          "pm_se": 0.0182,
+          "acc": 0.5781,
+          "acc_se": 0.0309
+        },
+        "container_state": {
+          "n": 256,
+          "pm": 0.3782,
+          "pm_se": 0.018,
+          "acc": 0.4297,
+          "acc_se": 0.031
+        },
+        "reversal_curse": {
+          "n": 256,
+          "pm": 0.4018,
+          "pm_se": 0.0179,
+          "acc": 0.4297,
+          "acc_se": 0.031
+        },
+        "physical_affordance": {
+          "n": 256,
+          "pm": 0.9081,
+          "pm_se": 0.0124,
+          "acc": 0.9375,
+          "acc_se": 0.0152
+        }
+      },
+      "olmes_by_bench": {
+        "PIQA": {
+          "n": 256,
+          "chance": 0.5,
+          "raw": {
+            "pm": 0.7236,
+            "pm_se": 0.0243,
+            "acc": 0.7344,
+            "acc_se": 0.0273
+          },
+          "byte_norm": {
+            "pm": 0.5125,
+            "pm_se": 0.0021,
+            "acc": 0.7578,
+            "acc_se": 0.0271
+          }
+        },
+        "HellaSwag": {
+          "n": 256,
+          "chance": 0.25,
+          "raw": {
+            "pm": 0.4565,
+            "pm_se": 0.0304,
+            "acc": 0.4531,
+            "acc_se": 0.0325
+          },
+          "byte_norm": {
+            "pm": 0.2811,
+            "pm_se": 0.0022,
+            "acc": 0.5625,
+            "acc_se": 0.0309
+          }
+        },
+        "ARC-Easy": {
+          "n": 255,
+          "chance": 0.25,
+          "raw": {
+            "pm": 0.6661,
+            "pm_se": 0.0219,
+            "acc": 0.7176,
+            "acc_se": 0.0281
+          },
+          "byte_norm": {
+            "pm": 0.2968,
+            "pm_se": 0.0039,
+            "acc": 0.5922,
+            "acc_se": 0.0316
+          }
+        },
+        "WinoGrande": {
+          "n": 256,
+          "chance": 0.5,
+          "raw": {
+            "pm": 0.6155,
+            "pm_se": 0.0191,
+            "acc": 0.6445,
+            "acc_se": 0.0297
+          },
+          "byte_norm": {
+            "pm": 0.5082,
+            "pm_se": 0.0022,
+            "acc": 0.6016,
+            "acc_se": 0.0307
+          }
+        },
+        "BoolQ": {
+          "n": 256,
+          "chance": 0.5,
+          "raw": {
+            "pm": 0.5638,
+            "pm_se": 0.0094,
+            "acc": 0.6328,
+            "acc_se": 0.0312
+          },
+          "byte_norm": {
+            "pm": 0.559,
+            "pm_se": 0.0091,
+            "acc": 0.6445,
+            "acc_se": 0.0288
+          }
+        },
+        "OpenBookQA": {
+          "n": 256,
+          "chance": 0.25,
+          "raw": {
+            "pm": 0.2297,
+            "pm_se": 0.0198,
+            "acc": 0.2383,
+            "acc_se": 0.0263
+          },
+          "byte_norm": {
+            "pm": 0.2704,
+            "pm_se": 0.0055,
+            "acc": 0.3398,
+            "acc_se": 0.0294
+          }
+        }
+      }
+    }
+  ]
+}
