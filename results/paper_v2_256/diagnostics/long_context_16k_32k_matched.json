@@ -1,0 +1,170 @@
+{
+  "n_items": 64,
+  "filler_source": "news_2026_09 entropy-matched (800/10k via SmolLM2-135M)",
+  "tasks": [
+    "realistic_retrieval",
+    "negation_retraction"
+  ],
+  "lengths": [
+    "short",
+    "8k",
+    "16k",
+    "32k"
+  ],
+  "models": {
+    "qwen3_0.6b": {
+      "model_id": "Qwen/Qwen3-0.6B-Base",
+      "by_length": {
+        "short": {
+          "realistic_retrieval": {
+            "n": 64,
+            "avg_tokens": 101.2,
+            "pm": 0.5774,
+            "pm_se": 0.0368,
+            "acc": 0.6562,
+            "acc_se": 0.0598
+          },
+          "negation_retraction": {
+            "n": 64,
+            "avg_tokens": 69.3,
+            "pm": 0.5792,
+            "pm_se": 0.0335,
+            "acc": 0.7031,
+            "acc_se": 0.0576
+          }
+        },
+        "8k": {
+          "realistic_retrieval": {
+            "n": 64,
+            "avg_tokens": 7644.1,
+            "pm": 0.3132,
+            "pm_se": 0.0302,
+            "acc": 0.3281,
+            "acc_se": 0.0592
+          },
+          "negation_retraction": {
+            "n": 64,
+            "avg_tokens": 7621.1,
+            "pm": 0.3601,
+            "pm_se": 0.0394,
+            "acc": 0.3906,
+            "acc_se": 0.0615
+          }
+        },
+        "16k": {
+          "realistic_retrieval": {
+            "n": 64,
+            "avg_tokens": 15360.7,
+            "pm": 0.2607,
+            "pm_se": 0.0271,
+            "acc": 0.2656,
+            "acc_se": 0.0556
+          },
+          "negation_retraction": {
+            "n": 64,
+            "avg_tokens": 15333.9,
+            "pm": 0.324,
+            "pm_se": 0.0368,
+            "acc": 0.3594,
+            "acc_se": 0.0605
+          }
+        },
+        "32k": {
+          "realistic_retrieval": {
+            "n": 64,
+            "avg_tokens": 30227.0,
+            "pm": 0.2408,
+            "pm_se": 0.0245,
+            "acc": 0.25,
+            "acc_se": 0.0546
+          },
+          "negation_retraction": {
+            "n": 64,
+            "avg_tokens": 30195.1,
+            "pm": 0.2999,
+            "pm_se": 0.0353,
+            "acc": 0.3438,
+            "acc_se": 0.0598
+          }
+        }
+      }
+    },
+    "qwen3_1.7b": {
+      "model_id": "Qwen/Qwen3-1.7B-Base",
+      "by_length": {
+        "short": {
+          "realistic_retrieval": {
+            "n": 64,
+            "avg_tokens": 101.2,
+            "pm": 0.6461,
+            "pm_se": 0.039,
+            "acc": 0.7188,
+            "acc_se": 0.0566
+          },
+          "negation_retraction": {
+            "n": 64,
+            "avg_tokens": 69.3,
+            "pm": 0.7449,
+            "pm_se": 0.0288,
+            "acc": 0.8906,
+            "acc_se": 0.0393
+          }
+        },
+        "8k": {
+          "realistic_retrieval": {
+            "n": 64,
+            "avg_tokens": 7644.1,
+            "pm": 0.3529,
+            "pm_se": 0.038,
+            "acc": 0.3594,
+            "acc_se": 0.0605
+          },
+          "negation_retraction": {
+            "n": 64,
+            "avg_tokens": 7621.1,
+            "pm": 0.4475,
+            "pm_se": 0.0423,
+            "acc": 0.4688,
+            "acc_se": 0.0629
+          }
+        },
+        "16k": {
+          "realistic_retrieval": {
+            "n": 64,
+            "avg_tokens": 15360.7,
+            "pm": 0.2944,
+            "pm_se": 0.0358,
+            "acc": 0.2969,
+            "acc_se": 0.0576
+          },
+          "negation_retraction": {
+            "n": 64,
+            "avg_tokens": 15333.9,
+            "pm": 0.4413,
+            "pm_se": 0.0437,
+            "acc": 0.4688,
+            "acc_se": 0.0629
+          }
+        },
+        "32k": {
+          "realistic_retrieval": {
+            "n": 64,
+            "avg_tokens": 30227.0,
+            "pm": 0.2817,
+            "pm_se": 0.0344,
+            "acc": 0.2969,
+            "acc_se": 0.0576
+          },
+          "negation_retraction": {
+            "n": 64,
+            "avg_tokens": 30195.1,
+            "pm": 0.4119,
+            "pm_se": 0.0445,
+            "acc": 0.4375,
+            "acc_se": 0.0625
+          }
+        }
+      }
+    }
+  }
+}

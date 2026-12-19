@@ -22,6 +22,7 @@ import io
 import json
 import math
 import os
+import sys
 import time
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple
@@ -38,6 +39,12 @@ try:
 except Exception:
     _HAS_FLEX = False
 
+_PAPERS_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # holds shared/ (Vast sets PYTHONPATH)
+if _PAPERS_ROOT not in sys.path:
+    sys.path.append(_PAPERS_ROOT)
+from shared.run_logger import run_meta  # noqa: E402
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from smol_tasks.adapters import BaseLMAdapter
 from smol_tasks.scoring import evaluate_task_items
 from smol_tasks.types import TaskItem
@@ -132,7 +139,8 @@ class Modern2026Block(nn.Module):
             q = q * (1.0 + self.ssmax_s.to(q.dtype) * torch.log(pos + 1.0))
 
         if (not self.is_global) and (block_mask is not None) and _HAS_FLEX:
-            y = flex_attention(q, k, v, block_mask=block_mask, enable_gqa=(self.n_kv_head != self.n_head))
+            q, k = q.to(v.dtype), k.to(v.dtype)
+        y = flex_attention(q, k, v, block_mask=block_mask, enable_gqa=(self.n_kv_head != self.n_head))
         else:
             if self.n_kv_head != self.n_head:
                 rep = self.n_head // self.n_kv_head
@@ -394,6 +402,7 @@ def main() -> None:
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--corpus-dir", type=str, required=True)
     p.add_argument("--out", type=str, required=True)
+    p.add_argument("--save-pt", type=str, default=None, help="Optional local path to save final checkpoint .pt")
     p.add_argument("--hf-repo", type=str, default=None, help="Optional HF repo to upload final checkpoint via BytesIO")
     args = p.parse_args()
 
@@ -565,6 +574,8 @@ def main() -> None:
         print(f"[FINAL {args.arch} @{tag_tpp}TPP] val_nll={vnll_f:.4f} All-18 PM={full_scores['_mean']*100:.2f}% Acc={full_scores['_mean_acc']*100:.2f}% BPB={full_scores['_mean_bpb']:.3f}", flush=True)
         out_payload = {
             "arch": args.arch,
+            "run_meta": run_meta(seed=args.seed, lr=args.lr_muon, schedule="wsd", res_scale=1.0, eval_tokens=val_seqs.numel(),
+                                 lr_adam=args.lr_adam, arch=args.arch, scale=args.scale),
             "scale": args.scale,
             "tpp": tag_tpp,
             "total_params": n_tot,
@@ -577,6 +588,10 @@ def main() -> None:
         os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
         with open(out_path, "w") as f:
             json.dump(out_payload, f, indent=2)
+        if args.save_pt:
+            os.makedirs(os.path.dirname(os.path.abspath(args.save_pt)), exist_ok=True)
+            torch.save({"model": raw_model.state_dict(), "cfg": cfg.__dict__, "summary": out_payload}, args.save_pt)
+            print(f"[CKPT] Saved {args.save_pt}", flush=True)
         if args.hf_repo:
             from huggingface_hub import HfApi
             buf_io = io.BytesIO()
