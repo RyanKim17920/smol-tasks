@@ -35,7 +35,7 @@ from torch.nn.parallel import DistributedDataParallel as DDP
 
 try:
     from torch.nn.attention.flex_attention import create_block_mask, flex_attention
-    _HAS_FLEX = True
+    _HAS_FLEX = not (torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 12)
 except Exception:
     _HAS_FLEX = False
 
@@ -138,8 +138,8 @@ class Modern2026Block(nn.Module):
             pos = torch.arange(1, T + 1, device=x.device, dtype=q.dtype).view(1, 1, T, 1)
             q = q * (1.0 + self.ssmax_s.to(q.dtype) * torch.log(pos + 1.0))
 
+        q, k = q.to(v.dtype), k.to(v.dtype)
         if (not self.is_global) and (block_mask is not None) and _HAS_FLEX:
-            q, k = q.to(v.dtype), k.to(v.dtype)
             y = flex_attention(q, k, v, block_mask=block_mask, enable_gqa=(self.n_kv_head != self.n_head))
         else:
             if self.n_kv_head != self.n_head:
@@ -477,15 +477,36 @@ def main() -> None:
     val_tgts = torch.tensor(val_tokens[1:], dtype=torch.long).view(-1, args.seq_len)
 
     # Shard remaining train stream across DDP ranks (zero overlap with val or across ranks)
+    # Background prefetch thread overlaps 100% of HTTP streaming & BPE tokenization with GPU compute
+    import queue as _queue
+    import threading as _threading
+
     train_it = itertools.islice(it_ds, rank, None, world_size)
+    _tok_per_chunk = args.micro_batch * args.seq_len + 1
+    _prefetch_q: _queue.Queue = _queue.Queue(maxsize=128)
+
+    def _producer() -> None:
+        pbuf: List[int] = []
+        try:
+            for row in train_it:
+                pbuf.extend(enc.encode(row["text"], disallowed_special=()))
+                pbuf.append(eot)
+                while len(pbuf) >= _tok_per_chunk:
+                    _prefetch_q.put(pbuf[:_tok_per_chunk])
+                    pbuf = pbuf[_tok_per_chunk:]
+        except Exception as exc:
+            _prefetch_q.put(exc)
+
+    _threading.Thread(target=_producer, daemon=True).start()
     buf: List[int] = []
 
     def next_tokens(n: int) -> List[int]:
         nonlocal buf
         while len(buf) < n:
-            doc = next(train_it)["text"]
-            buf.extend(enc.encode(doc, disallowed_special=()))
-            buf.append(eot)
+            item = _prefetch_q.get()
+            if isinstance(item, Exception):
+                raise item
+            buf.extend(item)
         out = buf[:n]
         buf = buf[n:]
         return out
@@ -495,9 +516,10 @@ def main() -> None:
         raw_model.eval()
         tot_loss = 0.0
         n_b = 0
-        for i in range(0, val_seqs.size(0), args.micro_batch):
-            vx = val_seqs[i : i + args.micro_batch].to(device)
-            vy = val_tgts[i : i + args.micro_batch].to(device)
+        eval_bs = min(args.micro_batch, 8)
+        for i in range(0, val_seqs.size(0), eval_bs):
+            vx = val_seqs[i : i + eval_bs].to(device)
+            vy = val_tgts[i : i + eval_bs].to(device)
             with torch.amp.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=(device.type == "cuda")):
                 logits, _ = raw_model(vx)
                 loss = F.cross_entropy(logits.view(-1, logits.size(-1)), vy.view(-1))

@@ -37,7 +37,7 @@ flowchart LR
   tab_tiers["Table: tab_tiers (18 logs)"]
   tab_audit["Table: tab_audit (2 logs)"]
   tab_full_18x11["Table: tab_full_18x11 (19 logs)"]
-  tab_ref_paired["Table: tab_ref_paired (2 logs)"]
+  tab_ref_paired["Table: tab_ref_paired (3 logs)"]
   tab_solvability["Table: tab_solvability (3 logs)"]
   tab_olmo2_traj["Table: tab_olmo2_traj (1 logs)"]
   tab_long32k["Table: tab_long32k (1 logs)"]
