@@ -304,7 +304,7 @@ Physical Batch Size & 32,768 tokens & 65,536 tokens (2$\times$ grad accum, distr
 LR Schedule & WSD (5\% warmup / 75\% plateau / 20\% decay) & Single-trunk WSD branching at 20/30/40 TPP \\
 Classic Pre-LN Opt & AdamW, $\text{lr} = 6\times 10^{-4}$, weight decay 0.01, clip 1.0 & AdamW, $\text{lr} = 6\times 10^{-4}$, weight decay 0.01, clip 1.0 \\
 Modern 2026 Dense Opt & Muon ($\text{lr}=0.008$) + AdamW ($10^{-3}$), z-loss $10^{-4}$ & Muon ($\text{lr}=0.006$) + AdamW ($10^{-3}$), z-loss $10^{-4}$ \\
-Precision / Hardware & bfloat16, compiled PyTorch, RTX 4090, seed 42 & bfloat16, compiled PyTorch, 2$\times$ RTX 4090, seed 42 \\
+Precision / Hardware & bfloat16, compiled PyTorch, RTX 4090/5090, 3 seeds & bfloat16, compiled PyTorch, 2$\times$ RTX 4090, seed 42 \\
 \bottomrule
 \end{tabular}
 \end{table}
