@@ -23,7 +23,7 @@
       "path": "results/paper_v2_256/opt_125m.json",
       "sha256": "1b3c058b7cdf7375",
       "label": "OPT-125M",
-      "family": "Dense / Pile+CC"
+      "family": "Dense / Pile+Web"
     },
     "eval_mamba_130m": {
       "path": "results/paper_v2_256/mamba_130m.json",

@@ -70,8 +70,8 @@ def make_fig1_surprisal() -> None:
     pi = d["per_item_24"]
     roc = d["roc_24"]
 
-    fig = plt.figure(figsize=(12.8, 3.65))
-    gs = fig.add_gridspec(1, 3, width_ratios=[2.15, 0.90, 0.95], wspace=0.28)
+    fig = plt.figure(figsize=(13.0, 3.60))
+    gs = fig.add_gridspec(1, 3, width_ratios=[2.05, 1.05, 1.00], wspace=0.28)
     ax_sig = fig.add_subplot(gs[0, 0])
     ax_exc = fig.add_subplot(gs[0, 1])
     ax_roc = fig.add_subplot(gs[0, 2])
@@ -105,13 +105,13 @@ def make_fig1_surprisal() -> None:
     ax_sig.annotate(
         f"RULER passkey spike\n{ru_m[ru_pk_idx]:.2f} nats (24-item peak)",
         xy=(ox[ru_pk_idx] + 4, ru_m[ru_pk_idx]), xytext=(72, 14.85),
-        color=RED, fontsize=8.3, fontweight="bold", va="center",
+        color=RED, fontsize=8.8, fontweight="bold", va="center",
         arrowprops=dict(arrowstyle="-", color=RED, lw=1.1),
     )
     ax_sig.annotate(
         "SMOL-TASKS clue\n(blends into prose envelope)",
         xy=(16, float(sm_m[ox == 16][0])), xytext=(-285, 14.35),
-        color=BLUE, fontsize=8.2, fontweight="bold", va="center",
+        color=BLUE, fontsize=8.8, fontweight="bold", va="center",
         bbox=dict(facecolor=BG, edgecolor="none", pad=1.0),
         arrowprops=dict(arrowstyle="-", color=BLUE, lw=1.1, connectionstyle="arc3,rad=-0.12"),
     )
@@ -124,8 +124,8 @@ def make_fig1_surprisal() -> None:
     ax_sig.set_ylim(0, 16.8)
     ax_sig.set_xticks([-300, -200, -100, 0, 100, 200, 300])
     ax_sig.set_xticklabels(["-300", "-200", "-100", "0\n(Needle)", "+100", "+200", "+300"], fontsize=9.0)
-    ax_sig.set_ylabel("Token NLL / 16-Tok Peak (nats)", fontsize=9.4)
-    ax_sig.set_xlabel("Token offset relative to inserted needle (24-item envelope + raw trace)", fontsize=9.4, style="italic")
+    ax_sig.set_ylabel("Token NLL / 16-Tok Peak (nats)", fontsize=9.5)
+    ax_sig.set_xlabel("Token offset relative to inserted needle (24-item envelope + raw trace)", fontsize=9.5, style="italic", labelpad=7)
     ax_sig.set_title("A. Aligned Surprisal Seismograph Around Needle", loc="left", fontsize=9.8, fontweight="bold", pad=8)
     ax_sig.grid(axis="y", color=GRID, lw=0.7)
 
@@ -148,8 +148,8 @@ def make_fig1_surprisal() -> None:
     ax_exc.scatter(np.ones_like(r_ex) + rng.uniform(-0.15, 0.15, len(r_ex)), r_ex, color=RED, s=16, alpha=0.68, edgecolor=BG, lw=0.35, zorder=3)
     ax_exc.errorbar(cx, deltas, yerr=ses, fmt="none", ecolor=INK, elinewidth=1.4, capsize=4.0, zorder=4)
 
-    ax_exc.text(0, max(float(s_ex.max()), deltas[0] + ses[0]) + 0.25, f"+{deltas[0]:.2f} nats\n(filler noise)", ha="center", va="bottom", fontsize=8.8, fontweight="bold", color=BLUE)
-    ax_exc.text(1, max(float(r_ex.max()), deltas[1] + ses[1]) + 0.25, f"+{deltas[1]:.2f} nats\n({deltas[1]/deltas[0]:.1f}x higher)", ha="center", va="bottom", fontsize=8.8, fontweight="bold", color=RED)
+    ax_exc.text(0, max(float(s_ex.max()), deltas[0] + ses[0]) + 0.25, f"+{deltas[0]:.2f} nats\n(filler noise)", ha="center", va="bottom", fontsize=9.0, fontweight="bold", color=BLUE)
+    ax_exc.text(1, max(float(r_ex.max()), deltas[1] + ses[1]) + 0.25, f"+{deltas[1]:.2f} nats\n({deltas[1]/deltas[0]:.1f}× higher)", ha="center", va="bottom", fontsize=9.0, fontweight="bold", color=RED)
     ax_exc.set_xticks(cx)
     ax_exc.set_xticklabels(["SMOL-TASKS\n(natural clue)", "RULER\n(passkey)"], fontsize=9.0)
     ax_exc.set_ylabel("Excess Peak NLL (nats)", fontsize=9.4)
@@ -211,38 +211,38 @@ def make_fig2_premise_ablated() -> None:
     tasks = sorted(aud.keys(), key=lambda t: full_map[t] - aud[t]["close_pm"])
     y = np.arange(len(tasks))
 
-    fig, ax = plt.subplots(figsize=(8.6, 4.30))
+    fig, ax = plt.subplots(figsize=(11.2, 3.45))
     for i, t in enumerate(tasks):
         c = aud[t]["chance"] * 100
         cl = aud[t]["close_pm"] * 100
         fl = full_map[t] * 100
-        ax.plot([c, c], [i - 0.30, i + 0.30], color="#222222", lw=1.6, ls="--", zorder=2.5)
-        ax.plot([cl, fl], [i, i], color=BLUE_FILL if fl >= cl else RED_FILL, lw=2.8, zorder=2)
+        ax.plot([c, c], [i - 0.38, i + 0.38], color="#333333", lw=1.4, ls="--", zorder=1.5)
+        ax.plot([cl, fl], [i, i], color=BLUE_FILL if fl >= cl else RED_FILL, lw=2.6, zorder=2)
         near = abs(fl - cl) < 2.2
-        dy_cl = -0.18 if near else 0.0
-        dy_fl = +0.18 if near else 0.0
-        ax.scatter([cl], [i + dy_cl], facecolor=BG, edgecolor=RED, lw=1.6, s=46, zorder=4, label="Closing sentence only (premises removed)" if i == 0 else "")
-        ax.scatter([fl], [i + dy_fl], color=BLUE, s=54, zorder=3, label="Full prompt (Qwen3-0.6B)" if i == 0 else "")
+        dy_cl = -0.25 if near else 0.0
+        dy_fl = +0.25 if near else 0.0
+        ax.scatter([cl], [i + dy_cl], facecolor=BG, edgecolor=RED, lw=1.5, s=36, zorder=4, label="Closing sentence only (premises removed)" if i == 0 else "")
+        ax.scatter([fl], [i + dy_fl], color=BLUE, s=40, edgecolor=BG, lw=0.5, zorder=3, label="Full prompt (Qwen3-0.6B)" if i == 0 else "")
         if fl >= cl:
-            right_x = max(fl, c) + 1.4
-            left_x = min(cl, c) - 1.4
-            ax.text(left_x, i, f"{cl:.1f}%", va="center", ha="right", fontsize=8.4, color=RED,
+            right_x = max(fl, c) + 1.5
+            left_x = min(cl, c) - 1.5
+            ax.text(left_x, i, f"{cl:.1f}%", va="center", ha="right", fontsize=8.8, color=RED,
                     bbox=dict(facecolor=BG, edgecolor="none", pad=0.6), zorder=5)
-            ax.text(right_x, i, f"{fl:.1f}%", va="center", ha="left", fontsize=8.6, fontweight="bold", color=BLUE,
+            ax.text(right_x, i, f"{fl:.1f}%", va="center", ha="left", fontsize=9.0, fontweight="bold", color=BLUE,
                     bbox=dict(facecolor=BG, edgecolor="none", pad=0.6), zorder=5)
         else:
-            ax.text(cl + 1.4, i, f"{cl:.1f}%", va="center", ha="left", fontsize=8.4, color=RED,
+            ax.text(cl + 1.5, i, f"{cl:.1f}%", va="center", ha="left", fontsize=8.8, color=RED,
                     bbox=dict(facecolor=BG, edgecolor="none", pad=0.6), zorder=5)
-            ax.text(fl - 1.4, i, f"{fl:.1f}%", va="center", ha="right", fontsize=8.6, fontweight="bold", color=BLUE,
+            ax.text(fl - 1.5, i, f"{fl:.1f}%", va="center", ha="right", fontsize=9.0, fontweight="bold", color=BLUE,
                     bbox=dict(facecolor=BG, edgecolor="none", pad=0.6), zorder=5)
 
     ax.set_yticks(y)
-    ax.set_yticklabels([TASK_PRETTY.get(t, t) for t in tasks], fontsize=9.4)
-    ax.set_xlabel("Normalized Gold Probability Mass (%)", fontsize=9.8, style="italic")
+    ax.set_yticklabels([TASK_PRETTY.get(t, t) for t in tasks], fontsize=9.8)
+    ax.set_xlabel("Normalized Gold Probability Mass (%)", fontsize=10.2, style="italic")
     ax.set_xlim(12, 64)
     ax.grid(axis="x", color=GRID, lw=0.8)
-    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.45, 1.01), ncol=2, fontsize=9.0)
-    ax.text(63, 0.08, "Dashed tick = exact task chance", ha="right", va="bottom", fontsize=8.4, style="italic", color=QUIET)
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.45, 1.01), ncol=2, fontsize=9.6)
+    ax.text(63, 0.08, "Dashed tick = exact task chance", ha="right", va="bottom", fontsize=8.8, style="italic", color=QUIET)
 
     _save(fig, "fig2_premise_ablated")
 
@@ -295,23 +295,25 @@ def make_fig3_correlations() -> None:
         "Nanbeige4-3B": (55.5, 58.2),
         "Qwen3-4B": (59.0, 60.5),
     }
+    marker_map = {QUIET: "o", GREEN: "s", BLUE: "^", OCHRE: "D"}
     for (lbl, k, col), xo, ya in zip(models, x_on, y_all):
-        sz = 64 if lbl in ("Qwen3-4B", "Pythia-70M", "Qwen3-0.6B") else 46
-        ax1.scatter([xo], [ya], color=col, s=sz, zorder=3, edgecolor=BG, lw=0.8)
+        sz = 54 if lbl in ("Qwen3-4B", "Pythia-70M", "Qwen3-0.6B") else 38
+        z_ord = 4.5 if lbl == "Gemma-3-4B" else 3.2
+        ax1.scatter([xo], [ya], color=col, marker=marker_map[col], s=sz, zorder=z_ord, edgecolor=BG, lw=0.95)
         if lbl in label_pos:
             tx, ty = label_pos[lbl]
             ax1.annotate(
-                lbl, (xo, ya), xytext=(tx, ty), fontsize=8.0,
+                lbl, (xo, ya), xytext=(tx, ty), fontsize=8.2,
                 fontweight="normal",
                 color=col, va="center", zorder=5,
-                arrowprops=dict(arrowstyle="-", color=NEUTRAL, lw=0.8),
+                arrowprops=dict(arrowstyle="-", color=col if lbl == "Gemma-3-4B" else NEUTRAL, lw=0.9),
             )
     from matplotlib.lines import Line2D
     fam_handles = [
         Line2D([0], [0], marker="o", color="w", label="Legacy (Pythia/GPT-2/OPT)", markerfacecolor=QUIET, markersize=6.2),
-        Line2D([0], [0], marker="o", color="w", label="SSM / Hybrid (Mamba/LFM2)", markerfacecolor=GREEN, markersize=6.2),
-        Line2D([0], [0], marker="o", color="w", label="SmolLM2/3 & Qwen3", markerfacecolor=BLUE, markersize=6.2),
-        Line2D([0], [0], marker="o", color="w", label="OLMo / Gemma / Nanbeige", markerfacecolor=OCHRE, markersize=6.2),
+        Line2D([0], [0], marker="s", color="w", label="SSM / Hybrid (Mamba/LFM2)", markerfacecolor=GREEN, markersize=6.2),
+        Line2D([0], [0], marker="^", color="w", label="SmolLM2/3 & Qwen3", markerfacecolor=BLUE, markersize=6.2),
+        Line2D([0], [0], marker="D", color="w", label="OLMo / Gemma / Nanbeige", markerfacecolor=OCHRE, markersize=6.2),
     ]
     ax1.legend(handles=fam_handles, frameon=True, facecolor=BG, edgecolor=GRID, loc="lower right", fontsize=7.6, borderpad=0.35, labelspacing=0.25, handletextpad=0.3)
     ax1.text(0.05, 0.90, f"Pearson r = {r_on:.3f} ({len(models)} models, N=256)", transform=ax1.transAxes, fontsize=9.8, fontweight="bold", color=BLUE)
@@ -352,7 +354,7 @@ def make_fig4_length_and_recency() -> None:
     lengths = ["short", "1k", "2k", "4k", "8k"]
     x_map = {lt: i for i, lt in enumerate(lengths)}
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 3.80))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 3.65))
     fig.subplots_adjust(wspace=0.30)
 
     # Panel A: Prob Mass vs Context Length (Short to 8K) — right-margin labels, N=128 per task
@@ -380,10 +382,11 @@ def make_fig4_length_and_recency() -> None:
         for tk in long_tasks
     ]))
     ax1.axhline(long_chance, color=QUIET, ls="--", lw=1.1)
-    ax1.text(0.05, long_chance + 0.7, f"Chance ({long_chance:.1f}%)", fontsize=8.3, style="italic", color=QUIET)
+    ax1.text(0.05, long_chance - 0.55, f"Chance ({long_chance:.1f}%)", ha="left", va="top", fontsize=8.3, style="italic", color=QUIET)
     ax1.set_xticks(range(len(lengths))); ax1.set_xticklabels(["Short", "1K", "2K", "4K", "8K"], fontsize=9.2)
     ax1.set_xlim(-0.2, 5.55)
-    ax1.set_ylim(24.5, 48.0)
+    ax1.set_ylim(23.2, 48.0)
+    ax1.set_yticks([25, 30, 35, 40, 45])
     ax1.set_ylabel("Mean Prob Mass across 4 Long Tasks (%)", fontsize=9.5)
     ax1.set_xlabel("Context length tier", fontsize=9.5, style="italic")
     ax1.set_title("A. Context-Length Retention (N=128/task, Short to 8K)", loc="left", fontsize=10.2, fontweight="bold", pad=10)
@@ -412,10 +415,10 @@ def make_fig4_length_and_recency() -> None:
         ax2.text(bx[-1] + 0.12, means[-1] + b_off[lbl], f"{lbl} ({means[-1]:.1f}%)", va="center", ha="left", fontsize=8.3, fontweight="bold", color=col)
 
     ax2.axhline(long_chance, color=QUIET, ls="--", lw=1.1)
-    ax2.text(2.95, long_chance - 0.35, f"Chance ({long_chance:.1f}%)", ha="right", va="top", fontsize=8.3, style="italic", color=QUIET)
+    ax2.text(0.05, long_chance - 0.55, f"Chance ({long_chance:.1f}%)", ha="left", va="top", fontsize=8.3, style="italic", color=QUIET)
     ax2.set_xticks(bx); ax2.set_xticklabels([b[2] for b in bins], fontsize=8.8)
     ax2.set_xlim(-0.2, 4.65)
-    ax2.set_ylim(24.0, 45.5)
+    ax2.set_ylim(23.2, 45.5)
     ax2.set_yticks([25, 30, 35, 40, 45])
     ax2.set_xlabel("Normalized gold clue depth in prompt (1K–8K)", fontsize=9.5, style="italic")
     ax2.set_ylabel("Mean Prob Mass (%)", fontsize=9.5)
@@ -430,7 +433,7 @@ def make_fig5_scaling_and_redundancy() -> None:
         ("Pythia-70M (Pile)", "pythia_70m", NEUTRAL),
         ("Pythia-160M (Pile)", "pythia_160m", NEUTRAL),
         ("GPT-2 124M (WebText)", "gpt2_124m", NEUTRAL),
-        ("OPT-125M (Pile+CC)", "opt_125m", NEUTRAL),
+        ("OPT-125M (Pile+Web)", "opt_125m", NEUTRAL),
         ("Mamba-130M (SSM)", "mamba_130m", NEUTRAL),
         ("SmolLM2-135M (FineWeb)", "smollm2_135m", BLUE),
         ("Mamba-370M (SSM)", "mamba_370m", NEUTRAL),
@@ -460,8 +463,19 @@ def make_fig5_scaling_and_redundancy() -> None:
     for bar, v, (lbl, _, col) in zip(bars, vals, models):
         txt_col = BLUE if "Qwen3-4B" in lbl or "SmolLM3" in lbl else INK
         ax1.text(v + 0.5, bar.get_y() + bar.get_height() / 2, f"{v:.1f}%", va="center", ha="left", fontsize=10.2, fontweight="bold", color=txt_col)
+    cdir = ROOT / "corpus/v1_authored/short"
+    all_chances = [
+        np.mean([1.0 / (1 + len(json.loads(line)["distractors"])) for line in open(p) if line.strip()]) * 100
+        for p in sorted(cdir.glob("*.jsonl"))
+    ]
+    chance_all18 = float(np.mean(all_chances))
+    ax1.axvline(chance_all18, color=QUIET, ls="--", lw=1.1, zorder=1)
+    ax1.text(chance_all18, len(models) - 0.15, f"Chance ({chance_all18:.1f}%)", va="bottom", ha="center", fontsize=9.2, style="italic", color=QUIET,
+             bbox=dict(facecolor=BG, edgecolor="none", alpha=0.90, pad=1.0))
     ax1.set_yticks(y); ax1.set_yticklabels([m[0] for m in models], fontsize=10.4)
-    ax1.set_xlim(25, 67)
+    ax1.set_ylim(-0.7, len(models) + 0.55)
+    ax1.set_xlim(0, 69)
+    ax1.set_xticks([0, 15, 30, 45, 60])
     ax1.set_xlabel("All-18 Task Mean Prob Mass (%)", fontsize=11.0, style="italic")
     ax1.set_title(f"A. Scaling Across {len(models)} Public Models (70M–7B)", loc="left", fontsize=12.0, fontweight="bold", pad=12)
     ax1.grid(axis="x", color=GRID, lw=0.8)
@@ -536,32 +550,30 @@ def make_fig0_pipeline() -> None:
     ]
 
     for x, w, acc, fl, ttl in zip(xs, ws, accents, fills, titles):
-        ax.add_patch(FancyBboxPatch(
+        ax.add_patch(Rectangle(
             (x, CARD_Y), w, CARD_H,
-            boxstyle="round,pad=0.04,rounding_size=0.10",
-            facecolor=CARD_BG, edgecolor=acc, linewidth=1.25, zorder=2,
+            facecolor=CARD_BG, edgecolor=INK, linewidth=0.95, zorder=2,
         ))
-        ax.add_patch(FancyBboxPatch(
+        ax.add_patch(Rectangle(
             (x, CARD_Y + CARD_H - 0.42), w, 0.42,
-            boxstyle="round,pad=0.04,rounding_size=0.10",
             facecolor=fl, edgecolor="none", zorder=2.5,
         ))
-        ax.plot([x - 0.02, x + w + 0.02], [CARD_Y + CARD_H - 0.42, CARD_Y + CARD_H - 0.42], color=acc, lw=0.8, alpha=0.55, zorder=3)
+        ax.plot([x, x + w], [CARD_Y + CARD_H - 0.42, CARD_Y + CARD_H - 0.42], color=INK, lw=0.75, zorder=3)
         ax.text(x + 0.14, CARD_Y + CARD_H - 0.21, ttl, fontsize=10.0, fontweight="bold", color=INK, va="center", zorder=4)
 
     for i in range(3):
-        x0 = xs[i] + ws[i] + 0.07
-        x1 = xs[i + 1] - 0.07
+        x0 = xs[i] + ws[i] + 0.05
+        x1 = xs[i + 1] - 0.05
         ym = CARD_Y + CARD_H * 0.50
         ax.add_patch(FancyArrowPatch(
             (x0, ym), (x1, ym),
-            arrowstyle="-|>,head_length=6,head_width=3.8",
-            color=INK, lw=1.35, zorder=5,
+            arrowstyle="-|>,head_length=5.5,head_width=3.4",
+            color=INK, lw=1.15, zorder=5,
         ))
 
     # ── Stage 1: Concrete Ground-Truth Rule Spec ──
     x1 = xs[0] + 0.14
-    ax.text(x1, 2.26, "Split Elimination (3 lots)", fontsize=8.4, fontweight="bold", color=INK, zorder=4)
+    ax.text(x1, 2.26, "Split Elimination (3 lots)", fontsize=8.4, color=INK, zorder=4)
     rows_s1 = [
         ("Kenya", "held at customs (2×)", RED, "#fbeee9"),
         ("Brazil", "ruined by leak (2×)", RED, "#fbeee9"),
@@ -569,13 +581,13 @@ def make_fig0_pipeline() -> None:
     ]
     for ri, (ent, desc, col, bgc) in enumerate(rows_s1):
         ry = 1.82 - ri * 0.46
-        ax.add_patch(FancyBboxPatch((x1, ry - 0.14), 0.62, 0.28, boxstyle="round,pad=0.02,rounding_size=0.05", facecolor=bgc, edgecolor=col, lw=0.95, zorder=3))
-        ax.text(x1 + 0.31, ry, ent, fontsize=8.0, fontweight="bold", color=col, ha="center", va="center", zorder=4)
+        ax.add_patch(Rectangle((x1, ry - 0.14), 0.62, 0.28, facecolor=bgc, edgecolor=col, lw=0.85, zorder=3))
+        ax.text(x1 + 0.31, ry, ent, fontsize=8.0, fontweight="bold" if col == GREEN else "normal", color=col, ha="center", va="center", zorder=4)
         ax.text(x1 + 0.72, ry, desc, fontsize=8.0, fontweight="bold" if col == GREEN else "normal", color=col if col == GREEN else INK, va="center", zorder=4)
 
     # ── Stage 2: Natural Prose Vignette + 9-Point Gate ──
     x2 = xs[1] + 0.14
-    ax.add_patch(FancyBboxPatch((x2 - 0.02, 1.56), ws[1] - 0.24, 0.84, boxstyle="round,pad=0.03,rounding_size=0.06", facecolor=BG, edgecolor=NEUTRAL, lw=0.8, zorder=3))
+    ax.add_patch(Rectangle((x2 - 0.02, 1.56), ws[1] - 0.24, 0.84, facecolor=BG, edgecolor=QUIET, lw=0.7, zorder=3))
     ax.text(x2 + 0.06, 1.98, "\"Roastery dispatch scheduled Kenya,\nBrazil, and Peru... Kenya held; Brazil\nruined; Peru cleared. Printing the\nholiday bag labels for the lot from ___\"", fontsize=7.6, color=INK, va="center", linespacing=1.26, zorder=4)
     checks = [
         ("• 100% symmetry", "• 2× mention parity"),
@@ -583,39 +595,39 @@ def make_fig0_pipeline() -> None:
     ]
     for ci, (c_left, c_right) in enumerate(checks):
         cy = 1.18 - ci * 0.36
-        ax.text(x2, cy, c_left, fontsize=8.0, fontweight="bold", color=BLUE, va="center", zorder=4)
-        ax.text(x2 + 1.32, cy, c_right, fontsize=8.0, fontweight="bold", color=BLUE, va="center", zorder=4)
+        ax.text(x2, cy, c_left, fontsize=8.0, color=BLUE, va="center", zorder=4)
+        ax.text(x2 + 1.32, cy, c_right, fontsize=8.0, color=BLUE, va="center", zorder=4)
 
     ax.add_patch(FancyArrowPatch(
         (xs[1] + ws[1] * 0.72, CARD_Y - 0.06),
         (xs[1] + ws[1] * 0.22, CARD_Y - 0.06),
         connectionstyle="arc3,rad=-0.22",
         arrowstyle="-|>,head_length=5,head_width=3.2",
-        color=RED, lw=1.15, ls="--", zorder=5,
+        color=RED, lw=1.1, ls="--", zorder=5,
     ))
-    ax.text(xs[1] + ws[1] * 0.47, 0.14, "Any gate fails: reject and rewrite", fontsize=8.0, fontweight="bold", color=RED, ha="center", va="center", zorder=5)
+    ax.text(xs[1] + ws[1] * 0.47, 0.14, "Any gate fails: reject and rewrite", fontsize=8.0, color=RED, ha="center", va="center", zorder=5)
 
     # ── Stage 3: Domain-Matched 2026 Archive Stream ──
     x3 = xs[2] + 0.14
-    ax.text(x3, 2.26, "Post-cutoff 2026 prose:", fontsize=8.2, fontweight="bold", color=INK, zorder=4)
+    ax.text(x3, 2.26, "Post-cutoff 2026 prose:", fontsize=8.2, color=INK, zorder=4)
     doc_specs = [
-        ("Wiki", NEUTRAL, QUIET, 0.46),
-        ("News", NEUTRAL, QUIET, 0.48),
+        ("Wiki", NEUTRAL, INK, 0.46),
+        ("News", NEUTRAL, INK, 0.48),
         ("Clue", BLUE_FILL, BLUE, 0.48),
-        ("arXiv", NEUTRAL, QUIET, 0.50),
-        ("News", NEUTRAL, QUIET, 0.48),
+        ("arXiv", NEUTRAL, INK, 0.50),
+        ("News", NEUTRAL, INK, 0.48),
     ]
     dx = x3
     for d_lbl, d_bg, d_ec, dw in doc_specs:
-        ax.add_patch(FancyBboxPatch((dx, 1.60), dw, 0.46, boxstyle="round,pad=0.01,rounding_size=0.04", facecolor=d_bg, edgecolor=d_ec, lw=1.05 if d_lbl == "Clue" else 0.9, zorder=3))
+        ax.add_patch(Rectangle((dx, 1.60), dw, 0.46, facecolor=d_bg, edgecolor=d_ec, lw=1.0 if d_lbl == "Clue" else 0.75, zorder=3))
         ax.text(dx + dw / 2, 1.83, d_lbl, fontsize=7.8, fontweight="bold" if d_lbl == "Clue" else "normal", color=d_ec if d_lbl == "Clue" else INK, ha="center", va="center", zorder=4)
         dx += dw + 0.05
-    ax.text(x3, 1.24, "4 depth regimes (1K to 4M):", fontsize=8.2, fontweight="bold", color=OCHRE, zorder=4)
+    ax.text(x3, 1.24, "4 depth regimes (1K to 4M):", fontsize=8.2, color=OCHRE, zorder=4)
     ax.text(x3, 0.90, "uniform · middle · early · Dirichlet", fontsize=8.0, color=INK, zorder=4)
 
     # ── Stage 4: Zero-Format Continuation Scoring ──
     x4 = xs[3] + 0.14
-    ax.text(x4, 2.26, r"Exact $\ell_i = \log P_\theta(c_i \mid x)$:", fontsize=8.3, fontweight="bold", color=INK, zorder=4)
+    ax.text(x4, 2.26, r"Exact $\ell_i = \log P_\theta(c_i \mid x)$:", fontsize=8.3, color=INK, zorder=4)
     bar_specs = [
         ("Peru (gold)", 0.72, GREEN),
         ("Kenya", 0.17, NEUTRAL),
@@ -630,7 +642,7 @@ def make_fig0_pipeline() -> None:
         ax.add_patch(Rectangle((bx0, by - 0.10), bmax * bval, 0.20, facecolor=bcol, edgecolor="none", zorder=3.2))
         ax.text(bx0 + bmax * bval + 0.06, by, f"{int(bval*100)}%", fontsize=7.9, fontweight="bold" if bi == 0 else "normal", color=GREEN if bi == 0 else QUIET, va="center", zorder=4)
 
-    ax.text(x4, 0.84, "Prob Mass · Choice · Greedy · Gold BPB", fontsize=7.6, fontweight="bold", color=GREEN, zorder=4)
+    ax.text(x4, 0.84, "Prob Mass · Choice · Greedy · Gold BPB", fontsize=7.6, color=GREEN, zorder=4)
 
     _save(fig, "fig0_pipeline")
 
@@ -671,7 +683,7 @@ def make_fig7_arch_diff() -> None:
     # ═══════════════════════════════════════════════════════════════════
     c.node(L_CX, Y_IN, 2.75, 0.36, "Input Token IDs (GPT-2 BPE)", style="white", fs=8.0, opt="none")
     c.arrow(L_CX, Y_IN + 0.19, L_CX, Y_EMB - 0.24)
-    c.node(L_CX, Y_EMB, 3.25, 0.46, "Token Embedding (wte)\n+ Learned Positional Embedding", style="io", fs=7.9, opt="adamw")
+    c.node(L_CX, Y_EMB, 3.25, 0.46, "Token Embedding\n+ Learned Positional Embedding", style="io", fs=7.9, opt="adamw")
     c.arrow(L_CX, Y_EMB + 0.24, L_CX, 2.44)
 
     # Repeated Transformer Block (x L) with Vaswani left bracket
@@ -703,7 +715,7 @@ def make_fig7_arch_diff() -> None:
     c.arrow(L_CX, 8.04, L_CX, Y_FNRM - 0.19)
     c.node(L_CX, Y_FNRM, 2.50, 0.36, "Final LayerNorm", style="neutral", fs=8.0, opt="adamw")
     c.arrow(L_CX, Y_FNRM + 0.19, L_CX, Y_HEAD - 0.19)
-    c.node(L_CX, Y_HEAD, 2.75, 0.36, "LM Head (Tied wte)", style="io", fs=8.0, opt="adamw")
+    c.node(L_CX, Y_HEAD, 2.75, 0.36, "LM Head (Tied Emb.)", style="io", fs=8.0, opt="adamw")
     c.arrow(L_CX, Y_HEAD + 0.19, L_CX, Y_LOSS - 0.21)
     c.node(L_CX, Y_LOSS, 3.05, 0.40, "Logits · Standard Cross-Entropy", style="white", fs=8.0, bold=True, opt="none")
 
@@ -717,10 +729,10 @@ def make_fig7_arch_diff() -> None:
     # Input & Embeddings
     c.node(AX_X, Y_IN, 2.75, 0.36, "Input Token IDs (GPT-2 BPE)", style="white", fs=8.0, opt="none")
     c.arrow(AX_X, Y_IN + 0.19, AX_X, Y_EMB - 0.24)
-    c.node(AX_X, Y_EMB, 3.35, 0.46, "Token Embedding (wte)\n(No Learned Positional Emb)", style="io", fs=7.9, bold=True, opt="adamw")
+    c.node(AX_X, Y_EMB, 3.35, 0.46, "Token Embedding\n(No Learned Positional Emb.)", style="io", fs=7.9, bold=True, opt="adamw")
     # Seed completed_blocks = [x] into the 4-Block AttnRes bank
     c.ortho_arrow([(AX_X, Y_EMB + 0.24), (AX_X, 2.16), (BANK_X, 2.16), (BANK_X, 3.38)], color="#a85d14", lw=1.25)
-    ax.text(10.55, 2.24, "init bank = [x], partial = 0", fontsize=6.9, style="italic", color="#a85d14", ha="center", va="bottom", zorder=4)
+    ax.text(10.55, 2.24, "initialize bank & accumulator", fontsize=6.9, style="italic", color="#a85d14", ha="center", va="bottom", zorder=4)
 
     # Repeated Transformer Block (x L) cleanly enclosing all intra-block ops
     c.region(5.48, 2.46, 6.52, 5.66, fc="#fbfcfe", ec="#94a3b8", ls="-", lw=0.95, radius=0.10, z=1.5)
@@ -771,7 +783,7 @@ def make_fig7_arch_diff() -> None:
     c.arrow(AX_X, 5.58, AX_X, 5.76)
     c.node(AX_X, 5.95, 2.55, 0.34, r"Output Projection ($W_O$)", style="attn", fs=7.8, bold=True, opt="muon")
     c.ortho_arrow([(AX_X + 1.29, 5.95), (BANK_X - 0.54, 5.95)], color="#a85d14", lw=1.15, ls="--")
-    ax.text(10.82, 6.02, "partial += attn(h)", fontsize=6.7, style="italic", color="#a85d14", ha="center", va="bottom", zorder=4)
+    ax.text(10.82, 6.02, "accumulate attn", fontsize=6.7, style="italic", color="#a85d14", ha="center", va="bottom", zorder=4)
 
     # 2) Pre-MLP AttnRes Mix read -> Pre-RMSNorm (AdamW border)
     c.node(AX_X, 6.56, 2.95, 0.34, "Pre-RMSNorm (from AttnRes Mix)", style="norm", fs=7.6, bold=True, opt="adamw")
@@ -795,7 +807,7 @@ def make_fig7_arch_diff() -> None:
     c.arrow(AX_X, 7.40, AX_X, 7.62)
     c.node(AX_X, 7.82, 3.05, 0.34, r"SwiGLU $W_{\mathrm{down}}$ ($\frac{19}{6}d$, param-matched)", style="norm", fs=7.4, bold=True, opt="muon")
     c.ortho_arrow([(AX_X + 1.54, 7.82), (BANK_X - 0.54, 7.82)], color="#a85d14", lw=1.15, ls="--")
-    ax.text(10.96, 7.89, "partial += mlp(h)", fontsize=6.7, style="italic", color="#a85d14", ha="center", va="bottom", zorder=4)
+    ax.text(10.96, 7.89, "accumulate MLP", fontsize=6.7, style="italic", color="#a85d14", ha="center", va="bottom", zorder=4)
 
     # Final AttnRes Mix read after x L loop -> Final RMSNorm -> LM Head -> Logits + z-loss
     c.node(AX_X, 8.46, 2.75, 0.32, "Final AttnRes Mix Read", style="gate", fs=7.5, bold=True, opt="adamw")
@@ -803,7 +815,7 @@ def make_fig7_arch_diff() -> None:
     c.arrow(AX_X, 8.63, AX_X, Y_FNRM - 0.19)
     c.node(AX_X, Y_FNRM, 2.55, 0.36, "Final RMSNorm", style="norm", fs=8.0, bold=True, opt="adamw")
     c.arrow(AX_X, Y_FNRM + 0.19, AX_X, Y_HEAD - 0.19)
-    c.node(AX_X, Y_HEAD, 2.85, 0.36, "LM Head (Tied wte)", style="io", fs=8.0, bold=True, opt="adamw")
+    c.node(AX_X, Y_HEAD, 2.85, 0.36, "LM Head (Tied Emb.)", style="io", fs=8.0, bold=True, opt="adamw")
     c.arrow(AX_X, Y_HEAD + 0.19, AX_X, Y_LOSS - 0.21)
     c.node(AX_X, Y_LOSS, 3.55, 0.40, r"Logits · Cross-Entropy + $10^{-4}$ z-loss", style="gate", fs=8.0, bold=True, opt="none")
 
@@ -827,7 +839,7 @@ def make_fig7_arch_diff() -> None:
         bec, blw, bls = PALETTE[bkey]
         ax.add_patch(_FBP((ox, 0.065), 0.34, 0.15, boxstyle="round,pad=0.01,rounding_size=0.03",
                           facecolor="#ffffff", edgecolor=bec, linewidth=blw, linestyle=bls, zorder=4))
-        ax.text(ox + 0.42, 0.14, olbl, fontsize=7.4, fontweight="bold" if bkey != "border_none" else "normal",
+        ax.text(ox + 0.42, 0.14, olbl, fontsize=7.4, fontweight="normal",
                 color=PALETTE["ink"], ha="left", va="center", zorder=4)
 
     c.save(FDIR / "fig7_arch_diff", dpi=300, strict_overlaps=True)

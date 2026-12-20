@@ -82,25 +82,20 @@ for t in tpps:
     v_on_se.append(_strat_se(v_pt, ONLINE6_TASKS))
     m_on_se.append(_strat_se(m_pt, ONLINE6_TASKS))
 
-fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.85), gridspec_kw={"width_ratios": [1.0, 1.05, 1.42]})
-fig.subplots_adjust(left=0.06, right=0.87, top=0.86, bottom=0.18, wspace=0.33)
+fig, axes = plt.subplots(1, 3, figsize=(13.2, 3.45), gridspec_kw={"width_ratios": [1.15, 1.15, 1.48]})
+fig.subplots_adjust(left=0.055, right=0.875, top=0.86, bottom=0.20, wspace=0.32)
 
 # --- Panel A: Controlled 150M Val NLL across 20/30/40 TPP ---
 ax = axes[0]
-ax.plot(tpps, v_nll, "-o", color=RED, lw=2.5, ms=6.8, label="Classic Pre-LN (6e-4)")
-ax.plot(tpps, m_nll, "-s", color=BLUE, lw=2.6, ms=6.8, label="Modern 2026 Dense")
+ax.plot(tpps, v_nll, "-o", color=RED, lw=2.4, ms=6.2, label=r"Classic Pre-LN ($6\times 10^{-4}$)")
+ax.plot(tpps, m_nll, "-s", color=BLUE, lw=2.5, ms=6.2, label="Modern 2026 Dense")
 for x, yv, ym in zip(tpps, v_nll, m_nll):
-    ax.text(x, yv + 0.014, f"{yv:.3f}", ha="center", va="bottom", fontsize=9.4, color=RED, fontweight="bold")
-    ax.text(x, ym - 0.016, f"{ym:.3f}", ha="center", va="top", fontsize=9.4, color=BLUE, fontweight="bold")
-ax.axhline(m_nll[0], color=BLUE, ls=":", lw=1.1, alpha=0.6)
-ax.annotate(
-    ">2x token\nefficiency",
-    xy=(40, m_nll[0]),
-    xytext=(29.0, 3.058),
-    fontsize=9.2,
-    color=BLUE,
-    fontweight="bold",
-    arrowprops=dict(arrowstyle="->", color=BLUE, lw=1.2),
+    ax.text(x, yv + 0.015, f"{yv:.3f}", ha="center", va="bottom", fontsize=9.6, color=RED, fontweight="bold")
+    ax.text(x, ym - 0.017, f"{ym:.3f}", ha="center", va="top", fontsize=9.6, color=BLUE, fontweight="bold")
+ax.axhline(m_nll[0], color=BLUE, ls=":", lw=1.2, alpha=0.7)
+ax.text(
+    33.5, m_nll[0] + 0.012, r"$>2\times$ token efficiency",
+    ha="center", va="bottom", fontsize=9.2, color=BLUE, fontweight="bold",
 )
 ax.set_title("A. 150M Val NLL (WSD)", loc="left", fontweight="bold", pad=9)
 ax.set_xlabel("Training Horizon (TPP)")
@@ -108,33 +103,34 @@ ax.set_ylabel("Validation NLL (1.05M tok)")
 ax.set_xticks(tpps)
 ax.set_xticklabels(["20\n(3.0B)", "30\n(4.5B)", "40\n(6.0B)"])
 ax.set_xlim(17, 43)
-ax.set_ylim(2.90, 3.25)
+ax.set_ylim(2.90, 3.26)
+ax.set_yticks([2.9, 3.0, 3.1, 3.2])
 ax.grid(True, axis="y", color=GRID, lw=0.8)
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
-ax.legend(frameon=False, loc="upper right", fontsize=9.0)
+ax.legend(frameon=False, loc="upper right", fontsize=9.6)
 
 # --- Panel B: Controlled 150M All-18 & Online-6 SMOL-TASKS PM with ±1 marginal stratified SE ---
 ax = axes[1]
-ax.errorbar(tpps, m_pm, yerr=m_all_se, fmt="-s", color=BLUE, lw=2.4, ms=6.2, capsize=3.2, label="Modern All-18")
-ax.errorbar(tpps, v_pm, yerr=v_all_se, fmt="-o", color=RED, lw=2.2, ms=6.0, capsize=3.2, label="Classic All-18")
-ax.errorbar(tpps, m_on, yerr=m_on_se, fmt="--s", color=BLUE, lw=1.7, ms=5.0, alpha=0.78, capsize=2.6, label="Modern Online-6")
-ax.errorbar(tpps, v_on, yerr=v_on_se, fmt="--o", color=RED, lw=1.6, ms=4.8, alpha=0.78, capsize=2.6, label="Classic Online-6")
+ax.errorbar(tpps, m_pm, yerr=m_all_se, fmt="-s", color=BLUE, lw=2.3, ms=5.8, capsize=3.0, label="Modern All-18")
+ax.errorbar(tpps, v_pm, yerr=v_all_se, fmt="-o", color=RED, lw=2.1, ms=5.6, capsize=3.0, label="Classic All-18")
+ax.errorbar(tpps, m_on, yerr=m_on_se, fmt="--s", color=BLUE, lw=1.6, ms=4.8, alpha=0.8, capsize=2.5, label="Modern Online-6")
+ax.errorbar(tpps, v_on, yerr=v_on_se, fmt="--o", color=RED, lw=1.5, ms=4.6, alpha=0.8, capsize=2.5, label="Classic Online-6")
 pythia160_pm = json.load(open(R256 / "pythia_160m.json"))["summary"]["overall"]["prob_mass"] * 100
 ax.axhline(pythia160_pm, color=QUIET, ls=":", lw=1.2, alpha=0.8)
-ax.text(17.5, pythia160_pm - 0.68, f"Pythia-160M All-18 ({pythia160_pm:.1f}%)", fontsize=8.2, color=QUIET, fontweight="bold", va="top")
+ax.text(17.5, pythia160_pm - 0.55, f"Pythia-160M All-18 ({pythia160_pm:.1f}%)", fontsize=8.8, color=QUIET, fontweight="bold", va="top")
 ax.set_title("B. 150M Frozen SMOL-TASKS", loc="left", fontweight="bold", pad=9)
 ax.set_xlabel("Training Horizon (TPP)")
 ax.set_ylabel("Prob. Mass (% ± SE)")
 ax.set_xticks(tpps)
 ax.set_xticklabels(["20\n(3.0B)", "30\n(4.5B)", "40\n(6.0B)"])
 ax.set_xlim(17, 43)
-ax.set_ylim(31.2, 40.2)
+ax.set_ylim(30.8, 40.4)
 ax.set_yticks([32, 34, 36, 38, 40])
 ax.grid(True, axis="y", color=GRID, lw=0.8)
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
-ax.legend(frameon=False, loc="lower center", ncol=2, fontsize=7.8, columnspacing=0.8, handletextpad=0.4)
+ax.legend(frameon=False, loc="lower center", ncol=2, fontsize=8.8, columnspacing=0.7, handletextpad=0.35)
 
 # --- Panel C: 3-Stage Capability Emergence Ladder (70M -> 4B monotonic frontier + 7B OLMo-3 marker) ---
 ax = axes[2]
@@ -151,30 +147,31 @@ xs = [p[0] for p in pts]
 loaded = [{r["task_name"]: r["prob_mass"] * 100 for r in json.load(open(R256 / p[2]))["results"]} for p in pts]
 
 series = [
-    ("physical_affordance", "Physical afford.", GREEN, "-", "o", 0.0),
-    ("negation_retraction", "Negation retract.", BLUE, "-", "s", +1.8),
-    ("realistic_retrieval", "Realistic retrieval", OCHRE, "-", "^", +2.6),
-    ("split_elimination", "Split elimination", PURPLE, "-", "D", -2.6),
-    ("spatial_frame", "Spatial frame", SLATE, "--", "v", 0.0),
+    ("physical_affordance", "Physical afford.", GREEN, "-", "o", 0.0, 7000),
+    ("negation_retraction", "Negation retract.", BLUE, "-", "s", +2.0, 7000),
+    ("realistic_retrieval", "Realistic retrieval", OCHRE, "-", "^", +3.4, 6500),
+    ("split_elimination", "Split elimination", PURPLE, "-", "D", -3.4, 7500),
+    ("spatial_frame", "Spatial frame", SLATE, "--", "v", 0.0, 7000),
 ]
 
-for key, label, col, ls, mk, dy in series:
+for key, label, col, ls, mk, dy, x7 in series:
     ys = [d[key] for d in loaded]
-    ax.plot(xs, ys, ls=ls, marker=mk, color=col, lw=2.3, ms=5.8)
-    ax.scatter([7000], [olmo7[key]], marker=mk, facecolor=BG, edgecolor=col, lw=1.4, s=36, zorder=5)
-    ax.text(7000 * 1.18, olmo7[key] + dy, label, va="center", ha="left", fontsize=9.0, color=col, fontweight="bold")
+    ax.plot(xs, ys, ls=ls, marker=mk, color=col, lw=2.2, ms=5.6)
+    ax.scatter([x7], [olmo7[key]], marker=mk, facecolor=BG, edgecolor=col, lw=1.4, s=38, zorder=5)
+    ax.text(7800 * 1.10, olmo7[key] + dy, label, va="center", ha="left", fontsize=9.2, color=col, fontweight="bold")
 
-ax.axvline(5300, color="#cccccc", ls=":", lw=1.0)
-ax.text(7000, 19.2, "OLMo-3", ha="center", va="bottom", fontsize=8.0, color=QUIET, style="italic")
+ax.axvline(5100, color="#cccccc", ls=":", lw=1.0)
 ax.set_xscale("log")
-ax.set_xticks([p[0] for p in pts] + [7000])
-ax.set_xticklabels([p[1] for p in pts] + ["7B"], fontsize=8.3)
+ax.set_xticks([70, 135, 360, 600, 1700, 4000, 7000])
+ax.set_xticklabels(["70M", "135M", "0.36B", "0.6B", "1.7B", "4B", "7B\n(OLMo-3)"], fontsize=8.6)
+ax.tick_params(axis="x", which="minor", length=0)
 ax.xaxis.set_minor_formatter(mpl.ticker.NullFormatter())
 ax.set_title("C. Capability Emergence (70M–7B)", loc="left", fontweight="bold", pad=9)
 ax.set_xlabel("Model Scale (Parameters, log)")
 ax.set_ylabel("Task Prob. Mass (%)")
-ax.set_xlim(52, 9800)
+ax.set_xlim(52, 9200)
 ax.set_ylim(18, 100)
+ax.set_yticks([20, 40, 60, 80, 100])
 ax.grid(True, axis="y", color=GRID, lw=0.8)
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)

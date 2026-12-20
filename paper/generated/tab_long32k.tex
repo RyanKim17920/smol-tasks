@@ -3,21 +3,21 @@
 \centering
 \small
 \setlength{\tabcolsep}{5pt}
-\caption{Native 16K and 32K long-context retention on entropy-matched 2026 news filler (depth-stratified $N=64$ per cell, non-repeating documents; chance 25.0\%). Normalized probability mass ($\pm 1$ SE) and discrete choice accuracy evaluate the same stratified slice across all four lengths for paired decay, matching the full $N=256$ Short baselines in Table~\ref{tab:full_mid}.}
+\caption{Native 16K and 32K long-context retention on \emph{Realistic Retrieval} (Retr.) and \emph{Negation Retraction} (Neg.) with entropy-matched 2026 news filler (depth-stratified $N=64$ per cell, non-repeating documents; chance 25.0\%). Normalized probability mass ($\pm 1$ SE) and discrete choice accuracy evaluate the same stratified slice across all four lengths for paired decay, matching the full $N=256$ Short baselines in Table~\ref{tab:full_mid}.}
 \label{tab:long32k}
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
 Model & Length & Retr.\ PM & Retr.\ Acc & Neg.\ PM & Neg.\ Acc \\
 \midrule
-Qwen3-0.6B & Short & 39.7 $\pm$ 4.0 & 39.1 & 45.4 $\pm$ 3.8 & 51.6 \\
- & 8K & 27.0 $\pm$ 3.2 & 25.0 & 32.0 $\pm$ 3.8 & 34.4 \\
- & 16K & 26.4 $\pm$ 3.3 & 23.4 & 29.2 $\pm$ 3.8 & 32.8 \\
- & 32K & 27.3 $\pm$ 3.4 & 28.1 & 30.4 $\pm$ 3.9 & 34.4 \\
+Qwen3-0.6B & Short & 39.7$\pm$4.0 & 39.1 & 45.4$\pm$3.8 & 51.6 \\
+ & 8K & 27.0$\pm$3.2 & 25.0 & 32.0$\pm$3.8 & 34.4 \\
+ & 16K & 26.4$\pm$3.3 & 23.4 & 29.2$\pm$3.8 & 32.8 \\
+ & 32K & 27.3$\pm$3.4 & 28.1 & 30.4$\pm$3.9 & 34.4 \\
 \midrule
-Qwen3-1.7B & Short & 48.0 $\pm$ 4.0 & 50.0 & 58.2 $\pm$ 4.0 & 64.1 \\
- & 8K & 34.6 $\pm$ 3.8 & 35.9 & 43.7 $\pm$ 4.2 & 51.6 \\
- & 16K & 34.1 $\pm$ 3.7 & 34.4 & 43.5 $\pm$ 4.3 & 48.4 \\
- & 32K & 30.9 $\pm$ 3.6 & 29.7 & 38.5 $\pm$ 4.4 & 46.9 \\
+Qwen3-1.7B & Short & 48.0$\pm$4.0 & 50.0 & 58.2$\pm$4.0 & 64.1 \\
+ & 8K & 34.6$\pm$3.8 & 35.9 & 43.7$\pm$4.2 & 51.6 \\
+ & 16K & 34.1$\pm$3.7 & 34.4 & 43.5$\pm$4.3 & 48.4 \\
+ & 32K & 30.9$\pm$3.6 & 29.7 & 38.5$\pm$4.4 & 46.9 \\
 \bottomrule
 \end{tabular}
 \end{table}
