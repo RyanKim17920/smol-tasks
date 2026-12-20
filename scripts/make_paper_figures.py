@@ -297,7 +297,7 @@ def make_fig3_correlations() -> None:
     marker_map = {QUIET: "o", GREEN: "s", BLUE: "^", OCHRE: "D"}
     for (lbl, k, col), xo, ya in zip(models, x_on, y_all):
         sz = 54 if lbl in ("Qwen3-4B", "Pythia-70M", "Qwen3-0.6B") else 38
-        z_ord = 4.5 if lbl == "Gemma-3-4B" else 3.2
+        z_ord = 4.6 if lbl in label_pos else 3.2
         ax1.scatter([xo], [ya], color=col, marker=marker_map[col], s=sz, zorder=z_ord, edgecolor=BG, lw=0.95)
         if lbl in label_pos:
             tx, ty = label_pos[lbl]
@@ -359,9 +359,9 @@ def make_fig4_length_and_recency() -> None:
     # Panel A: Prob Mass vs Context Length (Short to 8K) — right-margin labels, N=128 per task
     end_off_a = {
         "Qwen3-0.6B": +0.3,
-        "SmolLM2-360M": -0.2,
-        "LFM2-350M": 0.0,
-        "SmolLM2-135M": 0.0,
+        "SmolLM2-360M": -0.35,
+        "LFM2-350M": +0.45,
+        "SmolLM2-135M": -0.15,
     }
     d256 = R256 / "diagnostics"
     for lbl, tag, col in models:
@@ -445,7 +445,7 @@ def make_fig5_scaling_and_redundancy() -> None:
         ("Qwen3-1.7B (2025)", "qwen3_1.7b", BLUE),
         ("Gemma-3-4B (2025)", "gemma3_4b", OCHRE),
         ("SmolLM3-3B (2025)", "smollm3_3b", BLUE),
-        ("OLMo-3-7B (2026)", "olmo3_7b", OCHRE),
+        ("OLMo-3-7B (2025)", "olmo3_7b", OCHRE),
         ("Nanbeige4-3B (2025)", "nanbeige4_3b", OCHRE),
         ("Qwen3-4B (2025)", "qwen3_4b", BLUE),
     ]
@@ -622,7 +622,7 @@ def make_fig0_pipeline() -> None:
         ax.add_patch(Rectangle((dx, 1.60), dw, 0.46, facecolor=d_bg, edgecolor=d_ec, lw=1.0 if d_lbl == "Clue" else 0.75, zorder=3))
         ax.text(dx + dw / 2, 1.83, d_lbl, fontsize=7.8, fontweight="bold" if d_lbl == "Clue" else "normal", color=d_ec if d_lbl == "Clue" else INK, ha="center", va="center", zorder=4)
         dx += dw + 0.05
-    ax.text(x3, 1.24, "4 depth regimes (1K to 4M):", fontsize=8.2, color=OCHRE, zorder=4)
+    ax.text(x3, 1.24, "4 depth regimes (1K–32K audited; ≤4M):", fontsize=7.9, color=OCHRE, zorder=4)
     ax.text(x3, 0.90, "uniform · middle · early · Dirichlet", fontsize=8.0, color=INK, zorder=4)
 
     # ── Stage 4: Zero-Format Continuation Scoring ──

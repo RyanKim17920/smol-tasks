@@ -3,7 +3,7 @@
 \centering
 \small
 \setlength{\tabcolsep}{5pt}
-\caption{Modern 2025 public pretraining trajectory on OLMo-2-1B (Stage 1, 1B--4T tokens; all scores in \% except Gain/SE). Stratified SEs across tasks/suites match Table~\ref{tab:olmes_traj}. Online-6 (1,536 items) and Online-5 Authored (1,280 items, excluding \emph{Physical Affordance}) climb strictly monotonically and resolve late-stage gains from 1.9T to 4T tokens where OLMES stalls inside noise.}
+\caption{Modern 2025 public pretraining trajectory on OLMo-2-1B (Stage 1, 1B--4T tokens; all scores in \% except Gain/SE). Stratified SEs across tasks/suites match Table~\ref{tab:olmes_traj} (computed prior to minor corpus edits). Online-6 (1,536 items) and Online-5 Authored (1,280 items, excluding \emph{Physical Affordance}) climb strictly monotonically and resolve late-stage gains from 1.9T to 4T tokens where OLMES Acc$_{\text{norm}}$ stalls inside noise.}
 \label{tab:olmo2_traj}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
@@ -16,7 +16,7 @@ Tokens & Online-6 & Online-5 Auth. & OLMES PM & OLMES Acc$_{\text{norm}}$ \\
 1.9T & 46.9$\pm$0.7 & 38.4$\pm$0.8 & 53.3$\pm$0.9 & 58.0$\pm$1.2 \\
 4.0T & 49.1$\pm$0.7 & 40.8$\pm$0.8 & 54.2$\pm$0.9 & 58.3$\pm$1.2 \\
 \midrule
-Gain/SE & \textbf{31.2} & 19.5 & 20.1 & 16.8 \\
+Gain/SE & \textbf{30.8} & 19.6 & 20.1 & 16.8 \\
 \bottomrule
 \end{tabular}
 \end{table}

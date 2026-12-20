@@ -3,7 +3,7 @@
 \centering
 \small
 \setlength{\tabcolsep}{4.5pt}
-\caption{SMOL-TASKS separates data era, scale, and architecture across 19 public base models (70M--7B) without ceiling saturation ($N=256$, 4,352 items; all scores in \% except BPB; aggregate All-17 PM SE $\approx \pm$\smolAggPmSe{}). We partition All-17 into the 12 Base-Active tasks (Base-12) and the 5 scratchpad-gated headroom tasks (CoT-5, unbolded since all base models sit near chance), alongside the 6-task Online proxy (Online-6) and All-17 Choice, Greedy, and Gold BPB. Nanbeige4-3B shows uncalibrated raw gold BPB despite ranking second on All-17.}
+\caption{SMOL-TASKS separates data era, scale, and architecture across 19 public base models (70M--7B) without ceiling saturation ($N=256$, 4,352 items; all scores in \% except BPB; aggregate All-17 PM SE $\approx \pm$\smolAggPmSe{}). The horizontal rule separates the 70M--370M and 0.6B--7B cohorts, sorted by All-17 score within each block. We partition All-17 into the 12 Base-Active tasks (Base-12) and the 5 scratchpad-gated headroom tasks (CoT-5, unbolded since all base models sit near chance), alongside the 6-task Online proxy (Online-6) and All-17 Choice, Greedy, and Gold BPB. Nanbeige4-3B shows uncalibrated raw gold BPB despite ranking second on All-17.}
 \label{tab:main}
 \begin{tabular}{llrrrrrrr}
 \toprule
@@ -28,7 +28,7 @@ SmolLM2-1.7B & Dense / FineWeb & 44.9 & 44.6 & 45.7 & 53.8 & 48.9 & 19.8 & 0.904
 Qwen3-1.7B & Dense / 2025 & 50.4 & 51.8 & 46.9 & 59.0 & 55.3 & 22.9 & 0.849 \\
 Gemma-3-4B & Dense / 2025 & 50.6 & 52.4 & 46.5 & 62.1 & 55.6 & 23.5 & 0.800 \\
 SmolLM3-3B & Dense / 2025 & 51.3 & 53.4 & 46.3 & 62.0 & 56.3 & 23.6 & 0.818 \\
-OLMo-3-7B & Dense / 2026 & 51.7 & 54.4 & 45.4 & 63.2 & 56.6 & 25.4 & 0.778 \\
+OLMo-3-7B & Dense / 2025 & 51.7 & 54.4 & 45.4 & 63.2 & 56.6 & 25.4 & 0.778 \\
 Nanbeige4-3B & Dense / 2025 & 51.8 & 54.4 & 45.6 & 62.2 & 56.7 & 24.7 & 1.796 \\
 Qwen3-4B & Dense / 2025 & \textbf{56.8} & \textbf{61.0} & 46.8 & \textbf{67.9} & \textbf{62.8} & \textbf{29.6} & \textbf{0.715} \\
 \bottomrule

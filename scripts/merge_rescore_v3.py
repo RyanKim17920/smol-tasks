@@ -137,8 +137,8 @@ def main() -> None:
             e["online5_authored"]["pm"] = ol_v3[rev]["online5_pm"]
             e["online5_authored"]["acc"] = ol_v3[rev]["online5_acc"]
     tr = ol_doc["trajectory"]
-    ol_doc["summary"]["online6_ratio"] = round((tr[-1]["online6"]["pm"] - tr[0]["online6"]["pm"]) / max(1e-6, tr[-1]["online6"]["pm_se_strat"]), 2)
-    ol_doc["summary"]["online5_ratio"] = round((tr[-1]["online5_authored"]["pm"] - tr[0]["online5_authored"]["pm"]) / max(1e-6, tr[-1]["online5_authored"]["pm_se_strat"]), 2)
+    ol_doc["summary"]["online6_ratio"] = round((tr[-1]["online6"]["pm"] - tr[0]["online6"]["pm"]) / max(1e-6, statistics.mean(e["online6"]["pm_se_strat"] for e in tr)), 2)
+    ol_doc["summary"]["online5_ratio"] = round((tr[-1]["online5_authored"]["pm"] - tr[0]["online5_authored"]["pm"]) / max(1e-6, statistics.mean(e["online5_authored"]["pm_se_strat"] for e in tr)), 2)
     (DDIR / "olmo2_1b_trajectory_vs_olmes.json").write_text(json.dumps(ol_doc, indent=2) + "\n")
     print("  [5/6] Merged OLMo-2-1B trajectory.")
 

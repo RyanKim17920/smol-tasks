@@ -3,7 +3,7 @@
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\caption{Solvability verification on the five scratchpad-gated CoT-5 tasks. Qwen3-14B-Base ($N=256$, zero-format choice accuracy) lifts modestly above chance without scratchpads. With low-temperature chain-of-thought ($N=64$, $T=0.6, p=0.95$, unambiguous final-answer extraction; truncated responses count as incorrect), Inkling-2-Mini (26.4B total, 3.4B active looped mixture-of-experts; 24K token budget) solves all five tasks reliably (\smolInkFinishedAllAcc{} on finished items), while Nanbeige4.3-3B (8K cap) solves up to 4-hop before truncating on 6--8-hop chains.}
+\caption{Solvability verification on the five scratchpad-gated CoT-5 tasks. Qwen3-14B-Base ($N=256$, zero-format choice accuracy) lifts modestly above chance without scratchpads. With low-temperature chain-of-thought ($N=64$, $T=0.6, p=0.95$, unambiguous final-answer extraction; truncated responses count as incorrect; $\pm$ reports plug-in binomial SE, which vanishes at 100\% where the 95\% Wilson lower bound is 94.3\%), Inkling-2-Mini (26.4B total, 3.4B active looped mixture-of-experts; 24K token budget) solves all five tasks reliably (\smolInkFinishedAllAcc{} on finished items), while Nanbeige4.3-3B (8K cap) solves up to 4-hop before truncating on 6--8-hop chains.}
 \label{tab:solvability}
 \begin{tabular}{lrrrr}
 \toprule

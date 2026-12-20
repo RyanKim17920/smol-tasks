@@ -131,7 +131,7 @@ ax.set_yticks([32, 34, 36, 38, 40])
 ax.grid(True, axis="y", color=GRID, lw=0.8)
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
-ax.legend(frameon=False, loc="upper center", ncol=2, fontsize=8.8, columnspacing=0.7, handletextpad=0.35)
+ax.legend(frameon=False, loc="upper center", ncol=2, fontsize=8.6, columnspacing=1.0, handletextpad=0.35)
 
 # --- Panel C: 3-Stage Capability Emergence Ladder (70M -> 4B monotonic frontier + 7B OLMo-3 marker) ---
 ax = axes[2]
@@ -164,7 +164,7 @@ for key, label, col, ls, mk, dy, x7 in series:
 ax.axvline(5100, color="#cccccc", ls=":", lw=1.0)
 ax.set_xscale("log")
 ax.set_xticks([70, 135, 360, 600, 1700, 4000, 7000])
-ax.set_xticklabels(["70M", "135M", "0.36B", "0.6B", "1.7B", "4B", "7B\n(OLMo-3)"], fontsize=8.6)
+ax.set_xticklabels(["70M", "135M", "360M", "0.6B", "1.7B", "4B", "7B\n(OLMo-3)"], fontsize=8.1)
 ax.tick_params(axis="x", which="minor", length=0)
 ax.xaxis.set_minor_formatter(mpl.ticker.NullFormatter())
 ax.set_title("C. Capability Emergence (70M–7B)", loc="left", fontweight="bold", pad=9)

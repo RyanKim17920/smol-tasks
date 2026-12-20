@@ -1,8 +1,8 @@
 {
   "model": "allenai/OLMo-2-0425-1B",
   "summary": {
-    "online6_ratio": 31.21,
-    "online5_ratio": 19.47,
+    "online6_ratio": 30.77,
+    "online5_ratio": 19.6,
     "olmes_raw_pm_ratio": 20.11,
     "olmes_norm_acc_ratio": 16.8
   },

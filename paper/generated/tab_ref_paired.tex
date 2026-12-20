@@ -3,7 +3,7 @@
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
-\caption{Controlled WSD comparisons (Modern 2026 Dense [Mod.] minus Classic Pre-LN [Clas.]) across All-17 ($N=4{,}352$; Mod.\ and Clas.\ report All-17 PM), Online-6 [On-6] ($N=1{,}536$; bold marks the highest $z/t$ in each row), Online-5 Authored [On-5 Auth.] ($N=1{,}280$), and six OLMES cloze tasks ($N=1{,}535$). Top block reports single-seed (seed 42) paired-item $\Delta$ and $z$; bottom row reports 3-seed 65M means and two-sided Welch's $t$ (1 of 4 Classic seeds diverged). Every Modern seed beats every Classic seed on Online-6 ($p < 0.05$) and Online-5 Authored ($p = 0.104$), with a consistent positive mean on All-17 ($t = 1.63$), whereas both OLMES metrics stay inside seed noise ($p \ge 0.35$).}
+\caption{Controlled WSD comparisons (Modern 2026 Dense [Mod.] minus Classic Pre-LN [Clas.]) across All-17 ($N=4{,}352$; Mod.\ and Clas.\ report All-17 PM), Online-6 [On-6] ($N=1{,}536$; bold marks the highest $z/t$ in each row), Online-5 Authored [On-5 Auth.] ($N=1{,}280$), and six OLMES cloze tasks ($N=1{,}535$). Top block reports single-seed (seed 42) unadjusted paired-item $\Delta$ and $z$ (reflecting item-sampling uncertainty at fixed weights, not cross-seed variance). Bottom row reports 3-seed 65M means and two-sided Welch's $t$ (1 of 4 Classic seeds diverged). Every Modern seed beats every Classic seed on Online-6 ($p = 0.036 < 0.05$), Online-5 Authored shows a directional positive shift ($t = 2.17$, $p = 0.104$), and All-17 shows a consistent positive mean ($t = 1.63$), whereas both OLMES metrics stay inside seed noise ($p \ge 0.34$).}
 \label{tab:ref_paired}
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule

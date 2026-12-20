@@ -3,7 +3,7 @@
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3.8pt}
-\caption{Cross-tokenizer query-free surprisal detector AUROC (closer to 0.50 = harder to detect without the query; $N=64$ per cell, averaged across \emph{Realistic Retrieval} and \emph{Split Elimination} at 1K and 4K). On unscreened 2026 prose, RULER passkeys spike on multi-digit byte-pair encoding (BPE; SmolLM2-360M) but vanish under digit-splitting BPE (Qwen3, LFM2), while window-mean NLL flags both. Screening entropy-matched September-2026 news filler lowers SMOL-TASKS peak AUROC below 0.50 (plain-English clues have lower peak surprisal than news-wire proper nouns) and compresses window-mean AUROC across all three tokenizer families.}
+\caption{Cross-tokenizer query-free surprisal detector AUROC (closer to 0.50 = harder to detect without the query; $N=64$ per cell, averaged across \emph{Realistic Retrieval} and \emph{Split Elimination} at 1K and 4K). On unscreened 2026 prose, RULER passkeys spike on multi-digit byte-pair encoding (BPE; SmolLM2-360M) and flip to an inverted low-surprisal trough under digit-splitting BPE (Qwen3, LFM2), while window-mean NLL flags both. Screening entropy-matched September-2026 news filler compresses window-mean AUROC across all three tokenizer families and shifts per-cell SMOL-TASKS peak AUROC to \smolEmPeakMin{}--\smolEmPeakMax{} (per-model means shown below; \smolEmInvPeakMin{}--\smolEmInvPeakMax{} under an inverted detector, because plain-English clues have lower peak surprisal than news-wire proper nouns).}
 \label{tab:surprisal_multitok}
 \begin{tabular}{@{}llrrrr@{}}
 \toprule

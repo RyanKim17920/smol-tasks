@@ -101,7 +101,7 @@
       "path": "results/paper_v2_256/olmo3_7b.json",
       "sha256": "d29b60f329aa81c4",
       "label": "OLMo-3-7B",
-      "family": "Dense / 2026"
+      "family": "Dense / 2025"
     },
     "eval_nanbeige4_3b": {
       "path": "results/paper_v2_256/nanbeige4_3b.json",
@@ -305,7 +305,7 @@
     },
     "olmo2_1b_trajectory_vs_olmes": {
       "path": "results/paper_v2_256/diagnostics/olmo2_1b_trajectory_vs_olmes.json",
-      "sha256": "115b056cdc31f54a"
+      "sha256": "b2520bc09dafe815"
     },
     "pythia410m_online5_authored": {
       "path": "results/paper_v2_256/diagnostics/pythia410m_online5_authored.json",
@@ -485,6 +485,13 @@
       "artifact": "paper/generated/tab_long32k.tex",
       "sources": [
         "long_context_16k_32k_matched"
+      ]
+    },
+    "tab_surprisal_multitok": {
+      "artifact": "paper/generated/tab_surprisal_multitok.tex",
+      "sources": [
+        "surprisal_multitok_audit",
+        "surprisal_entropy_matched_2026"
       ]
     }
   },
