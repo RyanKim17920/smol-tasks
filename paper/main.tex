@@ -14,6 +14,8 @@
 \renewcommand{\textfraction}{0.10}
 \renewcommand{\floatpagefraction}{0.75}
 \renewcommand{\dblfloatpagefraction}{0.75}
+\widowpenalty=10000
+\clubpenalty=10000
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 
 % Anonymous ICML 2027 submission format
@@ -43,7 +45,7 @@ Standard small-model benchmarks rely on multiple-choice templates, world-knowled
 \end{abstract}
 
 \section{Introduction}
-Evaluating base language models below a few billion parameters is harder than evaluating frontier chat models. Without post-training, small base models cannot reliably follow chain-of-thought prompts, answer boxes, or multiple-choice letter templates. Standard cloze suites such as OLMES~\citep{gu2024olmes} remain vulnerable to prompt-format sensitivity, length-normalization artifacts, and answer-only priors~\citep{gururangan2018annotation}, while long-context suites inject rare synthetic passkeys that attention heads can localize by token surprisal rather than semantic relevance~\citep{hsieh2024ruler,modarressi2025nolima}.
+Evaluating base language models below a few billion parameters is harder than evaluating frontier chat models. Without post-training, small base models cannot reliably follow chain-of-thought (CoT) prompts, answer boxes, or multiple-choice letter templates. Standard cloze suites such as OLMES~\citep{gu2024olmes} remain vulnerable to prompt-format sensitivity, length-normalization artifacts, and answer-only priors~\citep{gururangan2018annotation}, while long-context suites inject synthetic passkeys that attention heads localize by token surprisal rather than meaning~\citep{hsieh2024ruler,modarressi2025nolima}.
 
 SMOL-TASKS addresses both failure modes with a single design rule: every item is scored as pure natural-prose continuation over a closed set of same-category candidates, with zero formatting instructions and systematic shortcut audits. To test long-context memory without synthetic passkeys, the same prose vignettes are woven deterministically into post-cutoff 2026 documents.
 
@@ -62,19 +64,20 @@ This work makes three contributions:
 \end{figure*}
 
 \section{How SMOL-TASKS Is Built}
+\label{sec:construction}
 SMOL-TASKS contains \smolTotalItems{} frozen items across 18 tasks at uniform $N=\smolItemsPerTask$ items per task (tier breakdown in Appendix~\ref{app:setup}): 15 authored multi-sentence reasoning tasks and 3 short world-knowledge and pattern baselines. Uniform $N=\smolItemsPerTask$ caps the analytical worst-case single-task binary standard error (SE) at $\sqrt{0.25/256} = \pm 3.1\%$ ($0.4\%$ per item flip) and brings mean single-task continuous probability mass (PM) SE down to $\pm$\smolMeanPmSe{}. Every item reads like an ordinary English passage stopping mid-sentence before a target word or short phrase, paired with $k-1$ same-category distractors ($k \in \{2, 3, 4\}$). For example, one verbatim \emph{Split Elimination} item reads:
 \begin{quote}\footnotesize\vspace{-4pt}
 ``Roastery dispatch for the December release originally scheduled three single-origin lots: Kenya, Brazil, and Peru. Our Kenya container has been held at Rotterdam customs for three weeks with no clearance date. The Peru pallets cleared moisture testing and arrived at the warehouse on Tuesday morning. A storage leak ruined the Brazil shipment at the port, leaving every sack condemned by inspectors. We are printing the holiday bag labels for the lot from'' \textbf{Gold:} \emph{Peru} \enspace (\textbf{Distractors:} \emph{Kenya}, \emph{Brazil}; exact $2\times$ mention parity).
 \vspace{-4pt}\end{quote}
-Verbatim examples of all 18 tasks appear in Appendix~\ref{app:examples}. Figure~\ref{fig:pipeline} illustrates how the pipeline separates exact ground-truth verification from natural-prose drafting so items read naturally without sacrificing logical exactness.
+\noindent Verbatim examples of all 18 tasks appear in Appendix~\ref{app:examples}, and Figure~\ref{fig:pipeline} illustrates how the pipeline separates exact ground-truth verification from natural-prose drafting.
 
 \paragraph{Task Families and Targeted Failure Modes.}
 We organize the 18 tasks into five families that small base models acquire at different scales, each closing a known shortcut. Logic and elimination tasks (\emph{Split Elimination}, \emph{Conditional Modus}, \emph{Rule Induction}) test deductive selection over three or four named candidates. \emph{Split Elimination} gives the surviving candidate a neutral status mention for exact $2\times$ parity so mention counts cannot leak the answer. State-tracking and retraction tasks (\emph{Container State}, \emph{Set Membership}, \emph{Negation Retraction}) move objects, update manifests, or retract earlier plans to break first-mention bias and bag-of-words shortcuts.
 
-Relational and multi-hop tasks (\emph{Transitive Order}, \emph{Spatial Frame}, \emph{Reversal Curse}, \emph{Multi-Hop Bridge}, \emph{3/4/6/8-Hop Tracing}) invert relations, compute 2D headings, or trace scrambled 2-to-8-hop relays. \emph{Realistic Retrieval}~\citep{modarressi2025nolima} queries a stated fact in everyday phrasing without keyword overlap. Finally, three single-sentence baseline anchors (\emph{Physical Affordance}, \emph{Analogical Transfer}, \emph{Number Pattern}), authored as compact world-knowledge and pattern probes and exempt from the multi-sentence 9-point gate, separate 70M--135M models early in pretraining.
+Relational and multi-hop tasks (\emph{Transitive Order}, \emph{Spatial Frame}, \emph{Reversal Curse}, \emph{Multi-Hop Bridge}, \emph{3/4/6/8-Hop Tracing}) invert relations, compute 2D headings, or trace scrambled 2-to-8-hop relays. \emph{Realistic Retrieval}~\citep{modarressi2025nolima} queries a stated fact in everyday phrasing without keyword overlap. Finally, three single-sentence baseline anchors (\emph{Physical Affordance}, \emph{Analogical Transfer}, \emph{Number Pattern}), written as compact world-knowledge and pattern probes and exempt from the multi-sentence 9-point gate, separate 70M--135M models early in pretraining.
 
 \paragraph{Construction Pipeline and Automated 9-Point Gate.}
-Purely procedural templates read unnaturally and are easy to overfit, whereas unconstrained LLM generation introduces subtle logical bugs and label leaks. We separate logical exactness from surface prose. Deterministic seeded generators sample disjoint candidate pools, elimination graphs, container transitions, 2D coordinates, and scrambled relay chains, with an independent coordinate simulator and graph tracer verifying every ground-truth answer. Each verified scaffold is then authored into a self-contained everyday vignette via rubric-guided frontier-LLM drafting (Claude and Gemini family drafters, distinct from the Qwen/SmolLM/OLMo base models evaluated below) that keeps vocabulary plain, randomizes candidate positions, and varies sentence structure across all 256 items.
+Purely procedural templates read unnaturally and are easy to overfit, whereas unconstrained large language model (LLM) generation introduces subtle logical bugs and label leaks. We separate logical exactness from surface prose. Deterministic seeded generators sample disjoint candidate pools, elimination graphs, container transitions, 2D coordinates, and scrambled relay chains, with an independent coordinate simulator and graph tracer verifying every ground-truth answer. Each verified scaffold is then authored into a self-contained everyday vignette via rubric-guided frontier-LLM drafting (Claude and Gemini family drafters, distinct from the Qwen/SmolLM/OLMo base models evaluated below) that keeps vocabulary plain, randomizes candidate positions, and varies sentence structure across all 256 items.
 
 To verify that prose drafting preserves logical entailment, a stratified blinded frontier LLM-agent audit (distinct from all evaluated base models) across \smolBlindTotal{} frozen items (10 per authored task, shuffled candidates, zero label access) achieves \smolBlindCorrect{}/\smolBlindTotal{} (\smolBlindAcc{}) exact agreement with ground truth and flags only 1 item (\smolBlindAmbigRate{}) for mild ordering ambiguity. Because an automated audit shares frontier-LLM priors, independent human annotation remains valuable follow-up work.
 
@@ -101,30 +104,30 @@ Before comparing models, we audit SMOL-TASKS against four failure modes: long-co
 
 Consequently, a query-free detector ranking all 24 needle segments against 240 filler segments solely by peak token NLL achieves area under the receiver operating characteristic (ROC) curve $\text{AUROC}=\smolRulerAuroc$ on RULER versus $\smolSmolAuroc$ on SMOL-TASKS (Figure~\ref{fig:surprisal}C). Expanding this audit across three tokenizer families (SmolLM2-360M, Qwen3-0.6B, and LFM2-350M), two woven tasks (\emph{Realistic Retrieval} and \emph{Split Elimination}), and both 1K and 4K contexts ($N=64$ per cell) confirms that SMOL-TASKS peak-NLL AUROC stays near chance across all twelve cells (\smolMultiTokPeakMin{}--\smolMultiTokPeakMax{}), while RULER's peak spike itself vanishes on digit-splitting tokenizers (Qwen3 and LFM2).
 
-Against unscreened encyclopedic filler, window-mean NLL still separates short clues from longer articles (AUROC $\ge \smolMultiTokMeanMin{}$), and inline splicing elevates peak NLL. Screening September-2026 news passages (45--75 words) from our 3-way archive with a SmolLM2-135M gate eliminates this gap across SmolLM2-360M, Qwen3-0.6B, and LFM2-350M: mean window AUROC drops to \smolEmMeanAvg{} (\smolEmMeanMin{}--\smolEmMeanMax{}), peak NLL falls below 0.50 (\smolEmPeakMin{}--\smolEmPeakMax{}), and 95th-percentile NLL stays near or below chance (\smolEmPninetyFiveMin{}--\smolEmPninetyFiveMax{}, inverted peak detectability up to \smolEmInvPeakMax{}). This news subset powers all $\le 32\text{K}$ tests, while the full 3-way archive supplies non-repeating 4M-token volume.
+Against unscreened encyclopedic filler, window-mean NLL still separates short clues from longer articles (AUROC $\ge \smolMultiTokMeanMin{}$), and inline splicing elevates peak NLL. Screening short September-2026 news passages (45--75 words) from our three-way archive with a SmolLM2-135M entropy gate closes this gap across all three tokenizer families: mean-window AUROC falls to \smolEmMeanAvg{}, while both peak and 95th-percentile NLL drop to or below chance. This entropy-matched news subset powers all $\le 32\text{K}$ evaluations, while the full archive supplies non-repeating volume up to 4M tokens.
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=0.84\textwidth]{figures/fig2_premise_ablated.pdf}
-  \caption{\textbf{Premise-ablated leak audit at uniform $N=256$ (Qwen3-0.6B, 3,840 items).} Stripping premises drops every authored task back to exact item-averaged chance (dashed ticks), so closing sentences do not leak the answer. The five tasks with near-zero blue-versus-red lift are the scratchpad-gated Challenge tasks that sit at chance at 0.6B.}
+  \caption{\textbf{Premise-ablated leak audit at uniform $N=256$ (Qwen3-0.6B, 3,840 items).} Stripping premises drops every authored task back to exact item-averaged chance (dashed ticks), so closing sentences do not leak the answer. The five tasks with near-zero blue-versus-red lift are the five scratchpad-gated headroom tasks (CoT-5: \emph{Spatial Frame} and \emph{3/4/6/8-Hop Tracing}), which sit at chance at 0.6B.}
   \label{fig:ablated}
 \end{figure*}
 
 \paragraph{Premise-Ablated Audit vs.\ Legacy Benchmarks.}
-Blocking statistical spikes in long context does not help if models can guess the answer from the closing sentence alone. Figure~\ref{fig:ablated} compares Qwen3-0.6B on the closing sentence alone against the full prompt across all 15 multi-sentence tasks ($N=\smolItemsPerTask$ each) under the exact item-averaged chance baseline $\frac{1}{N}\sum_{i=1}^N k_i^{-1}$ (accounting for mixed $k_i \in \{3,4\}$ in three tasks). Without premises, mean probability mass on Qwen3-0.6B sits at \smolQwenClosePm{} (\smolQwenAblDiffPts{} points below the \smolChanceMulti{} exact chance baseline; mean absolute deviation, MAD, \smolQwenAblMad{}), with every task within \smolQwenAblMin{} to \smolQwenAblMax{}.
+Blocking statistical spikes in long context does not help if models can guess the answer from the closing sentence alone. Figure~\ref{fig:ablated} compares Qwen3-0.6B on the closing sentence alone against the full prompt across all 15 multi-sentence tasks ($N=\smolItemsPerTask$ each) under the exact item-averaged chance baseline $\frac{1}{N}\sum_{i=1}^N k_i^{-1}$ (accounting for mixed $k_i \in \{3,4\}$ in three tasks). Without premises, Qwen3-0.6B sits at chance (\smolQwenAblDiffPts{} points relative to the \smolChanceMulti{} baseline, mean absolute deviation \smolQwenAblMad{}; Table~\ref{tab:legacy}), with every task falling within our 6-point finite-sample gate.
 
-Because Qwen3-0.6B also served as the rejection gate during authoring, we run the exact same closing-sentence-only audit on a held-out family, tokenizer, and pretraining corpus (SmolLM2-360M, Table~\ref{tab:audit}). Held-out mean close-only probability mass is \smolHeldoutClosePm{} (\smolHeldoutDiff{} relative to chance), so premise-free near-chance behavior transfers out of sample. We also note a mild positional offset on \emph{Negation Retraction} (Table~\ref{tab:audit}, mean normalized last-mention position \smolNegPosG{} for gold versus \smolNegPosD{} for distractors), since retracted claims often appear alongside or before the confirmed answer.
+Because Qwen3-0.6B also served as the rejection gate during authoring, we run the exact same closing-sentence-only audit on a held-out family, tokenizer, and pretraining corpus (SmolLM2-360M, Table~\ref{tab:audit}). Held-out mean close-only probability mass is \smolHeldoutClosePm{} (\smolHeldoutDiffPts{} points relative to chance), so premise-free near-chance behavior transfers out of sample. We also note a mild positional offset on \emph{Negation Retraction} (Table~\ref{tab:audit}, mean normalized last-mention position \smolNegPosG{} for gold versus \smolNegPosD{} for distractors), since retracted claims often appear alongside or before the confirmed answer.
 
-Standard cloze suites rely on per-byte length normalization $\tilde{\ell}_j = \ell_j / \text{bytes}(c_j)$ (dividing by the UTF-8 byte length of the raw candidate string) to counter answer-length bias. Table~\ref{tab:legacy} runs the same context-deletion test at $N=\smolItemsPerTask$ on seven legacy suites on Qwen3-0.6B (same pattern on SmolLM2-360M). Because dividing logits by byte length acts as a softmax temperature $T \approx 20\text{--}100$ on multi-word options, per-byte softmax artificially flattens legacy probability mass toward chance. We therefore report temperature-invariant byte-normalized choice accuracy (Norm Acc) in Table~\ref{tab:legacy}. Even after normalization, PIQA and BoolQ leak by double digits above chance on both Qwen3-0.6B and SmolLM2-360M (and ARC-Challenge remains above chance), whereas SMOL-TASKS stays at chance (\smolQwenAblDiffPts{} points) with zero length normalization.
+Standard cloze suites rely on per-byte length normalization $\tilde{\ell}_j = \ell_j / \text{bytes}(c_j)$ (dividing by the UTF-8 byte length of the raw candidate string) to counter answer-length bias. Table~\ref{tab:legacy} runs the same context-deletion test at $N=\smolItemsPerTask$ on seven legacy suites on Qwen3-0.6B (same pattern on SmolLM2-360M). Because dividing logits by byte length acts as a softmax temperature $T \approx 20\text{--}100$ on multi-word options, per-byte softmax artificially flattens legacy probability mass toward chance. We therefore report temperature-invariant byte-normalized choice accuracy (Norm Acc) in Table~\ref{tab:legacy}. Even after normalization, PIQA and BoolQ leak by double digits above chance on both Qwen3-0.6B and SmolLM2-360M (and ARC-Challenge remains above chance), whereas SMOL-TASKS stays at chance (\smolQwenAblDiffPts{} points) without length normalization.
 
 \input{generated/tab_legacy.tex}
 
 \paragraph{Causal Necessity Audits.}
 Premise deletion verifies that closing sentences do not leak the answer, yet a model could still exploit entity priors or read only the terminal hop of a chain. Table~\ref{tab:causal} tests both shortcuts across four scales (SmolLM2-360M and Qwen3-0.6B/1.7B/4B, $N=\smolItemsPerTask$). For the counterfactual swap across the six entity-swappable tasks (excluding \emph{Conditional Modus}, \emph{Transitive Order}, and \emph{Rule Induction}, where swapping alters the rule or order), we exchange gold $c_0$ and distractor $c_1$ throughout each prompt and re-index candidates as $(c_1, c_0, c_2, \dots, c_{k-1})$ so index $0$ marks the logical gold while syntax, mention counts, and positions stay identical.
 
-Let $\hat{y}_i = \arg\max_j \ell_{i,j}$ (breaking ties away from $0$). Conditioning on the originally correct subset $C_{\text{orig}} = \{i : \hat{y}_i^{\text{orig}} = 0\}$, we measure Flip Consistency $|\{i \in C_{\text{orig}} : \hat{y}_i^{\text{swap}} = 0\}| / |C_{\text{orig}}|$ and Prior Stickiness $|\{i \in C_{\text{orig}} : \hat{y}_i^{\text{swap}} = 1\}| / |C_{\text{orig}}|$ (for $k \ge 3$, the remaining fraction jumps to an unswapped distractor).
+Let $\hat{y}_i = \arg\max_j \ell_{i,j}$ (ties broken away from $0$). Over the originally correct set $C_{\text{orig}} = \{i : \hat{y}_i^{\text{orig}} = 0\}$, we measure Flip Consistency $|\{i \in C_{\text{orig}} : \hat{y}_i^{\text{swap}} = 0\}| / |C_{\text{orig}}|$ and Prior Stickiness $|\{i \in C_{\text{orig}} : \hat{y}_i^{\text{swap}} = 1\}| / |C_{\text{orig}}|$ (for $k \ge 3$, any remainder moves to an unswapped distractor).
 
-Flip consistency rises steeply with scale across all five core retrieval, negation, reversal, elimination, and set tasks while prior stickiness shrinks to a small minority by 4B. By contrast, \emph{Container State} retains higher stickiness even at 4B (alongside mild held-out premise-ablated lift in Table~\ref{tab:audit}) because container nouns carry stronger entity priors than person or place names. We flag it explicitly as a partially prior-sensitive task within the Online subset.
+Flip consistency rises steeply with scale across all five core retrieval, negation, reversal, elimination, and set tasks while prior stickiness shrinks to a small minority by 4B. By contrast, \emph{Container State} retains higher stickiness even at 4B (alongside mild held-out premise-ablated lift in Table~\ref{tab:audit}) because container nouns carry stronger entity priors than person or place names. We flag it explicitly as a partially prior-sensitive task within our six-task online pretraining tracker (Online-6, detailed in Section~\ref{sec:online}).
 
 On \emph{Multi-Hop Bridge}, deleting a single intermediate link while keeping the opening, query, and terminal hop intact drops 1.7B and 4B models sharply toward chance, whereas smaller models barely move because they have not yet acquired multi-hop chaining. Broken-chain 4B performance still stays above \smolChanceBridge{} chance, which points to a secondary terminal-hop heuristic alongside genuine multi-hop tracing. On 3-to-8-hop tracing, models up to 4B already sit near 50\% chance without scratchpads, so single-hop deletion leaves scores flat at the chance floor.
 
@@ -143,7 +146,7 @@ SMOL-TASKS also decouples reasoning structure from surface perplexity across arc
 \label{sec:online}
 
 \paragraph{Online Proxy and Metric Alignment.}
-Running all 18 tasks every few hundred steps during pretraining would be wasteful if a compact subset preserves rank order. Because Challenge tasks remain near chance at small pretraining scales, the 6-task Online-6 tracker is drawn from the Easy tier (Table~\ref{tab:tiers}). Across all 19 public models, Online-6 tracks both All-18 ($r = \smolCorrOnline$) and Base-13 ($r = \smolCorrOnlineBase$) tightly, while continuous probability mass aligns closely with discrete choice accuracy ($r = \smolCorrChoice$), greedy match ($r = \smolCorrGreedy$), and negative gold BPB ($r = \smolCorrBpb$; scatter and correlation matrix in Appendix~\ref{app:full_results}, Figure~\ref{fig:corr}).
+Running all 18 tasks every few hundred steps during pretraining would be wasteful if a compact subset preserves rank order. To track small models during pretraining without chance-floor dilution, our 6-task Online-6 tracker selects six core tasks from the 10-task Easy tier (partitioned from the 8-task Challenge tier in Appendix~\ref{app:setup}, Table~\ref{tab:tiers}). Across all 19 public models, Online-6 tracks both All-18 and Base-13 almost perfectly ($r = \smolCorrOnline$), while continuous probability mass aligns tightly with discrete choice accuracy, greedy match, and negative gold BPB ($r \ge \smolCorrBpb$; Figure~\ref{fig:corr}).
 
 Pairwise task-redundancy checks (Appendix~\ref{app:full_results}, Figure~\ref{fig:scaling}) show that only \smolRedundSmall{} of 105 authored task pairs correlate above $r = 0.95$ within the 70M--0.6B cohort and \smolRedundAll{} of 105 across the full $100\times$ scale range through 7B as lower variance at $N=\smolItemsPerTask$ exposes shared cross-scale growth.
 
@@ -157,16 +160,16 @@ Pairwise task-redundancy checks (Appendix~\ref{app:full_results}, Figure~\ref{fi
 \paragraph{Context-Length Decay and Recency.}
 Short-context scores alone miss long-document degradation. Figure~\ref{fig:length}A evaluates four sub-1B models across four tasks (\emph{Container State}, \emph{Negation Retraction}, \emph{Realistic Retrieval}, \emph{Reversal Curse}; uniform-stride $N=128$) woven into Short--8K tokens of entropy-matched 2026 news filler. Every model above floor decays smoothly with length, while SmolLM2-135M nears floor by 4K.
 
-Binning 1K--8K items by first-mention gold depth (Figure~\ref{fig:length}B) shows recency bias across all four models and clear lost-in-the-middle troughs~\citep{liu2024lost} for Qwen3-0.6B (50--75\%) and LFM2-350M (25--50\%). At 16K and 32K on the same filler (stratified $N=64$, non-repeating docs; Appendix Table~\ref{tab:long32k}), Qwen3-0.6B nears chance on \emph{Realistic Retrieval} by 32K, while Qwen3-1.7B stays above chance on both \emph{Negation Retraction} (\smolLongOneSevenNegThirtyTwo{}) and \emph{Realistic Retrieval} (\smolLongOneSevenRetThirtyTwo{}).
+Binning 1K--8K items by first-mention gold depth (Figure~\ref{fig:length}B) shows recency bias across all four models and clear lost-in-the-middle troughs~\citep{liu2024lost} for Qwen3-0.6B (50--75\%) and LFM2-350M (25--50\%). At 16K and 32K ($N=64$, non-repeating documents; Table~\ref{tab:long32k}), Qwen3-0.6B nears chance on \emph{Realistic Retrieval} by 32K, whereas Qwen3-1.7B stays above chance on \emph{Negation Retraction} (\smolLongOneSevenNegThirtyTwo{}) and \emph{Realistic Retrieval} (\smolLongOneSevenRetThirtyTwo{}).
 
 \paragraph{Pretraining Trajectory vs.\ OLMES.}
-To compare live pretraining resolution against standard cloze harnesses, Table~\ref{tab:olmes_traj} evaluates six Pythia-410M checkpoints (1k--143k) on budget-matched Online-6 (1,536 items), purely authored Online-5 (1,280 items, excluding the non-authored \emph{Physical Affordance} anchor), All-18 (\smolTotalItems{} items), and six OLMES suites (1,535 items: PIQA, HellaSwag, ARC-Easy, WinoGrande, BoolQ, OpenBookQA) under uniform stratified SE. Measuring trajectory signal-to-noise ratio ($\text{SNR} = \Delta / \overline{\text{SE}}$), purely authored Online-5 climbs strictly monotonically (paired $z = \smolTrajOnlineFivePairedSnr{}$), matching raw OLMES PM (\smolTrajOnlineFiveSnr{} vs.\ \smolTrajOlmesPmSnr{}) and beating byte-normalized OLMES accuracy on 17\% fewer items while both OLMES metrics dip at step 64k.
+To compare live pretraining resolution against standard cloze harnesses, Table~\ref{tab:olmes_traj} evaluates six Pythia-410M checkpoints (1k--143k) on budget-matched Online-6, Online-5 Authored (excluding the single-sentence \emph{Physical Affordance} anchor), All-18, and six OLMES suites (PIQA, HellaSwag, ARC-Easy, WinoGrande, BoolQ, OpenBookQA) under uniform stratified SE. Measuring trajectory signal-to-noise ratio ($\text{SNR} = \Delta / \overline{\text{SE}}$, reported as Gain/SE in Table~\ref{tab:olmes_traj}), Online-5 Authored climbs strictly monotonically (paired $z = \smolTrajOnlineFivePairedSnr{}$), matching raw OLMES PM and beating byte-normalized OLMES accuracy on 17\% fewer items while both OLMES metrics dip at step 64k.
 
 \input{generated/tab_olmes_traj.tex}
 
-Adding the \emph{Physical Affordance} anchor lifts Online-6 to \smolTrajOnlineRatio{} the SNR of raw OLMES PM; on All-18, continuous PM cuts SE by \smolTrajPmSeRatio{}--\smolTrajSeRatio{} relative to OLMES and stays monotonic through step 143k where discrete choice accuracy dips.
+Adding the \emph{Physical Affordance} anchor lifts budget-matched Online-6 to \smolTrajOnlineRatio{} the SNR of raw OLMES PM. Across the full \smolTotalItems{}-item All-18 suite ($3\times$ the OLMES item budget), continuous PM cuts SE by \smolTrajPmSeRatio{}--\smolTrajSeRatio{} relative to OLMES and remains monotonic through step 143k where discrete choice accuracy dips.
 
-The same pattern holds on a modern OLMo-2-1B trajectory (1B--4T tokens, Appendix Table~\ref{tab:olmo2_traj}). Authored Online-5 matches raw OLMES PM (\smolOlmoOnFiveRatio{} vs.\ \smolOlmoOlmesPmRatio{}) and beats OLMES Acc$_{\text{norm}}$, while still resolving \smolOlmoLateOnFiveGain{} points in the late 1.9T--4T window where OLMES stalls inside noise.
+The same pattern holds on a modern OLMo-2-1B trajectory (1B--4T tokens, Appendix Table~\ref{tab:olmo2_traj}). Online-5 Authored matches raw OLMES PM (\smolOlmoOnFiveRatio{} vs.\ \smolOlmoOlmesPmRatio{}) and beats OLMES Acc$_{\text{norm}}$, while still resolving \smolOlmoLateOnFiveGain{} points in the late 1.9T--4T window where OLMES stalls inside noise.
 
 \begin{figure*}[t]
   \centering
@@ -180,9 +183,9 @@ Public checkpoints still confound architecture with training corpus and token bu
 
 We compare a Classic Pre-LayerNorm (Pre-LN) GPT-2 Transformer with AdamW against a Modern 2026 Dense recipe combining hybrid local and No-Position-Embedding (NoPE) attention, Pre-RMSNorm, query-key normalization (QK-Norm), grouped-query attention (GQA), SwiGLU, attention residuals, and Muon~\citep{jordan2024muon} plus AdamW (Appendix~\ref{app:repro}, Figure~\ref{fig:arch_diff} and Table~\ref{tab:protocol}). Because this comparison changes architecture and optimizer jointly, it tests whether SMOL-TASKS resolves full recipe upgrades instead of isolating a single layer.
 
-At matched $\text{lr}=10^{-3}$, Classic Pre-LN spikes at 65M and diverges on the 150M 30-TPP plateau without QK-Norm or z-loss, while its tuned rate ($\text{lr}=6\times 10^{-4}$) stabilizes all horizons. Re-scoring all saved WSD checkpoints on the frozen \smolTotalItems{}-item suite (Figure~\ref{fig:trajectory}A--B) shows Modern 2026 Dense ahead of Classic Pre-LN by \smolRefVtwoSixFiveGain{} points at 65M (20 TPP, \smolRefNllGain{} validation NLL) and reaching \smolRefVtwoOneFiftyMod{} versus \smolRefVtwoOneFiftyVan{} at 150M (40 TPP, 6.0B tokens). This beats Pythia-160M (\smolRefVtwoPythia{}, 300B Pile tokens) in $50\times$ fewer tokens.
+At matched $\text{lr}=10^{-3}$, Classic Pre-LN spikes at 65M and diverges on the 150M 30-TPP plateau without QK-Norm or logit z-loss, while its tuned rate ($\text{lr}=6\times 10^{-4}$) stabilizes all horizons. Re-scoring all saved WSD checkpoints on the frozen \smolTotalItems{}-item suite (Figure~\ref{fig:trajectory}A--B) shows Modern 2026 Dense ahead of Classic Pre-LN by \smolRefVtwoSixFiveGain{} points at 65M (20 TPP, \smolRefNllGain{} validation NLL) and reaching \smolRefVtwoOneFiftyMod{} versus \smolRefVtwoOneFiftyVan{} at 150M (40 TPP, 6.0B tokens). This beats Pythia-160M (\smolRefVtwoPythia{}, 300B Pile tokens) in $50\times$ fewer tokens.
 
-Although 150M All-18 and Online-6 scores plateau within $\pm 1\text{ SE}$ across 20--40 TPP, paired-item tests separate Modern 2026 Dense at every horizon ($z \ge \smolRefPairedSixFiveZ{}$, $p < 0.005$; Appendix~\ref{app:full_results}, Table~\ref{tab:ref_paired}), including purely authored Online-5 ($z = \smolRefOnlineFiveMinZ{}$--\smolRefOnlineFiveMaxZ{}), while OLMES Acc$_{\text{norm}}$ misses significance ($z = \smolRefOlmesAccMinZ{}$--\smolRefOlmesAccMidZ{}, $p \ge 0.051$) on three of four horizons. Across three independent 65M training seeds (Classic diverged on 1 of 4 seeds at $\text{lr}=6\times 10^{-4}$), every Modern seed beats every Classic seed on All-18, Online-6 (\smolThreeSeedOnSixDelta{} pp, Welch $t=\smolThreeSeedOnSixT{}$), and Online-5 Authored ($t=\smolThreeSeedOnFiveT{}$), whereas OLMES Acc$_{\text{norm}}$ ($t=\smolThreeSeedOlmesAccT{}$) and raw PM ($t=\smolThreeSeedOlmesPmT{}$) stay inside seed noise.
+Although 150M All-18 and Online-6 scores plateau within $\pm 1\text{ SE}$ across 20--40 TPP, paired-item tests separate Modern 2026 Dense at every horizon on All-18, Online-6, and Online-5 Authored ($p < 0.005$ on All-18; Appendix~\ref{app:full_results}, Table~\ref{tab:ref_paired}), whereas OLMES Acc$_{\text{norm}}$ misses significance on three of four horizons. Across three independent 65M training seeds (Classic diverged on one of four seeds at $\text{lr}=6\times 10^{-4}$), every Modern seed beats every Classic seed on all three SMOL-TASKS aggregates (significant on All-18 and Online-6, and directionally consistent at $p = \smolThreeSeedOnFiveP{}$ on Online-5 Authored), while both OLMES metrics stay inside seed noise.
 
 Across live 150M WSD checkpoints (step $>0$, both architectures, 64 items/task live Online-6 probe), Online-6 probability mass tracks negative validation NLL tightly ($r = \smolRefTrajCorrAll{}$, rising to $r = \smolRefTrajCorrTwenty{}$ on the 20-TPP branch). By contrast, frozen All-18 discrete choice accuracy dips from \smolRefChoiceStart{} to \smolRefChoiceEnd{} between 20 and 40 TPP. This contrast shows why continuous probability mass is safer for live pretraining monitoring.
 
@@ -199,11 +202,15 @@ Early needle-in-a-haystack tests check out-of-distribution passkey copying. Late
 
 \FloatBarrier
 
-\section{Conclusion and Limitations}
-SMOL-TASKS targets zero-format base-model evaluation, leaving instruction following, tool use, and open-ended code synthesis outside its scope. Pretraining teams can monitor Online-6 live during training, score Base-13 and All-18 at saved checkpoints, and use CoT-5 to track scratchpad emergence. Evaluation on the frozen corpus and seeded weaver is bit-exact, while empirical long-context testing stops at 32K tokens, 150M controlled pretraining uses a single seed, and entailment checks rely on a blinded LLM audit instead of human annotators. Extending beyond 32K, adding multi-seed 150M pairs, and running human annotation are direct next steps.
+\section{Conclusion and Discussion}
+Small base models are noisy to evaluate because template sensitivity, length normalization, and passkey spikes confound reasoning gains. Combining zero-format natural-prose continuation, automated shortcut gates, and entropy-matched 2026 archive weaving yields a low-variance signal that resolves data era, architecture, and pretraining recipes from 70M to 7B without saturating.
+
+In practice, the suite maps onto the pretraining lifecycle: teams can track Online-6 live during training, score Base-13 and All-18 at saved checkpoints, and use CoT-5 to detect scratchpad emergence. Continuous probability mass avoids hard-cutoff variance, surfacing recipe gains early enough to guide pretraining decisions.
+
+Scope boundaries remain: SMOL-TASKS targets zero-format base-model reasoning rather than instruction following, tool use, or code synthesis. Evaluation on the frozen corpus and seeded weaver is bit-exact, while long-context audits stop at 32K tokens, 150M controlled runs use one seed, and entailment checks use a blinded LLM audit. Extending beyond 32K, adding multi-seed 150M pairs, and conducting human annotation are direct next steps.
 
 \section*{Impact Statement}
-This work introduces an open evaluation benchmark and auditing suite for measuring reasoning and long-context retention in small base language models. Its primary impact is methodological: reducing benchmark leakage, prompt-template sensitivity, and evaluation variance during language model pretraining research. We foresee no direct negative societal impacts beyond general considerations for language model evaluation.
+This work introduces an open benchmark and auditing suite for measuring reasoning and long-context retention in small base models. Its primary impact is methodological: reducing benchmark leakage, template sensitivity, and evaluation variance in pretraining research, with no direct negative societal impacts beyond general evaluation practice.
 
 \FloatBarrier
 \bibliography{references}
@@ -215,27 +222,12 @@ This work introduces an open evaluation benchmark and auditing suite for measuri
 
 \section*{Appendix Contents}
 \begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
-  \item \hyperref[app:setup]{\textbf{Appendix A:} Benchmark Tiers, 2026 Filler Pool, and Evaluation Setup}
-  \item \hyperref[app:audits]{\textbf{Appendix B:} Automated 9-Point Quality Gate and Extended Premise-Ablated Audits}
-  \item \hyperref[app:full_results]{\textbf{Appendix C:} Full 19-Model Per-Task Results and Task Correlation Matrix}
-  \item \hyperref[app:variance]{\textbf{Appendix D:} Greedy Decoding Cap and Bootstrap Variance Calibration}
-  \item \hyperref[app:repro]{\textbf{Appendix E:} Controlled Pretraining Architecture Comparison and Hyperparameters}
-  \item \hyperref[app:examples]{\textbf{Appendix F:} Verbatim Examples of All 18 Frozen Tasks and 256K Archive Weaving}
+  \item \hyperref[app:full_results]{\textbf{Appendix A:} Full Per-Task Results}
+  \item \hyperref[app:audits]{\textbf{Appendix B:} Extended Shortcut Audits}
+  \item \hyperref[app:setup]{\textbf{Appendix C:} Setup and Variance Calibration}
+  \item \hyperref[app:repro]{\textbf{Appendix D:} Pretraining Protocol and Reproducibility}
+  \item \hyperref[app:examples]{\textbf{Appendix E:} Verbatim Task Examples}
 \end{itemize}
-
-\section{Benchmark and Setup Details}
-\label{app:setup}
-SMOL-TASKS defines four overlapping evaluation tiers whose exact task memberships are listed in Table~\ref{tab:tiers}: Online (6 flagship Easy tasks for fast pretraining tracking), Easy (10 core tasks at short length), Challenge (8 harder tasks: \emph{Rule Induction}, \emph{Set Membership}, \emph{Spatial Frame}, \emph{Multi-Hop Bridge}, and \emph{3/4/6/8-Hop Tracing}), and Extreme (long-context weaving up to 4M tokens and combined length-and-hop stress tests, empirically validated through 32K in Section~\ref{sec:online}).
-
-The 2026 filler pool draws an equal three-way mix of post-cutoff Wikipedia, arXiv, and September-2026 English news documents (frozen release: \smolFillerTokensM{} unique tokens across \smolFillerDocs{} SHA-256-deduplicated documents, \smolFillerMb{}, with item-disjoint stride partitioning across $N=128$ long/extreme items). Our fetcher script optionally streams up to 2\,GB from the same 2026 sources for 128 disjoint 4M-token prompts, woven at a cross-tokenizer density of 3.75 characters per token with chunked KV-cache prefill for hybrid and state-space architectures. All models are evaluated with their native beginning-of-sequence conventions in bfloat16 (or float32 for Pythia and GPT-2 to avoid unscaled-logit quantization).
-
-\input{generated/tab_tiers.tex}
-
-\section{Extended Shortcut Audits}
-\label{app:audits}
-Every authored multi-sentence corpus must pass an automated 9-point quality gate before freezing: (1) valid schema and unique item IDs, (2) exact target item count ($N=256$), (3) 100\% gold-in-prompt presence, (4) 100\% distractor-in-prompt presence, (5) mention-count parity on non-hop tasks (exact $2\times$ mentions per candidate on elimination and set membership), (6) balanced mean normalized character position between gold and distractors, (7) cross-item 4-gram lexical diversity above $0.985$, (8) independent simulator/graph-tracer ground-truth verification, and (9) premise-ablated closing-sentence-only audit within finite-sample tolerance of chance ($\le \text{chance} + 6\%$ on Qwen3-0.6B). Table~\ref{tab:audit} reports all mechanical and premise-ablated metrics across the 15 multi-sentence tasks.
-
-\input{generated/tab_audit.tex}
 
 \section{Full Per-Task Results}
 \label{app:full_results}
@@ -256,7 +248,7 @@ This appendix provides the full 19-model scaling breakdown, task-redundancy and 
 \end{figure}
 
 \paragraph{Per-Task Breakdown and Controlled Pretraining.}
-Tables~\ref{tab:full_small} and~\ref{tab:full_mid} report normalized gold probability mass across all 18 tasks for the 70M--370M and 0.6B--7B cohorts. World-knowledge anchors and short-context binding tasks separate sub-400M models cleanly, while compositional elimination, rule induction, and multi-hop bridging separate 0.6B--7B architectures without ceiling saturation. Table~\ref{tab:ref_paired} details the paired-item WSD head-to-head against OLMES across all four 65M and 150M horizons, and Table~\ref{tab:solvability} confirms that the five base-chance CoT-5 tasks become solvable once compact reasoning models are given adequate scratchpad budgets.
+Tables~\ref{tab:full_small} and~\ref{tab:full_mid} report normalized gold probability mass across all 18 tasks for the 70M--370M and 0.6B--7B cohorts. World-knowledge anchors and short-context binding tasks separate sub-400M models cleanly, while compositional elimination, rule induction, and multi-hop bridging separate 0.6B--7B architectures without ceiling saturation. Table~\ref{tab:ref_paired} details the paired-item WSD head-to-head against OLMES across all four 65M and 150M horizons, and Table~\ref{tab:solvability} confirms that the five near-chance CoT-5 tasks become solvable once compact reasoning models are given adequate scratchpad budgets.
 
 \input{generated/tab_full_18x11.tex}
 \input{generated/tab_ref_paired.tex}
@@ -264,14 +256,28 @@ Tables~\ref{tab:full_small} and~\ref{tab:full_mid} report normalized gold probab
 \FloatBarrier
 
 \paragraph{Modern Trajectory and 16K--32K Retention.}
-Table~\ref{tab:olmo2_traj} tracks OLMo-2-1B Stage-1 checkpoints from 1B to 4T tokens at matched item budget against OLMES, showing monotonic Online-6 growth and late-stage 1.9T--4T separation on Online-5 Authored where OLMES stalls inside noise. Table~\ref{tab:long32k} reports native 16K and 32K retention on entropy-matched September-2026 news filler across a fixed 64-item slice, showing Qwen3-0.6B falling to chance on \emph{Realistic Retrieval} by 32K while Qwen3-1.7B retains signal on \emph{Negation Retraction}.
+Table~\ref{tab:olmo2_traj} tracks OLMo-2-1B Stage-1 checkpoints from 1B to 4T tokens at matched item budget against OLMES: Online-6 climbs monotonically, and Online-5 Authored resolves late-stage 1.9T--4T gains where OLMES stalls inside noise. Table~\ref{tab:long32k} reports native 16K and 32K retention on entropy-matched September-2026 news filler across a fixed 64-item slice, where Qwen3-0.6B falls to chance on \emph{Realistic Retrieval} by 32K while Qwen3-1.7B retains signal on \emph{Negation Retraction}.
 
 \input{generated/tab_olmo2_traj.tex}
 \input{generated/tab_long32k.tex}
 
 \FloatBarrier
 
-\section{Scoring and Variance Calibration}
+\section{Extended Shortcut Audits}
+\label{app:audits}
+Every authored multi-sentence corpus must pass an automated 9-point quality gate before freezing: (1) valid schema and unique item IDs, (2) exact target item count ($N=256$), (3) 100\% gold-in-prompt presence, (4) 100\% distractor-in-prompt presence, (5) mention-count parity on non-hop tasks (exact $2\times$ mentions per candidate on elimination and set membership), (6) balanced mean normalized character position between gold and distractors, (7) cross-item 4-gram lexical diversity above $0.985$, (8) independent simulator/graph-tracer ground-truth verification, and (9) premise-ablated closing-sentence-only audit within finite-sample tolerance of chance ($\le \text{chance} + 6\%$ on Qwen3-0.6B). Table~\ref{tab:audit} reports all mechanical and premise-ablated metrics across the 15 multi-sentence tasks.
+
+\input{generated/tab_audit.tex}
+
+\section{Setup and Variance Calibration}
+\label{app:setup}
+SMOL-TASKS defines four overlapping evaluation tiers whose exact task memberships are listed in Table~\ref{tab:tiers}: Online (6 flagship Easy tasks for fast pretraining tracking), Easy (10 core tasks at short length), Challenge (8 harder tasks: \emph{Rule Induction}, \emph{Set Membership}, \emph{Spatial Frame}, \emph{Multi-Hop Bridge}, and \emph{3/4/6/8-Hop Tracing}), and Extreme (long-context weaving up to 4M tokens and combined length-and-hop stress tests, empirically validated through 32K in Section~\ref{sec:online}).
+
+The 2026 filler pool draws an equal three-way mix of post-cutoff Wikipedia, arXiv, and September-2026 English news documents (frozen release: \smolFillerTokensM{} unique tokens across \smolFillerDocs{} SHA-256-deduplicated documents, \smolFillerMb{}, with item-disjoint stride partitioning across $N=128$ Extreme-tier long-context items). Our fetcher script optionally streams up to 2\,GB from the same 2026 sources for 128 disjoint 4M-token prompts, woven at a cross-tokenizer density of 3.75 characters per token with chunked KV-cache prefill for hybrid and state-space architectures. All models are evaluated with their native beginning-of-sequence conventions in bfloat16 (or float32 for Pythia and GPT-2 to avoid unscaled-logit quantization).
+
+\input{generated/tab_tiers.tex}
+
+\paragraph{Scoring and Variance Calibration.}
 \label{app:variance}
 Greedy exact match decodes up to $\min(\max(|\text{tok}(c_0)|+1, 2), 12)$ tokens (where $|\text{tok}(c_0)|$ is the token count of $c_0$, or the task maximum in batched scoring) and requires a stripped case-insensitive prefix match terminated by a non-alphanumeric boundary. Every task evaluation computes 1,000-resample bootstrap standard errors on both discrete choice accuracy and continuous probability mass. At uniform $N=\smolItemsPerTask$ items per task (\smolTotalItems{} total), mean single-task bootstrap SE is $\pm$\smolMeanPmSe{} for continuous probability mass versus $\pm$\smolMeanChoiceSe{} for discrete choice accuracy (a \smolSeReductionRange{} reduction across models, mean \smolSeReductionMean{}). Combining independent tasks (disjoint item sets per task) via $\text{SE}_{\text{agg}} = \frac{1}{18}\sqrt{\sum_{t=1}^{18}\text{SE}_t^2}$ gives a mean aggregate All-18 probability mass SE of $\pm$\smolAggPmSe{} (range \smolAggPmSeRange{} across the 19 models). When comparing two models on the exact same frozen corpus (as in Section~\ref{sec:online}), paired-item differences cancel shared item variance and reduce standard error further.
 
@@ -298,12 +304,12 @@ Setting & 65M Reference Pair & 150M Reference Pair \\
 \midrule
 Backbone ($L / H / d$) & $12\text{L} / 8\text{H} / 512$ (\smolRefParamSixFiveVan{} / \smolRefParamSixFiveMod{}) & $16\text{L} / 12\text{H} / 768$ (\smolRefParamOneFiftyVan{} / \smolRefParamOneFiftyMod{}) \\
 Tokenizer / Context & GPT-2 BPE (50,257 vocab), $S = 1024$ & GPT-2 BPE (50,257 vocab), $S = 1024$ \\
-Training Corpus / Val & Fresh FineWeb-Edu (10BT), 1.05M tok val & Fresh FineWeb-Edu (10BT), 1.05M tok val \\
-Token Horizons & 20 TPP (1.3B tok) & 20 / 30 / 40 TPP (3.0B / 4.5B / 6.0B tok) \\
-Physical Batch Size & 32,768 tokens & 65,536 tokens (2$\times$ grad accum, distributed data parallel) \\
+Training Corpus / Val & FineWeb-Edu (10B-token subset), 1.05M validation tokens & FineWeb-Edu (10B-token subset), 1.05M validation tokens \\
+Token Horizons & 20 TPP (1.3B tokens) & 20 / 30 / 40 TPP (3.0B / 4.5B / 6.0B tokens) \\
+Physical Batch Size & 32,768 tokens & 65,536 tokens (2$\times$ gradient accumulation, distributed data parallel) \\
 LR Schedule & WSD (5\% warmup / 75\% plateau / 20\% decay) & Single-trunk WSD branching at 20/30/40 TPP \\
-Classic Pre-LN Opt & AdamW, $\text{lr} = 6\times 10^{-4}$, weight decay 0.01, clip 1.0 & AdamW, $\text{lr} = 6\times 10^{-4}$, weight decay 0.01, clip 1.0 \\
-Modern 2026 Dense Opt & Muon ($\text{lr}=0.008$) + AdamW ($10^{-3}$), z-loss $10^{-4}$ & Muon ($\text{lr}=0.006$) + AdamW ($10^{-3}$), z-loss $10^{-4}$ \\
+Classic Pre-LN Optimizer & AdamW, $\text{lr} = 6\times 10^{-4}$, weight decay 0.01, clip 1.0 & AdamW, $\text{lr} = 6\times 10^{-4}$, weight decay 0.01, clip 1.0 \\
+Modern 2026 Dense Optimizer & Muon ($\text{lr}=0.008$) + AdamW ($10^{-3}$), z-loss $10^{-4}$ & Muon ($\text{lr}=0.006$) + AdamW ($10^{-3}$), z-loss $10^{-4}$ \\
 Precision / Hardware & bfloat16, compiled PyTorch, RTX 4090/5090, 3 seeds & bfloat16, compiled PyTorch, 2$\times$ RTX 4090, seed 42 \\
 \bottomrule
 \end{tabular}
@@ -312,7 +318,7 @@ Precision / Hardware & bfloat16, compiled PyTorch, RTX 4090/5090, 3 seeds & bflo
 \FloatBarrier
 \section{Verbatim Task Examples}
 \label{app:examples}
-Below we list one verbatim item from each of the 18 frozen tasks (including the \emph{Split Elimination} example from Section~2 for completeness), followed by an illustration of long-context archive weaving at the 256K tier. Every item is presented verbatim with its gold continuation and same-category distractors.
+Below we list one verbatim item from each of the 18 frozen tasks (including the \emph{Split Elimination} example from Section~\ref{sec:construction} for completeness), followed by an illustration of long-context archive weaving at the 256K tier. Every item is presented verbatim with its gold continuation and same-category distractors.
 
 \input{appendix_examples.tex}
 

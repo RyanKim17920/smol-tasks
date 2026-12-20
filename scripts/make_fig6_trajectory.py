@@ -152,28 +152,28 @@ loaded = [{r["task_name"]: r["prob_mass"] * 100 for r in json.load(open(R256 / p
 
 series = [
     ("physical_affordance", "Physical afford.", GREEN, "-", "o", 0.0),
-    ("negation_retraction", "Negation retract.", BLUE, "-", "s", +1.5),
-    ("realistic_retrieval", "Realistic retrieval", OCHRE, "-", "^", +0.5),
-    ("split_elimination", "Split elimination", PURPLE, "-", "D", -1.5),
+    ("negation_retraction", "Negation retract.", BLUE, "-", "s", +1.8),
+    ("realistic_retrieval", "Realistic retrieval", OCHRE, "-", "^", +2.6),
+    ("split_elimination", "Split elimination", PURPLE, "-", "D", -2.6),
     ("spatial_frame", "Spatial frame", SLATE, "--", "v", 0.0),
 ]
 
 for key, label, col, ls, mk, dy in series:
     ys = [d[key] for d in loaded]
     ax.plot(xs, ys, ls=ls, marker=mk, color=col, lw=2.3, ms=5.8)
-    ax.scatter([7000], [olmo7[key]], marker=mk, facecolor=BG, edgecolor=col, lw=1.6, s=46, zorder=5)
+    ax.scatter([7000], [olmo7[key]], marker=mk, facecolor=BG, edgecolor=col, lw=1.4, s=36, zorder=5)
     ax.text(7000 * 1.18, olmo7[key] + dy, label, va="center", ha="left", fontsize=9.0, color=col, fontweight="bold")
 
 ax.axvline(5300, color="#cccccc", ls=":", lw=1.0)
 ax.text(7000, 19.2, "OLMo-3", ha="center", va="bottom", fontsize=8.0, color=QUIET, style="italic")
 ax.set_xscale("log")
 ax.set_xticks([p[0] for p in pts] + [7000])
-ax.set_xticklabels([p[1] for p in pts] + ["7B"], fontsize=8.8)
+ax.set_xticklabels([p[1] for p in pts] + ["7B"], fontsize=8.3)
 ax.xaxis.set_minor_formatter(mpl.ticker.NullFormatter())
 ax.set_title("C. Capability Emergence (70M–7B)", loc="left", fontweight="bold", pad=9)
 ax.set_xlabel("Model Scale (Parameters, log)")
 ax.set_ylabel("Task Prob. Mass (%)")
-ax.set_xlim(55, 9500)
+ax.set_xlim(52, 9800)
 ax.set_ylim(18, 100)
 ax.grid(True, axis="y", color=GRID, lw=0.8)
 ax.spines["top"].set_visible(False)

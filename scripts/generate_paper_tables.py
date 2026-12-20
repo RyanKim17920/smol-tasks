@@ -176,7 +176,7 @@ def gen_tab_legacy() -> dict[str, float]:
         r"\centering",
         r"\scriptsize",
         r"\setlength{\tabcolsep}{3.0pt}",
-        f"\\caption{{Unlike legacy cloze suites, SMOL-TASKS sits at chance without byte-length normalization (Qwen3-0.6B, $N=256$ per suite, with 255 on ARC-Easy and 252 on ARC-Challenge after 4-choice filtering; SMOL-TASKS 15-task unweighted mean; MAD \\smolQwenAblMad{{}}, max \\smolQwenAblMax{{}}; byte-normalized PM {smol_nrm_pm:.1f}\\%, {nrm_sign}{abs(smol_dnrm_pm):.1f}\\% vs.\\ chance). Because per-byte softmax flattens temperature on multi-word options, we report temperature-invariant byte-normalized choice accuracy (Norm Acc) for legacy suites; $\\Delta = \\text{{Score}} - \\text{{Chance}}$.}}",
+        r"\caption{Unlike legacy cloze suites, SMOL-TASKS sits at chance without byte-length normalization (Qwen3-0.6B, $N=256$ per suite except 255 on ARC-Easy and 252 on ARC-Challenge after 4-choice filtering; 15-task unweighted mean for SMOL-TASKS). Because per-byte softmax flattens temperature on multi-word options, we report byte-normalized choice accuracy (Norm Acc) for legacy suites, with $\Delta = \text{Score} - \text{Chance}$.}",
         r"\label{tab:legacy}",
         r"\begin{tabular}{lrrrrr}",
         r"\toprule",
@@ -261,7 +261,7 @@ def gen_tab_main(corpus_stats: dict[str, object]) -> dict[str, object]:
         r"\centering",
         r"\small",
         r"\setlength{\tabcolsep}{4.5pt}",
-        r"\caption{SMOL-TASKS separates data era, scale, and architecture across 19 public base models (70M--7B) without ceiling saturation ($N=256$, 4,608 items, aggregate All-18 PM SE $\approx \pm$\smolAggPmSe{}). We partition All-18 into the 13 Base-Active tasks (Base-13) and the 5 scratchpad-gated headroom tasks (CoT-5, unbolded since all base models sit near chance), alongside the 6-task Online proxy (Online-6) and All-18 Choice, Greedy, and Gold BPB.}",
+        r"\caption{SMOL-TASKS separates data era, scale, and architecture across 19 public base models (70M--7B) without ceiling saturation ($N=256$, 4,608 items; all scores in \% except BPB; aggregate All-18 PM SE $\approx \pm$\smolAggPmSe{}). We partition All-18 into the 13 Base-Active tasks (Base-13) and the 5 scratchpad-gated headroom tasks (CoT-5, unbolded since all base models sit near chance), alongside the 6-task Online proxy (Online-6) and All-18 Choice, Greedy, and Gold BPB.}",
         r"\label{tab:main}",
         r"\begin{tabular}{llrrrrrrr}",
         r"\toprule",
@@ -450,7 +450,7 @@ def gen_tab_audit() -> dict[str, float] | None:
             r"\label{tab:audit}",
             r"\begin{tabular}{lrrrrrr}",
             r"\toprule",
-            r"Task & Cnt Viol. & Pos ($g$/$d$) & 4-g Div & Chance & Qwen3-0.6B & SmolLM2-360M \\",
+            r"Task & Cnt Viol. & Pos ($g$/$d$) & 4-gram Div. & Chance & Qwen3-0.6B & SmolLM2-360M \\",
             r"\midrule",
         ]
         for tk in tasks:
@@ -472,7 +472,7 @@ def gen_tab_audit() -> dict[str, float] | None:
             r"\label{tab:audit}",
             r"\begin{tabular}{lrrrrr}",
             r"\toprule",
-            r"Task & Cnt Viol. & Pos ($g$/$d$) & 4-g Div & Chance & Close-Only PM \\",
+            r"Task & Cnt Viol. & Pos ($g$/$d$) & 4-gram Div. & Chance & Close-Only PM \\",
             r"\midrule",
         ]
         for tk in tasks:
@@ -569,15 +569,14 @@ def gen_tab_ref_paired() -> None:
             df = (v1 + v2) ** 2 / ((v1 ** 2) / 2.0 + (v2 ** 2) / 2.0)
             p = float(2.0 * _sp_stats.t.sf(abs(r["welch_t"]), df))
             return df, p
-        df_a, p_a = _welch_df_p(s3["all18_pm"])
-        df_o6, p_o6 = _welch_df_p(s3["online6_pm"])
-        df_o5, p_o5 = _welch_df_p(s3["online5_pm"])
-        df_oa, p_oa = _welch_df_p(s3["olmes_norm_acc"])
-        df_op, p_op = _welch_df_p(s3["olmes_raw_pm"])
+        _, p_o5 = _welch_df_p(s3["online5_pm"])
+        _, p_oa = _welch_df_p(s3["olmes_norm_acc"])
+        _, p_op = _welch_df_p(s3["olmes_raw_pm"])
+        p_olmes_min = min(p_oa, p_op)
         s3_cap = (
-            f" Exact two-sided Welch tests (3 vs.\\ 3 seeds): All-18 $p={p_a:.3f}$ ($\\text{{df}}={df_a:.2f}$), "
-            f"Online-6 $p={p_o6:.3f}$ ($\\text{{df}}={df_o6:.2f}$), Online-5 Authored $p={p_o5:.3f}$ ($\\text{{df}}={df_o5:.2f}$), "
-            f"OLMES Acc$_{{\\text{{norm}}}}$ $p={p_oa:.3f}$ ($\\text{{df}}={df_oa:.2f}$), OLMES PM $p={p_op:.3f}$ ($\\text{{df}}={df_op:.2f}$)."
+            f" Every Modern seed beats every Classic seed on all three SMOL-TASKS metrics "
+            f"($p < 0.05$ on All-18 and Online-6; $p = {p_o5:.3f}$ on Online-5 Authored), "
+            f"whereas both OLMES metrics stay inside seed noise ($p \\ge {p_olmes_min:.2f}$)."
         )
     else:
         s3_cap = ""
@@ -587,13 +586,16 @@ def gen_tab_ref_paired() -> None:
         r"\centering",
         r"\scriptsize",
         r"\setlength{\tabcolsep}{3pt}",
-        r"\caption{Controlled WSD comparisons (Modern 2026 Dense minus Classic Pre-LN) across SMOL-TASKS All-18 ($N=4{,}608$), Online-6 ($N=1{,}536$, bold), purely authored Online-5 ($N=1{,}280$), and OLMES 6 suites ($N=1{,}535$). Top block: single-seed (seed 42) paired-item $\Delta$ and $z$. Bottom row: 3-seed 65M training-seed means and Welch's $t$ (Modern seeds 42, 137, 2026 vs.\ Classic seeds 42, 43, 137; Classic seed 2026 diverged to NaN). Every Modern seed beats every Classic seed on all three SMOL metrics, while OLMES stays inside seed noise." + s3_cap + "}",
+        r"\caption{Controlled WSD comparisons (Modern 2026 Dense minus Classic Pre-LN) across All-18 ($N=4{,}608$), Online-6 ($N=1{,}536$, bold), Online-5 Authored ($N=1{,}280$), and six OLMES suites ($N=1{,}535$). Top block reports single-seed (seed 42) paired-item $\Delta$ and $z$; bottom row reports 3-seed 65M means and two-sided Welch's $t$ (Classic seed 2026 diverged)." + s3_cap + "}",
         r"\label{tab:ref_paired}",
         r"\begin{tabular}{@{}lrrrrrrr@{}}",
         r"\toprule",
         r"Horizon & Mod. & Clas. & All-18 $\Delta$ ($z/t$) & On-6 $z/t$ & On-5 Auth.\ $z/t$ & OLMES Acc$_{\text{norm}}$ $\Delta$ ($z/t$) & OLMES PM $z/t$ \\",
         r"\midrule",
     ]
+    def _fmt_zt(val: float) -> str:
+        return f"$-${abs(val):.2f}" if val < 0 else f"{val:.2f}"
+
     for lbl, key in horizons:
         a = rp[key]["all18_pm"]
         o = rp[key]["online6_pm"]
@@ -601,14 +603,13 @@ def gen_tab_ref_paired() -> None:
         oa = ol[key]["olmes_norm_acc"]
         op = ol[key]["olmes_raw_pm"]
         oa_sign = "+" if oa["delta"] >= 0 else ""
-        op_z = f"${op['z']:.2f}$"
         lines.append(
             f"{lbl} & {a['mean_a']*100:.1f}\\% & {a['mean_b']*100:.1f}\\% & "
-            f"$+{a['delta']*100:.2f} \\pm {a['paired_se']*100:.2f}$ ({a['z']:.2f}) & "
-            f"\\textbf{{{o['z']:.2f}}} & "
-            f"{o5['z']:.2f} & "
-            f"${oa_sign}{oa['delta']*100:.2f} \\pm {oa['paired_se']*100:.2f}$ ({oa['z']:.2f}) & "
-            f"{op_z} \\\\"
+            f"$+{a['delta']*100:.2f} \\pm {a['paired_se']*100:.2f}$ ({_fmt_zt(a['z'])}) & "
+            f"\\textbf{{{_fmt_zt(o['z'])}}} & "
+            f"{_fmt_zt(o5['z'])} & "
+            f"${oa_sign}{oa['delta']*100:.2f} \\pm {oa['paired_se']*100:.2f}$ ({_fmt_zt(oa['z'])}) & "
+            f"{_fmt_zt(op['z'])} \\\\"
         )
     if s3_path.exists():
         s3 = json.load(open(s3_path))["summary"]
@@ -620,11 +621,11 @@ def gen_tab_ref_paired() -> None:
         lines.append(r"\midrule")
         lines.append(
             f"65M, 20 TPP (3-seed) & {a3['modern_mean']*100:.1f}\\% & {a3['vanilla_mean']*100:.1f}\\% & "
-            f"$+{a3['delta_mean']*100:.2f} \\pm {a3['se_welch']*100:.2f}$ ({a3['welch_t']:.2f}) & "
-            f"\\textbf{{{o6['welch_t']:.2f}}} & "
-            f"{o5['welch_t']:.2f} & "
-            f"$+{oa3['delta_mean']*100:.2f} \\pm {oa3['se_welch']*100:.2f}$ ({oa3['welch_t']:.2f}) & "
-            f"${op3['welch_t']:.2f}$ \\\\"
+            f"$+{a3['delta_mean']*100:.2f} \\pm {a3['se_welch']*100:.2f}$ ({_fmt_zt(a3['welch_t'])}) & "
+            f"\\textbf{{{_fmt_zt(o6['welch_t'])}}} & "
+            f"{_fmt_zt(o5['welch_t'])} & "
+            f"$+{oa3['delta_mean']*100:.2f} \\pm {oa3['se_welch']*100:.2f}$ ({_fmt_zt(oa3['welch_t'])}) & "
+            f"{_fmt_zt(op3['welch_t'])} \\\\"
         )
     lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     (GDIR / "tab_ref_paired.tex").write_text("\n".join(lines) + "\n")
@@ -647,7 +648,7 @@ def gen_tab_solvability() -> None:
         r"\label{tab:solvability}",
         r"\begin{tabular}{lrrrr}",
         r"\toprule",
-        r"Task (Chance) & Qwen3-14B-Base & Inkling-2-Mini (24K) & Med.\ CoT Toks & Nanbeige4.3-3B (8K) \\",
+        r"Task (Chance) & Qwen3-14B-Base & Inkling-2-Mini (24K) & Med.\ CoT Tokens & Nanbeige4.3-3B (8K) \\",
         r"\midrule",
     ]
     for tk in tasks:
@@ -684,12 +685,12 @@ def gen_tab_olmes_traj() -> dict[str, float]:
         r"\begin{table}[t]",
         r"\centering",
         r"\scriptsize",
-        r"\setlength{\tabcolsep}{1.4pt}",
-        r"\caption{Pythia-410M pretraining trajectory at matched item budget ($N=1{,}536$ Online-6, $N=1{,}280$ Online-5 Authored, $N=1{,}535$ OLMES) with uniform stratified SE. Both Online-6 and Online-5 Authored climb strictly monotonically, while both OLMES metrics dip at step 64k. Per-byte softmax flattens OLMES PM temperature, so raw log-probability PM is the matched continuous baseline.}",
+        r"\setlength{\tabcolsep}{2.2pt}",
+        r"\caption{Pythia-410M pretraining trajectory at matched item budget ($N=1{,}536$ Online-6, $N=1{,}280$ Online-5 Authored [On-5], $N=1{,}535$ OLMES) with uniform stratified SE. Both Online-6 and Online-5 Authored climb strictly monotonically, while both OLMES metrics dip at step 64k. Per-byte softmax flattens OLMES PM temperature, so raw log-probability PM is the matched continuous baseline.}",
         r"\label{tab:olmes_traj}",
         r"\begin{tabular}{@{}lrrrrr@{}}",
         r"\toprule",
-        r"Step & On-6 & On-5 Auth. & All-18 & OLMES PM & OLMES Acc \\",
+        r"Step & On-6 & On-5 & All-18 & OLMES PM & OLMES Acc$_{\text{norm}}$ \\",
         r"\midrule",
     ]
     olmes_pm_ses = []
@@ -890,6 +891,7 @@ def gen_macros_manifest_and_index(
         hsign = "+" if hd >= 0 else "-"
         macros["smolHeldoutClosePm"] = f"{heldout_sum['mean_close_pm']*100:.1f}\\%"
         macros["smolHeldoutDiff"] = f"\\ensuremath{{{hsign}{abs(hd):.1f}\\%}}"
+        macros["smolHeldoutDiffPts"] = f"\\ensuremath{{{hsign}{abs(hd):.1f}}}"
     filler_stats_path = DDIR / "filler_corpus_stats.json"
     if filler_stats_path.exists():
         fs = json.load(open(filler_stats_path))
@@ -1024,10 +1026,16 @@ def gen_macros_manifest_and_index(
         macros["smolRefOlmesPmFortyZ"] = f"{rp_olmes['150m_40tpp']['olmes_raw_pm']['z']:.2f}"
     s3_path = DDIR / "ref65m_3seed_smol_vs_olmes.json"
     if s3_path.exists():
+        from scipy import stats as _sp_stats
         s3 = json.load(open(s3_path))["summary"]
+        r_o5 = s3["online5_pm"]
+        v1, v2 = (r_o5["modern_sd"] ** 2) / 3.0, (r_o5["vanilla_sd"] ** 2) / 3.0
+        df_o5 = (v1 + v2) ** 2 / ((v1 ** 2) / 2.0 + (v2 ** 2) / 2.0)
+        p_o5 = float(2.0 * _sp_stats.t.sf(abs(r_o5["welch_t"]), df_o5))
         macros["smolThreeSeedOnSixDelta"] = f"+{s3['online6_pm']['delta_mean']*100:.2f}"
         macros["smolThreeSeedOnSixT"] = f"{s3['online6_pm']['welch_t']:.2f}"
         macros["smolThreeSeedOnFiveT"] = f"{s3['online5_pm']['welch_t']:.2f}"
+        macros["smolThreeSeedOnFiveP"] = f"{p_o5:.3f}"
         macros["smolThreeSeedOlmesAccT"] = f"{s3['olmes_norm_acc']['welch_t']:.2f}"
         macros["smolThreeSeedOlmesPmT"] = f"{s3['olmes_raw_pm']['welch_t']:.2f}"
     write_macros_tex(GDIR / "macros.tex", macros)
@@ -1269,7 +1277,7 @@ def gen_tab_olmo2_and_long32k() -> None:
             "\\label{tab:olmo2_traj}",
             "\\begin{tabular}{@{}lrrrr@{}}",
             "\\toprule",
-            "Tokens & Online-6 PM & Online-5 Auth. & OLMES Raw PM & OLMES Acc$_{\\text{norm}}$ \\\\",
+            "Tokens & Online-6 & Online-5 Auth. & OLMES PM & OLMES Acc$_{\\text{norm}}$ \\\\",
             "\\midrule",
         ]
         for r in o2["trajectory"]:
@@ -1289,7 +1297,7 @@ def gen_tab_olmo2_and_long32k() -> None:
             return f"\\textbf{{{v:.1f}}}" if round(v, 1) == rmax else f"{v:.1f}"
         lines.extend([
             "\\midrule",
-            f"Gain / mean SE & {_fr(s['online6_ratio'])} & {_fr(s['online5_ratio'])} & {_fr(s['olmes_raw_pm_ratio'])} & {_fr(s['olmes_norm_acc_ratio'])} \\\\",
+            f"Gain/SE & {_fr(s['online6_ratio'])} & {_fr(s['online5_ratio'])} & {_fr(s['olmes_raw_pm_ratio'])} & {_fr(s['olmes_norm_acc_ratio'])} \\\\",
             "\\bottomrule",
             "\\end{tabular}",
             "\\end{table}",
@@ -1306,7 +1314,7 @@ def gen_tab_olmo2_and_long32k() -> None:
             "\\centering",
             "\\small",
             "\\setlength{\\tabcolsep}{5pt}",
-            "\\caption{Native 16K and 32K long-context retention on entropy-matched 2026 news filler (position- and wave-stratified $N=64$ per cell, non-repeating documents; chance 25.0\\%). Normalized probability mass ($\\pm 1$ SE) and discrete choice accuracy evaluate the same stratified slice across all four lengths for paired decay, matching the full $N=256$ Short baselines in Table~\\ref{tab:full_mid}.}",
+            "\\caption{Native 16K and 32K long-context retention on entropy-matched 2026 news filler (depth-stratified $N=64$ per cell, non-repeating documents; chance 25.0\\%). Normalized probability mass ($\\pm 1$ SE) and discrete choice accuracy evaluate the same stratified slice across all four lengths for paired decay, matching the full $N=256$ Short baselines in Table~\\ref{tab:full_mid}.}",
             "\\label{tab:long32k}",
             "\\begin{tabular}{@{}llrrrr@{}}",
             "\\toprule",
