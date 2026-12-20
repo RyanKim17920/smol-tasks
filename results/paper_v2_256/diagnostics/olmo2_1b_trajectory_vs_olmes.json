@@ -1,8 +1,8 @@
 {
   "model": "allenai/OLMo-2-0425-1B",
   "summary": {
-    "online6_ratio": 30.9,
-    "online5_ratio": 19.72,
+    "online6_ratio": 31.21,
+    "online5_ratio": 19.47,
     "olmes_raw_pm_ratio": 20.11,
     "olmes_norm_acc_ratio": 16.8
   },
@@ -11,14 +11,14 @@
       "tokens_label": "1B",
       "revision": "stage1-step300-tokens1B",
       "online6": {
-        "pm": 0.2744,
+        "pm": 0.2727,
         "pm_se_strat": 0.0079,
-        "acc": 0.2793
+        "acc": 0.2767
       },
       "online5_authored": {
-        "pm": 0.2541,
+        "pm": 0.252,
         "pm_se_strat": 0.0087,
-        "acc": 0.25
+        "acc": 0.2484
       },
       "olmes": {
         "raw_pm": 0.3635,
@@ -173,14 +173,14 @@
       "tokens_label": "21B",
       "revision": "stage1-step10000-tokens21B",
       "online6": {
-        "pm": 0.3709,
+        "pm": 0.3677,
         "pm_se_strat": 0.0067,
-        "acc": 0.3861
+        "acc": 0.3841
       },
       "online5_authored": {
-        "pm": 0.2845,
+        "pm": 0.2807,
         "pm_se_strat": 0.0073,
-        "acc": 0.2891
+        "acc": 0.2859
       },
       "olmes": {
         "raw_pm": 0.4768,
@@ -335,14 +335,14 @@
       "tokens_label": "105B",
       "revision": "stage1-step50000-tokens105B",
       "online6": {
-        "pm": 0.4248,
+        "pm": 0.4232,
         "pm_se_strat": 0.007,
-        "acc": 0.4551
+        "acc": 0.4518
       },
       "online5_authored": {
-        "pm": 0.3378,
+        "pm": 0.3357,
         "pm_se_strat": 0.0078,
-        "acc": 0.3664
+        "acc": 0.3625
       },
       "olmes": {
         "raw_pm": 0.4974,
@@ -497,14 +497,14 @@
       "tokens_label": "420B",
       "revision": "stage1-step200000-tokens420B",
       "online6": {
-        "pm": 0.4492,
+        "pm": 0.4433,
         "pm_se_strat": 0.0068,
-        "acc": 0.4922
+        "acc": 0.4798
       },
       "online5_authored": {
-        "pm": 0.3598,
+        "pm": 0.3527,
         "pm_se_strat": 0.0078,
-        "acc": 0.4047
+        "acc": 0.3898
       },
       "olmes": {
         "raw_pm": 0.5167,
@@ -659,14 +659,14 @@
       "tokens_label": "1909B",
       "revision": "stage1-step910000-tokens1909B",
       "online6": {
-        "pm": 0.4722,
+        "pm": 0.4695,
         "pm_se_strat": 0.0072,
-        "acc": 0.5143
+        "acc": 0.5085
       },
       "online5_authored": {
-        "pm": 0.3876,
+        "pm": 0.3844,
         "pm_se_strat": 0.0081,
-        "acc": 0.432
+        "acc": 0.4242
       },
       "olmes": {
         "raw_pm": 0.5334,
@@ -821,14 +821,14 @@
       "tokens_label": "4001B",
       "revision": "stage1-step1907359-tokens4001B",
       "online6": {
-        "pm": 0.4938,
+        "pm": 0.4912,
         "pm_se_strat": 0.007,
-        "acc": 0.5514
+        "acc": 0.5469
       },
       "online5_authored": {
-        "pm": 0.4109,
+        "pm": 0.4078,
         "pm_se_strat": 0.008,
-        "acc": 0.4742
+        "acc": 0.4688
       },
       "olmes": {
         "raw_pm": 0.5425,

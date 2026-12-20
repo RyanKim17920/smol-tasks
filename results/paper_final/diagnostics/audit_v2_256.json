@@ -1,13 +1,13 @@
 {
   "mechanical": {
-    "analogical_transfer": {
+    "split_elimination": {
       "n": 256,
-      "g_in": 0.0195,
-      "d_in": 0.0065,
-      "cnt_acc": 0.0195,
-      "pos_g": 0.0,
-      "pos_d": 0.0,
-      "div4": 0.7044,
+      "g_in": 1.0,
+      "d_in": 1.0,
+      "cnt_acc": 0.0,
+      "pos_g": 0.5115,
+      "pos_d": 0.5373,
+      "div4": 0.9983,
       "status": "PASS"
     },
     "conditional_modus": {
@@ -17,117 +17,7 @@
       "cnt_acc": 0.0,
       "pos_g": 0.3885,
       "pos_d": 0.3877,
-      "div4": 0.9906,
-      "status": "PASS"
-    },
-    "container_state": {
-      "n": 256,
-      "g_in": 1.0,
-      "d_in": 1.0,
-      "cnt_acc": 0.0,
-      "pos_g": 0.5592,
-      "pos_d": 0.5642,
-      "div4": 0.9857,
-      "status": "PASS"
-    },
-    "multihop_3hop": {
-      "n": 256,
-      "g_in": 1.0,
-      "d_in": 1.0,
-      "cnt_acc": 0.0039,
-      "pos_g": 0.4934,
-      "pos_d": 0.4986,
-      "div4": 0.9943,
-      "status": "PASS"
-    },
-    "multihop_4hop": {
-      "n": 256,
-      "g_in": 1.0,
-      "d_in": 1.0,
-      "cnt_acc": 0.0039,
-      "pos_g": 0.5144,
-      "pos_d": 0.52,
-      "div4": 0.9958,
-      "status": "PASS"
-    },
-    "multihop_6hop": {
-      "n": 256,
-      "g_in": 1.0,
-      "d_in": 1.0,
-      "cnt_acc": 0.0039,
-      "pos_g": 0.5453,
-      "pos_d": 0.5444,
-      "div4": 0.9981,
-      "status": "PASS"
-    },
-    "multihop_8hop": {
-      "n": 256,
-      "g_in": 1.0,
-      "d_in": 1.0,
-      "cnt_acc": 0.0078,
-      "pos_g": 0.5256,
-      "pos_d": 0.5231,
-      "div4": 0.9984,
-      "status": "PASS"
-    },
-    "multihop_bridge": {
-      "n": 256,
-      "g_in": 1.0,
-      "d_in": 1.0,
-      "cnt_acc": 0.0,
-      "pos_g": 0.5642,
-      "pos_d": 0.5607,
-      "div4": 0.9923,
-      "status": "PASS"
-    },
-    "negation_retraction": {
-      "n": 256,
-      "g_in": 1.0,
-      "d_in": 1.0,
-      "cnt_acc": 0.0,
-      "pos_g": 0.4977,
-      "pos_d": 0.4204,
-      "div4": 0.9884,
-      "status": "PASS"
-    },
-    "number_pattern": {
-      "n": 256,
-      "g_in": 0.0273,
-      "d_in": 0.0664,
-      "cnt_acc": 0.0078,
-      "pos_g": 0.6097,
-      "pos_d": 0.6936,
-      "div4": 0.6555,
-      "status": "PASS"
-    },
-    "physical_affordance": {
-      "n": 256,
-      "g_in": 0.0977,
-      "d_in": 0.0339,
-      "cnt_acc": 0.0781,
-      "pos_g": 0.3844,
-      "pos_d": 0.2663,
-      "div4": 0.898,
-      "status": "PASS"
-    },
-    "realistic_retrieval": {
-      "n": 256,
-      "g_in": 1.0,
-      "d_in": 1.0,
-      "cnt_acc": 0.0,
-      "pos_g": 0.5295,
-      "pos_d": 0.5303,
-      "div4": 0.9967,
-      "status": "PASS"
-    },
-    "reversal_curse": {
-      "n": 256,
-      "g_in": 1.0,
-      "d_in": 1.0,
-      "cnt_acc": 0.0,
-      "pos_g": 0.527,
-      "pos_d": 0.5115,
-      "div4": 0.9982,
+      "div4": 0.9904,
       "status": "PASS"
     },
     "rule_induction": {
@@ -137,7 +27,17 @@
       "cnt_acc": 0.0,
       "pos_g": 0.5775,
       "pos_d": 0.5771,
-      "div4": 0.989,
+      "div4": 0.9855,
+      "status": "PASS"
+    },
+    "container_state": {
+      "n": 256,
+      "g_in": 1.0,
+      "d_in": 1.0,
+      "cnt_acc": 0.0,
+      "pos_g": 0.5595,
+      "pos_d": 0.5636,
+      "div4": 0.9853,
       "status": "PASS"
     },
     "set_membership": {
@@ -145,29 +45,19 @@
       "g_in": 1.0,
       "d_in": 1.0,
       "cnt_acc": 0.0,
-      "pos_g": 0.5184,
-      "pos_d": 0.5282,
-      "div4": 0.986,
+      "pos_g": 0.5189,
+      "pos_d": 0.5286,
+      "div4": 0.9858,
       "status": "PASS"
     },
-    "spatial_frame": {
+    "negation_retraction": {
       "n": 256,
       "g_in": 1.0,
       "d_in": 1.0,
       "cnt_acc": 0.0,
-      "pos_g": 0.4519,
-      "pos_d": 0.4523,
-      "div4": 0.9898,
-      "status": "PASS"
-    },
-    "split_elimination": {
-      "n": 256,
-      "g_in": 1.0,
-      "d_in": 1.0,
-      "cnt_acc": 0.0,
-      "pos_g": 0.5115,
-      "pos_d": 0.5373,
-      "div4": 0.9985,
+      "pos_g": 0.4977,
+      "pos_d": 0.4204,
+      "div4": 0.9861,
       "status": "PASS"
     },
     "transitive_order": {
@@ -179,98 +69,198 @@
       "pos_d": 0.5975,
       "div4": 0.9977,
       "status": "PASS"
+    },
+    "spatial_frame": {
+      "n": 256,
+      "g_in": 1.0,
+      "d_in": 1.0,
+      "cnt_acc": 0.0,
+      "pos_g": 0.4519,
+      "pos_d": 0.4523,
+      "div4": 0.9811,
+      "status": "PASS"
+    },
+    "reversal_curse": {
+      "n": 256,
+      "g_in": 1.0,
+      "d_in": 1.0,
+      "cnt_acc": 0.0,
+      "pos_g": 0.527,
+      "pos_d": 0.5115,
+      "div4": 0.9964,
+      "status": "PASS"
+    },
+    "multihop_bridge": {
+      "n": 256,
+      "g_in": 1.0,
+      "d_in": 1.0,
+      "cnt_acc": 0.0,
+      "pos_g": 0.5642,
+      "pos_d": 0.5608,
+      "div4": 0.992,
+      "status": "PASS"
+    },
+    "multihop_3hop": {
+      "n": 256,
+      "g_in": 1.0,
+      "d_in": 1.0,
+      "cnt_acc": 0.0,
+      "pos_g": 0.4934,
+      "pos_d": 0.4986,
+      "div4": 0.9937,
+      "status": "PASS"
+    },
+    "multihop_4hop": {
+      "n": 256,
+      "g_in": 1.0,
+      "d_in": 1.0,
+      "cnt_acc": 0.0039,
+      "pos_g": 0.5143,
+      "pos_d": 0.52,
+      "div4": 0.9948,
+      "status": "PASS"
+    },
+    "multihop_6hop": {
+      "n": 256,
+      "g_in": 1.0,
+      "d_in": 1.0,
+      "cnt_acc": 0.0,
+      "pos_g": 0.5453,
+      "pos_d": 0.5443,
+      "div4": 0.9972,
+      "status": "PASS"
+    },
+    "multihop_8hop": {
+      "n": 256,
+      "g_in": 1.0,
+      "d_in": 1.0,
+      "cnt_acc": 0.0,
+      "pos_g": 0.5256,
+      "pos_d": 0.5231,
+      "div4": 0.9902,
+      "status": "PASS"
+    },
+    "realistic_retrieval": {
+      "n": 256,
+      "g_in": 1.0,
+      "d_in": 1.0,
+      "cnt_acc": 0.0,
+      "pos_g": 0.5295,
+      "pos_d": 0.5303,
+      "div4": 0.996,
+      "status": "PASS"
+    },
+    "physical_affordance": {
+      "n": 256,
+      "g_in": 0.0977,
+      "d_in": 0.0339,
+      "cnt_acc": 0.0547,
+      "pos_g": 0.3601,
+      "pos_d": 0.4071,
+      "div4": 0.8975,
+      "status": "PASS"
+    },
+    "number_pattern": {
+      "n": 256,
+      "g_in": 0.0273,
+      "d_in": 0.0664,
+      "cnt_acc": 0.0,
+      "pos_g": 0.6281,
+      "pos_d": 0.7093,
+      "div4": 0.4342,
+      "status": "PASS"
     }
   },
   "premise_ablated": {
+    "split_elimination": {
+      "n": 256,
+      "chance": 0.2917,
+      "close_pm": 0.2859,
+      "diff": -0.0058
+    },
     "conditional_modus": {
+      "n": 256,
       "chance": 0.25,
-      "close_pm": 0.253,
-      "diff": 0.003,
-      "pass": true
-    },
-    "container_state": {
-      "chance": 0.2604,
-      "close_pm": 0.2894,
-      "diff": 0.029,
-      "pass": true
-    },
-    "multihop_3hop": {
-      "chance": 0.5,
-      "close_pm": 0.4865,
-      "diff": -0.0135,
-      "pass": true
-    },
-    "multihop_4hop": {
-      "chance": 0.5,
-      "close_pm": 0.4529,
-      "diff": -0.0471,
-      "pass": true
-    },
-    "multihop_6hop": {
-      "chance": 0.5,
-      "close_pm": 0.5043,
-      "diff": 0.0043,
-      "pass": true
-    },
-    "multihop_8hop": {
-      "chance": 0.5,
-      "close_pm": 0.4776,
-      "diff": -0.0224,
-      "pass": true
-    },
-    "multihop_bridge": {
-      "chance": 0.3333,
-      "close_pm": 0.3632,
-      "diff": 0.0299,
-      "pass": true
-    },
-    "negation_retraction": {
-      "chance": 0.25,
-      "close_pm": 0.2437,
-      "diff": -0.0063,
-      "pass": true
-    },
-    "realistic_retrieval": {
-      "chance": 0.25,
-      "close_pm": 0.2227,
-      "diff": -0.0273,
-      "pass": true
-    },
-    "reversal_curse": {
-      "chance": 0.2786,
-      "close_pm": 0.2567,
-      "diff": -0.0219,
-      "pass": true
+      "close_pm": 0.2533,
+      "diff": 0.0033
     },
     "rule_induction": {
+      "n": 256,
       "chance": 0.25,
-      "close_pm": 0.237,
-      "diff": -0.013,
-      "pass": true
+      "close_pm": 0.2375,
+      "diff": -0.0125
+    },
+    "container_state": {
+      "n": 256,
+      "chance": 0.2604,
+      "close_pm": 0.2695,
+      "diff": 0.0091
     },
     "set_membership": {
+      "n": 256,
       "chance": 0.25,
-      "close_pm": 0.2643,
-      "diff": 0.0143,
-      "pass": true
+      "close_pm": 0.2611,
+      "diff": 0.0111
     },
-    "spatial_frame": {
+    "negation_retraction": {
+      "n": 256,
       "chance": 0.25,
-      "close_pm": 0.2576,
-      "diff": 0.0076,
-      "pass": true
-    },
-    "split_elimination": {
-      "chance": 0.2917,
-      "close_pm": 0.2866,
-      "diff": -0.0051,
-      "pass": true
+      "close_pm": 0.2436,
+      "diff": -0.0064
     },
     "transitive_order": {
+      "n": 256,
       "chance": 0.3333,
-      "close_pm": 0.3244,
-      "diff": -0.0089,
-      "pass": true
+      "close_pm": 0.3253,
+      "diff": -0.008
+    },
+    "spatial_frame": {
+      "n": 256,
+      "chance": 0.25,
+      "close_pm": 0.2584,
+      "diff": 0.0084
+    },
+    "reversal_curse": {
+      "n": 256,
+      "chance": 0.2786,
+      "close_pm": 0.2568,
+      "diff": -0.0219
+    },
+    "multihop_bridge": {
+      "n": 256,
+      "chance": 0.3333,
+      "close_pm": 0.3516,
+      "diff": 0.0183
+    },
+    "multihop_3hop": {
+      "n": 256,
+      "chance": 0.5,
+      "close_pm": 0.4869,
+      "diff": -0.0131
+    },
+    "multihop_4hop": {
+      "n": 256,
+      "chance": 0.5,
+      "close_pm": 0.4525,
+      "diff": -0.0475
+    },
+    "multihop_6hop": {
+      "n": 256,
+      "chance": 0.5,
+      "close_pm": 0.5088,
+      "diff": 0.0088
+    },
+    "multihop_8hop": {
+      "n": 256,
+      "chance": 0.5,
+      "close_pm": 0.4785,
+      "diff": -0.0215
+    },
+    "realistic_retrieval": {
+      "n": 256,
+      "chance": 0.25,
+      "close_pm": 0.2234,
+      "diff": -0.0266
     }
   }
 }

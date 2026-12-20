@@ -3,141 +3,141 @@
   "runs": {
     "eval_pythia_70m": {
       "path": "results/paper_v2_256/pythia_70m.json",
-      "sha256": "2c272ed25318d40a",
+      "sha256": "0194f460c276b2c4",
       "label": "Pythia-70M",
       "family": "Dense / Pile"
     },
     "eval_pythia_160m": {
       "path": "results/paper_v2_256/pythia_160m.json",
-      "sha256": "d1d8f58ceacd0953",
+      "sha256": "73419defc783cf3e",
       "label": "Pythia-160M",
       "family": "Dense / Pile"
     },
     "eval_gpt2_124m": {
       "path": "results/paper_v2_256/gpt2_124m.json",
-      "sha256": "b35f3b3fb08f0525",
+      "sha256": "c243cf54a18ba9b4",
       "label": "GPT-2 124M",
       "family": "Dense / WebText"
     },
     "eval_opt_125m": {
       "path": "results/paper_v2_256/opt_125m.json",
-      "sha256": "1b3c058b7cdf7375",
+      "sha256": "c4b5e54284d2fb09",
       "label": "OPT-125M",
       "family": "Dense / Pile+Web"
     },
     "eval_mamba_130m": {
       "path": "results/paper_v2_256/mamba_130m.json",
-      "sha256": "00fffbdd78ec911a",
+      "sha256": "ec19d6e0d84e9bd2",
       "label": "Mamba-130M",
       "family": "SSM / Pile"
     },
     "eval_smollm2_135m": {
       "path": "results/paper_v2_256/smollm2_135m.json",
-      "sha256": "23d92d6a821ce249",
+      "sha256": "a9ebe75a0d4619c5",
       "label": "SmolLM2-135M",
       "family": "Dense / FineWeb"
     },
     "eval_mamba_370m": {
       "path": "results/paper_v2_256/mamba_370m.json",
-      "sha256": "b85d3ab1c82416f2",
+      "sha256": "64da547cec2c4a18",
       "label": "Mamba-370M",
       "family": "SSM / Pile"
     },
     "eval_lfm2_350m": {
       "path": "results/paper_v2_256/lfm2_350m.json",
-      "sha256": "a0bfac14bea4e9f6",
+      "sha256": "8b8476dec780c489",
       "label": "LFM2-350M",
       "family": "Hybrid / 2025"
     },
     "eval_smollm2_360m": {
       "path": "results/paper_v2_256/smollm2_360m.json",
-      "sha256": "87edb3fa2a64695f",
+      "sha256": "7585583e99d1579c",
       "label": "SmolLM2-360M",
       "family": "Dense / FineWeb"
     },
     "eval_lfm2_1.2b": {
       "path": "results/paper_v2_256/lfm2_1.2b.json",
-      "sha256": "ec1b802d42628054",
+      "sha256": "ea4797536af0b00c",
       "label": "LFM2-1.2B",
       "family": "Hybrid / 2025"
     },
     "eval_olmo2_1b": {
       "path": "results/paper_v2_256/olmo2_1b.json",
-      "sha256": "db8ca9f8d99f08b4",
+      "sha256": "67886931c1b4f573",
       "label": "OLMo-2-1B",
       "family": "Dense / Dolma"
     },
     "eval_qwen3_0.6b": {
       "path": "results/paper_v2_256/qwen3_0.6b.json",
-      "sha256": "8aed0a97e6d5e4db",
+      "sha256": "6e1f563e0ad26f50",
       "label": "Qwen3-0.6B",
       "family": "Dense / 2025"
     },
     "eval_smollm2_1.7b": {
       "path": "results/paper_v2_256/smollm2_1.7b.json",
-      "sha256": "cab4033bc9a20bef",
+      "sha256": "9f9c5db7b9341546",
       "label": "SmolLM2-1.7B",
       "family": "Dense / FineWeb"
     },
     "eval_qwen3_1.7b": {
       "path": "results/paper_v2_256/qwen3_1.7b.json",
-      "sha256": "812cddb98eb99278",
+      "sha256": "db98ab909f8f358b",
       "label": "Qwen3-1.7B",
       "family": "Dense / 2025"
     },
     "eval_gemma3_4b": {
       "path": "results/paper_v2_256/gemma3_4b.json",
-      "sha256": "af238be301f15458",
+      "sha256": "f404e8c5848771e9",
       "label": "Gemma-3-4B",
       "family": "Dense / 2025"
     },
     "eval_smollm3_3b": {
       "path": "results/paper_v2_256/smollm3_3b.json",
-      "sha256": "5841f1be3a448f99",
+      "sha256": "2ee346356c797d15",
       "label": "SmolLM3-3B",
       "family": "Dense / 2025"
     },
     "eval_olmo3_7b": {
       "path": "results/paper_v2_256/olmo3_7b.json",
-      "sha256": "986edef211f464dc",
+      "sha256": "d29b60f329aa81c4",
       "label": "OLMo-3-7B",
       "family": "Dense / 2026"
     },
     "eval_nanbeige4_3b": {
       "path": "results/paper_v2_256/nanbeige4_3b.json",
-      "sha256": "18333556bedfd928",
+      "sha256": "80d6118e7eb3f6f1",
       "label": "Nanbeige4-3B",
       "family": "Dense / 2025"
     },
     "eval_qwen3_4b": {
       "path": "results/paper_v2_256/qwen3_4b.json",
-      "sha256": "6bdd9e97996d8eaf",
+      "sha256": "504e407b6f5d44fd",
       "label": "Qwen3-4B",
       "family": "Dense / 2025"
     },
     "causal_smollm2_360m": {
       "path": "results/paper_v2_256/diagnostics/causal_ablations_smollm2_360m.json",
-      "sha256": "71b806b7246004d9",
+      "sha256": "17a3f10fef6d23f0",
       "label": "Causal smollm2_360m"
     },
     "causal_qwen3_0.6b": {
       "path": "results/paper_v2_256/diagnostics/causal_ablations_qwen3_0.6b.json",
-      "sha256": "43f879e0e2fcd74b",
+      "sha256": "ce4521bec04b52b7",
       "label": "Causal qwen3_0.6b"
     },
     "causal_qwen3_1.7b": {
       "path": "results/paper_v2_256/diagnostics/causal_ablations_qwen3_1.7b.json",
-      "sha256": "2ef407bd02d290de",
+      "sha256": "3f4c5782fcbfa98e",
       "label": "Causal qwen3_1.7b"
     },
     "causal_qwen3_4b": {
       "path": "results/paper_v2_256/diagnostics/causal_ablations_qwen3_4b.json",
-      "sha256": "fdb730f763912136",
+      "sha256": "387107ea9ebd9413",
       "label": "Causal qwen3_4b"
     },
     "corpus_split_elimination": {
       "path": "corpus/v1_authored/short/split_elimination.jsonl",
-      "sha256": "c53653b77d53ee92"
+      "sha256": "ae76ae34d4f5fbd7"
     },
     "corpus_conditional_modus": {
       "path": "corpus/v1_authored/short/conditional_modus.jsonl",
@@ -149,11 +149,11 @@
     },
     "corpus_container_state": {
       "path": "corpus/v1_authored/short/container_state.jsonl",
-      "sha256": "4155b6c38be5813d"
+      "sha256": "07794e76d5c94d0c"
     },
     "corpus_set_membership": {
       "path": "corpus/v1_authored/short/set_membership.jsonl",
-      "sha256": "28f1cd6f07f70b48"
+      "sha256": "eeb820b9988b9f44"
     },
     "corpus_negation_retraction": {
       "path": "corpus/v1_authored/short/negation_retraction.jsonl",
@@ -173,23 +173,23 @@
     },
     "corpus_multihop_bridge": {
       "path": "corpus/v1_authored/short/multihop_bridge.jsonl",
-      "sha256": "0d60872a3dca19f6"
+      "sha256": "e63ec19f6f75beb3"
     },
     "corpus_multihop_3hop": {
       "path": "corpus/v1_authored/short/multihop_3hop.jsonl",
-      "sha256": "2c4c44807c043bd3"
+      "sha256": "f9e85f578bdf1072"
     },
     "corpus_multihop_4hop": {
       "path": "corpus/v1_authored/short/multihop_4hop.jsonl",
-      "sha256": "2478eca1276afbea"
+      "sha256": "01e963c377655b53"
     },
     "corpus_multihop_6hop": {
       "path": "corpus/v1_authored/short/multihop_6hop.jsonl",
-      "sha256": "23ab374cabaaaff3"
+      "sha256": "331f729af7c7b823"
     },
     "corpus_multihop_8hop": {
       "path": "corpus/v1_authored/short/multihop_8hop.jsonl",
-      "sha256": "3389f46e5a39189e"
+      "sha256": "0788eee300b169a2"
     },
     "corpus_realistic_retrieval": {
       "path": "corpus/v1_authored/short/realistic_retrieval.jsonl",
@@ -198,10 +198,6 @@
     "corpus_physical_affordance": {
       "path": "corpus/v1_authored/short/physical_affordance.jsonl",
       "sha256": "4acdba3a0ec5debd"
-    },
-    "corpus_analogical_transfer": {
-      "path": "corpus/v1_authored/short/analogical_transfer.jsonl",
-      "sha256": "68e8ad1e0583736a"
     },
     "corpus_number_pattern": {
       "path": "corpus/v1_authored/short/number_pattern.jsonl",
@@ -241,11 +237,11 @@
     },
     "audit_v2_256": {
       "path": "results/paper_final/diagnostics/audit_v2_256.json",
-      "sha256": "d32b1b2e2c76891f"
+      "sha256": "15fc16bf3a3e721b"
     },
     "heldout_smollm2_360m": {
       "path": "results/paper_v2_256/diagnostics/premise_ablated_heldout_smollm2_360m.json",
-      "sha256": "4dc972c2c9348152"
+      "sha256": "dc00e294f07a358b"
     },
     "legacy_head_to_head_v2_256": {
       "path": "results/paper_v2_256/diagnostics/legacy_head_to_head_v2_256.json",
@@ -253,7 +249,7 @@
     },
     "pythia410m_olmes_vs_smol": {
       "path": "results/paper_v2_256/diagnostics/pythia410m_olmes_vs_smol.json",
-      "sha256": "554a081caa83f569"
+      "sha256": "e8dcde625921efe9"
     },
     "pythia410m_online1536_vs_olmes": {
       "path": "results/paper_v2_256/diagnostics/pythia410m_online1536_vs_olmes.json",
@@ -261,7 +257,7 @@
     },
     "smol_norm_ablated": {
       "path": "results/paper_v2_256/diagnostics/smol_norm_ablated.json",
-      "sha256": "2bf8951a2d27fbcd"
+      "sha256": "88dfa07f9a6a4d6b"
     },
     "ref_baselines_v2_4608": {
       "path": "results/paper_v2_256/diagnostics/ref_baselines_v2_4608.json",
@@ -309,15 +305,15 @@
     },
     "olmo2_1b_trajectory_vs_olmes": {
       "path": "results/paper_v2_256/diagnostics/olmo2_1b_trajectory_vs_olmes.json",
-      "sha256": "cfbc018b0b6e23bd"
+      "sha256": "115b056cdc31f54a"
     },
     "pythia410m_online5_authored": {
       "path": "results/paper_v2_256/diagnostics/pythia410m_online5_authored.json",
-      "sha256": "680f9acb98750ba1"
+      "sha256": "f067b26873ef9ee7"
     },
     "ref_baselines_v2_paired_se": {
       "path": "results/paper_v2_256/diagnostics/ref_baselines_v2_paired_se.json",
-      "sha256": "2e3a284aa8262b57"
+      "sha256": "1a1377eea69c1b81"
     },
     "ref_baselines_olmes_head2head": {
       "path": "results/paper_v2_256/diagnostics/ref_baselines_olmes_head2head.json",
@@ -325,23 +321,23 @@
     },
     "ref65m_3seed_smol_vs_olmes": {
       "path": "results/paper_v2_256/diagnostics/ref65m_3seed_smol_vs_olmes.json",
-      "sha256": "f597d9da74b2899e"
+      "sha256": "da3e769c3e86d9a9"
     },
     "long_depth128_smollm2_135m": {
       "path": "results/paper_v2_256/diagnostics/long_depth128_smollm2_135m.json",
-      "sha256": "b18e848b1d467a91"
+      "sha256": "3ea1f33255e92c56"
     },
     "long_depth128_smollm2_360m": {
       "path": "results/paper_v2_256/diagnostics/long_depth128_smollm2_360m.json",
-      "sha256": "d8f40ba8be773df3"
+      "sha256": "82cbcffe89d8e4bc"
     },
     "long_depth128_lfm2_350m": {
       "path": "results/paper_v2_256/diagnostics/long_depth128_lfm2_350m.json",
-      "sha256": "70e834ad870b4084"
+      "sha256": "da4c817a8b8754d6"
     },
     "long_depth128_qwen3_0.6b": {
       "path": "results/paper_v2_256/diagnostics/long_depth128_qwen3_0.6b.json",
-      "sha256": "a7bfee3bc4dc4112"
+      "sha256": "66dc5e302f8d350c"
     }
   },
   "tables": {
@@ -400,7 +396,6 @@
         "corpus_multihop_8hop",
         "corpus_realistic_retrieval",
         "corpus_physical_affordance",
-        "corpus_analogical_transfer",
         "corpus_number_pattern"
       ]
     },
@@ -430,7 +425,6 @@
         "corpus_multihop_8hop",
         "corpus_realistic_retrieval",
         "corpus_physical_affordance",
-        "corpus_analogical_transfer",
         "corpus_number_pattern"
       ]
     },
@@ -555,7 +549,6 @@
         "corpus_multihop_8hop",
         "corpus_realistic_retrieval",
         "corpus_physical_affordance",
-        "corpus_analogical_transfer",
         "corpus_number_pattern",
         "ref_ref150m_vanilla2017_lr6e4_20tpp",
         "ref_ref150m_vanilla2017_lr6e4_30tpp",
@@ -586,7 +579,6 @@
         "corpus_multihop_8hop",
         "corpus_realistic_retrieval",
         "corpus_physical_affordance",
-        "corpus_analogical_transfer",
         "corpus_number_pattern"
       ]
     },

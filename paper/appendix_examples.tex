@@ -78,18 +78,18 @@
 \textbf{Prompt:} Samir dropped two objects into a tank of water. The heavy iron bolt dropped to the bottom, whereas the dry cork stayed on top because cork is light enough to\\
 \textbf{Gold:} \emph{float} \quad \textbf{Distractors:} \emph{sink}, \emph{melt}, \emph{burn}
 \end{quote}
-\needspace{7\baselineskip}\paragraph{Analogical Transfer}
-\begin{quote}\small
-\textbf{Prompt:} During the seminar, the instructor illustrated functional pairs, noting first how a chef cooks in a kitchen. In the same way that a rudder steers a ship, a bridle guides a\\
-\textbf{Gold:} \emph{horse} \quad \textbf{Distractors:} \emph{harbor}, \emph{wagon}, \emph{river}
-\end{quote}
 \needspace{7\baselineskip}\paragraph{Number Pattern}
 \begin{quote}\small
 \textbf{Prompt:} In the lab notebook, the hourly temperature readings followed a clear sequence: 11, 14, 17, 20, 23, and at the next hour it read\\
 \textbf{Gold:} \emph{26} \quad \textbf{Distractors:} \emph{29}, \emph{24}, \emph{27}
 \end{quote}
-\needspace{7\baselineskip}\paragraph{Long-Context Archive Weaving (256K Tier Illustration)}
+\needspace{7\baselineskip}\paragraph{Long-Context Archive Weaving (Entropy-Matched 2026 News Excerpt)}
 \begin{quote}\small
-\textbf{Prompt:} \textit{[29,410 tokens of post-cutoff 2026 Wikipedia/arXiv prose]} \textbar{} --- \textbar{} Last night's double feature at Trevor's place turned into a full-blown snack buffet before the opening credits even rolled. Trevor popped a huge metal bowl of salty popcorn on the stove. Next to the sofa, Anita set out a warm tray of cheesy nachos with salsa. \textbar{} --- \textbar{} \textit{\ldots [skipped 184,920 tokens of post-cutoff 2026 archive prose] \ldots} \textbar{} --- \textbar{} On the coffee table, Luis dumped three bags of sour candy into a glass dish, and Megan roasted honey peanuts in the toaster oven. \textbar{} --- \textbar{} \textit{\ldots [skipped 41,812 tokens of post-cutoff 2026 archive prose] \ldots} \textbar{} --- \textbar{} Halfway through the car chase, everyone reached over Anita's lap to grab the last crispy\\
+\textbf{Prompt:} \textit{[\ldots{} preceding post-cutoff September-2026 news paragraphs \ldots{}]}\\[3pt]
+NFL teams file practice reports every Wednesday, Thursday and Friday of game week, and Week 1 lists run the gamut---some clubs post a half-dozen leftover camp injuries, others next to none. Buffalo's version, with no starters attached, reads leaner than most midseason reports the Bills will file later this year. Thursday and Friday will clarify the situation. Johnson's hamstring is the injury worth monitoring.\\[3pt]
+\textbf{[Woven clue:]} Last night's double feature at Trevor's place turned into a full-blown snack buffet before the opening credits even rolled. Trevor popped a huge metal bowl of salty popcorn on the stove. Next to the sofa, Anita set out a warm tray of cheesy nachos with salsa. On the coffee table, Luis dumped three bags of sour candy into a glass dish, and Megan roasted honey peanuts in the toaster oven.\\[3pt]
+Every piece of legislation Streetsblog was watching that was still alive two weeks ago passed both houses and is on its way to the governor's desk. Two trailer bills introduced at the last session stole the headlines in the legislature's final days.\\[3pt]
+\textit{[\ldots{} remaining post-cutoff September-2026 news paragraphs to target length \ldots{}]}\\[3pt]
+Halfway through the car chase, everyone reached over Anita's lap to grab the last crispy\\
 \textbf{Gold:} \emph{nachos} \quad \textbf{Distractors:} \emph{popcorn}, \emph{candy}, \emph{peanuts}
 \end{quote}

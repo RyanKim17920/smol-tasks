@@ -3,34 +3,34 @@
 \centering
 \small
 \setlength{\tabcolsep}{4.5pt}
-\caption{SMOL-TASKS separates data era, scale, and architecture across 19 public base models (70M--7B) without ceiling saturation ($N=256$, 4,608 items; all scores in \% except BPB; aggregate All-18 PM SE $\approx \pm$\smolAggPmSe{}). We partition All-18 into the 13 Base-Active tasks (Base-13) and the 5 scratchpad-gated headroom tasks (CoT-5, unbolded since all base models sit near chance), alongside the 6-task Online proxy (Online-6) and All-18 Choice, Greedy, and Gold BPB.}
+\caption{SMOL-TASKS separates data era, scale, and architecture across 19 public base models (70M--7B) without ceiling saturation ($N=256$, 4,352 items; all scores in \% except BPB; aggregate All-17 PM SE $\approx \pm$\smolAggPmSe{}). We partition All-17 into the 12 Base-Active tasks (Base-12) and the 5 scratchpad-gated headroom tasks (CoT-5, unbolded since all base models sit near chance), alongside the 6-task Online proxy (Online-6) and All-17 Choice, Greedy, and Gold BPB.}
 \label{tab:main}
 \begin{tabular}{llrrrrrrr}
 \toprule
-Model & Family / Data Era & All-18 $\uparrow$ & Base-13 $\uparrow$ & CoT-5 & Online-6 $\uparrow$ & Choice $\uparrow$ & Greedy $\uparrow$ & BPB $\downarrow$ \\
+Model & Family / Data Era & All-17 $\uparrow$ & Base-12 $\uparrow$ & CoT-5 & Online-6 $\uparrow$ & Choice $\uparrow$ & Greedy $\uparrow$ & BPB $\downarrow$ \\
 \midrule
-\textit{Chance Floor} & \textit{Exact $1/k$ mean} & \textit{31.9} & \textit{26.9} & \textit{45.0} & \textit{26.3} & \textit{31.9} & --- & --- \\
+\textit{Chance Floor} & \textit{Exact $1/k$ mean} & \textit{32.3} & \textit{27.1} & \textit{45.0} & \textit{26.3} & \textit{32.3} & --- & --- \\
 \midrule
-Pythia-70M & Dense / Pile & 34.5 & 30.1 & 45.8 & 31.6 & 35.0 & 5.8 & 1.571 \\
-Pythia-160M & Dense / Pile & 36.2 & 32.9 & 44.7 & 33.7 & 37.1 & 7.5 & 1.391 \\
-GPT-2 124M & Dense / WebText & 36.6 & 33.3 & 45.4 & 33.9 & 37.5 & 8.7 & 1.351 \\
-OPT-125M & Dense / Pile+Web & 36.8 & 33.3 & 45.8 & 34.7 & 37.1 & 9.9 & 1.323 \\
-Mamba-130M & SSM / Pile & 37.8 & 34.7 & 45.8 & 35.5 & 40.0 & 9.0 & 1.248 \\
-SmolLM2-135M & Dense / FineWeb & 39.6 & 37.3 & 45.5 & 38.0 & 39.2 & 11.8 & 1.202 \\
-Mamba-370M & SSM / Pile & 39.9 & 37.4 & 46.2 & 38.8 & 41.7 & 12.4 & 1.146 \\
-LFM2-350M & Hybrid / 2025 & 42.0 & 40.7 & 45.2 & 41.9 & 42.8 & 10.9 & 1.245 \\
-SmolLM2-360M & Dense / FineWeb & 42.4 & 41.6 & 44.7 & 44.3 & 44.2 & 15.3 & 1.055 \\
+Pythia-70M & Dense / Pile & 33.6 & 28.5 & 45.8 & 31.7 & 33.8 & 6.1 & 1.566 \\
+Pythia-160M & Dense / Pile & 34.4 & 30.1 & 44.5 & 33.7 & 34.9 & 7.5 & 1.397 \\
+GPT-2 124M & Dense / WebText & 34.9 & 30.6 & 45.3 & 33.8 & 35.4 & 8.7 & 1.355 \\
+OPT-125M & Dense / Pile+Web & 35.0 & 30.5 & 45.9 & 34.3 & 34.7 & 10.0 & 1.325 \\
+Mamba-130M & SSM / Pile & 35.5 & 31.2 & 45.7 & 35.2 & 36.2 & 8.4 & 1.257 \\
+SmolLM2-135M & Dense / FineWeb & 36.7 & 33.1 & 45.5 & 38.2 & 36.5 & 11.0 & 1.227 \\
+Mamba-370M & SSM / Pile & 37.0 & 33.1 & 46.3 & 38.4 & 38.4 & 11.0 & 1.166 \\
+SmolLM2-360M & Dense / FineWeb & 39.1 & 36.8 & 44.6 & 44.0 & 40.6 & 13.6 & 1.083 \\
+LFM2-350M & Hybrid / 2025 & 39.2 & 36.7 & 45.3 & 41.7 & 39.7 & 11.7 & 1.266 \\
 \midrule
-LFM2-1.2B & Hybrid / 2025 & 45.3 & 45.7 & 44.4 & 47.7 & 47.3 & 16.0 & 1.082 \\
-OLMo-2-1B & Dense / Dolma & 46.2 & 46.4 & 45.5 & 51.3 & 48.6 & 18.5 & 0.953 \\
-Qwen3-0.6B & Dense / 2025 & 46.3 & 46.4 & 45.9 & 49.3 & 50.4 & 18.3 & 0.980 \\
-SmolLM2-1.7B & Dense / FineWeb & 48.1 & 48.9 & 45.8 & 54.2 & 52.1 & 21.7 & 0.878 \\
-Qwen3-1.7B & Dense / 2025 & 53.0 & 55.3 & 46.9 & 59.2 & 58.2 & 24.6 & 0.833 \\
-Gemma-3-4B & Dense / 2025 & 53.6 & 56.4 & 46.4 & 62.6 & 59.3 & 25.4 & 0.779 \\
-SmolLM3-3B & Dense / 2025 & 54.1 & 57.1 & 46.2 & 62.5 & 59.2 & 25.4 & 0.796 \\
-OLMo-3-7B & Dense / 2026 & 54.4 & 57.8 & 45.3 & 63.7 & 59.2 & 27.0 & 0.759 \\
-Nanbeige4-3B & Dense / 2025 & 55.6 & 59.2 & 46.1 & 64.2 & 61.0 & 26.4 & 0.801 \\
-Qwen3-4B & Dense / 2025 & \textbf{59.2} & \textbf{64.1} & 46.7 & \textbf{68.6} & \textbf{65.5} & \textbf{31.2} & \textbf{0.699} \\
+LFM2-1.2B & Hybrid / 2025 & 42.3 & 41.4 & 44.5 & 47.5 & 44.3 & 16.4 & 1.108 \\
+OLMo-2-1B & Dense / Dolma & 42.9 & 41.8 & 45.5 & 50.8 & 45.1 & 16.2 & 0.981 \\
+Qwen3-0.6B & Dense / 2025 & 43.7 & 42.7 & 46.0 & 49.4 & 47.2 & 16.8 & 0.995 \\
+SmolLM2-1.7B & Dense / FineWeb & 44.9 & 44.6 & 45.7 & 53.8 & 48.9 & 19.8 & 0.904 \\
+Qwen3-1.7B & Dense / 2025 & 50.4 & 51.8 & 46.9 & 59.0 & 55.3 & 22.9 & 0.849 \\
+Gemma-3-4B & Dense / 2025 & 50.6 & 52.4 & 46.5 & 62.1 & 55.6 & 23.5 & 0.800 \\
+SmolLM3-3B & Dense / 2025 & 51.3 & 53.4 & 46.3 & 62.0 & 56.3 & 23.6 & 0.818 \\
+OLMo-3-7B & Dense / 2026 & 51.7 & 54.4 & 45.4 & 63.2 & 56.6 & 25.4 & 0.778 \\
+Nanbeige4-3B & Dense / 2025 & 51.8 & 54.4 & 45.6 & 62.2 & 56.7 & 24.7 & 1.796 \\
+Qwen3-4B & Dense / 2025 & \textbf{56.8} & \textbf{61.0} & 46.8 & \textbf{67.9} & \textbf{62.8} & \textbf{29.6} & \textbf{0.715} \\
 \bottomrule
 \end{tabular}
 \end{table*}

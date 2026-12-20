@@ -182,7 +182,6 @@ def make_fig1_surprisal() -> None:
 
 
 TASK_PRETTY = {
-    "analogical_transfer": "Analogical Transfer",
     "conditional_modus": "Conditional Modus",
     "container_state": "Container State",
     "multihop_3hop": "3-Hop Tracing",
@@ -320,8 +319,8 @@ def make_fig3_correlations() -> None:
     ax1.set_xlim(28, 73)
     ax1.set_ylim(31.5, 62.5)
     ax1.set_xlabel("Online 6-Task Proxy Mean (%)", fontsize=9.5, style="italic")
-    ax1.set_ylabel("Full 18-Task Suite Mean (%)", fontsize=9.5)
-    ax1.set_title("A. Fast Online Proxy vs. Full 18-Task Suite", loc="left", fontsize=10.5, fontweight="bold", pad=10)
+    ax1.set_ylabel("Full 17-Task Suite Mean (%)", fontsize=9.5)
+    ax1.set_title("A. Fast Online Proxy vs. Full 17-Task Suite", loc="left", fontsize=10.5, fontweight="bold", pad=10)
     ax1.grid(color=GRID, lw=0.8)
 
     v_pm = y_all
@@ -476,7 +475,7 @@ def make_fig5_scaling_and_redundancy() -> None:
     ax1.set_ylim(-0.7, len(models) + 0.55)
     ax1.set_xlim(0, 69)
     ax1.set_xticks([0, 15, 30, 45, 60])
-    ax1.set_xlabel("All-18 Task Mean Prob Mass (%)", fontsize=11.0, style="italic")
+    ax1.set_xlabel("All-17 Task Mean Prob Mass (%)", fontsize=11.0, style="italic")
     ax1.set_title(f"A. Scaling Across {len(models)} Public Models (70M–7B)", loc="left", fontsize=12.0, fontweight="bold", pad=12)
     ax1.grid(axis="x", color=GRID, lw=0.8)
     from matplotlib.patches import Patch
@@ -521,7 +520,7 @@ def make_fig5_scaling_and_redundancy() -> None:
     cbar = fig.colorbar(im, ax=ax2, fraction=0.042, pad=0.03)
     cbar.set_label("Cross-model Pearson r", fontsize=10.5)
     cbar.ax.tick_params(labelsize=9.5)
-    ax2.set_title(f"B. 18×18 Task Correlation Matrix ({len(models)} Models)", loc="left", fontsize=12.0, fontweight="bold", pad=12, y=1.01)
+    ax2.set_title(f"B. 17×17 Task Correlation Matrix ({len(models)} Models)", loc="left", fontsize=12.0, fontweight="bold", pad=12, y=1.01)
 
     _save(fig, "fig5_scaling_and_redundancy")
 

@@ -3,18 +3,18 @@
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
-\caption{Controlled WSD comparisons (Modern 2026 Dense [Mod.] minus Classic Pre-LN [Clas.]) across All-18 ($N=4{,}608$; Mod.\ and Clas.\ report All-18 PM), Online-6 [On-6] ($N=1{,}536$; bold marks the highest $z/t$ in each row), Online-5 Authored [On-5 Auth.] ($N=1{,}280$), and six OLMES cloze tasks ($N=1{,}535$). Top block reports single-seed (seed 42) paired-item $\Delta$ and $z$; bottom row reports 3-seed 65M means and two-sided Welch's $t$ (1 of 4 Classic seeds diverged). Every Modern seed beats every Classic seed on all three SMOL-TASKS metrics ($p < 0.05$ on All-18 and Online-6; $p = 0.081$ on Online-5 Authored), whereas both OLMES metrics stay inside seed noise ($p \ge 0.35$).}
+\caption{Controlled WSD comparisons (Modern 2026 Dense [Mod.] minus Classic Pre-LN [Clas.]) across All-17 ($N=4{,}352$; Mod.\ and Clas.\ report All-17 PM), Online-6 [On-6] ($N=1{,}536$; bold marks the highest $z/t$ in each row), Online-5 Authored [On-5 Auth.] ($N=1{,}280$), and six OLMES cloze tasks ($N=1{,}535$). Top block reports single-seed (seed 42) paired-item $\Delta$ and $z$; bottom row reports 3-seed 65M means and two-sided Welch's $t$ (1 of 4 Classic seeds diverged). Every Modern seed beats every Classic seed on all three SMOL-TASKS metrics ($p < 0.05$ on All-17 and Online-6; $p = 0.104$ on Online-5 Authored), whereas both OLMES metrics stay inside seed noise ($p \ge 0.35$).}
 \label{tab:ref_paired}
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
-Horizon & Mod. & Clas. & All-18 $\Delta$ ($z/t$) & On-6 $z/t$ & On-5 Auth.\ $z/t$ & OLMES Acc$_{\text{norm}}$ $\Delta$ ($z/t$) & OLMES PM $z/t$ \\
+Horizon & Mod. & Clas. & All-17 $\Delta$ ($z/t$) & On-6 $z/t$ & On-5 Auth.\ $z/t$ & OLMES Acc$_{\text{norm}}$ $\Delta$ ($z/t$) & OLMES PM $z/t$ \\
 \midrule
-65M, 20 TPP (1.3B) & 36.3\% & 35.3\% & $+1.04 \pm 0.36$ (2.88) & \textbf{3.50} & 2.23 & $+0.78 \pm 0.82$ (0.95) & 1.60 \\
-150M, 20 TPP (3.0B) & 38.1\% & 36.8\% & $+1.31 \pm 0.37$ (3.55) & \textbf{4.83} & 3.67 & $+1.76 \pm 0.90$ (1.96) & 2.88 \\
-150M, 30 TPP (4.5B) & 38.3\% & 36.7\% & $+1.59 \pm 0.35$ (4.48) & \textbf{3.99} & 3.38 & $+1.76 \pm 0.90$ (1.95) & 2.20 \\
-150M, 40 TPP (6.0B) & 38.1\% & 36.9\% & $+1.21 \pm 0.37$ (3.26) & \textbf{3.91} & 2.56 & $+2.54 \pm 0.84$ (3.01) & $-$0.10 \\
+65M, 20 TPP (1.3B) & 34.8\% & 33.9\% & $+0.82 \pm 0.37$ (2.22) & \textbf{3.55} & 2.29 & $+0.78 \pm 0.82$ (0.95) & 1.60 \\
+150M, 20 TPP (3.0B) & 35.8\% & 35.0\% & $+0.84 \pm 0.38$ (2.23) & \textbf{4.09} & 2.86 & $+1.76 \pm 0.90$ (1.96) & 2.88 \\
+150M, 30 TPP (4.5B) & 36.0\% & 34.9\% & $+1.07 \pm 0.36$ (2.93) & \textbf{3.72} & 3.09 & $+1.76 \pm 0.90$ (1.95) & 2.20 \\
+150M, 40 TPP (6.0B) & 35.7\% & 35.0\% & $+0.74 \pm 0.38$ (1.93) & \textbf{4.06} & 2.75 & $+2.54 \pm 0.84$ (3.01) & $-$0.10 \\
 \midrule
-65M, 20 TPP (3-seed) & 36.3\% & 35.6\% & $+0.73 \pm 0.24$ (3.10) & \textbf{4.24} & 3.11 & $+0.33 \pm 0.30$ (1.08) & 0.03 \\
+65M, 20 TPP (3-seed) & 34.7\% & 34.3\% & $+0.39 \pm 0.24$ (1.63) & \textbf{3.15} & 2.17 & $+0.33 \pm 0.30$ (1.08) & 0.03 \\
 \bottomrule
 \end{tabular}
 \end{table}

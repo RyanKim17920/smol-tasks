@@ -59,7 +59,7 @@ ONLINE6_TASKS = {
 
 
 def _strat_se(per_task: dict, subset: set[str] | None = None) -> float:
-    keys = [k for k in per_task if subset is None or k in subset]
+    keys = [k for k in per_task if k != "analogical_transfer" and (subset is None or k in subset)]
     return float(np.sqrt(sum(per_task[k]["pm_se"] ** 2 for k in keys)) / len(keys)) * 100.0
 
 
@@ -110,15 +110,15 @@ ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 ax.legend(frameon=False, loc="upper right", fontsize=9.6)
 
-# --- Panel B: Controlled 150M All-18 & Online-6 SMOL-TASKS PM with ±1 marginal stratified SE ---
+# --- Panel B: Controlled 150M All-17 & Online-6 SMOL-TASKS PM with ±1 marginal stratified SE ---
 ax = axes[1]
-ax.errorbar(tpps, m_pm, yerr=m_all_se, fmt="-s", color=BLUE, lw=2.3, ms=5.8, capsize=3.0, label="Modern All-18")
-ax.errorbar(tpps, v_pm, yerr=v_all_se, fmt="-o", color=RED, lw=2.1, ms=5.6, capsize=3.0, label="Classic All-18")
+ax.errorbar(tpps, m_pm, yerr=m_all_se, fmt="-s", color=BLUE, lw=2.3, ms=5.8, capsize=3.0, label="Modern All-17")
+ax.errorbar(tpps, v_pm, yerr=v_all_se, fmt="-o", color=RED, lw=2.1, ms=5.6, capsize=3.0, label="Classic All-17")
 ax.errorbar(tpps, m_on, yerr=m_on_se, fmt="--s", color=BLUE, lw=1.6, ms=4.8, alpha=0.8, capsize=2.5, label="Modern Online-6")
 ax.errorbar(tpps, v_on, yerr=v_on_se, fmt="--o", color=RED, lw=1.5, ms=4.6, alpha=0.8, capsize=2.5, label="Classic Online-6")
 pythia160_pm = json.load(open(R256 / "pythia_160m.json"))["summary"]["overall"]["prob_mass"] * 100
 ax.axhline(pythia160_pm, color=QUIET, ls=":", lw=1.2, alpha=0.8)
-ax.text(17.5, pythia160_pm - 0.55, f"Pythia-160M All-18 ({pythia160_pm:.1f}%)", fontsize=8.8, color=QUIET, fontweight="bold", va="top")
+ax.text(17.5, pythia160_pm - 1.15, f"Pythia-160M All-17 ({pythia160_pm:.1f}%)", fontsize=8.6, color=QUIET, fontweight="bold", va="top")
 ax.set_title("B. 150M Frozen SMOL-TASKS", loc="left", fontweight="bold", pad=9)
 ax.set_xlabel("Training Horizon (TPP)")
 ax.set_ylabel("Prob. Mass (% ± SE)")
@@ -130,7 +130,7 @@ ax.set_yticks([32, 34, 36, 38, 40])
 ax.grid(True, axis="y", color=GRID, lw=0.8)
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
-ax.legend(frameon=False, loc="lower center", ncol=2, fontsize=8.8, columnspacing=0.7, handletextpad=0.35)
+ax.legend(frameon=False, loc="upper center", ncol=2, fontsize=8.8, columnspacing=0.7, handletextpad=0.35)
 
 # --- Panel C: 3-Stage Capability Emergence Ladder (70M -> 4B monotonic frontier + 7B OLMo-3 marker) ---
 ax = axes[2]
