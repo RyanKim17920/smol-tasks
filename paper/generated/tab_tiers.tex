@@ -3,28 +3,28 @@
 \centering
 \scriptsize
 \renewcommand{\arraystretch}{0.92}
-\caption{Task-to-tier and capability-partition mapping across all 17 frozen SMOL-TASKS tasks (uniform $N=256$ items per task, 4,352 total). Base-12 (12 base-active tasks) and CoT-5 (5 scratchpad-gated headroom tasks) partition the suite by base-model tractability, while Easy (9 tasks) and Challenge (8 tasks) partition by difficulty, with Online (6 tasks) serving as a fast subset of Easy for live pretraining tracking.}
+\caption{Task-to-tier and capability-partition mapping across all 17 frozen SMOL-TASKS tasks (uniform $N=256$ items per task, 4,352 total). Base-12 (12 Base-Active tasks) and CoT-5 (5 scratchpad-gated headroom tasks) partition the suite by base-model tractability, while Easy (9 tasks) and Challenge (8 tasks) partition by difficulty; Online-6 (6 tasks) serves as a fast subset of Easy for live pretraining tracking, and excluding \emph{Physical Affordance} yields the 5-task Online-5 Authored slice.}
 \label{tab:tiers}
 \begin{tabular}{llrrl}
 \toprule
 Task & Family & Exact Chance & Partition & Tier Membership \\
 \midrule
-Split Elimination & Logic \& Elimination & 29.2\% & Base-12 & Online, Easy \\
+Split Elimination & Logic \& Elimination & 29.2\% & Base-12 & Online-6, Easy \\
 Conditional Modus & Logic \& Elimination & 25.0\% & Base-12 & Easy \\
 Rule Induction & Logic \& Elimination & 25.0\% & Base-12 & Challenge \\
-Container State & State \& Retraction & 26.0\% & Base-12 & Online, Easy \\
+Container State & State \& Retraction & 26.0\% & Base-12 & Online-6, Easy \\
 Set Membership & State \& Retraction & 25.0\% & Base-12 & Challenge \\
-Negation Retraction & State \& Retraction & 25.0\% & Base-12 & Online, Easy \\
+Negation Retraction & State \& Retraction & 25.0\% & Base-12 & Online-6, Easy \\
 Transitive Order & Relational \& Multi-Hop & 33.3\% & Base-12 & Easy \\
 Spatial Frame & Relational \& Multi-Hop & 25.0\% & CoT-5 & Challenge \\
-Reversal Curse & Relational \& Multi-Hop & 27.9\% & Base-12 & Online, Easy \\
+Reversal Curse & Relational \& Multi-Hop & 27.9\% & Base-12 & Online-6, Easy \\
 Multi-Hop Bridge & Relational \& Multi-Hop & 33.3\% & Base-12 & Challenge \\
 3-Hop Tracing & Relational \& Multi-Hop & 50.0\% & CoT-5 & Challenge \\
 4-Hop Tracing & Relational \& Multi-Hop & 50.0\% & CoT-5 & Challenge \\
 6-Hop Tracing & Relational \& Multi-Hop & 50.0\% & CoT-5 & Challenge \\
 8-Hop Tracing & Relational \& Multi-Hop & 50.0\% & CoT-5 & Challenge \\
-Realistic Retrieval & Indirect Retrieval & 25.0\% & Base-12 & Online, Easy \\
-Physical Affordance & Baseline Anchor & 25.0\% & Base-12 & Online, Easy \\
+Realistic Retrieval & Indirect Retrieval & 25.0\% & Base-12 & Online-6, Easy \\
+Physical Affordance & Baseline Anchor & 25.0\% & Base-12 & Online-6, Easy \\
 Number Pattern & Baseline Anchor & 25.0\% & Base-12 & Easy \\
 \bottomrule
 \end{tabular}

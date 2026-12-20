@@ -286,7 +286,7 @@ def make_fig3_correlations() -> None:
         "GPT-2 124M": (29.5, 40.0),
         "SmolLM2-135M": (42.5, 36.8),
         "SmolLM2-360M": (37.5, 44.8),
-        "LFM2-1.2B": (52.5, 42.6),
+        "LFM2-1.2B": (50.2, 39.2),
         "Qwen3-0.6B": (42.0, 49.0),
         "SmolLM2-1.7B": (58.5, 46.2),
         "Qwen3-1.7B": (50.0, 55.2),
@@ -380,7 +380,7 @@ def make_fig4_length_and_recency() -> None:
         np.mean([1.0 / (1 + len(json.loads(line)["distractors"])) for line in open(cdir / f"{tk}.jsonl") if line.strip()]) * 100
         for tk in long_tasks
     ]))
-    ax1.axhline(long_chance, color=QUIET, ls="--", lw=1.1)
+    ax1.plot([-0.2, 4.06], [long_chance, long_chance], color=QUIET, ls="--", lw=1.1, zorder=1)
     ax1.text(0.05, long_chance - 0.55, f"Chance ({long_chance:.1f}%)", ha="left", va="top", fontsize=8.3, style="italic", color=QUIET)
     ax1.set_xticks(range(len(lengths))); ax1.set_xticklabels(["Short", "1K", "2K", "4K", "8K"], fontsize=9.2)
     ax1.set_xlim(-0.2, 5.55)
@@ -413,7 +413,7 @@ def make_fig4_length_and_recency() -> None:
         ax2.plot(bx, means, color=col, lw=2.3, marker="s", ms=5.4)
         ax2.text(bx[-1] + 0.12, means[-1] + b_off[lbl], f"{lbl} ({means[-1]:.1f}%)", va="center", ha="left", fontsize=8.3, fontweight="bold", color=col)
 
-    ax2.axhline(long_chance, color=QUIET, ls="--", lw=1.1)
+    ax2.plot([-0.2, 3.06], [long_chance, long_chance], color=QUIET, ls="--", lw=1.1, zorder=1)
     ax2.text(0.05, long_chance - 0.55, f"Chance ({long_chance:.1f}%)", ha="left", va="top", fontsize=8.3, style="italic", color=QUIET)
     ax2.set_xticks(bx); ax2.set_xticklabels([b[2] for b in bins], fontsize=8.8)
     ax2.set_xlim(-0.2, 4.65)
@@ -431,7 +431,7 @@ def make_fig5_scaling_and_redundancy() -> None:
     models = [
         ("Pythia-70M (Pile)", "pythia_70m", NEUTRAL),
         ("Pythia-160M (Pile)", "pythia_160m", NEUTRAL),
-        ("GPT-2 124M (WebText)", "gpt2_124m", NEUTRAL),
+        ("GPT-2-124M (WebText)", "gpt2_124m", NEUTRAL),
         ("OPT-125M (Pile+Web)", "opt_125m", NEUTRAL),
         ("Mamba-130M (SSM)", "mamba_130m", NEUTRAL),
         ("SmolLM2-135M (FineWeb)", "smollm2_135m", BLUE),
@@ -450,6 +450,7 @@ def make_fig5_scaling_and_redundancy() -> None:
         ("Qwen3-4B (2025)", "qwen3_4b", BLUE),
     ]
     data = {k: json.load(open(R256 / f"{k}.json")) for _, k, _ in models}
+    models.sort(key=lambda m: data[m[1]]["summary"]["overall"]["prob_mass"])
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 6.8), gridspec_kw={"width_ratios": [0.95, 1.38]})
     fig.subplots_adjust(wspace=0.42)

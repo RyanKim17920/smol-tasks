@@ -16,7 +16,7 @@
     "eval_gpt2_124m": {
       "path": "results/paper_v2_256/gpt2_124m.json",
       "sha256": "c243cf54a18ba9b4",
-      "label": "GPT-2 124M",
+      "label": "GPT-2-124M",
       "family": "Dense / WebText"
     },
     "eval_opt_125m": {

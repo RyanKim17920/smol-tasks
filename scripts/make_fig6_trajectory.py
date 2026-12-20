@@ -118,7 +118,8 @@ ax.errorbar(tpps, m_on, yerr=m_on_se, fmt="--s", color=BLUE, lw=1.6, ms=4.8, alp
 ax.errorbar(tpps, v_on, yerr=v_on_se, fmt="--o", color=RED, lw=1.5, ms=4.6, alpha=0.8, capsize=2.5, label="Classic Online-6")
 pythia160_pm = json.load(open(R256 / "pythia_160m.json"))["summary"]["overall"]["prob_mass"] * 100
 ax.axhline(pythia160_pm, color=QUIET, ls=":", lw=1.2, alpha=0.8)
-ax.text(17.5, pythia160_pm - 1.15, f"Pythia-160M All-17 ({pythia160_pm:.1f}%)", fontsize=8.6, color=QUIET, fontweight="bold", va="top")
+ax.text(17.5, 31.25, f"Pythia-160M All-17 ({pythia160_pm:.1f}%)", fontsize=8.6, color=QUIET, fontweight="bold", va="bottom",
+        bbox=dict(facecolor=BG, edgecolor="none", alpha=0.85, pad=0.8))
 ax.set_title("B. 150M Frozen SMOL-TASKS", loc="left", fontweight="bold", pad=9)
 ax.set_xlabel("Training Horizon (TPP)")
 ax.set_ylabel("Prob. Mass (% ± SE)")

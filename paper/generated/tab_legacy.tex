@@ -3,7 +3,7 @@
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3.0pt}
-\caption{Unlike legacy cloze suites, SMOL-TASKS sits at chance without byte-length normalization (Qwen3-0.6B, $N=256$ per suite except 255 on ARC-Easy and 252 on ARC-Challenge after 4-choice filtering; 15-task unweighted mean for SMOL-TASKS). Because per-byte softmax flattens temperature on multi-word options, we report byte-normalized choice accuracy (Acc$_{\text{norm}}$) for legacy suites, with $\Delta = \text{Score} - \text{Chance}$.}
+\caption{Under premise-ablated (closing-sentence-only / answer-only) scoring, SMOL-TASKS sits at chance without byte-length normalization (Qwen3-0.6B, $N=256$ per suite except 255 on ARC-Easy and 252 on ARC-Challenge after 4-choice filtering; 15-task unweighted mean for SMOL-TASKS). Because per-byte softmax flattens temperature on multi-word options, we report byte-normalized choice accuracy (Acc$_{\text{norm}}$) for legacy suites, with $\Delta = \text{Score} - \text{Chance}$.}
 \label{tab:legacy}
 \begin{tabular}{lrrrrr}
 \toprule
