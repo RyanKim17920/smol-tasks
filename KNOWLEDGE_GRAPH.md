@@ -1,11 +1,11 @@
 # Experiment Knowledge Graph: SMOL-TASKS & SMOL-NoLiMa: Zero-Format, Length-Stratified Reasoning Benchmark for Small Base LMs
 
-- **Track:** `smol-tasks` | **Last updated:** `2026-12-13` | **Schema:** [`kg/SCHEMA.md`](file:///Users/ryankim/Desktop/CODING/papers/kg/SCHEMA.md) (`v1.0.0`)
+- **Track:** `smol-tasks` | **Last updated:** `2026-12-17` | **Schema:** [`kg/SCHEMA.md`](file:///Users/ryankim/Desktop/CODING/papers/kg/SCHEMA.md) (`v1.0.0`)
 - **Machine-readable source:** [`KNOWLEDGE_GRAPH.json`](file:///Users/ryankim/Desktop/CODING/papers/smol-tasks/KNOWLEDGE_GRAPH.json)
 - **Core research question:** Can pure-prose, zero-format, length-stratified reasoning tasks (short -> 1M) achieve >30% dynamic range, SNR > 5, and clean old-vs-modern data monotonicity on 25M-600M base LMs?
 - **Primary metric:** `core12_pmass` (lower is better)
 
-> **Graph Inventory:** **10 nodes** (**Flaw**: 1, **LiteraturePrior**: 2, **Hypothesis**: 1, **Mechanism**: 2, **Experiment**: 1, **Finding**: 1, **OpenBranch**: 2) · **11 edges** (`FALSIFIES`: 1, `LITERATURE_PRIOR`: 2, `MOTIVATES`: 2, `SUPPORTS`: 2, `TARGETS`: 2, `TESTED_BY`: 2)
+> **Graph Inventory:** **21 nodes** (**Flaw**: 1, **LiteraturePrior**: 2, **Hypothesis**: 1, **Mechanism**: 2, **Experiment**: 12, **Finding**: 1, **OpenBranch**: 2) · **11 edges** (`FALSIFIES`: 1, `LITERATURE_PRIOR`: 2, `MOTIVATES`: 2, `SUPPORTS`: 2, `TARGETS`: 2, `TESTED_BY`: 2)
 
 ## 1. Chosen KG Schema & Scientific Design Principles
 
@@ -50,6 +50,17 @@ flowchart TD
   end
   subgraph Experiments["Key Representative Experiments"]
     exp_cal_7models["7-Model Scale & Data-Quality Calibration Ladder (short, 1k, 4k) | 31.7% -> 65.8% (+34.1%)"]
+    exp_ref150m_modern2026_20tpp["ref150m_modern2026_20tpp"]
+    exp_ref150m_modern2026_30tpp["ref150m_modern2026_30tpp"]
+    exp_ref150m_modern2026_40tpp["ref150m_modern2026_40tpp"]
+    exp_ref150m_vanilla2017_20tpp["ref150m_vanilla2017_20tpp"]
+    exp_ref150m_vanilla2017_lr6e4_20tpp["ref150m_vanilla2017_lr6e4_20tpp"]
+    exp_ref150m_vanilla2017_lr6e4_30tpp["ref150m_vanilla2017_lr6e4_30tpp"]
+    exp_ref150m_vanilla2017_lr6e4_40tpp["ref150m_vanilla2017_lr6e4_40tpp"]
+    exp_ref65m_modern2026_wsd_20tpp["ref65m_modern2026_wsd_20tpp"]
+    exp_ref65m_vanilla2017_lr6e4_20tpp["ref65m_vanilla2017_lr6e4_20tpp"]
+    exp_ref65m_vanilla2017_lr6e4_30tpp["ref65m_vanilla2017_lr6e4_30tpp"]
+    exp_ref65m_vanilla2017_lr6e4_40tpp["ref65m_vanilla2017_lr6e4_40tpp"]
   end
   subgraph Findings["Verdicts & Findings"]
     find_data_monotonicity["(CONFIRMED) Strong Data-Quality & Scale Separation Confirmed on Core-12"]
@@ -79,6 +90,17 @@ flowchart TD
   class find_data_monotonicity finding_win
   class ob_extreme_esa_drope branch
   class ob_seed_snr_vs_piqa branch
+  class exp_ref150m_modern2026_20tpp exp
+  class exp_ref150m_modern2026_30tpp exp
+  class exp_ref150m_modern2026_40tpp exp
+  class exp_ref150m_vanilla2017_20tpp exp
+  class exp_ref150m_vanilla2017_lr6e4_20tpp exp
+  class exp_ref150m_vanilla2017_lr6e4_30tpp exp
+  class exp_ref150m_vanilla2017_lr6e4_40tpp exp
+  class exp_ref65m_modern2026_wsd_20tpp exp
+  class exp_ref65m_vanilla2017_lr6e4_20tpp exp
+  class exp_ref65m_vanilla2017_lr6e4_30tpp exp
+  class exp_ref65m_vanilla2017_lr6e4_40tpp exp
 ```
 
 ## 3. Do-Not-Repeat / Falsified Mechanisms Registry
@@ -132,4 +154,15 @@ flowchart LR
 
 | Stage | Experiment ID | Scale | Seed | Status | Core-12 PMass | Core-12 Choice | Core-12 Greedy | Split-Elim | Set-Mem | Baseline | Log |
 | :--- | :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- | :--- |
-| calibration_v1 | `exp_cal_7models` | 70M-600M (Pythia-70/160/410M, GPT-2 124M, SmolLM2-135/360M, Qwen3-0.6B) | 42 | `completed` | 31.7% -> 65.8% (+34.1%) | 33.3% -> 74.5% (+41.2%) | 8.7% -> 59.2% (+50.5%) | 13.8% -> 57.6% (SNR 10.1) | 11.0% -> 82.9% (SNR 21.1) | — | [`calibration_report_short.json`](file:///Users/ryankim/Desktop/CODING/papers/smol-tasks/smol-tasks/results/calibration_report_short.json) |
+| calibration_v1 | `exp_cal_7models` | 70M-600M (Pythia-70/160/410M, GPT-2 124M, SmolLM2-135/360M, Qwen3-0.6B) | 42 | `completed` | 31.7% -> 65.8% (+34.1%) | 33.3% -> 74.5% (+41.2%) | 8.7% -> 59.2% (+50.5%) | 13.8% -> 57.6% (SNR 10.1) | 11.0% -> 82.9% (SNR 21.1) | — | [`calibration_report_short.json`](file:///Users/ryankim/Desktop/CODING/papers/smol-tasks/results/calibration_report_short.json) |
+| auto_import | `exp_ref150m_modern2026_20tpp` | 150m / 3.00B tok | — | `completed` | — | — | — | — | — | — | [`ref150m_modern2026_20tpp.json`](file:///Users/ryankim/Desktop/CODING/papers/smol-tasks/results/paper_final/ref150m_modern2026_20tpp.json) |
+| auto_import | `exp_ref150m_modern2026_30tpp` | 150m / 4.50B tok | — | `completed` | — | — | — | — | — | — | [`ref150m_modern2026_30tpp.json`](file:///Users/ryankim/Desktop/CODING/papers/smol-tasks/results/paper_final/ref150m_modern2026_30tpp.json) |
+| auto_import | `exp_ref150m_modern2026_40tpp` | 150m / 6.00B tok | — | `completed` | — | — | — | — | — | — | [`ref150m_modern2026_40tpp.json`](file:///Users/ryankim/Desktop/CODING/papers/smol-tasks/results/paper_final/ref150m_modern2026_40tpp.json) |
+| auto_import | `exp_ref150m_vanilla2017_20tpp` | 150m / 3.00B tok | — | `completed` | — | — | — | — | — | — | [`ref150m_vanilla2017_20tpp.json`](file:///Users/ryankim/Desktop/CODING/papers/smol-tasks/results/paper_final/ref150m_vanilla2017_20tpp.json) |
+| auto_import | `exp_ref150m_vanilla2017_lr6e4_20tpp` | 150m / 3.00B tok | — | `completed` | — | — | — | — | — | — | [`ref150m_vanilla2017_lr6e4_20tpp.json`](file:///Users/ryankim/Desktop/CODING/papers/smol-tasks/results/paper_final/ref150m_vanilla2017_lr6e4_20tpp.json) |
+| auto_import | `exp_ref150m_vanilla2017_lr6e4_30tpp` | 150m / 4.50B tok | — | `completed` | — | — | — | — | — | — | [`ref150m_vanilla2017_lr6e4_30tpp.json`](file:///Users/ryankim/Desktop/CODING/papers/smol-tasks/results/paper_final/ref150m_vanilla2017_lr6e4_30tpp.json) |
+| auto_import | `exp_ref150m_vanilla2017_lr6e4_40tpp` | 150m / 6.00B tok | — | `completed` | — | — | — | — | — | — | [`ref150m_vanilla2017_lr6e4_40tpp.json`](file:///Users/ryankim/Desktop/CODING/papers/smol-tasks/results/paper_final/ref150m_vanilla2017_lr6e4_40tpp.json) |
+| auto_import | `exp_ref65m_modern2026_wsd_20tpp` | 65m / 1.30B tok / WSD | — | `completed` | — | — | — | — | — | — | [`ref65m_modern2026_wsd_20tpp.json`](file:///Users/ryankim/Desktop/CODING/papers/smol-tasks/results/paper_final/ref65m_modern2026_wsd_20tpp.json) |
+| auto_import | `exp_ref65m_vanilla2017_lr6e4_20tpp` | 65m / 1.30B tok | — | `completed` | — | — | — | — | — | — | [`ref65m_vanilla2017_lr6e4_20tpp.json`](file:///Users/ryankim/Desktop/CODING/papers/smol-tasks/results/paper_final/ref65m_vanilla2017_lr6e4_20tpp.json) |
+| auto_import | `exp_ref65m_vanilla2017_lr6e4_30tpp` | 65m / 1.95B tok | — | `completed` | — | — | — | — | — | — | [`ref65m_vanilla2017_lr6e4_30tpp.json`](file:///Users/ryankim/Desktop/CODING/papers/smol-tasks/results/paper_final/ref65m_vanilla2017_lr6e4_30tpp.json) |
+| auto_import | `exp_ref65m_vanilla2017_lr6e4_40tpp` | 65m / 2.60B tok | — | `completed` | — | — | — | — | — | — | [`ref65m_vanilla2017_lr6e4_40tpp.json`](file:///Users/ryankim/Desktop/CODING/papers/smol-tasks/results/paper_final/ref65m_vanilla2017_lr6e4_40tpp.json) |

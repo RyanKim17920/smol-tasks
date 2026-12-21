@@ -14,4 +14,8 @@ paper/*.bbl
 paper/*.blg
 paper/*.out
 results/vast/
-jobs_icml_*.jsonl
+jobs/
+jobs_*.jsonl
+paper/preview_pages/
+data/entropy_matched_news_800.json
+scripts/run_qwen4_hard5.py

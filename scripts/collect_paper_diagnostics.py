@@ -26,6 +26,12 @@ OUT = ROOT / "results/paper_final/diagnostics"
 OUT.mkdir(parents=True, exist_ok=True)
 
 
+def _choice_correct(lps: List[float]) -> float:
+    """1.0 only when the gold (index 0) strictly beats every distractor; an exact tie is wrong, as in
+    run_v2_256_suite.py and the paper's acc_choice definition."""
+    return 1.0 if lps[0] > max(lps[1:]) else 0.0
+
+
 def _split_sents(text: str) -> List[str]:
     return [
         s.strip()
@@ -157,7 +163,7 @@ def collect_premise_ablated(model_id: str) -> Dict:
             m = max(lps)
             exps = [math.exp(x - m) for x in lps]
             pms.append(exps[0] / sum(exps))
-            chs.append(1.0 if lps[0] == max(lps) else 0.0)
+            chs.append(_choice_correct(lps))
         chance = sum(1.0 / (1 + len(r["distractors"])) for r in rows) / len(rows)
         report[name] = {
             "n": len(rows),

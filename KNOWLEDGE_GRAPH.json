@@ -4,7 +4,7 @@
     "track_id": "smol-tasks",
     "title": "SMOL-TASKS & SMOL-NoLiMa: Zero-Format, Length-Stratified Reasoning Benchmark for Small Base LMs",
     "research_question": "Can pure-prose, zero-format, length-stratified reasoning tasks (short -> 1M) achieve >30% dynamic range, SNR > 5, and clean old-vs-modern data monotonicity on 25M-600M base LMs?",
-    "updated_at": "2026-12-13",
+    "updated_at": "2026-12-17",
     "primary_metric": "core12_pmass",
     "metric_columns": [
       {"key": "core12_pmass", "label": "Core-12 PMass"},
@@ -103,6 +103,393 @@
       "falsification_criterion": "SMOL-TASKS Core-12 SNR is <2x higher than PIQA/ARC-E/HellaSwag across matched seeds.",
       "priority": "P1",
       "status": "queued"
+    },
+    {
+      "id": "exp_ref150m_modern2026_20tpp",
+      "type": "Experiment",
+      "label": "ref150m_modern2026_20tpp",
+      "stage": "auto_import",
+      "scale": "150m / 3.00B tok",
+      "seed": null,
+      "status": "completed",
+      "log_path": "smol-tasks/results/paper_final/ref150m_modern2026_20tpp.json",
+      "metrics": {
+        "val_loss": 3.0229,
+        "tokens": 2999975936
+      },
+      "summary": "Auto-imported by kg.kg_sync from its result log; not yet interpreted (no verdict, finding, mechanism or hypothesis link has been assigned).",
+      "config": {
+        "preset": "150m",
+        "arch": "modern2026",
+        "total_params": 152043824,
+        "non_embed_params": 113446448,
+        "batch_tokens": 65536,
+        "tpp_total": 19.73,
+        "tpp_non_embed": 26.44,
+        "val_loss_src": "final_val_nll",
+        "inferred_fields": [
+          "batch_tokens"
+        ],
+        "log_schema": "json_smol_ref",
+        "completeness": "complete",
+        "complete_reason": "inferred: 2,999,975,936 tokens vs nominal 20 TPP x params (98.7%, 90% tolerance for nominal labels)"
+      },
+      "tags": [
+        "auto_imported",
+        "uninterpreted"
+      ]
+    },
+    {
+      "id": "exp_ref150m_modern2026_30tpp",
+      "type": "Experiment",
+      "label": "ref150m_modern2026_30tpp",
+      "stage": "auto_import",
+      "scale": "150m / 4.50B tok",
+      "seed": null,
+      "status": "completed",
+      "log_path": "smol-tasks/results/paper_final/ref150m_modern2026_30tpp.json",
+      "metrics": {
+        "val_loss": 2.9813,
+        "tokens": 4499963904
+      },
+      "summary": "Auto-imported by kg.kg_sync from its result log; not yet interpreted (no verdict, finding, mechanism or hypothesis link has been assigned).",
+      "config": {
+        "preset": "150m",
+        "arch": "modern2026",
+        "total_params": 152043824,
+        "non_embed_params": 113446448,
+        "batch_tokens": 65536,
+        "tpp_total": 29.6,
+        "tpp_non_embed": 39.67,
+        "val_loss_src": "final_val_nll",
+        "inferred_fields": [
+          "batch_tokens"
+        ],
+        "log_schema": "json_smol_ref",
+        "completeness": "complete",
+        "complete_reason": "inferred: 4,499,963,904 tokens vs nominal 30 TPP x params (98.7%, 90% tolerance for nominal labels)"
+      },
+      "tags": [
+        "auto_imported",
+        "uninterpreted"
+      ]
+    },
+    {
+      "id": "exp_ref150m_modern2026_40tpp",
+      "type": "Experiment",
+      "label": "ref150m_modern2026_40tpp",
+      "stage": "auto_import",
+      "scale": "150m / 6.00B tok",
+      "seed": null,
+      "status": "completed",
+      "log_path": "smol-tasks/results/paper_final/ref150m_modern2026_40tpp.json",
+      "metrics": {
+        "val_loss": 2.9637,
+        "tokens": 5999951872
+      },
+      "summary": "Auto-imported by kg.kg_sync from its result log; not yet interpreted (no verdict, finding, mechanism or hypothesis link has been assigned).",
+      "config": {
+        "preset": "150m",
+        "arch": "modern2026",
+        "total_params": 152043824,
+        "non_embed_params": 113446448,
+        "batch_tokens": 65536,
+        "tpp_total": 39.46,
+        "tpp_non_embed": 52.89,
+        "val_loss_src": "final_val_nll",
+        "inferred_fields": [
+          "batch_tokens"
+        ],
+        "log_schema": "json_smol_ref",
+        "completeness": "complete",
+        "complete_reason": "inferred: 5,999,951,872 tokens vs nominal 40 TPP x params (98.7%, 90% tolerance for nominal labels)"
+      },
+      "tags": [
+        "auto_imported",
+        "uninterpreted"
+      ]
+    },
+    {
+      "id": "exp_ref150m_vanilla2017_20tpp",
+      "type": "Experiment",
+      "label": "ref150m_vanilla2017_20tpp",
+      "stage": "auto_import",
+      "scale": "150m / 3.00B tok",
+      "seed": null,
+      "status": "completed",
+      "log_path": "smol-tasks/results/paper_final/ref150m_vanilla2017_20tpp.json",
+      "metrics": {
+        "val_loss": 3.1709,
+        "tokens": 2999975936
+      },
+      "summary": "Auto-imported by kg.kg_sync from its result log; not yet interpreted (no verdict, finding, mechanism or hypothesis link has been assigned).",
+      "config": {
+        "preset": "150m",
+        "arch": "vanilla2017",
+        "total_params": 152791296,
+        "non_embed_params": 114193920,
+        "batch_tokens": 65536,
+        "tpp_total": 19.63,
+        "tpp_non_embed": 26.27,
+        "val_loss_src": "final_val_nll",
+        "inferred_fields": [
+          "batch_tokens"
+        ],
+        "log_schema": "json_smol_ref",
+        "completeness": "complete",
+        "complete_reason": "inferred: 2,999,975,936 tokens vs nominal 20 TPP x params (98.2%, 90% tolerance for nominal labels)"
+      },
+      "tags": [
+        "auto_imported",
+        "uninterpreted"
+      ]
+    },
+    {
+      "id": "exp_ref150m_vanilla2017_lr6e4_20tpp",
+      "type": "Experiment",
+      "label": "ref150m_vanilla2017_lr6e4_20tpp",
+      "stage": "auto_import",
+      "scale": "150m / 3.00B tok",
+      "seed": null,
+      "status": "completed",
+      "log_path": "smol-tasks/results/paper_final/ref150m_vanilla2017_lr6e4_20tpp.json",
+      "metrics": {
+        "val_loss": 3.1705,
+        "tokens": 2999975936
+      },
+      "summary": "Auto-imported by kg.kg_sync from its result log; not yet interpreted (no verdict, finding, mechanism or hypothesis link has been assigned).",
+      "config": {
+        "preset": "150m",
+        "arch": "vanilla2017",
+        "total_params": 152791296,
+        "non_embed_params": 114193920,
+        "batch_tokens": 65536,
+        "tpp_total": 19.63,
+        "tpp_non_embed": 26.27,
+        "val_loss_src": "final_val_nll",
+        "inferred_fields": [
+          "batch_tokens"
+        ],
+        "log_schema": "json_smol_ref",
+        "completeness": "complete",
+        "complete_reason": "inferred: 2,999,975,936 tokens vs nominal 20 TPP x params (98.2%, 90% tolerance for nominal labels)"
+      },
+      "tags": [
+        "auto_imported",
+        "uninterpreted"
+      ]
+    },
+    {
+      "id": "exp_ref150m_vanilla2017_lr6e4_30tpp",
+      "type": "Experiment",
+      "label": "ref150m_vanilla2017_lr6e4_30tpp",
+      "stage": "auto_import",
+      "scale": "150m / 4.50B tok",
+      "seed": null,
+      "status": "completed",
+      "log_path": "smol-tasks/results/paper_final/ref150m_vanilla2017_lr6e4_30tpp.json",
+      "metrics": {
+        "val_loss": 3.1236,
+        "tokens": 4499963904
+      },
+      "summary": "Auto-imported by kg.kg_sync from its result log; not yet interpreted (no verdict, finding, mechanism or hypothesis link has been assigned).",
+      "config": {
+        "preset": "150m",
+        "arch": "vanilla2017",
+        "total_params": 152791296,
+        "non_embed_params": 114193920,
+        "batch_tokens": 65536,
+        "tpp_total": 29.45,
+        "tpp_non_embed": 39.41,
+        "val_loss_src": "final_val_nll",
+        "inferred_fields": [
+          "batch_tokens"
+        ],
+        "log_schema": "json_smol_ref",
+        "completeness": "complete",
+        "complete_reason": "inferred: 4,499,963,904 tokens vs nominal 30 TPP x params (98.2%, 90% tolerance for nominal labels)"
+      },
+      "tags": [
+        "auto_imported",
+        "uninterpreted"
+      ]
+    },
+    {
+      "id": "exp_ref150m_vanilla2017_lr6e4_40tpp",
+      "type": "Experiment",
+      "label": "ref150m_vanilla2017_lr6e4_40tpp",
+      "stage": "auto_import",
+      "scale": "150m / 6.00B tok",
+      "seed": null,
+      "status": "completed",
+      "log_path": "smol-tasks/results/paper_final/ref150m_vanilla2017_lr6e4_40tpp.json",
+      "metrics": {
+        "val_loss": 3.139,
+        "tokens": 5999951872
+      },
+      "summary": "Auto-imported by kg.kg_sync from its result log; not yet interpreted (no verdict, finding, mechanism or hypothesis link has been assigned).",
+      "config": {
+        "preset": "150m",
+        "arch": "vanilla2017",
+        "total_params": 152791296,
+        "non_embed_params": 114193920,
+        "batch_tokens": 65536,
+        "tpp_total": 39.27,
+        "tpp_non_embed": 52.54,
+        "val_loss_src": "final_val_nll",
+        "inferred_fields": [
+          "batch_tokens"
+        ],
+        "log_schema": "json_smol_ref",
+        "completeness": "complete",
+        "complete_reason": "inferred: 5,999,951,872 tokens vs nominal 40 TPP x params (98.2%, 90% tolerance for nominal labels)"
+      },
+      "tags": [
+        "auto_imported",
+        "uninterpreted"
+      ]
+    },
+    {
+      "id": "exp_ref65m_modern2026_wsd_20tpp",
+      "type": "Experiment",
+      "label": "ref65m_modern2026_wsd_20tpp",
+      "stage": "auto_import",
+      "scale": "65m / 1.30B tok / WSD",
+      "seed": null,
+      "status": "completed",
+      "log_path": "smol-tasks/results/paper_final/ref65m_modern2026_wsd_20tpp.json",
+      "metrics": {
+        "val_loss": 3.3635,
+        "tokens": 1299972096
+      },
+      "summary": "Auto-imported by kg.kg_sync from its result log; not yet interpreted (no verdict, finding, mechanism or hypothesis link has been assigned).",
+      "config": {
+        "preset": "65m",
+        "arch": "modern2026",
+        "total_params": 64343064,
+        "non_embed_params": 38611480,
+        "schedule": "wsd",
+        "batch_tokens": 32768,
+        "tpp_total": 20.2,
+        "tpp_non_embed": 33.67,
+        "val_loss_src": "final_val_nll",
+        "inferred_fields": [
+          "batch_tokens",
+          "schedule"
+        ],
+        "log_schema": "json_smol_ref",
+        "completeness": "complete",
+        "complete_reason": "inferred: 1,299,972,096 tokens vs nominal 20 TPP x params (101.0%, 90% tolerance for nominal labels)"
+      },
+      "tags": [
+        "auto_imported",
+        "uninterpreted"
+      ]
+    },
+    {
+      "id": "exp_ref65m_vanilla2017_lr6e4_20tpp",
+      "type": "Experiment",
+      "label": "ref65m_vanilla2017_lr6e4_20tpp",
+      "stage": "auto_import",
+      "scale": "65m / 1.30B tok",
+      "seed": null,
+      "status": "completed",
+      "log_path": "smol-tasks/results/paper_final/ref65m_vanilla2017_lr6e4_20tpp.json",
+      "metrics": {
+        "val_loss": 3.5343,
+        "tokens": 1299972096
+      },
+      "summary": "Auto-imported by kg.kg_sync from its result log; not yet interpreted (no verdict, finding, mechanism or hypothesis link has been assigned).",
+      "config": {
+        "preset": "65m",
+        "arch": "vanilla2017",
+        "total_params": 64085504,
+        "non_embed_params": 38353920,
+        "batch_tokens": 32768,
+        "tpp_total": 20.28,
+        "tpp_non_embed": 33.89,
+        "val_loss_src": "final_val_nll",
+        "inferred_fields": [
+          "batch_tokens"
+        ],
+        "log_schema": "json_smol_ref",
+        "completeness": "complete",
+        "complete_reason": "inferred: 1,299,972,096 tokens vs nominal 20 TPP x params (101.4%, 90% tolerance for nominal labels)"
+      },
+      "tags": [
+        "auto_imported",
+        "uninterpreted"
+      ]
+    },
+    {
+      "id": "exp_ref65m_vanilla2017_lr6e4_30tpp",
+      "type": "Experiment",
+      "label": "ref65m_vanilla2017_lr6e4_30tpp",
+      "stage": "auto_import",
+      "scale": "65m / 1.95B tok",
+      "seed": null,
+      "status": "completed",
+      "log_path": "smol-tasks/results/paper_final/ref65m_vanilla2017_lr6e4_30tpp.json",
+      "metrics": {
+        "val_loss": 3.4836,
+        "tokens": 1949990912
+      },
+      "summary": "Auto-imported by kg.kg_sync from its result log; not yet interpreted (no verdict, finding, mechanism or hypothesis link has been assigned).",
+      "config": {
+        "preset": "65m",
+        "arch": "vanilla2017",
+        "total_params": 64085504,
+        "non_embed_params": 38353920,
+        "batch_tokens": 32768,
+        "tpp_total": 30.43,
+        "tpp_non_embed": 50.84,
+        "val_loss_src": "final_val_nll",
+        "inferred_fields": [
+          "batch_tokens"
+        ],
+        "log_schema": "json_smol_ref",
+        "completeness": "complete",
+        "complete_reason": "inferred: 1,949,990,912 tokens vs nominal 30 TPP x params (101.4%, 90% tolerance for nominal labels)"
+      },
+      "tags": [
+        "auto_imported",
+        "uninterpreted"
+      ]
+    },
+    {
+      "id": "exp_ref65m_vanilla2017_lr6e4_40tpp",
+      "type": "Experiment",
+      "label": "ref65m_vanilla2017_lr6e4_40tpp",
+      "stage": "auto_import",
+      "scale": "65m / 2.60B tok",
+      "seed": null,
+      "status": "completed",
+      "log_path": "smol-tasks/results/paper_final/ref65m_vanilla2017_lr6e4_40tpp.json",
+      "metrics": {
+        "val_loss": 3.4535,
+        "tokens": 2599976960
+      },
+      "summary": "Auto-imported by kg.kg_sync from its result log; not yet interpreted (no verdict, finding, mechanism or hypothesis link has been assigned).",
+      "config": {
+        "preset": "65m",
+        "arch": "vanilla2017",
+        "total_params": 64085504,
+        "non_embed_params": 38353920,
+        "batch_tokens": 32768,
+        "tpp_total": 40.57,
+        "tpp_non_embed": 67.79,
+        "val_loss_src": "final_val_nll",
+        "inferred_fields": [
+          "batch_tokens"
+        ],
+        "log_schema": "json_smol_ref",
+        "completeness": "complete",
+        "complete_reason": "inferred: 2,599,976,960 tokens vs nominal 40 TPP x params (101.4%, 90% tolerance for nominal labels)"
+      },
+      "tags": [
+        "auto_imported",
+        "uninterpreted"
+      ]
     }
   ],
   "edges": [
